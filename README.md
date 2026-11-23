@@ -304,6 +304,7 @@ For documentation covering repository workflows, testing frameworks, and platfor
 - **[Feature Integration Tests](feature_integration_tests/README.md)** — FIT test framework usage
 - **[Integration tests (PIT and FIT)](docs/integration_process/step_6_integration_tests.rst)** — difference between the two and how to add tests
 - **[CLI Documentation](showcases/cli/README.md)** — CLI tool configuration and usage
+- **[CI pipeline](docs/integration_process/reference.rst#unified-ci-pipeline)** — CI triggers, test levels, artifacts and fork/merge-queue behavior
 - **Platform-Specific Guides:**
    - [Elektrobit corbos Linux (aarch64)](images/ebclfsa_aarch64/README.md)
    - [QNX aarch64 / Raspberry Pi](#build-and-deploy-showcases-on-raspberry-pi-qnx-aarch64)
