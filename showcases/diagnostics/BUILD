@@ -12,6 +12,7 @@
 # *******************************************************************************
 
 load("@rules_pkg//pkg:mappings.bzl", "pkg_filegroup")
+load("@rules_python//python:defs.bzl", "py_test")
 load("@score_lifecycle//:defs.bzl", "launch_manager_config")
 load("//bazel_common:bundlers.bzl", "score_pkg_bundle")
 
@@ -20,6 +21,19 @@ launch_manager_config(
     name = "diagnostics_lm_config",
     config = "launch_manager_config.json",
     flatbuffer_out_dir = "etc",
+)
+
+py_test(
+    name = "diagnostics_service_test",
+    srcs = ["diagnostics_service_test.py"],
+    args = [
+        "$(location :check.sh)",
+        "$(location :service.sh)",
+    ],
+    data = [
+        ":check.sh",
+        ":service.sh",
+    ],
 )
 
 # Showcase for the OpenSOVD gateway and the classic diagnostic adapter (CDA) that the platform
