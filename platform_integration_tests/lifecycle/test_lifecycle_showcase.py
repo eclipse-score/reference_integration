@@ -120,7 +120,16 @@ def test_lifecycle_crash_recovery_showcase(target):
     fallback run target, after which lmcontrol restores Running."""
 
     output = run_showcases(target, "Lifecycle crash recovery example")
-    # fallback_run_target only activates if the SIGKILL hit cpp_supervised_app;
-    # the second Running activation requires the launch manager to restart it,
+    signal_started = output.find("App 3: starting /showcases/bin/lifecycle_signal.sh")
+    assert signal_started >= 0, f"The SIGKILL injection script did not start:\n{output}"
+    cpp_terminated = _unexpected_termination("cpp_supervised_app").search(output)
+    assert cpp_terminated, f"LM did not detect cpp_supervised_app termination via SIGKILL:\n{output}"
+    assert signal_started < cpp_terminated.start(), (
+        f"LM killed cpp_supervised_app before the SIGKILL injection script started:\n{output}"
+    )
+    assert "stopped too late" not in output, (
+        f"A supervised app missed its deadline, so the failure was not caused by SIGKILL:\n{output}"
+    )
+    # The second Running activation requires the launch manager to restart the app,
     # since Running depends on the app reaching its Running process state.
     assert activated_run_targets(output) == ["Running", "fallback_run_target", "Running"], output
