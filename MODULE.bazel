@@ -41,6 +41,19 @@ include("//bazel_common:score_modules_tooling.MODULE.bazel")
 # Score modules
 include("//bazel_common:score_modules_target_sw.MODULE.bazel")
 
+# Keep this archive aligned with score_baselibs in known_good.json.
+# Its examples/integration directory is a separate Bazel module.
+http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+
+http_archive(
+    name = "score_baselibs_examples",
+    integrity = "sha256-n9Lgn4Wvai/Q46Kc+uUQRevmK6qCCJEx4r1+esWn2k8=",
+    patch_strip = 1,
+    patches = ["//patches/baselibs:examples-public-visibility.patch"],
+    strip_prefix = "baselibs-0.2.21/examples/integration",
+    urls = ["https://github.com/eclipse-score/baselibs/archive/refs/tags/v0.2.21.tar.gz"],
+)
+
 # Score test images
 include("//bazel_common:score_images.MODULE.bazel")
 
