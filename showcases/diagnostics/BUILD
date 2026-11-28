@@ -62,9 +62,22 @@ genrule(
     srcs = [
         ":cda-config.toml",
         "@score_diagnostics//score/opensovd-cda:cda-ecu-sim.toml",
-    ],
+    ] + select({
+        "@platforms//os:qnx": [":cda-config-qnx.toml"],
+        "//conditions:default": [],
+    }),
     outs = ["opensovd-cda.toml"],
-    cmd = "cat $(SRCS) > $@",
+    # On QNX the settings of cda-config-qnx.toml go into the [doip] section, since TOML allows a
+    # table only once.
+    cmd = select({
+        "@platforms//os:qnx": " ".join([
+            "awk -v extra=$(location :cda-config-qnx.toml)",
+            "'{ print } /^\\[doip\\]$$/ { while ((getline line < extra) > 0) print line }'",
+            "$(location :cda-config.toml) > $@ &&",
+            "cat $(location @score_diagnostics//score/opensovd-cda:cda-ecu-sim.toml) >> $@",
+        ]),
+        "//conditions:default": "cat $(SRCS) > $@",
+    }),
 )
 
 pkg_filegroup(
