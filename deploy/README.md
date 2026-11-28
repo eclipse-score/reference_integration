@@ -75,7 +75,7 @@ The OpenSOVD gateway (the one of `diagnostics`, which forwards to the CDA when `
 databases are test data of the CDA's ECU simulator, so they belong to the showcase
 `Diagnostics Stack` (`//showcases/diagnostics`, installed in `/showcases/data/diagnostics`), which
 starts both, with the gateway forwarding to the CDA over a Unix domain socket (`SOVD_UPSTREAM_URL`), and checks that the CDA loads the databases and reports ready and that the gateway lists the apps of the CDA next to its own. The platform
-integration test `//platform_integration_tests/diagnostics` runs it on Linux x86_64.
+integration test `//platform_integration_tests/diagnostics` runs it on Linux and QNX x86_64.
 
 Like the other showcases, it starts its own launch manager on demand and stops it at the end;
 no image starts diagnostics at boot. It checks the gateway with the OpenSOVD example client
