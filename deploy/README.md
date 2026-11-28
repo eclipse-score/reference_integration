@@ -38,7 +38,7 @@ Layer 3 may rely on the following, and on nothing else:
 | `datarouter` | `/usr/bin/datarouter/datarouter`, config in `/usr/bin/datarouter/etc` |
 | `config_daemon` | `/usr/bin/config_management/config_daemon`, config in `/usr/bin/config_management/etc` |
 | `platform_info_service` | `/usr/bin/platform_info/platform_info_service`, config in `/usr/bin/platform_info/etc`; offers the mw::com service `score/platform/info` whose `platform_info` field reports the S-CORE module versions from `known_good.json` (interface in `deploy/platform_info/platform_info.h`) |
-| `opensovd-gateway`, `opensovd-cda`, `sovd-client` | `/usr/bin/diagnostics/`. Binaries only; Linux images only (`//deploy:platform_tar`), they are not part of `//deploy:platform_bundle` because the OpenSOVD components do not support QNX. The CDA needs a configuration (`CDA_CONFIG_FILE`) and ECU databases, which the platform does not ship |
+| `opensovd-gateway`, `opensovd-cda`, `sovd-client` | `/usr/bin/diagnostics/`. Binaries only, included in both Linux and QNX images through `//deploy:platform_bundle`. The CDA needs a configuration (`CDA_CONFIG_FILE`) and ECU databases, which the platform does not ship |
 
 There is no system-wide mw::com configuration: mw::com reads
 `./etc/mw_com_config.json` relative to the working directory, or the file
