@@ -10,24 +10,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
-load("@rules_python//python:defs.bzl", "py_library")
 load("@score_itf//:defs.bzl", "py_itf_test")
-load("@score_tooling//python_basics:defs.bzl", "score_py_pytest")
-
-py_library(
-    name = "diagnostics_orchestration",
-    srcs = ["diagnostics_orchestration.py"],
-    imports = ["."],
-    deps = ["//platform_integration_tests:showcase_runner"],
-)
-
-score_py_pytest(
-    name = "diagnostics_orchestration_test",
-    size = "small",
-    srcs = ["test_diagnostics_orchestration.py"],
-    pytest_config = "//:pyproject.toml",
-    deps = [":diagnostics_orchestration"],
-)
 
 # Linux only: the OpenSOVD gateway and the CDA are not supported on QNX, so the test is skipped
 # (not failed) when the pit suite runs for QNX.
@@ -64,7 +47,6 @@ py_itf_test(
         "//conditions:default": ["@platforms//:incompatible"],
     }),
     deps = [
-        ":diagnostics_orchestration",
         "//platform_integration_tests:showcase_runner",
     ],
 )

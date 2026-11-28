@@ -17,10 +17,12 @@ load("@rules_shell//shell:sh_test.bzl", "sh_test")
 package(default_visibility = ["//deploy:__pkg__"])
 
 # OpenSOVD gateway (SOVD server of the platform; with SOVD_UPSTREAM_URL it forwards what it does
-# not hold to the CDA) and the Classic Diagnostic Adapter, placed under /usr/bin/diagnostics.
+# not hold to the CDA), the Classic Diagnostic Adapter and the OpenSOVD example client sovd-client,
+# placed under /usr/bin/diagnostics.
 pkg_filegroup(
     name = "diagnostics_bin",
     srcs = [
+        "@score_diagnostics//score/examples/sovd-client:sovd_client_files",
         "@score_diagnostics//score/opensovd-cda:cda_files",
         "@score_diagnostics//score/opensovd-core:gateway_files",
     ],

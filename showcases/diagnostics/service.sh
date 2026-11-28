@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 # *******************************************************************************
 # Copyright (c) 2026 Contributors to the Eclipse Foundation
 #
@@ -12,43 +12,36 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
-# The diagnostics stack as a service, in the foreground: the launch manager starts the CDA and then
-# the gateway (etc/ holds its configuration), and supervises them. The CDA finds the ECUs by DoIP
-# broadcast from the address that the host picks for it, so this waits until the host has an
-# address. The image starts it at boot (crinit task diagnostics), the showcase check starts it
-# when it does not run yet.
+# The diagnostics stack in the foreground: its own launch manager starts the classic diagnostic
+# adapter (CDA) and then the OpenSOVD gateway (etc/ holds its configuration) and supervises them.
+# The showcase check (check.sh) starts it and stops it again.
+
+set -eu
 
 DATA=/showcases/data/diagnostics
 
-# Hold the lock from before the network wait until the manager has stopped. A
-# boot service waits for a check that got there first; a check instead joins an
-# existing service and waits for it to become ready.
-exec 9>/run/score-diagnostics.lock || exit 1
-if [[ "${1:-}" == --if-not-running ]]; then
-    flock -n -E 75 9 || exit $?
-else
-    flock 9 || exit 1
-fi
-
+# Whether the host has an IPv4 address besides the loopback one. POSIX has no way to read the
+# addresses, so this uses what the image has: ip on Linux images that ship iproute2, ifconfig on
+# QNX, and hostname -I on minimal Linux images that have neither.
 has_address() {
-    [[ -n "$(ip -4 -o addr show 2>/dev/null | grep -v ' lo ')" || -n "$(hostname -I 2>/dev/null)" ]]
+    if command -v ip >/dev/null 2>&1; then
+        ip -4 -o addr show 2>/dev/null | grep -qv ' lo '
+    elif command -v ifconfig >/dev/null 2>&1; then
+        ifconfig -a 2>/dev/null | awk '$1 == "inet" && $2 != "127.0.0.1" { found = 1 } END { exit !found }'
+    else
+        [ -n "$(hostname -I 2>/dev/null)" ]
+    fi
 }
 
+# The CDA finds the ECUs by DoIP broadcast from the address that the host picks for it, and it stops
+# at startup without a route for the broadcast ("Network is unreachable"). Wait for an address, as
+# the showcase can run right after boot.
 for _ in $(seq 1 60); do
-    has_address && break
+    if has_address; then
+        break
+    fi
     sleep 1
 done
 
-cd "$DATA" || exit 1
-# Under a name of its own: other showcases stop "their" launch manager by name (pkill -f
-# launch_manager in simple_lifecycle), which must not stop this service. Keep the lock in
-# this shell, not in the manager's children, and forward termination to the manager.
-( exec 9>&-; exec -a diagnostics_lm /usr/bin/launch_manager ) &
-manager=$!
-stop() {
-    kill -s TERM "$manager" 2>/dev/null || true
-    wait "$manager" 2>/dev/null || true
-    exit 0
-}
-trap stop TERM INT
-wait "$manager"
+cd "$DATA"
+exec /usr/bin/launch_manager

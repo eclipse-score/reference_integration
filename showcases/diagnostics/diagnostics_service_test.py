@@ -10,15 +10,15 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
-"""Exercise the check and boot service racing to start diagnostics."""
+"""Exercise the showcase: the check starts the stack (service.sh), checks it with the OpenSOVD client, stops it."""
 
-import http.server
 import os
+import re
+import shutil
 import signal
 import subprocess
 import sys
 import tempfile
-import threading
 import time
 import unittest
 from pathlib import Path
@@ -26,96 +26,90 @@ from pathlib import Path
 CHECK, SERVICE = (Path(arg).resolve() for arg in sys.argv[1:3])
 del sys.argv[1:3]
 
+# The tools the check uses besides the fakes below. Only these are on PATH, so the address lookup
+# sees exactly the fake tools of each test case.
+TOOLS = ["awk", "cat", "grep", "kill", "ln", "mkdir", "mktemp", "printf", "seq", "sleep", "tail"]
 
-class DiagnosticsServiceTest(unittest.TestCase):
+
+class DiagnosticsCheckTest(unittest.TestCase):
+    # The address tool of the image: "ip", "ifconfig" or "hostname".
+    address_tool = "ip"
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
         self.processes = []
-        self.ready = threading.Event()
         root = self.root
-        ready = self.ready
-
-        class Handler(http.server.BaseHTTPRequestHandler):
-            def do_GET(self):
-                self.respond()
-
-            def do_POST(self):
-                self.respond()
-
-            def respond(self):
-                if not ready.is_set() or not (root / "starts").exists():
-                    self.close_connection = True
-                    return
-                self.send_response(200)
-                self.end_headers()
-                if self.path.endswith("authorize"):
-                    self.wfile.write(b'{"access_token":"test"}')
-                elif self.path.endswith("apps"):
-                    self.wfile.write(b'["sovd2uds","score-diagnostics"]')
-
-            def log_message(self, *_args):
-                pass
-
-        self.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
-        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
-        self.thread.start()
         self.addCleanup(self.cleanup)
+        bin_dir = root / "bin"
+        bin_dir.mkdir()
+        for tool in TOOLS:
+            path = shutil.which(tool)
+            if path:
+                (bin_dir / tool).symlink_to(path)
 
-        self.write_executable("ip", f'#!/bin/bash\n[[ -f "{root}/network" ]] && echo "2: eth0 inet 192.0.2.1/24"\n')
-        self.write_executable("hostname", "#!/bin/bash\nexit 1\n")
-        # Use the same open-file-description lock semantics as util-linux flock.
-        self.write_executable(
-            "flock",
-            "#!/usr/bin/env python3\n"
-            "import fcntl, sys\n"
-            "from pathlib import Path\n"
-            f"root = Path({str(root)!r})\n"
-            "if '-n' not in sys.argv:\n"
-            "    (root / 'blocking-attempt').touch()\n"
-            "try:\n"
-            "    fcntl.flock(int(sys.argv[-1]), fcntl.LOCK_EX | "
-            "(fcntl.LOCK_NB if '-n' in sys.argv else 0))\n"
-            "except BlockingIOError:\n"
-            "    sys.exit(75)\n"
-            "(root / 'locked').touch()\n",
-        )
+        # The fake launch manager records its pid and the name it runs under, until it is stopped.
         self.write_executable(
             "manager",
-            f'#!/bin/bash\necho "$$" >> "{root}/starts"\ntrap \'exit 0\' TERM INT\nwhile :; do sleep 0.1; done\n',
+            "#!/bin/sh\n"
+            f'echo "$$" >> "{root}/starts"\n'
+            f'[ ! -f "{root}/manager-fails" ] || exit 3\n'
+            f'trap \'echo "$$" >> "{root}/stops"; exit 0\' TERM INT\n'
+            "while :; do sleep 0.1; done\n",
         )
+        # The fake OpenSOVD client answers like the gateway once a manager runs and the test marks
+        # the stack ready. "apps" holds the app ids it lists.
+        (root / "apps").write_text("score-diagnostics\nsovd2uds\n")
+        self.write_executable(
+            "sovd-client",
+            "#!/bin/sh\n"
+            f'echo "$SOVD_CLIENT_ID:$SOVD_CLIENT_SECRET $*" >> "{root}/client-calls"\n'
+            f'[ "$1" = list-apps ] && [ -f "{root}/starts" ] && [ -f "{root}/ready" ] || exit 1\n'
+            f'cat "{root}/apps"\n',
+        )
+        address = {
+            "ip": f'#!/bin/sh\n[ -f "{root}/network" ] && echo "2: eth0 inet 192.0.2.1/24"\nexit 0\n',
+            "ifconfig": f'#!/bin/sh\n[ -f "{root}/network" ] && printf "vtnet0:\\n    inet 192.0.2.1 netmask 0xffffff00\\n"\nexit 0\n',
+            "hostname": f'#!/bin/sh\n[ "$1" = -I ] && [ -f "{root}/network" ] && echo 192.0.2.1\nexit 0\n',
+        }[self.address_tool]
+        self.write_executable(f"bin/{self.address_tool}", address)
+
         service = SERVICE.read_text().replace("/showcases/data/diagnostics", str(root))
-        service = service.replace("/run/score-diagnostics.lock", str(root / "lock"))
         service = service.replace("/usr/bin/launch_manager", str(root / "manager"))
+        service = service.replace("/data/diagnostics", str(root / "data"))
         self.write_executable("service.sh", service)
         check = CHECK.read_text().replace("/showcases/data/diagnostics", str(root))
-        check = check.replace("7690", str(self.server.server_port))
+        check = check.replace("/usr/bin/diagnostics/sovd-client", str(root / "sovd-client"))
+        check = check.replace("/data/diagnostics", str(root / "data"))
         self.write_executable("check.sh", check)
-        self.env = os.environ.copy()
-        self.env["PATH"] = f"{root}:{self.env['PATH']}"
+        self.env = {"PATH": str(bin_dir), "HOME": str(root)}
 
     def write_executable(self, name, content):
         path = self.root / name
         path.write_text(content)
         path.chmod(0o755)
 
-    def start(self, name):
+    def shorten_check(self, attempts):
+        check = self.root / "check.sh"
+        check.write_text(check.read_text().replace("seq 1 120", f"seq 1 {attempts}"))
+
+    def start(self, name="check.sh"):
         output = self.root / f"{name}-{len(self.processes)}.log"
         with output.open("w") as log:
-            process = subprocess.Popen([str(self.root / name)], stdout=log, stderr=subprocess.STDOUT, env=self.env)
+            process = subprocess.Popen(
+                ["/bin/sh", str(self.root / name)], stdout=log, stderr=subprocess.STDOUT, env=self.env
+            )
         self.processes.append(process)
         return process, output
 
-    def wait_for(self, condition, message):
-        deadline = time.monotonic() + 15
-        while time.monotonic() < deadline:
-            if condition():
-                return
-            time.sleep(0.05)
-        self.fail(message)
+    def run_check(self, expected_status):
+        check, output = self.start()
+        status = check.wait(timeout=30)
+        assert status == expected_status, output.read_text()
+        return output.read_text()
 
-    def starts(self):
-        path = self.root / "starts"
+    def lines(self, name):
+        path = self.root / name
         return path.read_text().splitlines() if path.exists() else []
 
     def cleanup(self):
@@ -127,37 +121,96 @@ class DiagnosticsServiceTest(unittest.TestCase):
                 except subprocess.TimeoutExpired:
                     process.kill()
                     process.wait()
-        self.server.shutdown()
-        self.server.server_close()
-        self.thread.join()
         self.temp.cleanup()
 
-    def test_check_waits_for_boot_service_before_network(self):
-        boot, _ = self.start("service.sh")
-        self.wait_for(lambda: (self.root / "locked").exists(), "boot service did not acquire the lock")
-        check, output = self.start("check.sh")
-        self.wait_for(
-            lambda: "waiting for the existing" in output.read_text(),
-            "check did not join the boot service",
-        )
-        assert self.starts() == []
+    def test_check_starts_checks_and_stops_the_stack(self):
         (self.root / "network").touch()
-        self.ready.set()
-        assert check.wait(timeout=15) == 0, output.read_text()
-        assert boot.poll() is None, "check stopped the boot service"
-        assert len(self.starts()) == 1
+        (self.root / "ready").touch()
+        output = self.run_check(0)
+        assert "diagnostics_check: the gateway answers on port 7690" in output
+        assert "diagnostics_check: the gateway lists the app of the CDA next to its own" in output
+        assert output.rstrip().endswith("diagnostics_check: PASSED")
+        assert len(self.lines("starts")) == 1, "the check did not start exactly one launch manager"
+        assert self.lines("stops") == self.lines("starts"), "the check did not stop its launch manager"
 
-    def test_boot_waits_for_check_owned_service(self):
+    def test_check_queries_the_gateway_with_the_client(self):
         (self.root / "network").touch()
-        check, output = self.start("check.sh")
-        self.wait_for(lambda: len(self.starts()) == 1, "check did not start a manager")
-        boot, _ = self.start("service.sh")
-        self.wait_for(lambda: (self.root / "blocking-attempt").exists(), "boot did not attempt the lock")
-        assert len(self.starts()) == 1, "boot started a second manager"
-        self.ready.set()
-        assert check.wait(timeout=15) == 0, output.read_text()
-        self.wait_for(lambda: len(self.starts()) == 2, "boot did not acquire the released lock")
-        assert boot.poll() is None
+        (self.root / "ready").touch()
+        self.run_check(0)
+        calls = set(self.lines("client-calls"))
+        assert calls == {"diagnostics-check:test list-apps http://127.0.0.1:7690/sovd/v1"}, calls
+
+    def test_check_fails_without_the_app_of_the_cda(self):
+        (self.root / "network").touch()
+        (self.root / "ready").touch()
+        (self.root / "apps").write_text("score-diagnostics\n")
+        self.shorten_check(3)
+        output = self.run_check(1)
+        assert "diagnostics_check: FAILED: the gateway does not list the apps of the CDA" in output
+        assert "PASSED" not in output
+        assert self.lines("stops") == self.lines("starts")
+
+    def test_check_fails_when_the_gateway_does_not_answer(self):
+        (self.root / "network").touch()
+        self.shorten_check(3)
+        output = self.run_check(1)
+        assert "diagnostics_check: FAILED: the gateway does not answer on port 7690" in output
+        assert self.lines("stops") == self.lines("starts")
+
+    def test_check_fails_when_the_launch_manager_exits(self):
+        (self.root / "network").touch()
+        (self.root / "manager-fails").touch()
+        output = self.run_check(1)
+        assert "diagnostics_check: FAILED: the launch manager exited (status 3)" in output
+
+    def test_check_waits_for_an_address_before_starting(self):
+        (self.root / "ready").touch()
+        check, output = self.start()
+        time.sleep(2)
+        assert self.lines("starts") == [], "the check started the stack before the host had an address"
+        (self.root / "network").touch()
+        assert check.wait(timeout=30) == 0, output.read_text()
+
+    def test_service_becomes_the_launch_manager(self):
+        # The check stops the service by its pid, so the service must be the launch manager itself.
+        (self.root / "network").touch()
+        service, _ = self.start("service.sh")
+        deadline = time.monotonic() + 15
+        while not self.lines("starts") and time.monotonic() < deadline:
+            time.sleep(0.05)
+        assert self.lines("starts") == [str(service.pid)]
+        service.terminate()
+        assert service.wait(timeout=5) == 0
+        assert self.lines("stops") == [str(service.pid)]
+
+    def test_check_keeps_its_logs_in_the_data_directory(self):
+        # /tmp is /dev/shmem on QNX, which cannot hold the log directory.
+        (self.root / "network").touch()
+        (self.root / "ready").touch()
+        self.run_check(0)
+        assert list((self.root / "data").glob("check.*")), "the check did not keep its logs in /data/diagnostics"
+
+    def test_check_reports_an_unexpected_exit(self):
+        # A command failing under set -e must not end the check silently.
+        (self.root / "data").write_text("not a directory")
+        output = self.run_check(1)
+        assert "diagnostics_check: FAILED: unexpected exit (status 1)" in output, output
+
+    def test_check_does_not_define_a_function_named_stop(self):
+        # QNX ksh predefines the alias stop='kill -STOP', which breaks a function of that name.
+        assert not re.search(r"^\s*stop\s*\(\)", CHECK.read_text(), re.MULTILINE)
+
+
+class IfconfigDiagnosticsCheckTest(DiagnosticsCheckTest):
+    """Like QNX, which has ifconfig but no ip."""
+
+    address_tool = "ifconfig"
+
+
+class HostnameDiagnosticsCheckTest(DiagnosticsCheckTest):
+    """Like minimal Linux images, which have neither ip nor ifconfig."""
+
+    address_tool = "hostname"
 
 
 if __name__ == "__main__":

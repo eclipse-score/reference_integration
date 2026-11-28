@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 # *******************************************************************************
 # Copyright (c) 2026 Contributors to the Eclipse Foundation
 #
@@ -12,24 +12,43 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
-# Checks the OpenSOVD gateway and the classic diagnostic adapter (CDA) that the platform deploys:
-# the gateway answers and forwards to the CDA, it lists the app of the CDA next to its own. There
-# is no ECU here. If the stack does not run yet (the image of the EB QEMU target starts it as a
-# service at boot), this starts it with service.sh for the check and stops it afterwards.
+# The Diagnostics Stack showcase. Like the other showcases, it runs its own launch manager
+# (service.sh), which starts the classic diagnostic adapter (CDA) and then the OpenSOVD gateway, and
+# stops it again at exit. It checks with the OpenSOVD client that the gateway answers and forwards
+# to the CDA: the gateway lists the app of the CDA next to its own. There is no ECU here.
 # Prints "diagnostics_check: PASSED" on success.
 
-DATA=/showcases/data/diagnostics
-LOG_DIR="$(mktemp -d)"
+set -eu
 
+DATA=/showcases/data/diagnostics
+CLIENT=/usr/bin/diagnostics/sovd-client
+URL=http://127.0.0.1:7690/sovd/v1
+LOG_DIR=
 launch_manager=
-stop() {
-  [[ -n "$launch_manager" ]] || return 0
-  kill -s TERM "$launch_manager" 2>/dev/null
-  wait "$launch_manager" 2>/dev/null
+passed=false
+# Not "stop": QNX ksh predefines the alias stop='kill -STOP', which breaks the definition.
+stop_service() {
+  [ -n "$launch_manager" ] || return 0
+  kill -s TERM "$launch_manager" 2>/dev/null || true
+  wait "$launch_manager" 2>/dev/null || true
 }
-trap stop EXIT
+# Any other exit (an unexpected command failure under set -e) is reported too, with its status.
+on_exit() {
+  status=$?
+  stop_service
+  if ! "$passed" && [ "$status" != 0 ] && [ ! -f "${LOG_DIR:-/nonexistent}/failed" ]; then
+    echo "diagnostics_check: FAILED: unexpected exit (status $status)"
+  fi
+}
+trap on_exit EXIT
+
+# /data/diagnostics is writable on all images (the CDA keeps its state there). /tmp does not
+# work on QNX, where it is /dev/shmem, which cannot hold directories.
+mkdir -p /data/diagnostics
+LOG_DIR="$(mktemp -d /data/diagnostics/check.XXXXXX)"
 
 fail() {
+  : >"$LOG_DIR/failed"
   echo "diagnostics_check: FAILED: $1"
   for log in "$LOG_DIR"/*.log; do
     echo "--- $log"
@@ -38,74 +57,51 @@ fail() {
   exit 1
 }
 
-# The addresses of this host to try, the loopback address first: the gateway listens on all
-# addresses, or on the address of the image only, depending on the network configuration of the image.
-hosts() {
-  echo 127.0.0.1
-  ip -4 -o addr show 2>/dev/null | awk '$2 != "lo" { sub("/.*", "", $4); print $4 }'
-}
-
-# request <port> <path> [method] [token]: prints the status line and body from the first address
-# that answers. A POST sends the development credentials to the gateway's authorize endpoint.
-# Prints nothing if nothing listens or the whole answer does not arrive within 5 seconds.
-request() {
-  local host
-  for host in $(hosts); do
-    timeout 5 bash -c '
-            exec 3<>"/dev/tcp/$1/$2" || exit 1
-            body=""
-            [[ "$4" != POST ]] || body='\''{"client_id":"diagnostics-check","client_secret":"test"}'\''
-            printf "%s %s HTTP/1.0\r\nHost: %s:%s\r\n" "$4" "$3" "$1" "$2" >&3
-            [[ -z "$5" ]] || printf "Authorization: Bearer %s\r\n" "$5" >&3
-            [[ -z "$body" ]] || printf "Content-Type: application/json\r\nContent-Length: %s\r\n" "${#body}" >&3
-            printf "\r\n%s" "$body" >&3
-            read -r status <&3
-            body="$(cat <&3 | tr -d "\r" | sed "1,/^\$/d")"
-            echo "$status"
-            echo "$body"' request "$host" "$1" "$2" "${3:-GET}" "${4:-}" 2>/dev/null && return 0
-  done
+# Prints the app ids that the gateway lists, one per line. Fails if the gateway does not answer.
+# The gateway of the showcase accepts any non-empty development credentials.
+list_apps() {
+  SOVD_CLIENT_ID=diagnostics-check SOVD_CLIENT_SECRET=test "$CLIENT" list-apps "$URL" 2>>"$LOG_DIR/client.log"
 }
 
 # The CDA offers the app sovd2uds, the gateway its own app score-diagnostics: both are listed only
 # if the gateway forwards to the CDA.
 lists_both_apps() {
-  [[ "$(head -1 <<<"$1")" == *" 200"* && "$1" == *'"sovd2uds"'* && "$1" == *'"score-diagnostics"'* ]]
+  if printf '%s\n' "$1" | grep -qx sovd2uds && printf '%s\n' "$1" | grep -qx score-diagnostics; then
+    return 0
+  fi
+  return 1
 }
 
-if [[ -n "$(request 7690 /sovd/v1/version-info | head -1)" ]]; then
-  echo "diagnostics_check: the diagnostics service is running"
-else
-  "$DATA/service.sh" --if-not-running >"$LOG_DIR/service.log" 2>&1 &
-  launch_manager=$!
-fi
+"$DATA/service.sh" >"$LOG_DIR/service.log" 2>&1 &
+launch_manager=$!
 
 # The gateway starts after the CDA, and it can answer with its own app only while the CDA still
 # loads the databases: wait until it lists both.
-answer=
-token=
-token_pattern='"access_token"[[:space:]]*:[[:space:]]*"([^"]+)"'
+answered=false
+apps=
 for _ in $(seq 1 120); do
-  if [[ -z "$token" ]]; then
-    authorization="$(request 7690 /sovd/v1/authorize POST)"
-    if [[ "$(head -1 <<<"$authorization")" == *" 200"* && "$authorization" =~ $token_pattern ]]; then
-      token="${BASH_REMATCH[1]}"
+  if apps="$(list_apps)"; then
+    answered=true
+    if lists_both_apps "$apps"; then
+      break
     fi
   fi
-  [[ -z "$token" ]] || answer="$(request 7690 /sovd/v1/apps GET "$token")"
-  lists_both_apps "$answer" && break
-  if [[ -n "$launch_manager" ]] && ! kill -0 "$launch_manager" 2>/dev/null; then
-    # Exit 75 means the boot service (or another check) already holds the lock.
-    wait "$launch_manager"
-    status=$?
+  if ! kill -0 "$launch_manager" 2>/dev/null; then
+    status=0
+    wait "$launch_manager" || status=$?
     launch_manager=
-    [[ "$status" == 75 ]] || fail "the launch manager exited (status $status)"
-    echo "diagnostics_check: waiting for the existing diagnostics service"
+    fail "the launch manager exited (status $status)"
   fi
   sleep 1
 done
-[[ -n "$answer" ]] || fail "the gateway does not answer on port 7690"
+if ! "$answered"; then
+  fail "the gateway does not answer on port 7690"
+fi
 echo "diagnostics_check: the gateway answers on port 7690"
-lists_both_apps "$answer" || fail "the gateway does not list the apps of the CDA next to its own: $answer"
+if ! lists_both_apps "$apps"; then
+  fail "the gateway does not list the apps of the CDA next to its own: $apps"
+fi
 echo "diagnostics_check: the gateway lists the app of the CDA next to its own"
 
+passed=true
 echo "diagnostics_check: PASSED"

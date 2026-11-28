@@ -19,7 +19,6 @@ working binaries.
 """
 
 from attribute_plugin import add_test_properties
-from diagnostics_orchestration import check_diagnostics_and_platform_run_coexist
 from showcase_runner import run_showcases
 
 
@@ -34,16 +33,3 @@ def test_diagnostics_stack(target):
     output = run_showcases(target, "Diagnostics Stack")
     assert "diagnostics_check: PASSED" in output, f"The diagnostics stack did not start:\n{output}"
     assert "diagnostics_check: FAILED" not in output, output
-
-
-@add_test_properties(
-    partially_verifies=[
-        "stkh_req__diagnostics__via_sovd",
-        "stkh_req__execution_model__processes",
-    ],
-    test_type="interface-test",
-    derivation_technique="requirements-analysis",
-)
-def test_diagnostics_and_platform_run_coexist(target):
-    """The boot-time diagnostics manager and Platform Run share the same /tmp."""
-    check_diagnostics_and_platform_run_coexist(target)
