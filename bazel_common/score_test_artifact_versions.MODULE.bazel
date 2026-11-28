@@ -33,7 +33,13 @@ single_version_override(
 single_version_override(
     module_name = "rules_rust",
     patch_strip = 1,
-    patches = ["//patches/rules_rust:001-pwd-flags-imacros-resource-dir.patch"],
+    patches = [
+        "//patches/rules_rust:001-pwd-flags-imacros-resource-dir.patch",
+        # Partial backport of upstream rules_rust 0.71.1 behaviour: trust the lockfile of a
+        # non-root crate universe (https://github.com/bazelbuild/rules_rust/pull/4109,
+        # commit 2f69054614bbe022492f9121bdf1475dfdb14bd6).
+        "//patches/rules_rust:002-crate-universe-trust-non-root-lockfile.patch",
+    ],
     version = "0.68.2-score",
 )
 
