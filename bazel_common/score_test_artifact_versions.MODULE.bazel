@@ -39,6 +39,9 @@ single_version_override(
         # non-root crate universe (https://github.com/bazelbuild/rules_rust/pull/4109,
         # commit 2f69054614bbe022492f9121bdf1475dfdb14bd6).
         "//patches/rules_rust:002-crate-universe-trust-non-root-lockfile.patch",
+        # S-CORE fix, not yet upstream: resolve /proc/self/cwd paths in the cc toolchain env of
+        # cargo build scripts, so qcc finds the QNX SDP when cc-rs runs it.
+        "//patches/rules_rust:003-cargo-build-script-proc-self-cwd-env.patch",
     ],
     version = "0.68.2-score",
 )
