@@ -30,6 +30,10 @@ bazel_dep(name = "score_itf")
 git_override(
     module_name = "score_itf",
     commit = "1e6ebdce189e0cfd83c86cd908cf40ce08d8242d",
+    patch_strip = 1,
+    patches = [
+        "//patches/itf:001-legacy-execute-timeout.patch",
+    ],
     remote = "https://github.com/eclipse-score/itf.git",
 )
 
