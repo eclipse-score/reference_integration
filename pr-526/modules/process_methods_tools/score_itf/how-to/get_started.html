@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Get Started &#8212; REF_INT  documentation</title>
+    <title>Get started &#8212; REF_INT  documentation</title>
   
   
   
@@ -73,7 +73,7 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="Write Tests" href="write_tests.html" />
+    <link rel="next" title="Write tests" href="write_tests.html" />
     <link rel="prev" title="How To" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -444,10 +444,17 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../functional_modules/index.html">Functional Modules</a></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../../index.html">Process, Methods, and Tools</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="../index.html">Score ITF</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="start_here.html">Start here</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial.html">Tutorial</a></li>
 <li class="toctree-l3 current active has-children"><a class="reference internal" href="index.html">How To</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l4 current active"><a aria-current="page" class="current reference internal" href="#">Get Started</a></li>
-<li class="toctree-l4"><a class="reference internal" href="write_tests.html">Write Tests</a></li>
-<li class="toctree-l4"><a class="reference internal" href="plugins.html">Using Plugins</a></li>
+<li class="toctree-l4"><a class="reference internal" href="start_here.html">Start here</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tutorial.html">Tutorial</a></li>
+<li class="toctree-l4 current active"><a aria-current="page" class="current reference internal" href="#">Get started</a></li>
+<li class="toctree-l4"><a class="reference internal" href="write_tests.html">Write tests</a></li>
+<li class="toctree-l4"><a class="reference internal" href="plugins.html">Write a pack</a></li>
+<li class="toctree-l4"><a class="reference internal" href="migrate.html">Migrate from the original plugin API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="contracts.html">Use, define and enforce contracts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="versioning.html">Version Reporting</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3"><a class="reference internal" href="../reference/index.html">Reference</a></li>
@@ -516,7 +523,7 @@
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">How To</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Get Started</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Get started</span></li>
   </ul>
 </nav>
 </div>
@@ -533,139 +540,170 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="get-started">
-<h1>Get Started<a class="headerlink" href="#get-started" title="Link to this heading">#</a></h1>
-<p>This guide walks you through setting up ITF in a new Bazel workspace from scratch.</p>
-<section id="prerequisites">
-<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p><a class="reference external" href="https://bazel.build/install">Bazel</a> 7.x or later</p></li>
-<li><p>Docker (for Docker-based tests)</p></li>
-<li><p>Python 3.10+</p></li>
-</ul>
-</section>
-<section id="add-itf-to-your-workspace">
-<h2>1. Add ITF to your workspace<a class="headerlink" href="#add-itf-to-your-workspace" title="Link to this heading">#</a></h2>
-<p>In your <code class="docutils literal notranslate"><span class="pre">MODULE.bazel</span></code>, declare the dependency using the latest published
-registry version:</p>
-<div class="highlight-starlark notranslate"><div class="highlight"><pre><span></span><span class="n">bazel_dep</span><span class="p">(</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"score_itf"</span><span class="p">,</span> <span class="n">version</span> <span class="o">=</span> <span class="s2">"0.2.0"</span><span class="p">)</span>
+  <!--
+*******************************************************************************
+Copyright (c) 2026 Contributors to the Eclipse Foundation
+
+See the NOTICE file(s) distributed with this work for additional
+information regarding copyright ownership.
+
+This program and the accompanying materials are made available under the
+terms of the Apache License Version 2.0 which is available at
+https://www.apache.org/licenses/LICENSE-2.0
+
+SPDX-License-Identifier: Apache-2.0
+*******************************************************************************
+-->
+<section id="get-started">
+<h1>Get started<a class="headerlink" href="#get-started" title="Link to this heading">#</a></h1>
+<p>New to ITF? Read <a class="reference internal" href="start_here.html"><span class="std std-doc">Start here</span></a> and follow the <a class="reference internal" href="tutorial.html"><span class="std std-doc">tutorial</span></a> first. This page shows the
+smallest real test, file by file.</p>
+<p>This module uses Python 3.12; Docker is required for the container examples. Use Bazelisk to follow
+the repository’s <code class="docutils literal notranslate"><span class="pre">.bazelversion</span></code>.</p>
+<section id="add-itf">
+<h2>Add ITF<a class="headerlink" href="#add-itf" title="Link to this heading">#</a></h2>
+<div class="highlight-starlark notranslate"><div class="highlight"><pre><span></span><span class="c1"># MODULE.bazel</span>
+<span class="n">bazel_dep</span><span class="p">(</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"score_itf"</span><span class="p">,</span> <span class="n">version</span> <span class="o">=</span> <span class="s2">"..."</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>To get unreleased fixes from the main branch, add a <code class="docutils literal notranslate"><span class="pre">git_override</span></code> directly
-after the <code class="docutils literal notranslate"><span class="pre">bazel_dep</span></code>:</p>
-<div class="highlight-starlark notranslate"><div class="highlight"><pre><span></span><span class="n">git_override</span><span class="p">(</span>
-    <span class="n">module_name</span> <span class="o">=</span> <span class="s2">"score_itf"</span><span class="p">,</span>
-    <span class="n">remote</span> <span class="o">=</span> <span class="s2">"https://github.com/eclipse-score/itf.git"</span><span class="p">,</span>
-    <span class="n">commit</span> <span class="o">=</span> <span class="s2">"&lt;COMMIT_HASH&gt;"</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<p>Replace <code class="docutils literal notranslate"><span class="pre">&lt;COMMIT_HASH&gt;</span></code> with the full SHA of the desired commit from the
-<a class="reference external" href="https://github.com/eclipse-score/itf">score_itf repository</a>.</p>
-</section>
-<section id="configure-bazelrc">
-<h2>2. Configure <code class="docutils literal notranslate"><span class="pre">.bazelrc</span></code><a class="headerlink" href="#configure-bazelrc" title="Link to this heading">#</a></h2>
-<p>Add the S-CORE Bazel registry so Bazel can resolve the <code class="docutils literal notranslate"><span class="pre">score_itf</span></code> module:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">common</span> <span class="o">--</span><span class="n">registry</span><span class="o">=</span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">raw</span><span class="o">.</span><span class="n">githubusercontent</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">eclipse</span><span class="o">-</span><span class="n">score</span><span class="o">/</span><span class="n">bazel_registry</span><span class="o">/</span><span class="n">main</span><span class="o">/</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># .bazelrc</span>
+<span class="n">common</span> <span class="o">--</span><span class="n">registry</span><span class="o">=</span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">raw</span><span class="o">.</span><span class="n">githubusercontent</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">eclipse</span><span class="o">-</span><span class="n">score</span><span class="o">/</span><span class="n">bazel_registry</span><span class="o">/</span><span class="n">main</span><span class="o">/</span>
 <span class="n">common</span> <span class="o">--</span><span class="n">registry</span><span class="o">=</span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">bcr</span><span class="o">.</span><span class="n">bazel</span><span class="o">.</span><span class="n">build</span>
 </pre></div>
 </div>
-<p>If you also want to build the ITF documentation locally (optional), add the
-Java configuration required by PlantUML:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">build</span> <span class="o">--</span><span class="n">java_language_version</span><span class="o">=</span><span class="mi">17</span>
-<span class="n">build</span> <span class="o">--</span><span class="n">java_runtime_version</span><span class="o">=</span><span class="n">remotejdk_17</span>
-<span class="n">build</span> <span class="o">--</span><span class="n">tool_java_language_version</span><span class="o">=</span><span class="mi">17</span>
-<span class="n">build</span> <span class="o">--</span><span class="n">tool_java_runtime_version</span><span class="o">=</span><span class="n">remotejdk_17</span>
-</pre></div>
-</div>
 </section>
-<section id="write-your-first-test">
-<h2>3. Write your first test<a class="headerlink" href="#write-your-first-test" title="Link to this heading">#</a></h2>
-<p>Create a test file <code class="docutils literal notranslate"><span class="pre">test_hello.py</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_hello</span><span class="p">(</span><span class="n">target</span><span class="p">):</span>
-    <span class="n">exit_code</span><span class="p">,</span> <span class="n">output</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"echo 'Hello from target!'"</span><span class="p">)</span>
-    <span class="k">assert</span> <span class="n">exit_code</span> <span class="o">==</span> <span class="mi">0</span>
-    <span class="k">assert</span> <span class="sa">b</span><span class="s2">"Hello from target!"</span> <span class="ow">in</span> <span class="n">output</span>
+<section id="a-first-test">
+<h2>A first test<a class="headerlink" href="#a-first-test" title="Link to this heading">#</a></h2>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># target.itf.yaml: what the target is made of</span>
+<span class="nt">capabilities</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">platform</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">factory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker.platform</span>
+<span class="w">    </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu:24.04</span>
+<span class="w">  </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker.exec</span>
+<span class="nt">goals</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">platform.up</span>
 </pre></div>
 </div>
-<p>Create a <code class="docutils literal notranslate"><span class="pre">BUILD</span></code> file in the same directory:</p>
-<div class="highlight-starlark notranslate"><div class="highlight"><pre><span></span><span class="n">load</span><span class="p">(</span><span class="s2">"@score_itf//:defs.bzl"</span><span class="p">,</span> <span class="s2">"py_itf_test"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># test_hello.py</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">score.itf</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">itf</span>
+
+<span class="nd">@itf</span><span class="o">.</span><span class="n">requires</span><span class="p">(</span><span class="s2">"command"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_hello</span><span class="p">(</span><span class="n">target</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="n">target</span><span class="o">.</span><span class="n">command</span><span class="o">.</span><span class="n">exec</span><span class="p">(</span><span class="s2">"echo -n 'Hello from target!'"</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"Hello from target!"</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-starlark notranslate"><div class="highlight"><pre><span></span><span class="c1"># BUILD</span>
+<span class="n">load</span><span class="p">(</span><span class="s2">"@score_itf//:defs.bzl"</span><span class="p">,</span> <span class="s2">"itf_target"</span><span class="p">,</span> <span class="s2">"py_itf_test"</span><span class="p">)</span>
+
+<span class="n">itf_target</span><span class="p">(</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"target"</span><span class="p">,</span>
+    <span class="n">src</span> <span class="o">=</span> <span class="s2">"target.itf.yaml"</span><span class="p">,</span>
+    <span class="n">packs</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"@score_itf//score/itf/packs/docker"</span><span class="p">],</span>
+<span class="p">)</span>
 
 <span class="n">py_itf_test</span><span class="p">(</span>
     <span class="n">name</span> <span class="o">=</span> <span class="s2">"test_hello"</span><span class="p">,</span>
     <span class="n">srcs</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"test_hello.py"</span><span class="p">],</span>
-    <span class="n">args</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"--docker-image=ubuntu:24.04"</span><span class="p">],</span>
-    <span class="n">plugins</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"@score_itf//score/itf/plugins:docker_plugin"</span><span class="p">],</span>
+    <span class="n">target</span> <span class="o">=</span> <span class="s2">":target"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
-<blockquote>
-<div><p><strong>Note:</strong> All <code class="docutils literal notranslate"><span class="pre">load()</span></code> calls and plugin labels must use the <code class="docutils literal notranslate"><span class="pre">&#64;score_itf</span></code>
-prefix. Using <code class="docutils literal notranslate"><span class="pre">//:defs.bzl</span></code> without the prefix would look for that file
-in your own workspace and fail with <code class="docutils literal notranslate"><span class="pre">no</span> <span class="pre">such</span> <span class="pre">file</span></code>.</p>
-</div></blockquote>
-</section>
-<section id="run-the-test">
-<h2>4. Run the test<a class="headerlink" href="#run-the-test" title="Link to this heading">#</a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bazel<span class="w"> </span><span class="nb">test</span><span class="w"> </span>//path/to:test_hello
+<p><code class="docutils literal notranslate"><span class="pre">platform</span></code> and <code class="docutils literal notranslate"><span class="pre">command</span></code> are roles. <code class="docutils literal notranslate"><span class="pre">docker.platform</span></code> and <code class="docutils literal notranslate"><span class="pre">docker.exec</span></code> are labels of capability factories:
+<code class="docutils literal notranslate"><span class="pre">&lt;pack&gt;.&lt;name&gt;</span></code>, and the pack is where they come from. <code class="docutils literal notranslate"><span class="pre">platform.up</span></code> is the goal: the state the target must
+reach. The test asks for a role, and gets <code class="docutils literal notranslate"><span class="pre">target.command</span></code>. The words are defined in the glossary of
+<a class="reference internal" href="../concepts/model.html#the-vocabulary"><span class="std std-ref">the model</span></a>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bazel<span class="w"> </span>build<span class="w"> </span>:target<span class="w">                  </span><span class="c1"># compile the target file: target.plan.json; nothing runs</span>
+bazel<span class="w"> </span><span class="nb">test</span><span class="w"> </span>:test_hello<span class="w"> </span>--test_arg<span class="o">=</span>--itf-plan<span class="w"> </span>--test_output<span class="o">=</span>all<span class="w">    </span><span class="c1"># the plan and the gating</span>
+bazel<span class="w"> </span><span class="nb">test</span><span class="w"> </span>:test_hello
 </pre></div>
 </div>
-<p>To see full test output:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bazel<span class="w"> </span><span class="nb">test</span><span class="w"> </span>//path/to:test_hello<span class="w"> </span>--test_output<span class="o">=</span>all
-</pre></div>
-</div>
+<p>Without Bazel, name the target file in <code class="docutils literal notranslate"><span class="pre">pytest.ini</span></code> (<code class="docutils literal notranslate"><span class="pre">itf_target</span> <span class="pre">=</span> <span class="pre">target.itf.yaml</span></code>), in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>
+(<code class="docutils literal notranslate"><span class="pre">[tool.itf]</span></code> with <code class="docutils literal notranslate"><span class="pre">target</span> <span class="pre">=</span> <span class="pre">&quot;target.itf.yaml&quot;</span></code>), with <code class="docutils literal notranslate"><span class="pre">ITF_TARGET</span></code>, or per run with
+<code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">--itf-target</span> <span class="pre">target.itf.yaml</span></code>. Python modules explicitly listed in the target file’s <code class="docutils literal notranslate"><span class="pre">policies:</span></code> hold
+the project’s ITF code (<code class="docutils literal notranslate"><span class="pre">itf_verify</span></code>, <code class="docutils literal notranslate"><span class="pre">itf_teardown</span></code>, the project’s own parts); pytest fixtures stay in
+<code class="docutils literal notranslate"><span class="pre">conftest.py</span></code>. This test needs neither. Native ITF does not discover policies by searching directories.</p>
 </section>
-<section id="link-tests-to-requirements">
-<h2>5. Link tests to requirements<a class="headerlink" href="#link-tests-to-requirements" title="Link to this heading">#</a></h2>
-<p>ITF integrates with the S-CORE docs-as-code traceability system. The
-<code class="docutils literal notranslate"><span class="pre">&#64;add_test_properties</span></code> decorator writes requirement links and test
-classification metadata into the JUnit XML report, which Sphinx can then
-pick up to create bidirectional traceability between test results and
-requirements.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">attribute_plugin</span><span class="w"> </span><span class="kn">import</span> <span class="n">add_test_properties</span>
+<section id="add-readiness-and-evidence-the-policy">
+<h2>Add readiness and evidence: the policy<a class="headerlink" href="#add-readiness-and-evidence-the-policy" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># policy.py</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">score.itf.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">hookimpl</span>
 
-<span class="nd">@add_test_properties</span><span class="p">(</span>
-    <span class="n">fully_verifies</span><span class="o">=</span><span class="p">[</span><span class="s2">"REQ-001"</span><span class="p">,</span> <span class="s2">"REQ-002"</span><span class="p">],</span>
-    <span class="n">test_type</span><span class="o">=</span><span class="s2">"requirements-based"</span><span class="p">,</span>
-    <span class="n">derivation_technique</span><span class="o">=</span><span class="s2">"requirements-analysis"</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">test_hello</span><span class="p">(</span><span class="n">target</span><span class="p">):</span>
-    <span class="n">exit_code</span><span class="p">,</span> <span class="n">output</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"echo 'Hello from target!'"</span><span class="p">)</span>
-    <span class="k">assert</span> <span class="n">exit_code</span> <span class="o">==</span> <span class="mi">0</span>
-    <span class="k">assert</span> <span class="sa">b</span><span class="s2">"Hello from target!"</span> <span class="ow">in</span> <span class="n">output</span>
+<span class="nd">@hookimpl</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">itf_verify</span><span class="p">(</span><span class="n">session</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Checked once after bring-up: a target that cannot answer fails here, with a named check."""</span>
+    <span class="n">code</span><span class="p">,</span> <span class="n">output</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">target</span><span class="o">.</span><span class="n">command</span><span class="o">.</span><span class="n">exec</span><span class="p">(</span><span class="s2">"echo -n ready"</span><span class="p">)</span>
+    <span class="n">session</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="s2">"command.answers"</span><span class="p">,</span> <span class="n">code</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">output</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"ready"</span><span class="p">,</span> <span class="n">detail</span><span class="o">=</span><span class="sa">f</span><span class="s2">"exit </span><span class="si">{</span><span class="n">code</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="nd">@hookimpl</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">itf_teardown</span><span class="p">(</span><span class="n">session</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Collect evidence while the target still runs, before it is unwound."""</span>
 </pre></div>
 </div>
-<p>Add <code class="docutils literal notranslate"><span class="pre">attribute_plugin</span></code> to the <code class="docutils literal notranslate"><span class="pre">plugins</span></code> list in your <code class="docutils literal notranslate"><span class="pre">BUILD</span></code> file:</p>
+<p>Select the module in YAML as well as bundling it in the <code class="docutils literal notranslate"><span class="pre">itf_target</span></code>’s <code class="docutils literal notranslate"><span class="pre">srcs</span></code>:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># Add to target.itf.yaml</span>
+<span class="nt">policies</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./policy.py</span>
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">./policy.py</span></code> in the YAML; relative paths are based on that YAML file. See the
+<a class="reference internal" href="write_tests.html#code-the-policy"><span class="std std-ref">policy authoring guide</span></a> for includes, overrides, and inline YAML.</p>
+<p>For a shared baseline plus Ubuntu-specific contributions, place the policy files relative to the target YAML:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># targets/ubuntu.itf.yaml</span>
+<span class="nt">policies</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../policies/common.py</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../policies/ubuntu.py</span>
+<span class="nt">capabilities</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">platform</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">factory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker.platform</span>
+<span class="w">        </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu:24.04</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker.exec</span>
+<span class="nt">goals</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">platform.up</span>
+</pre></div>
+</div>
+<div class="highlight-starlark notranslate"><div class="highlight"><pre><span></span><span class="c1"># BUILD at the project root</span>
+<span class="n">itf_target</span><span class="p">(</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="s2">"ubuntu"</span><span class="p">,</span>
+        <span class="n">src</span> <span class="o">=</span> <span class="s2">"targets/ubuntu.itf.yaml"</span><span class="p">,</span>
+        <span class="n">packs</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"@score_itf//score/itf/packs/docker"</span><span class="p">],</span>
+        <span class="n">srcs</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"policies/common.py"</span><span class="p">,</span> <span class="s2">"policies/ubuntu.py"</span><span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>YAML is the source of truth; <code class="docutils literal notranslate"><span class="pre">srcs</span></code> bundles the selected Python files for planning and tests, it does not
+select policies. Any Python filename is valid; there is no <code class="docutils literal notranslate"><span class="pre">policy.py</span></code> basename, proximity, or single-file
+restriction, and no planner <code class="docutils literal notranslate"><span class="pre">--policy</span></code> selection. Direct <code class="docutils literal notranslate"><span class="pre">Session</span></code>, CLI and pytest load the same YAML
+selection, without an implicit <code class="docutils literal notranslate"><span class="pre">found.policy</span></code> contribution. Policy contributions alone do not trigger
+actions without goals requiring their states.</p>
+<p>Includes merge first, then the target file, then overrides in order. Nonempty <code class="docutils literal notranslate"><span class="pre">policies:</span></code> lists add paths
+deterministically and deduplicate them; omitting the key adds no own policies and retains included or
+inherited policies. Explicit <code class="docutils literal notranslate"><span class="pre">policies:</span> <span class="pre">[]</span></code> clears the inherited list. Deduplicating a module does not permit
+duplicate part labels across distinct modules: those remain errors. Legacy discovery stays in compatibility
+handling, not the native target-file workflow.</p>
+</section>
+<section id="test-properties-in-the-junit-report">
+<h2>Test properties in the JUnit report<a class="headerlink" href="#test-properties-in-the-junit-report" title="Link to this heading">#</a></h2>
+<p>Add score_tooling’s <code class="docutils literal notranslate"><span class="pre">attribute_plugin</span></code> to the <code class="docutils literal notranslate"><span class="pre">plugins</span></code> list and decorate tests with <code class="docutils literal notranslate"><span class="pre">&#64;add_test_properties(...)</span></code>:</p>
 <div class="highlight-starlark notranslate"><div class="highlight"><pre><span></span><span class="n">py_itf_test</span><span class="p">(</span>
     <span class="n">name</span> <span class="o">=</span> <span class="s2">"test_hello"</span><span class="p">,</span>
     <span class="n">srcs</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"test_hello.py"</span><span class="p">],</span>
-    <span class="n">args</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"--docker-image=ubuntu:24.04"</span><span class="p">],</span>
-    <span class="n">plugins</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="s2">"@score_itf//score/itf/plugins:docker_plugin"</span><span class="p">,</span>
-        <span class="s2">"@score_itf//score/itf/plugins:attribute_plugin"</span><span class="p">,</span>
-    <span class="p">],</span>
+    <span class="n">plugins</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"@score_itf//:attribute_plugin"</span><span class="p">],</span>
+    <span class="n">target</span> <span class="o">=</span> <span class="s2">":target"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 </section>
-<section id="next-steps">
-<h2>Next steps<a class="headerlink" href="#next-steps" title="Link to this heading">#</a></h2>
+<section id="next">
+<h2>Next<a class="headerlink" href="#next" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><strong>Write more tests</strong>: See <a class="reference internal" href="write_tests.html"><span class="std std-doc">Write Tests</span></a> for Docker, QEMU,
-and DLT examples.</p></li>
-<li><p><strong>Use plugins</strong>: See <a class="reference internal" href="plugins.html"><span class="std std-doc">Using Plugins</span></a> for configuring and
-combining built-in plugins.</p></li>
-<li><p><strong>Understand the design</strong>: See the <a class="reference internal" href="../concepts/index.html"><span class="std std-doc">Concepts</span></a>
-section for the architecture and plugin system.</p></li>
+<li><p><strong>Choose a starter</strong>: <a class="reference internal" href="start_here.html"><span class="std std-doc">Start here</span></a>.</p></li>
+<li><p><strong>Write tests</strong>: <a class="reference internal" href="write_tests.html"><span class="std std-doc">Write tests</span></a>: target files, overrides, scopes, gating, <code class="docutils literal notranslate"><span class="pre">reach</span></code>, <code class="docutils literal notranslate"><span class="pre">discard</span></code> and <code class="docutils literal notranslate"><span class="pre">renew</span></code>.</p></li>
+<li><p><strong>Learn the words</strong>: the glossary in <a class="reference internal" href="../concepts/model.html"><span class="std std-doc">the model</span></a>.</p></li>
+<li><p><strong>Find factories</strong>: each pack’s README has its label table; <a class="reference internal" href="../reference/plugins.html"><span class="std std-doc">the pack reference</span></a>.</p></li>
+<li><p><strong>Write a pack</strong>: <a class="reference internal" href="plugins.html"><span class="std std-doc">Write a pack</span></a>.</p></li>
 </ul>
-</section>
-<section id="for-itf-contributors">
-<h2>For ITF contributors<a class="headerlink" href="#for-itf-contributors" title="Link to this heading">#</a></h2>
-<p>Build this documentation site locally:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bazel<span class="w"> </span>run<span class="w"> </span>//:docs
-</pre></div>
-</div>
-<p>Open <code class="docutils literal notranslate"><span class="pre">_build/index.html</span></code> in your browser.</p>
 </section>
 </section>
 
@@ -693,7 +731,7 @@ section for the architecture and plugin system.</p></li>
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Write Tests</p>
+        <p class="prev-next-title">Write tests</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -716,14 +754,11 @@ section for the architecture and plugin system.</p></li>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">Prerequisites</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-itf-to-your-workspace">1. Add ITF to your workspace</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configure-bazelrc">2. Configure <code class="docutils literal notranslate"><span class="pre">.bazelrc</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#write-your-first-test">3. Write your first test</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-the-test">4. Run the test</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#link-tests-to-requirements">5. Link tests to requirements</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#next-steps">Next steps</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#for-itf-contributors">For ITF contributors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-itf">Add ITF</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-first-test">A first test</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-readiness-and-evidence-the-policy">Add readiness and evidence: the policy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#test-properties-in-the-junit-report">Test properties in the JUnit report</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#next">Next</a></li>
 </ul>
   </nav></div>
 

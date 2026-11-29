@@ -549,7 +549,7 @@
 <span id="crypto-cert-management-design-decisions"></span><h1>Design Decisions<a class="headerlink" href="#design-decisions" title="Link to this heading">#</a></h1>
 <section id="trust-stores-reference-certificate-slots-not-raw-paths">
 <h2>Trust Stores Reference Certificate Slots, Not Raw Paths<a class="headerlink" href="#trust-stores-reference-certificate-slots-not-raw-paths" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-8205b73f">
+<div class="need_container docutils container" id="SNCB-f87bb4b9">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_dec_rec table" id="dec_rec__crypto_cert_mgmt__ts_ref_slots">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -568,7 +568,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_context"><span class="needs_label">context: </span><span class="needs_data">doc__crypto_cert_management_architecture</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_crypto</span></span></div>
+<div class="line"><span class="needs_context"><span class="needs_label">context: </span><span class="needs_data">doc__crypto_cert_management_architecture</span></span></div>
 <div class="line"><span class="needs_decision"><span class="needs_label">decision: </span><span class="needs_data">Trust-store membership is expressed as typed references to named certificate slots, never as raw filesystem paths or inline certificate bytes. The slot is the indirection point for loading, caching, and change notification.</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
@@ -685,7 +686,7 @@ slot entry and a trust-store membership entry.</p></li>
 </section>
 <section id="trust-store-notification-is-owned-by-certmanagementservice-not-certslotmanager">
 <h2>Trust-Store Notification Is Owned by CertManagementService, Not CertSlotManager<a class="headerlink" href="#trust-store-notification-is-owned-by-certmanagementservice-not-certslotmanager" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-bbf26cc0">
+<div class="need_container docutils container" id="SNCB-6024309b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_dec_rec table" id="dec_rec__crypto_cert_mgmt__notify_ownership">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -704,7 +705,8 @@ slot entry and a trust-store membership entry.</p></li>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_context"><span class="needs_label">context: </span><span class="needs_data">doc__crypto_cert_management_architecture</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_crypto</span></span></div>
+<div class="line"><span class="needs_context"><span class="needs_label">context: </span><span class="needs_data">doc__crypto_cert_management_architecture</span></span></div>
 <div class="line"><span class="needs_decision"><span class="needs_label">decision: </span><span class="needs_data">Certificate-slot and CRL mutations are reachable only through CertManagementService::UpdateSlot (overloaded for certificates and CRLs), ClearSlot, and ClearSlotCrl. Each performs the underlying CertSlotManager write and then, when the stored content may have changed, notifies every trust store referencing the slot, whether the write succeeded or failed. CertSlotManager itself has no trust-store awareness and never calls TrustStoreManager.</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
@@ -835,7 +837,7 @@ kind of slot-state change would need to extend rather than reuse wholesale.</p><
 </section>
 <section id="crl-co-located-with-the-certificate-slot">
 <h2>CRL Co-located with the Certificate Slot<a class="headerlink" href="#crl-co-located-with-the-certificate-slot" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-d9f01824">
+<div class="need_container docutils container" id="SNCB-cab166df">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_dec_rec table" id="dec_rec__crypto_cert_mgmt__crl_co_location">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -854,7 +856,8 @@ kind of slot-state change would need to extend rather than reuse wholesale.</p><
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_context"><span class="needs_label">context: </span><span class="needs_data">doc__crypto_cert_management_architecture</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_crypto</span></span></div>
+<div class="line"><span class="needs_context"><span class="needs_label">context: </span><span class="needs_data">doc__crypto_cert_management_architecture</span></span></div>
 <div class="line"><span class="needs_decision"><span class="needs_label">decision: </span><span class="needs_data">A CRL is stored in an optional ``[crl]`` section of the certificate slot's KV deployment descriptor. There is no independent CRL registry, CRL resource type, or CRL-specific DataNode. The slot is the resolution unit for both the certificate and its associated CRL.</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
@@ -958,7 +961,7 @@ for revocation checking.</p></li>
 </section>
 <section id="mutation-default-deny-with-explicit-writer-uid">
 <h2>Mutation Default-Deny with Explicit Writer UID<a class="headerlink" href="#mutation-default-deny-with-explicit-writer-uid" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-4e9ff05a">
+<div class="need_container docutils container" id="SNCB-289a170a">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_dec_rec table" id="dec_rec__crypto_cert_mgmt__deny_mutation">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -977,7 +980,8 @@ for revocation checking.</p></li>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_context"><span class="needs_label">context: </span><span class="needs_data">doc__crypto_cert_management_architecture</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_crypto</span></span></div>
+<div class="line"><span class="needs_context"><span class="needs_label">context: </span><span class="needs_data">doc__crypto_cert_management_architecture</span></span></div>
 <div class="line"><span class="needs_decision"><span class="needs_label">decision: </span><span class="needs_data">All certificate slot and trust-store mutations (StoreCertificate, ImportCrl, AddMember, RemoveMember, EnableMember, DisableMember) are default-deny. Write access is granted only to UIDs listed in the slot or trust-store access policy. Reads do not require explicit authorisation beyond resource resolution.</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
@@ -1103,7 +1107,7 @@ a configuration invariant; <code class="docutils literal notranslate"><span clas
 </section>
 <section id="provider-boundary-parsing-only-no-private-key-or-hsm-handle-crossing">
 <h2>Provider Boundary: Parsing Only; No Private Key or HSM Handle Crossing<a class="headerlink" href="#provider-boundary-parsing-only-no-private-key-or-hsm-handle-crossing" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-1f5349d0">
+<div class="need_container docutils container" id="SNCB-b3777ef2">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_dec_rec table" id="dec_rec__crypto_cert_mgmt__provider_boundary">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1122,7 +1126,8 @@ a configuration invariant; <code class="docutils literal notranslate"><span clas
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_context"><span class="needs_label">context: </span><span class="needs_data">doc__crypto_cert_management_architecture</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_crypto</span></span></div>
+<div class="line"><span class="needs_context"><span class="needs_label">context: </span><span class="needs_data">doc__crypto_cert_management_architecture</span></span></div>
 <div class="line"><span class="needs_decision"><span class="needs_label">decision: </span><span class="needs_data">The certificate management component receives DER or PEM bytes from a provider via ``ICertParser`` and stores an immutable ``CertObject`` value. Provider-specific handles (PKCS#11 object handles, HSM references), raw private keys, and provider internal types do not cross the certificate management boundary in either direction.</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
@@ -1225,7 +1230,7 @@ expose.</p></li>
 </section>
 <section id="one-canonical-certificate-parser-selected-by-configuration">
 <h2>One Canonical Certificate Parser, Selected by Configuration<a class="headerlink" href="#one-canonical-certificate-parser-selected-by-configuration" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-66f32dec">
+<div class="need_container docutils container" id="SNCB-03213024">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_dec_rec table" id="dec_rec__crypto_cert_mgmt__parser_authority">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1244,7 +1249,8 @@ expose.</p></li>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_context"><span class="needs_label">context: </span><span class="needs_data">doc__crypto_cert_management_architecture</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_crypto</span></span></div>
+<div class="line"><span class="needs_context"><span class="needs_label">context: </span><span class="needs_data">doc__crypto_cert_management_architecture</span></span></div>
 <div class="line"><span class="needs_decision"><span class="needs_label">decision: </span><span class="needs_data">Slot loading, certificate-management operations, and trust-store metadata use a single canonical ``ICertParser`` for the whole component. The supplying provider is either named explicitly in the certificate configuration or selected by the certificate-management capability default. It is never selected by the client or by a per-context provider hint.</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
@@ -1352,7 +1358,7 @@ express that through this component.</p></li>
 </section>
 <section id="a-trust-store-that-cannot-be-used-fails-closed-trust-increases-are-persisted-before-they-are-published">
 <h2>A Trust Store That Cannot Be Used Fails Closed; Trust Increases Are Persisted Before They Are Published<a class="headerlink" href="#a-trust-store-that-cannot-be-used-fails-closed-trust-increases-are-persisted-before-they-are-published" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-529864c6">
+<div class="need_container docutils container" id="SNCB-80c34338">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_dec_rec table" id="dec_rec__crypto_cert_mgmt__trst_str_vdty">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1371,7 +1377,8 @@ express that through this component.</p></li>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_context"><span class="needs_label">context: </span><span class="needs_data">doc__crypto_cert_management_architecture</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_crypto</span></span></div>
+<div class="line"><span class="needs_context"><span class="needs_label">context: </span><span class="needs_data">doc__crypto_cert_management_architecture</span></span></div>
 <div class="line"><span class="needs_decision"><span class="needs_label">decision: </span><span class="needs_data">A trust store whose members cannot all be resolved, or whose persisted state exists but cannot be used, is invalid. An invalid store is reported when it is resolved, bound, read, or mutated, and it never runs with a subset of its members or with default state. Reading an existing member certificate or CRL that fails is returned to the caller; an empty member slot and a missing CRL are valid. A change that increases trust is persisted before it is published to the running store; a change that reduces trust takes effect immediately.</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
@@ -1472,7 +1479,7 @@ are a separate concern from this decision.</p></li>
 </section>
 <section id="a-trust-store-state-without-a-deployment-path-is-held-in-memory-only">
 <h2>A Trust-Store State Without a Deployment Path Is Held in Memory Only<a class="headerlink" href="#a-trust-store-state-without-a-deployment-path-is-held-in-memory-only" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-8422907c">
+<div class="need_container docutils container" id="SNCB-45943449">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_dec_rec table" id="dec_rec__crypto_cert_mgmt__trst_str_mem">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1491,7 +1498,8 @@ are a separate concern from this decision.</p></li>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_context"><span class="needs_label">context: </span><span class="needs_data">doc__crypto_cert_management_architecture</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_crypto</span></span></div>
+<div class="line"><span class="needs_context"><span class="needs_label">context: </span><span class="needs_data">doc__crypto_cert_management_architecture</span></span></div>
 <div class="line"><span class="needs_decision"><span class="needs_label">decision: </span><span class="needs_data">A trust store configured without a deployment path keeps its member state (enabled flags and accepted fingerprints) in memory for the life of the process. Nothing is read at startup or written, so a restart restores the configuration. A state change still takes effect and reports success. Stores with a deployment path persist their state as described in the trust-store validity record.</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
