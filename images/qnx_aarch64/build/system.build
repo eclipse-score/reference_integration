@@ -1,0 +1,25 @@
+# *******************************************************************************
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This program and the accompanying materials are made available under the
+# terms of the Apache License Version 2.0 which is available at
+# https://www.apache.org/licenses/LICENSE-2.0
+#
+# SPDX-License-Identifier: Apache-2.0
+# *******************************************************************************
+
+# aarch64-specific QNX system build fragment. The architecture-independent
+# system partition contents live in //images/qnx_common/build:common_system.build
+# (included first via qnx_ifs extra_build_files); this file only adds the
+# drivers that are specific to the aarch64 QEMU virt target.
+
+#############################################
+### NETWORKING (aarch64-specific) ###
+#############################################
+# QEMU virt attaches virtio-net-device through virtio-mmio, which io-sock finds
+# in the FDT. The network scripts load these when devs-vtnet_mmio.so is present.
+mods-fdt.so                              # FDT bus support for io-sock
+devs-vtnet_mmio.so                       # VirtIO MMIO network device driver for QEMU virt
