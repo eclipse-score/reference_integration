@@ -17,8 +17,6 @@ import logging
 logger = logging.getLogger(__name__)
 
 _CLI = "/showcases/bin/cli"
-# Longest showcase (Drive Replay Demo) runs ~60 s; ITF's command role defaults to 30 s.
-_TIMEOUT_S = 180.0
 
 
 def run_showcases(target, *names: str) -> str:
@@ -31,7 +29,7 @@ def run_showcases(target, *names: str) -> str:
     output to confirm that the platform feature under test actually worked.
     """
     selection = ",".join(names)
-    exit_code, out = target.command.exec(f"{_CLI} --examples='{selection}'", timeout=_TIMEOUT_S)
+    exit_code, out = target.execute(f"{_CLI} --examples='{selection}'")
     output = out.decode(errors="replace")
     logger.info(output)
     assert exit_code == 0, f"Showcase CLI exited with {exit_code}:\n{output}"
