@@ -24,8 +24,8 @@ from showcase_runner import run_showcases
 
 
 def _unexpected_termination(component: str) -> re.Pattern:
-    # The launch manager prefixes process logs with "Name: <component>, PID: <pid>".
-    return re.compile(rf"Name:\s*{component}\s*,\s*PID:\s*\d+\s+unexpected termination of process")
+    # The launch manager prefixes component logs with "Component: <component> pid: <pid>".
+    return re.compile(rf"Component:\s*{component}\s+pid:\s*\d+\s+terminated while (starting|ready) \(unexpected\)")
 
 
 @add_test_properties(

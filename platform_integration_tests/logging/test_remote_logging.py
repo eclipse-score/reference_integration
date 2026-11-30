@@ -23,8 +23,9 @@ from score.itf.plugins.dlt.dlt_window import DltWindow
 logger = logging.getLogger(__name__)
 
 
-# Datarouter messages with Context ID "STAT" sent every ~5s hence 10s to reliably capture and verify
-CAPTURE_DURATION_SECONDS = 10
+# Datarouter logs "STAT" every 10 s of its event loop (kStatisticsLogPeriodUs), slower under QEMU;
+# capture more than two periods so at least one lands in the window.
+CAPTURE_DURATION_SECONDS = 25
 
 # DLT message identifiers for datarouter statistics
 APP_ID = "DR"
