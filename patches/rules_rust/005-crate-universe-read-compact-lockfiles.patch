@@ -1,0 +1,97 @@
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+# SPDX-License-Identifier: Apache-2.0
+
+Partial backport of upstream bazelbuild/rules_rust commit
+7f9fefce61350b98e9b6040a605354872753e9e2 (bazelbuild/rules_rust#4133,
+"Reduce size of cargo-bazel-lock.json"), released in rules_rust 0.74.0.
+
+This is the READ side only: cargo-bazel accepts lockfiles that omit fields at
+their default value, with the same defaults upstream uses:
+- Context.binary_crates defaults to empty,
+- CrateContext.license_ids defaults to empty,
+- TargetAttributes.srcs defaults to Glob::new_rust_srcs(true),
+- the rendered crate version comes from CrateContext.version instead of the
+  no longer written CommonAttributes.version.
+The defaults for compile_data_glob, compile_data_glob_excludes and data_glob,
+and the compact form of Select, are already handled by 0.68.2. The write side
+(compacting the lockfile) is deliberately NOT taken over, so lockfiles pinned
+with this fork are unchanged.
+
+Why: dependencies such as opensovd_core ship a lockfile pinned with rules_rust
+>= 0.74. Without this patch cargo-bazel 0.68.2 rejects it with
+"missing field `binary_crates`".
+
+Drop this patch once S-CORE moves to rules_rust >= 0.74.0.
+
+diff --git a/crate_universe/src/context.rs b/crate_universe/src/context.rs
+index 3ec2a9e..70ec17d 100644
+--- a/crate_universe/src/context.rs
++++ b/crate_universe/src/context.rs
+@@ -31,6 +31,7 @@ pub(crate) struct Context {
+     pub(crate) crates: BTreeMap<CrateId, CrateContext>,
+ 
+     /// A subset of only crates with binary targets
++    #[serde(default)]
+     pub(crate) binary_crates: BTreeSet<CrateId>,
+ 
+     /// A subset of workspace members mapping to their workspace
+diff --git a/crate_universe/src/context/crate_context.rs b/crate_universe/src/context/crate_context.rs
+index ed39f58..3918747 100644
+--- a/crate_universe/src/context/crate_context.rs
++++ b/crate_universe/src/context/crate_context.rs
+@@ -49,6 +49,7 @@ pub(crate) struct TargetAttributes {
+     pub(crate) crate_root: Option<String>,
+ 
+     /// A glob pattern of all source files required by the target
++    #[serde(default = "Glob::default_rust_srcs")]
+     pub(crate) srcs: Glob,
+ }
+ 
+@@ -336,7 +337,7 @@ pub(crate) struct CrateContext {
+     pub(crate) license: Option<String>,
+ 
+     /// The SPDX licence IDs
+-    /// #[serde(default)]
++    #[serde(default)]
+     pub(crate) license_ids: BTreeSet<String>,
+ 
+     /// The license file
+diff --git a/crate_universe/src/rendering.rs b/crate_universe/src/rendering.rs
+index d751c67..59b4d10 100644
+--- a/crate_universe/src/rendering.rs
++++ b/crate_universe/src/rendering.rs
+@@ -663,7 +663,7 @@ impl Renderer {
+                 platforms,
+             ),
+             toolchains: attrs.map_or_else(BTreeSet::new, |attrs| attrs.toolchains.clone()),
+-            version: krate.common_attrs.version.clone(),
++            version: krate.version.to_string(),
+             visibility: BTreeSet::from(["//visibility:private".to_owned()]),
+         })
+     }
+@@ -815,7 +815,7 @@ impl Renderer {
+                         .collect(),
+                 )
+             }),
+-            version: krate.common_attrs.version.clone(),
++            version: krate.version.to_string(),
+         })
+     }
+ 
+diff --git a/crate_universe/src/utils/starlark/glob.rs b/crate_universe/src/utils/starlark/glob.rs
+index eee50c3..e4fde62 100644
+--- a/crate_universe/src/utils/starlark/glob.rs
++++ b/crate_universe/src/utils/starlark/glob.rs
+@@ -21,6 +21,12 @@ impl Glob {
+         }
+     }
+ 
++    /// The default `srcs` value used when a `TargetAttributes` entry is
++    /// deserialized without an explicit `srcs` field.
++    pub(crate) fn default_rust_srcs() -> Self {
++        Glob::new_rust_srcs(true)
++    }
++
+     pub(crate) fn has_any_include(&self) -> bool {
+         self.include.is_empty()
+         // Note: self.exclude intentionally not considered. A glob is empty if
