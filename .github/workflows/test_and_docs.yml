@@ -50,14 +50,14 @@ jobs:
           level: 4
       - name: Checkout repository (pull_request_target via workflow_call)
         if: ${{ github.event_name == 'pull_request_target' }}
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.head_ref || github.event.pull_request.head.ref || github.ref }}
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           allow-unsafe-pr-checkout: true
       - name: Checkout repository
         if: ${{ github.event_name != 'pull_request_target' }}
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up Docker Buildx
         # Required by the platform integration tests below, which run the
         # showcases against a Docker target built from //images/linux_x86_64:image.
@@ -111,6 +111,14 @@ jobs:
         with:
           name: platform-run-dlt-${{ github.event.pull_request.head.sha || github.sha }}
           path: bazel-testlogs/platform_integration_tests/platform_run/platform_run/test.outputs/platform_run.dlt
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Upload drive replay DLT trace
+        if: always()
+        uses: actions/upload-artifact@604373da6381bf24206979c74d06a550515601b9 # v4.4.1
+        with:
+          name: drive-replay-dlt-${{ github.event.pull_request.head.sha || github.sha }}
+          path: bazel-testlogs/platform_integration_tests/drive_replay/drive_replay/test.outputs/drive_replay.dlt
           retention-days: 7
           if-no-files-found: warn
       - name: Execute Module Integration Tests
@@ -215,6 +223,12 @@ jobs:
     name: Deploy Documentation to GitHub Pages
     runs-on: ${{ vars.REPO_RUNNER_LABELS && fromJSON(vars.REPO_RUNNER_LABELS) || 'ubuntu-24.04' }}
     needs: test_and_docs
+    # Same group as the daily maintenance workflow (daily.yml): both push to
+    # gh-pages, so they must not run concurrently.
+    concurrency:
+      group: docs-publish
+      cancel-in-progress: false
+      queue: max
     permissions:
       pages: write
       id-token: write
@@ -274,7 +288,7 @@ jobs:
             echo "gh-pages branch exists. Skipping creation."
           fi
       - name: Checkout repository
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Download documentation artifact
         uses: actions/download-artifact@v4.1.8
         with:

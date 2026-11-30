@@ -29,8 +29,8 @@ alias(
 #
 # The bundle mounts are generated from known_good.json into
 # //bazel_common:docs_bundles.bzl: every module is mounted under its group's section
-# (target_sw -> modules/, tooling -> process_methods_tools/) unless it sets
-# '"docs": false' there. Change the module list in known_good.json, not here, and
+# (target_sw -> modules/functional_modules/, tooling -> modules/process_methods_tools/) unless
+# it sets '"docs": false' there. Change the module list in known_good.json, not here, and
 # regenerate with scripts/known_good/update_module_from_known_good.py.
 docs(
     bundles = DOCS_BUNDLES,
@@ -68,7 +68,8 @@ sbom(
         "//feature_integration_tests/test_scenarios/cpp:cpp_test_scenarios",
         "//feature_integration_tests/test_scenarios/rust:rust_test_scenarios",
         "//showcases/cli:cli",
-        "@score_communication//score/mw/com/example/com-api-example:com-api-example",
+        "@score_communication//score/mw/com/doc/tutorial/rust/chapter_3:producer_app",
+        "@score_communication//score/mw/com/doc/tutorial/rust/chapter_4:consumer_app",
         "@score_kyron//examples:main_macro",
         "@score_kyron//examples:safety_task",
         "@score_kyron//examples:select",
@@ -101,7 +102,6 @@ sbom(
     # exclude their generated Bazel aliases to avoid duplicate components.
     exclude_patterns = ["rules_python++pip+"],
     generation_context = "build",
-    java_files = ["@score_docs_as_code//src:plantuml.jar"],
     output_formats = ["spdx"],
     python_lockfiles = [
         "//feature_integration_tests/test_cases:requirements.txt.lock",

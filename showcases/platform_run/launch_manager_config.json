@@ -69,11 +69,33 @@
                 }
             }
         },
+        "config_daemon": {
+            "description": "Platform: loads the demo parameters from JSON and offers them to applications over mw::com",
+            "component_properties": {
+                "binary_name": "config_daemon",
+                "application_profile": {
+                    "is_self_terminating": false
+                },
+                "depends_on": ["datarouter"],
+                "process_arguments": ["-s", "/usr/bin/config_management/etc/mw_com_config.json"],
+                "ready_condition": {
+                    "process_state": "Running"
+                }
+            },
+            "deployment_config": {
+                "bin_dir": "/usr/bin/config_management",
+                "working_dir": "/usr/bin/config_management",
+                "ready_timeout_ms": 5000,
+                "environmental_variables": {
+                    "MW_LOG_CONFIG_FILE": "/showcases/data/platform_run/etc/logging_config_daemon.json"
+                }
+            }
+        },
         "platform_ready": {
             "description": "Barrier: every platform daemon is up; the tests depend only on this",
             "component_properties": {
                 "binary_name": "true",
-                "depends_on": ["datarouter", "platform_info_service"]
+                "depends_on": ["datarouter", "platform_info_service", "config_daemon"]
             },
             "deployment_config": {
                 "bin_dir": "/bin"
@@ -98,32 +120,11 @@
                 "working_dir": "/showcases/data/logging/dlt_generator/etc"
             }
         },
-        "log_builtin": {
-            "description": "Test: baselibs built-in logger",
-            "component_properties": {
-                "binary_name": "log_builtin",
-                "depends_on": ["dlt_generator"]
-            }
-        },
-        "log_custom": {
-            "description": "Test: baselibs custom logger",
-            "component_properties": {
-                "binary_name": "log_custom",
-                "depends_on": ["log_builtin"]
-            }
-        },
-        "log_cpp_init": {
-            "description": "Test: baselibs logger initialized from C++, used from Rust",
-            "component_properties": {
-                "binary_name": "log_cpp_init",
-                "depends_on": ["log_custom"]
-            }
-        },
         "kyron_safety_task": {
             "description": "Test: Kyron safety task example",
             "component_properties": {
                 "binary_name": "safety_task",
-                "depends_on": ["log_cpp_init"]
+                "depends_on": ["dlt_generator"]
             }
         },
         "kyron_main_macro": {
@@ -133,10 +134,10 @@
                 "depends_on": ["kyron_safety_task"]
             }
         },
-        "com_api_example": {
-            "description": "Test: mw::com sender and receiver",
+        "com_producer": {
+            "description": "Test: mw::com producer, offers the service and publishes samples",
             "component_properties": {
-                "binary_name": "com-api-example",
+                "binary_name": "producer_app",
                 "depends_on": ["kyron_main_macro"],
                 "process_arguments": ["-s", "/showcases/data/comm/etc/mw_com_config.json"]
             },
@@ -144,11 +145,23 @@
                 "working_dir": "/showcases/data/comm"
             }
         },
+        "com_consumer": {
+            "description": "Test: mw::com consumer, finds the producer's service and receives samples",
+            "component_properties": {
+                "binary_name": "sh",
+                "depends_on": ["kyron_main_macro"],
+                "process_arguments": ["-c", "sleep 1; exec /showcases/bin/consumer_app -s /showcases/data/comm/etc/mw_com_config.json"]
+            },
+            "deployment_config": {
+                "bin_dir": "/bin",
+                "working_dir": "/showcases/data/comm"
+            }
+        },
         "platform_info_consumer": {
             "description": "Test: the platform reports the S-CORE version these tests were built for",
             "component_properties": {
                 "binary_name": "platform_info_consumer",
-                "depends_on": ["com_api_example"],
+                "depends_on": ["com_producer", "com_consumer"],
                 "process_arguments": ["--service_instance_manifest", "/usr/bin/platform_info/etc/mw_com_config.json"]
             },
             "deployment_config": {
@@ -192,15 +205,14 @@
             "depends_on": [
                 "datarouter",
                 "platform_info_service",
+                "config_daemon",
                 "platform_ready",
                 "logging_app",
                 "dlt_generator",
-                "log_builtin",
-                "log_custom",
-                "log_cpp_init",
                 "kyron_safety_task",
                 "kyron_main_macro",
-                "com_api_example",
+                "com_producer",
+                "com_consumer",
                 "platform_info_consumer",
                 "platform_run_passed"
             ]

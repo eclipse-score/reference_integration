@@ -15,12 +15,15 @@ load("//bazel_common:bundlers.bzl", "score_pkg_bundle")
 
 score_pkg_bundle(
     name = "comm",
-    bins = ["@score_communication//score/mw/com/example/com-api-example:com-api-example"],
+    bins = [
+        "@score_communication//score/mw/com/doc/tutorial/rust/chapter_3:producer_app",
+        "@score_communication//score/mw/com/doc/tutorial/rust/chapter_4:consumer_app",
+    ],
     config_data = [
         "//showcases/standalone:com.score.json",
     ],
     custom_layout = {
-        "@score_communication//score/mw/com/example/com-api-example:etc/mw_com_config.json": "etc/mw_com_config.json",
+        "@score_communication//score/mw/com/doc/tutorial/rust/common:etc/mw_com_config.json": "etc/mw_com_config.json",
     },
     package_dir = "standalone",
 )
@@ -70,43 +73,40 @@ score_pkg_bundle(
 
 # The config daemon and its configuration are part of the deployed platform
 # (//deploy/config_management). This showcase only contributes the manifest
-# that drives the deployed daemon.
+# that drives the deployed daemon and the console logging config it runs with.
 score_pkg_bundle(
     name = "config_management",
     bins = [],
     config_data = [
         "//showcases/standalone:config_management.score.json",
     ],
+    custom_layout = {
+        "//showcases/standalone/configs:config_daemon_logging.json": "etc/logging.json",
+    },
     package_dir = "standalone",
 )
 
-# Persistency has no runnable showcase yet; the upstream test scenarios binary
-# is shipped so that one can be added without changing the image layout.
-# score_pkg_bundle names binaries after their label, hence the alias.
-alias(
-    name = "cpp_tests_persistency",
-    actual = "@score_persistency//score/kvs/tests/test_scenarios/cpp:test_scenarios",
-)
+# TODO: baselibs 0.2.19 moved examples/log_* into the separate module examples/integration; re-enable once consumable.
+# score_pkg_bundle(
+#     name = "baselibs",
+#     bins = [
+#         "@score_baselibs//examples/log_builtin:log_builtin",
+#         "@score_baselibs//examples/log_custom:log_custom",
+#         "@score_baselibs//examples/log_cpp_init:log_cpp_init",
+#     ],
+#     config_data = ["//showcases/standalone:baselibs.score.json"],
+#     package_dir = "standalone",
+# )
 
 score_pkg_bundle(
     name = "persistency",
-    bins = ["//showcases/standalone:cpp_tests_persistency"],
-    package_dir = "standalone",
-)
-
-score_pkg_bundle(
-    name = "baselibs",
     bins = [
-        "@score_baselibs//examples/log_builtin:log_builtin",
-        "@score_baselibs//examples/log_custom:log_custom",
-        "@score_baselibs//examples/log_cpp_init:log_cpp_init",
+        "@score_persistency//score/kvs/rust_kvs_tool:kvs_tool",
     ],
-    config_data = ["//showcases/standalone:baselibs.score.json"],
+    config_data = ["//showcases/standalone:persistency.score.json"],
     package_dir = "standalone",
 )
 
-# Consumer of the platform info service deployed by //deploy/platform_info. It
-# brings no provider of its own, so it fails if the platform does not deploy one.
 cc_binary(
     name = "platform_info_consumer",
     srcs = ["platform_info_consumer.cpp"],
@@ -125,5 +125,17 @@ score_pkg_bundle(
     custom_layout = {
         "//showcases/standalone/configs:platform_info_consumer.json": "etc/logging.json",
     },
+    package_dir = "standalone",
+)
+
+# Build-only bundle: it is part of the showcases solely to make sure the crypto
+# daemon and cryptoki get built for QNX, which would otherwise not be verified
+# in the integration. Running them is a follow-up activity.
+score_pkg_bundle(
+    name = "crypto",
+    bins = [
+        "@score_crypto//score/crypto/src/daemon:crypto_daemon",
+        "@score_crypto//score/cryptoki:cryptoki_cdylib",
+    ],
     package_dir = "standalone",
 )

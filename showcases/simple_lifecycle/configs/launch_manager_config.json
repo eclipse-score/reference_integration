@@ -18,10 +18,10 @@
                 "application_type": "Reporting",
                 "is_self_terminating": false,
                 "alive_supervision": {
-                    "reporting_cycle_ms": 100,
+                    "reporting_cycle_ms": 500,
                     "min_indications": 1,
-                    "max_indications": 3,
-                    "failed_cycles_tolerance": 1
+                    "max_indications": 20,
+                    "failed_cycles_tolerance": 2
                 }
             },
             "depends_on": [],
@@ -54,16 +54,20 @@
                     }
                 },
                 "depends_on": []
+            },
+            "deployment_config": {
+                "working_dir": "/showcases/data/simple_lifecycle"
             }
         },
         "cpp_supervised_app": {
             "component_properties": {
-                "binary_name": "cpp_supervised_app",
+                "binary_name": "cpp_health_monitor_supervised_app",
                 "application_profile": {
                     "application_type": "Reporting_And_Supervised"
                 },
                 "process_arguments": [
-                    "-d50"
+                    "-d50",
+                    "-m1000"
                 ]
             },
             "deployment_config": {
@@ -81,7 +85,8 @@
                     "application_type": "Reporting_And_Supervised"
                 },
                 "process_arguments": [
-                    "-d50"
+                    "-d50",
+                    "-m1000"
                 ]
             },
             "deployment_config": {

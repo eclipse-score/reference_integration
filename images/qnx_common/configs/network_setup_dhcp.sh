@@ -20,7 +20,13 @@
 # *******************************************************************************
 
 echo "---> Starting Networking with simple DHCP"
-io-sock -m phy -m pci -d vtnet_pci    # Start network stack with PHY and PCI modules, load VirtIO network driver
+# The VirtIO NIC is a PCI device on x86_64 and a virtio-mmio device (found in the FDT) on aarch64
+# QEMU virt; only the aarch64 image ships the MMIO driver.
+if [ -e /proc/boot/devs-vtnet_mmio.so ]; then
+    io-sock -m phy -m fdt -d vtnet_mmio   # Start network stack with PHY and FDT modules, load VirtIO MMIO network driver
+else
+    io-sock -m phy -m pci -d vtnet_pci    # Start network stack with PHY and PCI modules, load VirtIO network driver
+fi
 waitfor /dev/socket                    # Wait for socket device to become available before proceeding
 
 echo "---> Bringing up network interface"

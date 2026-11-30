@@ -42,33 +42,38 @@ _MULTICAST_ROUTE_CMD = "ip route add 224.0.0.0/4 dev eth0 2>/dev/null || true"
 TEST_APPS = [
     "logging_app",
     "dlt_generator",
-    "log_builtin",
-    "log_custom",
-    "log_cpp_init",
+    # TODO: re-enable with the baselibs showcase (showcases/standalone/BUILD).
+    # "log_builtin",
+    # "log_custom",
+    # "log_cpp_init",
     "kyron_safety_task",
     "kyron_main_macro",
-    "com_api_example",
+    "com_producer",
+    "com_consumer",
     "platform_info_consumer",
 ]
 
 # (app id, context id, payload pattern) that every run must put on DLT.
 EXPECTED_DLT = [
     ("DR", "DFLT", r"successfully completed initialization"),
+    ("CFGD", "App", r"ConfigDaemon:: Run InternalConfigProviderService offered"),
+    ("CFGD", "DemJ", r"DemoJson:: Run - Demo parameters loaded"),
     ("EXA", "DFLT", r"Logging Application DoLogging"),
     ("LGGG", "LOGG", r"DLT generator finished"),
     ("PINC", "PINF", r"platform_info_consumer: S-CORE version check passed"),
     ("LM", "LM", r"Completed the request for Run Target\s+PlatformRun"),
 ]
-# The launch manager logs these at debug level, which showcases/platform_run/logging.json enables for DLT.
+# The launch manager prefixes component logs with "Component: <component> pid: <pid>"; a self-terminating
+# component that exits with status 0 is logged as an expected termination.
 for _app in TEST_APPS:
     EXPECTED_DLT += [
-        ("LM", "LM", rf"Starting process\s*\(\s*{_app}\s*\)"),
-        ("LM", "LM", rf"Process\s+{_app}\s+\(\s*pid\s+\d+\s*\)\s+terminated with status\s+0\b"),
+        ("LM", "LM", rf"Component:\s*{_app}\s+pid:\s*\d+\s+is ready"),
+        ("LM", "LM", rf"Component:\s*{_app}\s+pid:\s*\d+\s+terminated while (starting|ready) \(expected\)"),
     ]
 
 # (app id, context id, payload pattern) that no run may put on DLT: launch manager warnings.
 FORBIDDEN_DLT = [
-    ("LM", "LM", r"unexpected termination of process"),
+    ("LM", "LM", r"terminated while (starting|ready) \(unexpected\)"),
     ("LM", "LM", r"Problem discovered"),
     ("LM", "LM", r"did not meet its ready condition"),
 ]
