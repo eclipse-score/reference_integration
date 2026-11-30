@@ -540,7 +540,7 @@
                   
   <section id="persistency-user-manual">
 <span id="id1"></span><h1>Persistency User Manual<a class="headerlink" href="#persistency-user-manual" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-cc0b206a">
+<div class="need_container docutils container" id="SNCB-bae39a3f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__persistency_user_manual">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -560,6 +560,7 @@
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">persistency</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_persistency</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="reference internal" href="../../../../process_methods_tools/score_process_description/process_areas/release_management/release_workproducts.html#wp__module_user_manual" title="doc__persistency_user_manual">wp__module_user_manual</a></span></span></div>
@@ -608,6 +609,9 @@ application developers. It refers to the sources of the information instead of r
 <h1>Module Configuration Details<a class="headerlink" href="#module-configuration-details" title="Link to this heading">#</a></h1>
 <p>A KVS instance is configured via <code class="docutils literal notranslate"><span class="pre">KvsBuilder</span></code> (C++ and Rust), see <a class="reference internal" href="#api-reference">API Reference</a>. The behavior of the
 component, including its configuration, is specified in <a class="reference internal" href="../../components/kvs/requirements/requirements.html#doc__kvs_requirements" title="doc__kvs_requirements"><em class="xref need">KVS Requirements (doc__kvs_requirements)</em></a>.</p>
+<p>In C++, a negative zero <code class="docutils literal notranslate"><span class="pre">f32</span></code> or <code class="docutils literal notranslate"><span class="pre">f64</span></code> value is loaded as positive zero after a flush.
+The JSON library writes negative zero as <code class="docutils literal notranslate"><span class="pre">-0</span></code> and parses that text as an integer, which has no sign.
+For the same reason, C++ rejects <code class="docutils literal notranslate"><span class="pre">-0</span></code> for an unsigned type tag, while Rust accepts it as <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p>
 <section id="configuration-effects">
 <h2>Configuration Effects<a class="headerlink" href="#configuration-effects" title="Link to this heading">#</a></h2>
 <p>Loading, flushing and snapshot handling are shown in the dynamic architecture of
