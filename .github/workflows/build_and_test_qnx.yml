@@ -83,3 +83,47 @@ jobs:
       - name: Cleanup QNX license
         if: always()
         run: sudo rm -rf /opt/score_qnx
+  qnx-build-aarch64:
+    name: aarch64
+    runs-on: ${{ vars.REPO_RUNNER_LABELS && fromJSON(vars.REPO_RUNNER_LABELS) || 'ubuntu-24.04' }}
+    environment: ${{ inputs.environment-name }}
+    permissions:
+      contents: read
+      pull-requests: read
+    env:
+      # Read access to eclipse-score/qnx_sdp_pkg for the QNX SDP release asset
+      GH_TOKEN: ${{ secrets.SCORE_BOT_QNX_PKG_PAT }}
+    steps:
+      - name: Clean disk space
+        uses: eclipse-score/more-disk-space@v1
+      - name: Checkout repository (Handle all events)
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.head_ref || github.event.pull_request.head.ref || github.ref }}
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          allow-unsafe-pr-checkout: true
+      - name: Setup Bazel with shared caching
+        uses: bazel-contrib/setup-bazel@0.19.1
+        with:
+          disk-cache: ${{ github.workflow }}-aarch64
+          repository-cache: true
+          bazelisk-cache: true
+          cache-save: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+      - name: Prepare QNX license
+        env:
+          SCORE_QNX_LICENSE: ${{ secrets.SCORE_QNX_LICENSE }}
+        run: |
+          set -euo pipefail
+
+          LICENSE_DIR="/opt/score_qnx/license"
+          sudo mkdir -p "${LICENSE_DIR}"
+          echo "${SCORE_QNX_LICENSE}" | base64 --decode | sudo tee "${LICENSE_DIR}/licenses" >/dev/null
+      - name: Allow unprivileged user namespaces
+        run: |
+          sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Build with QNX toolchain
+        run: |
+          bazel build --lockfile_mode=error --config qnx-aarch64 //images/qnx_aarch64:image
+      - name: Cleanup QNX license
+        if: always()
+        run: sudo rm -rf /opt/score_qnx

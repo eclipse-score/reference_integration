@@ -20,17 +20,31 @@
 
 [-optional]
 
-[image=0x3600000]                          # Set image size to 56MB (0x3600000 bytes)
+# QEMU virt loads a raw -kernel image at RAM base + 0x80000 and jumps to its
+# first byte, so the image must be linked to run at that address.
+[image=0x40080000]                         # Physical address the image is linked to run at
 [virtual=aarch64le,raw -compress] boot = { # Configure for aarch64le architecture with raw compressed boot
-    # TODO: replace startup-virt with the actual aarch64 startup binary for the target BSP.
-    # QNX SDP 8.0.0 ships no generic QEMU-virt startup; source one from the appropriate BSP.
-    startup-virt -v                        # Start aarch64 kernel - board-specific startup binary required
+    # TODO: replace startup-qemu-virt with the actual aarch64 startup binary for the target BSP.
+    # startup-qemu-virt only boots QEMU virt; a real board also needs its own load address,
+    # console UART and network driver.
+    startup-qemu-virt -v                   # QEMU virt startup from the SDP, reads RAM, UART and GIC from the FDT
     PATH=/proc/boot                      # Set executable search path to boot directory
     LD_LIBRARY_PATH=/proc/boot           # Set library search path to boot directory
     [+keeplinked] procnto-smp-instr      # Keep process manager linked and instrumented for SMP
 }
 
+# The UART of QEMU virt is a PL011 at 0x09000000 on GIC SPI 1 (interrupt 33).
+# -F disables hardware flow control, which the QEMU serial console does not use.
+[+script] console-script = {             # Serial console, merged before the common startup-script
+    devc-serpl011 -F 0x9000000,33 &      # Start PL011 serial driver in background
+    waitfor /dev/ser1                    # Wait for serial device to be available
+    reopen /dev/ser1                     # Reopen serial device for console I/O
+}
+
+devc-serpl011                            # Serial port driver for ARM PL011 UARTs (console access)
+
 # The architecture-independent startup script, essential utilities and libraries
 # are shared via //images/qnx_common/build:common_init.build, included right
-# after this boot block through qnx_ifs extra_build_files. The aarch64 QEMU virt
+# after this boot block through qnx_ifs extra_build_files. The VirtIO MMIO
+# network driver is added from this image's system.build. The aarch64 QEMU virt
 # image needs no storage block driver (no devb-eide).
