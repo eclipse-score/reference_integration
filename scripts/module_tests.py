@@ -148,7 +148,7 @@ def override_rc(paths: dict[str, Path], extra_test_config: list[str] = ()) -> st
     """Pin each module to its path; the module's ``extra_test_config`` flags follow as build flags."""
     rc = "".join(f"common --override_module={name}={paths[name]}\n" for name in sorted(paths))
     if "opensovd_core" in paths:
-        rc += "build --@opensovd_core//opensovd-cli/gateway:build_stamp=//patches/diagnostics:opensovd_stamp_env\n"
+        rc += "build --@opensovd_core//opensovd-cli/gateway:build_stamp=//deploy/diagnostics:opensovd_stamp_env\n"
     return rc + "".join(f"build --{flag}\n" for flag in extra_test_config)
 
 
@@ -275,7 +275,7 @@ def _provide_opensovd_stamp(workspace: Path, pinned: dict[str, Path]) -> None:
     if "opensovd_core" not in pinned:
         return
 
-    result = bazel(["cquery", "--lockfile_mode=error", "//patches/diagnostics:opensovd_stamp_env", "--output=files"])
+    result = bazel(["cquery", "--lockfile_mode=error", "//deploy/diagnostics:opensovd_stamp_env", "--output=files"])
     files = result.stdout.splitlines()
     if result.returncode or len(files) != 1 or not files[0].startswith("external/"):
         sys.exit("could not resolve the integration OpenSOVD build stamp")
@@ -283,7 +283,7 @@ def _provide_opensovd_stamp(workspace: Path, pinned: dict[str, Path]) -> None:
     if output_base.returncode:
         sys.exit("could not find the integration Bazel output base")
     source = Path(output_base.stdout.strip()) / files[0]
-    package = workspace / "patches" / "diagnostics"
+    package = workspace / "deploy" / "diagnostics"
     if package.exists():
         sys.exit(f"cannot install the OpenSOVD build stamp: {package} already exists")
     package.mkdir(parents=True)

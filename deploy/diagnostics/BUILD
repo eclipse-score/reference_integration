@@ -13,8 +13,23 @@
 
 load("@rules_pkg//pkg:mappings.bzl", "pkg_filegroup")
 load("@rules_shell//shell:sh_test.bzl", "sh_test")
+load(":opensovd_build_stamp_test.bzl", "opensovd_build_stamp_test")
 
 package(default_visibility = ["//deploy:__pkg__"])
+
+alias(
+    name = "opensovd_stamp_env",
+    actual = "@opensovd_build_stamp//:stamp.env",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "opensovd_commit_date",
+    actual = "@opensovd_build_stamp//:commit_date.txt",
+    visibility = ["//visibility:public"],
+)
+
+opensovd_build_stamp_test(name = "opensovd_build_stamp_test")
 
 # OpenSOVD gateway (SOVD server of the platform; with SOVD_UPSTREAM_URL it forwards what it does
 # not hold to the CDA), the Classic Diagnostic Adapter and the OpenSOVD example client sovd-client,
@@ -36,11 +51,11 @@ sh_test(
     args = [
         "$(location @score_diagnostics//score/opensovd-core:opensovd-gateway)",
         "$(location //:MODULE.bazel)",
-        "$(location //patches/diagnostics:opensovd_commit_date)",
+        "$(location :opensovd_commit_date)",
     ],
     data = [
+        ":opensovd_commit_date",
         "//:MODULE.bazel",
-        "//patches/diagnostics:opensovd_commit_date",
         "@score_diagnostics//score/opensovd-core:opensovd-gateway",
     ],
 )
