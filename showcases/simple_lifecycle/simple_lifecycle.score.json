@@ -12,13 +12,21 @@
             "path": "/showcases/bin/lifecycle_signal.sh",
             "args": ["cpp_health_monitor_supervised_app", "SIGUSR1"],
             "env": {},
+            "wait_for": {
+                "app": 1,
+                "pattern": "Completed the request for Run Target Startup"
+            },
             "delay": 2
         },
         {
             "path": "/showcases/bin/lifecycle_signal.sh",
             "args": ["launch_manager", "SIGTERM"],
             "env": {},
-            "delay": 6
+            "wait_for": {
+                "app": 1,
+                "pattern": "Completed the request for Run Target fallback_run_target"
+            },
+            "delay": 2
         }
     ]
 }
