@@ -536,7 +536,7 @@
                   
   <section id="kvs-dfa-dependent-failure-analysis">
 <h1>KVS DFA (Dependent Failure Analysis)<a class="headerlink" href="#kvs-dfa-dependent-failure-analysis" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-2322f9d7">
+<div class="need_container docutils container" id="SNCB-9df29962">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__kvs_dfa">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -556,7 +556,8 @@
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">Persistency KVS</span></span></span></div>
-<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_persistency</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="reference internal" href="../../../../../process_methods_tools/score_process_description/process_areas/safety_analysis/safety_analysis_workproducts.html#wp__sw_component_dfa" title="doc__kvs_dfa">wp__sw_component_dfa</a></span></span></div>
 </span></div>
@@ -733,12 +734,12 @@ platform DFA.</p>
 <tr class="row-even"><td><p>UI_01_05</p></td>
 <td><p>Livelocks</p></td>
 <td><p>no</p></td>
-<td><p>No retry loops. Calls wait for the instance lock and do not retry.</p></td>
+<td><p>No retry loops. Calls wait for the instance lock or, for <code class="docutils literal notranslate"><span class="pre">Build()</span></code> and <code class="docutils literal notranslate"><span class="pre">Unregister()</span></code>, the registry lock and do not retry.</p></td>
 </tr>
 <tr class="row-odd"><td><p>UI_01_06</p></td>
 <td><p>Blocking of execution</p></td>
 <td><p>no</p></td>
-<td><p>Calls wait for the instance lock held by another thread of the process. The effect is covered by <a class="reference internal" href="../../../features/persistency/safety_analysis/dfa.html#feat_saf_dfa__persistency__execution_blocking" title="feat_saf_dfa__persistency__execution_blocking"><em class="xref need">Persistency execution blocking (feat_saf_dfa__persistency__execution_blocking)</em></a>.</p></td>
+<td><p>Calls wait for the instance lock held by another thread of the process. <code class="docutils literal notranslate"><span class="pre">Build()</span></code> and <code class="docutils literal notranslate"><span class="pre">Unregister()</span></code> also wait for the registry lock, so a slow <code class="docutils literal notranslate"><span class="pre">Build()</span></code> of one instance delays them for every other instance. The effect is covered by <a class="reference internal" href="../../../features/persistency/safety_analysis/dfa.html#feat_saf_dfa__persistency__execution_blocking" title="feat_saf_dfa__persistency__execution_blocking"><em class="xref need">Persistency execution blocking (feat_saf_dfa__persistency__execution_blocking)</em></a>.</p></td>
 </tr>
 <tr class="row-even"><td><p>UI_01_07</p></td>
 <td><p>Incorrect allocation of execution time</p></td>
@@ -777,7 +778,7 @@ platform DFA.</p>
 </section>
 <section id="dfa">
 <h2>DFA<a class="headerlink" href="#dfa" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-b41f7163">
+<div class="need_container docutils container" id="SNCB-978d2794">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_saf_dfa table" id="comp_saf_dfa__kvs__file_access">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -796,7 +797,8 @@ platform DFA.</p>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Persisted data, snapshots or default values of a KVS instance are modified by another process.</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_persistency</span></span></div>
+<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Persisted data, snapshots or default values of a KVS instance are modified by another process.</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">CO_01_04</span></span></div>
 <div class="line"><span class="needs_safety_relevant"><span class="needs_label">safety_relevant: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">yes</span></span></div>
@@ -827,7 +829,7 @@ platform DFA.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-90cb5672">
+<div class="need_container docutils container" id="SNCB-846a977b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_saf_dfa table" id="comp_saf_dfa__kvs__instance_registry">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -846,20 +848,22 @@ platform DFA.</p>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Concurrent builds access the process-wide instance registry inconsistently.</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_persistency</span></span></div>
+<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Concurrent builds access the process-wide instance registry inconsistently.</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">CO_01_01</span></span></div>
 <div class="line"><span class="needs_safety_relevant"><span class="needs_label">safety_relevant: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">mitigated_by: <span class="mitigated_by"><span><a class="reference internal" href="../requirements/requirements.html#comp_req__kvs__concurrency" title="comp_saf_dfa__kvs__instance_registry">comp_req__kvs__concurrency</a>, <a class="reference internal" href="../requirements/requirements.html#comp_req__kvs__multi_instance" title="comp_saf_dfa__kvs__instance_registry">comp_req__kvs__multi_instance</a></span></span></div>
+<div class="line"><span><div class="line">mitigated_by: <span class="mitigated_by"><span><a class="reference internal" href="aou_requirements.html#aou_req__kvs__flush_before_unregister" title="comp_saf_dfa__kvs__instance_registry">aou_req__kvs__flush_before_unregister</a>, <a class="reference internal" href="../requirements/requirements.html#comp_req__kvs__concurrency" title="comp_saf_dfa__kvs__instance_registry">comp_req__kvs__concurrency</a>, <a class="reference internal" href="../requirements/requirements.html#comp_req__kvs__multi_instance" title="comp_saf_dfa__kvs__instance_registry">comp_req__kvs__multi_instance</a></span></span></div>
 <div class="line">violates: <span class="violates"><span><a class="reference internal" href="../architecture/component_architecture.html#comp_arc_sta__persistency_kvs__sv" title="comp_saf_dfa__kvs__instance_registry">comp_arc_sta__persistency_kvs__sv</a></span></span></div>
 </span></div>
 </div>
 </td>
 <td class="meta" colspan="3"></td>
 </tr>
-<tr class="content row-odd"><td class="content" colspan="6"><p>All builds share a process-wide registry of instance states, protected by a mutex.</p></td>
+<tr class="content row-odd"><td class="content" colspan="6"><p>All builds share a process-wide registry of instance states, protected by a mutex.
+<code class="docutils literal notranslate"><span class="pre">Unregister()</span></code> destroys the registered instance and discards its unflushed changes, see <a class="reference internal" href="aou_requirements.html#aou_req__kvs__flush_before_unregister" title="aou_req__kvs__flush_before_unregister"><em class="xref need">Flush before Unregister (aou_req__kvs__flush_before_unregister)</em></a>.</p></td>
 </tr>
 <tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
 <div class="line"><span><span class="needs-id"><a class="reference internal" href="#comp_saf_dfa__kvs__instance_registry" title="comp_saf_dfa__kvs__instance_registry">comp_saf_dfa__kvs__instance_registry</a></span></span></div>
@@ -875,7 +879,7 @@ platform DFA.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-a07e506d">
+<div class="need_container docutils container" id="SNCB-8171bcff">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_saf_dfa table" id="comp_saf_dfa__kvs__shared_instance_state">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -894,7 +898,8 @@ platform DFA.</p>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Concurrent access through handles of the same instance corrupts the shared instance state.</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_persistency</span></span></div>
+<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Concurrent access through handles of the same instance corrupts the shared instance state.</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">SI_01_03</span></span></div>
 <div class="line"><span class="needs_safety_relevant"><span class="needs_label">safety_relevant: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">yes</span></span></div>
@@ -923,7 +928,7 @@ platform DFA.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-cfb024c4">
+<div class="need_container docutils container" id="SNCB-c9ae3a55">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_saf_dfa table" id="comp_saf_dfa__kvs__callback_deadlock">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -942,7 +947,8 @@ platform DFA.</p>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">The callback and the KVS instance block each other; the instance is not available.</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_persistency</span></span></div>
+<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">The callback and the KVS instance block each other; the instance is not available.</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">UI_01_04</span></span></div>
 <div class="line"><span class="needs_safety_relevant"><span class="needs_label">safety_relevant: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">no</span></span></div>
@@ -974,7 +980,7 @@ instance blocks. Not sufficient: it is not specified that callbacks are executed
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-5f275897">
+<div class="need_container docutils container" id="SNCB-5b3c89bf">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_saf_dfa table" id="comp_saf_dfa__kvs__async_flush">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -993,7 +999,8 @@ instance blocks. Not sufficient: it is not specified that callbacks are executed
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">The persisted state is a mixture of the state before and after a concurrent modification.</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_persistency</span></span></div>
+<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">The persisted state is a mixture of the state before and after a concurrent modification.</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">UI_01_09</span></span></div>
 <div class="line"><span class="needs_safety_relevant"><span class="needs_label">safety_relevant: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">yes</span></span></div>
@@ -1024,7 +1031,7 @@ instance blocks. Not sufficient: it is not specified that callbacks are executed
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-bb25e999">
+<div class="need_container docutils container" id="SNCB-26a2832d">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_saf_dfa table" id="comp_saf_dfa__kvs__multi_process">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1043,7 +1050,8 @@ instance blocks. Not sufficient: it is not specified that callbacks are executed
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Unsynchronized access of two processes makes the persisted data inconsistent.</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_persistency</span></span></div>
+<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Unsynchronized access of two processes makes the persisted data inconsistent.</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">UI_01_09</span></span></div>
 <div class="line"><span class="needs_safety_relevant"><span class="needs_label">safety_relevant: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">yes</span></span></div>
@@ -1072,7 +1080,7 @@ instance blocks. Not sufficient: it is not specified that callbacks are executed
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-87988a62">
+<div class="need_container docutils container" id="SNCB-35ff9df5">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_saf_dfa table" id="comp_saf_dfa__kvs__memory_depletion">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1091,7 +1099,8 @@ instance blocks. Not sufficient: it is not specified that callbacks are executed
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Runtime allocation of the kvs depletes the heap shared with other software elements of the process.</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_persistency</span></span></div>
+<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Runtime allocation of the kvs depletes the heap shared with other software elements of the process.</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">UI_01_11</span></span></div>
 <div class="line"><span class="needs_safety_relevant"><span class="needs_label">safety_relevant: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">yes</span></span></div>
