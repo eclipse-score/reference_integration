@@ -22,7 +22,12 @@ To make this work each example shall deploy configuration file `name.score.json`
             "env": {
                 // env to be used when running
             },
-            "delay": "number" // Optional delay between two consecutive apps
+            "delay": "number", // Optional delay in seconds before starting this app (applied after wait_for)
+            "wait_for": { // Optional: start this app only after an earlier app printed the pattern on stdout
+                "app": "number", // 1-based index of an earlier app
+                "pattern": "string", // substring to look for
+                "timeout": "number" // Optional, seconds, default 30. On timeout all apps are killed and the example fails
+            }
         },
         {
             // ...
