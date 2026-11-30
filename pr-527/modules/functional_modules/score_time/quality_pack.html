@@ -580,6 +580,23 @@ target and config and enforces the configured minimum coverage
 threshold.</p></li>
 </ul>
 </section>
+<section id="public-api-surface">
+<h2>Public API surface<a class="headerlink" href="#public-api-surface" title="Link to this heading">#</a></h2>
+<p>Detects changes to the public C++ API by comparing the
+clang-extracted API of each public target with a committed lock file.</p>
+<ul class="simple">
+<li><p><strong>Aggregate target:</strong> <code class="docutils literal notranslate"><span class="pre">//:api_surface_tests</span></code>.</p></li>
+<li><p><strong>Command:</strong> <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">test</span> <span class="pre">--config</span> <span class="pre">x86_64-linux</span> <span class="pre">//:api_surface_tests</span></code>. The
+tests and suites are tagged <code class="docutils literal notranslate"><span class="pre">manual</span></code> and are not part of <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">test</span> <span class="pre">//...</span></code>.</p></li>
+<li><p><strong>Lock file update:</strong> <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">run</span> <span class="pre">--config</span> <span class="pre">x86_64-linux</span> <span class="pre">//:api_surface_update</span></code>
+(or <code class="docutils literal notranslate"><span class="pre">//tools/api_surface:&lt;name&gt;.update</span></code> for one surface), only after an intentional API change. Review the lock file diff and commit it
+with the change.</p></li>
+<li><p><strong>CI:</strong> the <code class="docutils literal notranslate"><span class="pre">api-surface</span></code> job in <code class="docutils literal notranslate"><span class="pre">.github/workflows/build-linux.yml</span></code>
+fails the pull request on any difference.</p></li>
+<li><p><strong>Details:</strong> scope, update procedure and limitations are described in
+<code class="docutils literal notranslate"><span class="pre">tools/api_surface/README.md</span></code>.</p></li>
+</ul>
+</section>
 <section id="requirements-traceability-dashboards-gate">
 <h2>Requirements traceability (dashboards + gate)<a class="headerlink" href="#requirements-traceability-dashboards-gate" title="Link to this heading">#</a></h2>
 <p>Component requirements live alongside the module under
@@ -702,6 +719,7 @@ these targets directly and would need to move in lockstep.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unit-tests">Unit tests</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#component-tests">Component tests</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#code-coverage">Code coverage</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#public-api-surface">Public API surface</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#requirements-traceability-dashboards-gate">Requirements traceability (dashboards + gate)</a></li>
 </ul>
   </nav></div>

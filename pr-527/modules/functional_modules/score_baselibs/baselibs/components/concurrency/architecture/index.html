@@ -454,7 +454,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../containers_rust/index.html">containers_rust</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../filesystem/index.html">filesystem</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../flatbuffers/index.html">FlatBuffers-Library</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../hash/index.html">hash</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../hash/index.html">Hash</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../json/index.html">JSON-Library</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../language/index.html">language</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../memory/index.html">Memory</a></li>
@@ -465,7 +465,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../shared_layout/index.html">Cross-Language Shared-Layout Data Types</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../static_reflection_with_serialization/index.html">static_reflection_with_serialization</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../string_manipulation/index.html">String Manipulation</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../utils/index.html">utils</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../utils/index.html">Utils</a></li>
 </ul>
 </details></li>
 
@@ -555,7 +555,7 @@
                   
   <section id="concurrency-component-architecture">
 <h1>Concurrency Component Architecture<a class="headerlink" href="#concurrency-component-architecture" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-3aa8e6b6">
+<div class="need_container docutils container" id="SNCB-d6beb3c0">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__concurrency_architecture">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -574,7 +574,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="reference internal" href="../../../../../../process_methods_tools/score_process_description/process_areas/architecture_design/architecture_workproducts.html#wp__component_arch" title="doc__concurrency_architecture">wp__component_arch</a></span></span></div>
 </span></div>
@@ -604,7 +605,7 @@
 </section>
 <section id="static-architecture">
 <h2>Static Architecture<a class="headerlink" href="#static-architecture" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-0ecf4c03">
+<div class="need_container docutils container" id="SNCB-1fd19a31">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp table" id="comp__baselibs_concurrency">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -624,13 +625,14 @@
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs_concurrency</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_bazel_target"><span class="needs_label">bazel_target: </span><span class="needs_data">[&quot;&#64;&#64;score_baselibs+//score/concurrency:atomic_indirector&quot;,&quot;&#64;&#64;score_baselibs+//score/concurrency:concurrency&quot;,&quot;&#64;&#64;score_baselibs+//score/concurrency/thread_load_tracking:thread_load_tracking&quot;]</span></span></div>
 <div class="line"><span class="needs_bazel_type"><span class="needs_label">bazel_type: </span><span class="needs_data">[&quot;cc_library&quot;,&quot;cc_library&quot;,&quot;cc_library&quot;]</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#feat__baselibs" title="comp__baselibs_concurrency">feat__baselibs</a></span></span></div>
 <div class="line">has: <span class="belongs_to"><span><a class="reference internal" href="#comp_arc_sta__baselibs__concurrency" title="comp__baselibs_concurrency">comp_arc_sta__baselibs__concurrency</a></span></span></div>
-<div class="line">satisfies: <span class="satisfied_by"><span><a class="reference internal" href="../requirements/index.html#comp_req__concurrency__condition_variable" title="comp__baselibs_concurrency">comp_req__concurrency__condition_variable</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__delayed_task" title="comp__baselibs_concurrency">comp_req__concurrency__delayed_task</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__error_handling" title="comp__baselibs_concurrency">comp_req__concurrency__error_handling</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__executor_interface" title="comp__baselibs_concurrency">comp_req__concurrency__executor_interface</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__interruptible_wait" title="comp__baselibs_concurrency">comp_req__concurrency__interruptible_wait</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__long_running_threads" title="comp__baselibs_concurrency">comp_req__concurrency__long_running_threads</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__memory_reservation" title="comp__baselibs_concurrency">comp_req__concurrency__memory_reservation</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__memory_usage_control" title="comp__baselibs_concurrency">comp_req__concurrency__memory_usage_control</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__notification" title="comp__baselibs_concurrency">comp_req__concurrency__notification</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__operation_timeout" title="comp__baselibs_concurrency">comp_req__concurrency__operation_timeout</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__periodic_task" title="comp__baselibs_concurrency">comp_req__concurrency__periodic_task</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__simple_task" title="comp__baselibs_concurrency">comp_req__concurrency__simple_task</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__synchronized_queue" title="comp__baselibs_concurrency">comp_req__concurrency__synchronized_queue</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__synchronized_try_lock" title="comp__baselibs_concurrency">comp_req__concurrency__synchronized_try_lock</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__task_cancellation" title="comp__baselibs_concurrency">comp_req__concurrency__task_cancellation</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__task_interface" title="comp__baselibs_concurrency">comp_req__concurrency__task_interface</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__task_result" title="comp__baselibs_concurrency">comp_req__concurrency__task_result</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__thread_count_reporting" title="comp__baselibs_concurrency">comp_req__concurrency__thread_count_reporting</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__thread_pool" title="comp__baselibs_concurrency">comp_req__concurrency__thread_pool</a></span></span></div>
+<div class="line">satisfies: <span class="satisfied_by"><span><a class="reference internal" href="../requirements/index.html#comp_req__concurrency__condition_variable" title="comp__baselibs_concurrency">comp_req__concurrency__condition_variable</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__delayed_task" title="comp__baselibs_concurrency">comp_req__concurrency__delayed_task</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__error_handling" title="comp__baselibs_concurrency">comp_req__concurrency__error_handling</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__executor_interface" title="comp__baselibs_concurrency">comp_req__concurrency__executor_interface</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__interruptible_wait" title="comp__baselibs_concurrency">comp_req__concurrency__interruptible_wait</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__long_running_threads" title="comp__baselibs_concurrency">comp_req__concurrency__long_running_threads</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__memory_reservation" title="comp__baselibs_concurrency">comp_req__concurrency__memory_reservation</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__memory_usage_control" title="comp__baselibs_concurrency">comp_req__concurrency__memory_usage_control</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__notification" title="comp__baselibs_concurrency">comp_req__concurrency__notification</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__operation_timeout" title="comp__baselibs_concurrency">comp_req__concurrency__operation_timeout</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__periodic_task" title="comp__baselibs_concurrency">comp_req__concurrency__periodic_task</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__simple_task" title="comp__baselibs_concurrency">comp_req__concurrency__simple_task</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__synchronized_for" title="comp__baselibs_concurrency">comp_req__concurrency__synchronized_for</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__synchronized_queue" title="comp__baselibs_concurrency">comp_req__concurrency__synchronized_queue</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__synchronized_try_lock" title="comp__baselibs_concurrency">comp_req__concurrency__synchronized_try_lock</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__synchronized_until" title="comp__baselibs_concurrency">comp_req__concurrency__synchronized_until</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__task_cancellation" title="comp__baselibs_concurrency">comp_req__concurrency__task_cancellation</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__task_interface" title="comp__baselibs_concurrency">comp_req__concurrency__task_interface</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__task_result" title="comp__baselibs_concurrency">comp_req__concurrency__task_result</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__thread_count_reporting" title="comp__baselibs_concurrency">comp_req__concurrency__thread_count_reporting</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__thread_pool" title="comp__baselibs_concurrency">comp_req__concurrency__thread_pool</a></span></span></div>
 <div class="line">implements: <span class="implements"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__condition_variable" title="comp__baselibs_concurrency">logic_arc_int__baselibs__condition_variable</a>, <a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__executor" title="comp__baselibs_concurrency">logic_arc_int__baselibs__executor</a>, <a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__future" title="comp__baselibs_concurrency">logic_arc_int__baselibs__future</a>, <a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__promise" title="comp__baselibs_concurrency">logic_arc_int__baselibs__promise</a>, <a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__shared_future" title="comp__baselibs_concurrency">logic_arc_int__baselibs__shared_future</a>, <a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__synchronized_queue" title="comp__baselibs_concurrency">logic_arc_int__baselibs__synchronized_queue</a>, <a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__task" title="comp__baselibs_concurrency">logic_arc_int__baselibs__task</a>, <a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__task_result" title="comp__baselibs_concurrency">logic_arc_int__baselibs__task_result</a></span></span></div>
 <div class="line">included by: <span class="includes"><span><a class="reference internal" href="../../../../module/index.html#mod__baselibs" title="comp__baselibs_concurrency">mod__baselibs</a>, <a class="reference internal" href="../../../../module/index.html#mod_view_sta__baselibs__baselibs" title="comp__baselibs_concurrency">mod_view_sta__baselibs__baselibs</a></span></span></div>
 </span></div>
@@ -655,7 +657,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-22e61a83">
+<div class="need_container docutils container" id="SNCB-b9900595">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_arc_sta table" id="comp_arc_sta__baselibs__concurrency">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -674,7 +676,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="#comp__baselibs_concurrency" title="comp_arc_sta__baselibs__concurrency">comp__baselibs_concurrency</a></span></span></div>
 <div class="line">fulfils: <span class="fulfils"><span><a class="reference internal" href="../requirements/index.html#comp_req__concurrency__condition_variable" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__condition_variable</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__delayed_task" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__delayed_task</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__error_handling" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__error_handling</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__executor_interface" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__executor_interface</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__interruptible_wait" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__interruptible_wait</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__long_running_threads" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__long_running_threads</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__memory_reservation" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__memory_reservation</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__memory_usage_control" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__memory_usage_control</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__notification" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__notification</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__operation_timeout" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__operation_timeout</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__periodic_task" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__periodic_task</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__simple_task" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__simple_task</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__synchronized_queue" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__synchronized_queue</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__task_cancellation" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__task_cancellation</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__task_interface" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__task_interface</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__task_result" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__task_result</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__thread_count_reporting" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__thread_count_reporting</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__thread_pool" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__thread_pool</a></span></span></div>
@@ -708,7 +711,7 @@
 </section>
 <section id="interfaces">
 <h2>Interfaces<a class="headerlink" href="#interfaces" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-f34ea200">
+<div class="need_container docutils container" id="SNCB-f2ba13cb">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__promise_setval">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -727,7 +730,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__promise" title="logic_arc_int_op__conc__promise_setval">logic_arc_int__baselibs__promise</a></span></span></div>
 </span></div>
@@ -751,7 +755,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-0dee2164">
+<div class="need_container docutils container" id="SNCB-ef8917ed">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__promise_set_error">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -770,7 +774,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__promise" title="logic_arc_int_op__conc__promise_set_error">logic_arc_int__baselibs__promise</a></span></span></div>
 </span></div>
@@ -794,7 +799,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-70dfbfe0">
+<div class="need_container docutils container" id="SNCB-0b28efeb">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__promise_get_future">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -813,7 +818,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__promise" title="logic_arc_int_op__conc__promise_get_future">logic_arc_int__baselibs__promise</a></span></span></div>
 </span></div>
@@ -837,7 +843,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-3c77b0df">
+<div class="need_container docutils container" id="SNCB-a76b9443">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__promise_on_abort">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -856,7 +862,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__promise" title="logic_arc_int_op__conc__promise_on_abort">logic_arc_int__baselibs__promise</a></span></span></div>
 </span></div>
@@ -880,7 +887,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-c393cedf">
+<div class="need_container docutils container" id="SNCB-d09ce0ee">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__future_get">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -899,7 +906,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__future" title="logic_arc_int_op__conc__future_get">logic_arc_int__baselibs__future</a></span></span></div>
 </span></div>
@@ -923,7 +931,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-c08fb73d">
+<div class="need_container docutils container" id="SNCB-418a34d4">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__future_wait">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -942,7 +950,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__future" title="logic_arc_int_op__conc__future_wait">logic_arc_int__baselibs__future</a></span></span></div>
 </span></div>
@@ -966,7 +975,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-70e5b7fb">
+<div class="need_container docutils container" id="SNCB-42eda27c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__future_wait_for">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -985,7 +994,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__future" title="logic_arc_int_op__conc__future_wait_for">logic_arc_int__baselibs__future</a></span></span></div>
 </span></div>
@@ -1009,7 +1019,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-9b4a721e">
+<div class="need_container docutils container" id="SNCB-a8fbd524">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__future_wait_until">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1028,7 +1038,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__future" title="logic_arc_int_op__conc__future_wait_until">logic_arc_int__baselibs__future</a></span></span></div>
 </span></div>
@@ -1052,7 +1063,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-264e099a">
+<div class="need_container docutils container" id="SNCB-06ad3b9f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__future_valid">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1071,7 +1082,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__future" title="logic_arc_int_op__conc__future_valid">logic_arc_int__baselibs__future</a></span></span></div>
 </span></div>
@@ -1095,7 +1107,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-52769e3c">
+<div class="need_container docutils container" id="SNCB-7ae8aa74">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__future_share">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1114,7 +1126,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__future" title="logic_arc_int_op__conc__future_share">logic_arc_int__baselibs__future</a></span></span></div>
 </span></div>
@@ -1138,7 +1151,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-70c188a0">
+<div class="need_container docutils container" id="SNCB-c45b937b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__future_then">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1157,7 +1170,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__future" title="logic_arc_int_op__conc__future_then">logic_arc_int__baselibs__future</a></span></span></div>
 </span></div>
@@ -1181,7 +1195,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-7dda4883">
+<div class="need_container docutils container" id="SNCB-65a3f887">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__shared_future_get">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1200,7 +1214,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__shared_future" title="logic_arc_int_op__conc__shared_future_get">logic_arc_int__baselibs__shared_future</a></span></span></div>
 </span></div>
@@ -1224,7 +1239,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-c066a18f">
+<div class="need_container docutils container" id="SNCB-3c695d0c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__shared_future_copy">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1243,7 +1258,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__shared_future" title="logic_arc_int_op__conc__shared_future_copy">logic_arc_int__baselibs__shared_future</a></span></span></div>
 </span></div>
@@ -1267,7 +1283,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-61053b50">
+<div class="need_container docutils container" id="SNCB-a03482ce">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__executor_enqueue">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1286,7 +1302,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__executor" title="logic_arc_int_op__conc__executor_enqueue">logic_arc_int__baselibs__executor</a></span></span></div>
 </span></div>
@@ -1310,7 +1327,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-64327154">
+<div class="need_container docutils container" id="SNCB-b2fb9074">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__executor_post">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1329,7 +1346,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__executor" title="logic_arc_int_op__conc__executor_post">logic_arc_int__baselibs__executor</a></span></span></div>
 </span></div>
@@ -1353,7 +1371,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-ada3babc">
+<div class="need_container docutils container" id="SNCB-17065ad5">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__executor_submit">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1372,7 +1390,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__executor" title="logic_arc_int_op__conc__executor_submit">logic_arc_int__baselibs__executor</a></span></span></div>
 </span></div>
@@ -1396,7 +1415,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-05d83bc3">
+<div class="need_container docutils container" id="SNCB-fd9d8db5">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__executor_shutdown">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1415,7 +1434,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__executor" title="logic_arc_int_op__conc__executor_shutdown">logic_arc_int__baselibs__executor</a></span></span></div>
 </span></div>
@@ -1439,7 +1459,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-406ee04b">
+<div class="need_container docutils container" id="SNCB-19a1c7a1">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__executor_max_conc">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1458,7 +1478,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__executor" title="logic_arc_int_op__conc__executor_max_conc">logic_arc_int__baselibs__executor</a></span></span></div>
 </span></div>
@@ -1482,7 +1503,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-9507a8b9">
+<div class="need_container docutils container" id="SNCB-a2ba7874">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__task_execute">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1501,7 +1522,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__task" title="logic_arc_int_op__conc__task_execute">logic_arc_int__baselibs__task</a></span></span></div>
 </span></div>
@@ -1525,7 +1547,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-815229bc">
+<div class="need_container docutils container" id="SNCB-fcd42a58">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__task_get_stop_source">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1544,7 +1566,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__task" title="logic_arc_int_op__conc__task_get_stop_source">logic_arc_int__baselibs__task</a></span></span></div>
 </span></div>
@@ -1568,7 +1591,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-1a63477f">
+<div class="need_container docutils container" id="SNCB-d054dcf2">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__task_result_abort">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1587,7 +1610,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__task_result" title="logic_arc_int_op__conc__task_result_abort">logic_arc_int__baselibs__task_result</a></span></span></div>
 </span></div>
@@ -1611,7 +1635,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-49228a95">
+<div class="need_container docutils container" id="SNCB-c65eccc5">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__task_result_aborted">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1630,7 +1654,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__task_result" title="logic_arc_int_op__conc__task_result_aborted">logic_arc_int__baselibs__task_result</a></span></span></div>
 </span></div>
@@ -1654,7 +1679,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-9d6022e0">
+<div class="need_container docutils container" id="SNCB-3178a541">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__task_result_get">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1673,7 +1698,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__task_result" title="logic_arc_int_op__conc__task_result_get">logic_arc_int__baselibs__task_result</a></span></span></div>
 </span></div>
@@ -1697,7 +1723,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-2dcb8138">
+<div class="need_container docutils container" id="SNCB-29b292e2">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__sync_queue_push">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1716,7 +1742,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__synchronized_queue" title="logic_arc_int_op__conc__sync_queue_push">logic_arc_int__baselibs__synchronized_queue</a></span></span></div>
 </span></div>
@@ -1740,7 +1767,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-1297c47b">
+<div class="need_container docutils container" id="SNCB-cec255e8">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__sync_queue_pop">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1759,7 +1786,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__synchronized_queue" title="logic_arc_int_op__conc__sync_queue_pop">logic_arc_int__baselibs__synchronized_queue</a></span></span></div>
 </span></div>
@@ -1783,7 +1811,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-73683b98">
+<div class="need_container docutils container" id="SNCB-406c2e6d">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__sync_queue_try_push">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1802,7 +1830,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__synchronized_queue" title="logic_arc_int_op__conc__sync_queue_try_push">logic_arc_int__baselibs__synchronized_queue</a></span></span></div>
 </span></div>
@@ -1826,7 +1855,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-41bf8fa5">
+<div class="need_container docutils container" id="SNCB-3be1d33d">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__sync_queue_try_pop">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1845,7 +1874,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__synchronized_queue" title="logic_arc_int_op__conc__sync_queue_try_pop">logic_arc_int__baselibs__synchronized_queue</a></span></span></div>
 </span></div>
@@ -1869,7 +1899,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-f4a6fa90">
+<div class="need_container docutils container" id="SNCB-af5a9bf4">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__cv_wait">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1888,7 +1918,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__condition_variable" title="logic_arc_int_op__conc__cv_wait">logic_arc_int__baselibs__condition_variable</a></span></span></div>
 </span></div>
@@ -1912,7 +1943,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-4cb7fe51">
+<div class="need_container docutils container" id="SNCB-d8547103">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__cv_wait_for">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1931,7 +1962,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__condition_variable" title="logic_arc_int_op__conc__cv_wait_for">logic_arc_int__baselibs__condition_variable</a></span></span></div>
 </span></div>
@@ -1955,7 +1987,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-dea4f81e">
+<div class="need_container docutils container" id="SNCB-2aaf133e">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__cv_notify_one">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1974,7 +2006,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__condition_variable" title="logic_arc_int_op__conc__cv_notify_one">logic_arc_int__baselibs__condition_variable</a></span></span></div>
 </span></div>
@@ -1998,7 +2031,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-705cb669">
+<div class="need_container docutils container" id="SNCB-7600b75d">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__cv_notify_all">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2017,7 +2050,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/architecture/index.html#logic_arc_int__baselibs__condition_variable" title="logic_arc_int_op__conc__cv_notify_all">logic_arc_int__baselibs__condition_variable</a></span></span></div>
 </span></div>
