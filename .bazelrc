@@ -7,9 +7,6 @@ common --registry=https://bcr.bazel.build
 common --credential_helper=*.qnx.com=%workspace%/.github/tools/qnx_credential_helper.py
 common --credential_helper_timeout="60s"
 
-# Required by opensovd_core (uses isolate = True in its MODULE.bazel)
-common --experimental_isolated_extension_usages
-
 # Supply the pinned gateway revision through OpenSOVD's upstream build setting.
 build --@opensovd_core//opensovd-cli/gateway:build_stamp=//patches/diagnostics:opensovd_stamp_env
 
