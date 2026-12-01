@@ -43,6 +43,10 @@ extensions = [
     # is updated with new sphinx-needs version
     "sphinxcontrib.plantuml",
     "score_sphinx_bundle",
+    # Reports duplicate labels regardless of how the documents are split for parallel reading.
+    # Workaround: remove it (and docs/duplicate_labels.py) once
+    # https://github.com/eclipse-score/docs-as-code/issues/1126 is fixed.
+    "duplicate_labels",
 ]
 
 # Some mounted baselibs and logging docs lack required architecture links.
