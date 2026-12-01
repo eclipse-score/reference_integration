@@ -32,6 +32,12 @@ milestone), shows the state of the modules pinned in ``known_good.json`` on
 the release branch; it is replaced by the release tag once the release is
 published.
 
+The charts cover the modules integrated as target software, i.e. the
+``target_sw`` section of ``known_good.json``. Requirements and architecture
+elements whose ``valid_from`` names a release later than the last column
+(currently v1.0) are left out; elements without ``valid_from`` are always
+counted.
+
 For the **current** state — per-module and per-component requirements,
 architecture, traceability, coverage and work-product status — use the
 verification reports, which are generated from the needs data of this

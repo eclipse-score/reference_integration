@@ -18,6 +18,10 @@ that tag's ``known_good.json``; the working tree's ``known_good.json`` supplies
 the column of the release in progress. Metrics are then counted from bare clones using git
 plumbing, which keeps the whole run local and free of API rate limits.
 
+Only the modules of the ``target_sw`` section of the working tree's
+``known_good.json`` are counted, and only needs whose ``valid_from`` is not
+later than the last column.
+
 Requires ``GITHUB_PAT`` for the tag/pin lookups. Writes
 ``progress_overview_data.json``; run ``generate_progress_charts.py`` afterwards.
 """
@@ -39,7 +43,8 @@ DATA_FILE = REPO_ROOT / "docs" / "s_core_v_1" / "releases" / "progress_overview_
 API = "https://api.github.com"
 REF_INT = "eclipse-score/reference_integration"
 
-# display name -> (repo, known_good keys oldest-first, score-repo path fragments)
+# display name -> (repo, known_good keys oldest-first, score-repo path fragments);
+# must match the target_sw section of known_good.json, see check_modules()
 MODULES = {
     "Baselibs": ("eclipse-score/baselibs", ["score_baselibs"], ["features/baselibs", "modules/baselibs"]),
     "Communication": (
@@ -74,13 +79,6 @@ MODULES = {
         ["score_crypto"],
         ["features/crypto", "features/security_crypto", "modules/security"],
     ),
-    "Diagnostic Services": (None, [], ["features/diagnostics", "modules/diagnostic"]),
-    "NM": (None, [], ["features/network_management", "features/nm/", "modules/network_management"]),
-    "SOME/IP Gateway": (
-        "eclipse-score/inc_someip_gateway",
-        ["score_someip_gateway"],
-        ["features/communication/some_ip_gateway"],
-    ),
 }
 SCORE_REPO = "eclipse-score/score"
 SCORE_KEY = "score_platform"
@@ -102,9 +100,6 @@ RI_ALIASES = {
     "Lifecycle": {"lifecycle"},
     "Kyron": {"kyron"},
     "Security/Crypto": {"security", "crypto", "security_crypto"},
-    "Diagnostic Services": {"diagnostics", "diagnostic_services"},
-    "NM": {"nm", "network_management"},
-    "SOME/IP Gateway": {"some_ip", "someip", "some_ip_gateway", "someip_gateway"},
 }
 
 MODULE_COLORS = {
@@ -117,9 +112,6 @@ MODULE_COLORS = {
     "Lifecycle": "#e377c2",
     "Kyron": "#17becf",
     "Security/Crypto": "#bcbd22",
-    "Diagnostic Services": "#aec7e8",
-    "NM": "#ffbb78",
-    "SOME/IP Gateway": "#98df8a",
     PLATFORM: "#7f7f7f",
     PLATFORM_INTEGRATION: "#c7c7c7",
 }
@@ -165,15 +157,17 @@ CHARTS = [
 LANGUAGES = {"C++": ("loc_cpp", "#00599c"), "Rust": ("loc_rust", "#b7410e")}
 LANGUAGE_CHART = "pa4_language_share.svg"
 
-STKH_RST = re.compile(r"^\s*\.\.\s+stkh_req::", re.M)
-RST_METRICS = {
-    "feat_req": re.compile(r"^\s*\.\.\s+feat_req::", re.M),
-    "comp_req": re.compile(r"^\s*\.\.\s+(comp_req|aou_req)::", re.M),
-    "feat_arc": re.compile(
-        r"^\s*\.\.\s+(feat|feat_arc|feat_arc_sta|feat_arc_dyn|logic_arc_int|logic_arc_int_op)::", re.M
+DIRECTIVE = re.compile(r"^\s*\.\.\s+(\w+)::")
+VALID_FROM = re.compile(r"^\s+:valid_from:\s*v?(\d+)\.(\d+)(?:\.(\d+))?")
+NEED_METRICS = {
+    "feat_req": "feat_req",
+    "comp_req": "comp_req",
+    "aou_req": "comp_req",
+    **dict.fromkeys(
+        ("feat", "feat_arc", "feat_arc_sta", "feat_arc_dyn", "logic_arc_int", "logic_arc_int_op"), "feat_arc"
     ),
-    "comp_arc": re.compile(
-        r"^\s*\.\.\s+(comp|comp_arc|comp_arc_sta|comp_arc_dyn|real_arc_int|real_arc_int_op)::", re.M
+    **dict.fromkeys(
+        ("comp", "comp_arc", "comp_arc_sta", "comp_arc_dyn", "real_arc_int", "real_arc_int_op"), "comp_arc"
     ),
 }
 TRLC_OBJ = re.compile(r"^[ \t]*(?:\w+\.)?([A-Z]\w*)[ \t]+\w+[ \t]*\{", re.M)
@@ -327,7 +321,27 @@ def is_integration_test(path):
     return bool(INT_TEST_DIRS & set(path.split("/")[:-1]))
 
 
-def measure(repo, sha, cache, path_ok=None, *, with_code=True):
+def rst_needs(body):
+    """Yield (directive, valid_from) for every directive; valid_from is a version tuple or None."""
+    kind, since = None, None
+    for line in body.splitlines():
+        if m := DIRECTIVE.match(line):
+            if kind:
+                yield kind, since
+            kind, since = m.group(1), None
+        elif kind and (v := VALID_FROM.match(line)):
+            since = tuple(int(x or 0) for x in v.groups())
+    if kind:
+        yield kind, since
+
+
+def count_needs(body, scope, counts, metrics=NEED_METRICS):
+    for kind, since in rst_needs(body):
+        if kind in metrics and (since is None or since <= scope):
+            counts[metrics[kind]] += 1
+
+
+def measure(repo, sha, cache, scope, path_ok=None, *, with_code=True):
     entries = [e for e in ls_tree(repo, sha, cache) if path_ok is None or path_ok(e[1])]
     counts = Counter()
     if not entries:
@@ -336,9 +350,7 @@ def measure(repo, sha, cache, path_ok=None, *, with_code=True):
     docs = [s for s, p in entries if is_doc(p)]
     blobs = read_blobs(repo, docs, cache)
     for sha_ in docs:
-        body = blobs.get(sha_, "")
-        for metric, pattern in RST_METRICS.items():
-            counts[metric] += len(pattern.findall(body))
+        count_needs(blobs.get(sha_, ""), scope, counts)
 
     trlc = [s for s, p in entries if p.endswith(".trlc")]
     blobs = read_blobs(repo, trlc, cache)
@@ -363,9 +375,12 @@ def measure(repo, sha, cache, path_ok=None, *, with_code=True):
     return counts
 
 
-def stakeholder_requirements(repo, sha, cache):
+def stakeholder_requirements(repo, sha, cache, scope):
     docs = [s for s, p in ls_tree(repo, sha, cache) if is_doc(p)]
-    return sum(len(STKH_RST.findall(body)) for body in read_blobs(repo, docs, cache).values())
+    counts = Counter()
+    for body in read_blobs(repo, docs, cache).values():
+        count_needs(body, scope, counts, {"stkh_req": "stkh_req"})
+    return counts["stkh_req"]
 
 
 def ri_module(path):
@@ -455,6 +470,17 @@ def release_pins(cache):
     return out
 
 
+def check_modules():
+    """MODULES must cover exactly the target_sw section of the working tree's known_good.json."""
+    known_good = json.loads((REPO_ROOT / "known_good.json").read_text(encoding="utf-8"))
+    target_sw = set(known_good["modules"]["target_sw"])
+    covered = {k for _, keys, _ in MODULES.values() for k in keys}
+    missing = sorted(target_sw - covered)
+    extra = [name for name, (_, keys, _) in MODULES.items() if not target_sw & set(keys)]
+    if missing or extra:
+        raise SystemExit(f"error: MODULES out of sync with target_sw: add {missing}, remove {extra}")
+
+
 def nice_axis(peak):
     """Round the axis maximum up to a readable step."""
     base = 10 ** math.floor(math.log10(peak))
@@ -473,14 +499,18 @@ def main() -> None:
     parser.add_argument("--collected", default=None, help="data collection date, default today")
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
+    check_modules()
 
     for repo, _, _ in MODULES.values():
         if repo:
             ensure_clone(repo, args.cache)
     ensure_clone(SCORE_REPO, args.cache)
 
+    pins = release_pins(args.cache)
+    scope_label = pins[-1][0]
+    scope = version_key(scope_label)[:3]
     per_release = []
-    for label, resolved in release_pins(args.cache):
+    for label, resolved in pins:
         print(f"== {label}")
         score_repo, score_sha = resolved["__score__"]
         ri_int = ri_integration_tests(*resolved["__ri__"], args.cache)
@@ -493,12 +523,12 @@ def main() -> None:
                     return False
                 return not (name == "Communication" and SOMEIP in path)
 
-            counts.update(measure(score_repo, score_sha, args.cache, score_ok, with_code=False))
+            counts.update(measure(score_repo, score_sha, args.cache, scope, score_ok, with_code=False))
             if name in resolved:
                 repo, sha = resolved[name]
-                counts.update(measure(repo, sha, args.cache))
+                counts.update(measure(repo, sha, args.cache, scope))
             totals[name] = counts
-        totals[PLATFORM] = Counter(stkh_req=stakeholder_requirements(score_repo, score_sha, args.cache))
+        totals[PLATFORM] = Counter(stkh_req=stakeholder_requirements(score_repo, score_sha, args.cache, scope))
         totals[PLATFORM_INTEGRATION] = Counter()
         for metric, per_module in ri_int.items():
             for name, n in per_module.items():
@@ -512,6 +542,7 @@ def main() -> None:
 
     data = {
         "data_collected": args.collected or date.today().isoformat(),
+        "valid_from_scope": scope_label,
         "module_colors": MODULE_COLORS,
         "charts": {},
     }

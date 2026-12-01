@@ -95,6 +95,19 @@ dropped from the stack and the legend.
 
 ## Counting model
 
+Scope:
+
+- **Modules** — exactly the `target_sw` section of the working tree's
+  `known_good.json`. `check_modules()` stops the collector when `MODULES` and
+  `target_sw` differ; add or remove the `MODULES` entry (plus `MODULE_COLORS`
+  and `RI_ALIASES`) instead of working around it. Tooling modules are never counted.
+- **Release scope** — a need whose `:valid_from:` names a version later than
+  the last column (`valid_from_scope` in the data file, e.g. `v1.0`) is not
+  counted, in any column. Needs without `:valid_from:` always count. Only `.rst`
+  needs carry the attribute; TRLC objects, code and tests are not filtered.
+  Because `valid_from` was introduced around v0.8.0, earlier columns count
+  requirements that later got a v2.0.0 `valid_from`; expect a step there.
+
 Per module, metrics are summed over **its own repository** plus the matching
 feature paths in `eclipse-score/score` (`SCORE_PATHS` fragments, which cover
 both the old `modules/<mod>` and the current `features/<area>` layout).
@@ -139,7 +152,7 @@ growth, not validation maturity. `chklst_*.rst` files are excluded.
   series is that every column used the same counter.
 - Adding a module means one entry in `MODULES` (repo, `known_good` keys, score
   path fragments), one in `MODULE_COLORS` (before `Platform`) and one in
-  `RI_ALIASES`.
+  `RI_ALIASES`. Only `target_sw` modules belong there.
 - Adding a chart means one entry in `CHARTS`, the metric in `measure()` (or
   `ri_integration_tests()`), and a `figure::` in `progress_overview.rst`. Delete
   the SVG of a chart you remove; `--check` does not notice orphaned files.
