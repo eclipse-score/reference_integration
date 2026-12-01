@@ -19,6 +19,7 @@ This page lists the per-module verification reports.
 
 * :doc:`Baselibs </modules/functional_modules/score_baselibs/verification_report/module_verification_report>`
 * :doc:`Crypto </modules/functional_modules/score_crypto/docs/verification_report/module_verification_report>`
+* :doc:`Kyron </modules/functional_modules/score_kyron/verification_report/module_verification_report>`
 * :doc:`Lifecycle </modules/functional_modules/score_lifecycle/verification_report/module_verification_report>`
 * :doc:`Logging </modules/functional_modules/score_logging/verification_report/module_verification_report>`
 * :doc:`Persistency </modules/functional_modules/score_persistency/verification_report/module_verification_report>`
@@ -30,6 +31,7 @@ This page lists the per-module verification reports.
 
    Baselibs </modules/functional_modules/score_baselibs/verification_report/module_verification_report>
    Crypto </modules/functional_modules/score_crypto/docs/verification_report/module_verification_report>
+   Kyron </modules/functional_modules/score_kyron/verification_report/module_verification_report>
    Lifecycle </modules/functional_modules/score_lifecycle/verification_report/module_verification_report>
    Logging </modules/functional_modules/score_logging/verification_report/module_verification_report>
    Persistency </modules/functional_modules/score_persistency/verification_report/module_verification_report>

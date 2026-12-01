@@ -113,13 +113,22 @@
             },
             "score_kyron": {
                 "repo": "https://github.com/eclipse-score/kyron.git",
-                "hash": "85219c4d71e8ec33297534b63143b042f1a41818",
+                "hash": "2f78c4d3494c6e1626b7323ec87e08ab777c7008",
+                "bazel_patches": [
+                    "//patches/kyron:001-undev-integration-test-deps.patch"
+                ],
                 "metadata": {
                     "code_root_path": "//src/...",
                     "extra_test_config": [],
                     "exclude_test_targets": [],
                     "langs": [
                         "rust"
+                    ],
+                    "integration_test_targets": [
+                        "//tests/test_cases:cit"
+                    ],
+                    "integration_test_config": [
+                        "flaky_test_attempts=3"
                     ],
                     "test_args": [
                         "--config=x86_64-linux",
