@@ -7,7 +7,7 @@ argument-hint: "optional: release name, e.g. v1.0"
 # Release-wide Progress Overview — the "how"
 
 `docs/s_core_v_1/releases/progress_overview.rst` is a **thin page** in the
-Releases section, next to the release notes: an intro, five
+Releases section, next to the release notes: an intro, eleven
 `figure::` directives and links to the verification reports. It carries no
 per-module tables — those were replaced by the **Platform Verification Report**
 and the per-module **Module Verification Reports**
@@ -23,9 +23,30 @@ two commands.
 |---|---|
 | `scripts/progress_overview/collect_metrics.py` | counts every release from the module sources, writes the data file |
 | `docs/s_core_v_1/releases/progress_overview_data.json` | generated data; safe to hand-tune, but a re-collect overwrites it |
-| `scripts/progress_overview/generate_progress_charts.py` | renders the five SVGs; never hand-edit the SVGs |
-| `docs/_assets/pa{2,3,4,5}_*.svg` | generated output |
+| `scripts/progress_overview/generate_progress_charts.py` | renders the SVGs; never hand-edit the SVGs |
+| `docs/_assets/pa{1,2,3,4,5}_*.svg` | generated output |
 | `docs/s_core_v_1/releases/progress_overview.rst` | only the *data collection date* changes on a refresh |
+
+## Charts
+
+| Section | Chart | Metric | File |
+|---|---|---|---|
+| Requirements | Stakeholder requirements | `stkh_req` | `pa1_stkh_req_progress.svg` |
+| Requirements | Feature requirements | `feat_req` | `pa2_feat_req_progress.svg` |
+| Requirements | Component requirements (incl. AoU) | `comp_req` | `pa2_comp_req_progress.svg` |
+| Architecture | Feature architecture | `feat_arc` | `pa3_feat_arc_progress.svg` |
+| Architecture | Component architecture | `comp_arc` | `pa3_comp_arc_progress.svg` |
+| Implementation | Lines of code | `loc` | `pa4_impl_progress.svg` |
+| Implementation | C++ / Rust share per module | `loc_cpp`, `loc_rust` | `pa4_language_share.svg` |
+| Verification | Unit tests | `unit_tests` | `pa5_unit_test_progress.svg` |
+| Verification | Component integration tests | `comp_int_tests` | `pa5_comp_integration_test_progress.svg` |
+| Verification | Feature integration tests | `feat_int_tests` | `pa5_feat_integration_test_progress.svg` |
+| Verification | Platform integration tests | `plat_int_tests` | `pa5_platform_integration_test_progress.svg` |
+
+The stacked charts come from `CHARTS` in `collect_metrics.py`; the language
+share chart is the only one that is not a per-release series — it has one
+100 % bar per module for the **last column** (release in progress, or the
+latest release), split by `LANGUAGES`. Modules without code are left out.
 
 ## Procedure
 
@@ -64,8 +85,9 @@ pre-release such as `v0.5.0-beta` before its final release, `v0.10.0` after
 
 Every bar is stacked by module. `MODULE_COLORS` is the single source of truth
 for the colour of a module and is shared by every chart, so a module keeps its
-colour throughout the page; it also fixes the legend order. Within a bar the
-slots are sorted by size, largest at the bottom. Modules contributing `0` are
+colour throughout the page; it also fixes the legend order. Its last entry,
+`Platform` (grey), is the slot for counts that belong to no module. Within a bar
+the slots are sorted by size, largest at the bottom. Modules contributing `0` are
 dropped from the stack and the legend.
 
 ## Counting model
@@ -77,17 +99,26 @@ Communication excludes `some_ip_gateway`, which is its own module.
 
 | Metric | Counted as |
 |---|---|
-| `req` | `.. feat_req::` / `.. comp_req::` / `.. aou_req::` in `.rst`, plus `CompReq` / `FeatReq` / `AoU` / `ExternalCompReq` / `AssumedSystemReq` objects in `.trlc` |
-| `arc` | `.. feat*::` / `.. comp*::` / `.. logic_arc_int*::` / `.. real_arc_int*::` in `.rst` |
+| `stkh_req` | `.. stkh_req::` in `.rst` anywhere in `eclipse-score/score`; always the `Platform` slot |
+| `feat_req` | `.. feat_req::` in `.rst`, plus `FeatReq` objects in `.trlc` |
+| `comp_req` | `.. comp_req::` / `.. aou_req::` in `.rst`, plus `CompReq` / `ExternalCompReq` / `AoU` / `AssumedSystemReq` objects in `.trlc` |
+| `feat_arc` | `.. feat::` / `.. feat_arc*::` / `.. logic_arc_int*::` in `.rst` |
+| `comp_arc` | `.. comp::` / `.. comp_arc*::` / `.. real_arc_int*::` in `.rst` |
 | `loc` | newlines in `.cpp .cc .cxx .c .h .hpp .hh .rs .py`, excluding `docs/`, `third_party/`, `bazel-*` |
+| `loc_cpp` / `loc_rust` | the C++ (`CPP_EXT`) and Rust (`.rs`) part of `loc`; Python is in `loc` only |
 | `unit_tests` | test definitions (`TEST(` / `TEST_F(` / `TEST_P(` / `TYPED_TEST(` / `TYPED_TEST_P(` / Rust `#[test]` / Python `def test_`) outside an `INT_TEST_DIRS` directory |
-| `int_tests` | the same patterns **inside** a directory named `component`, `integration`, `integration_test(s)`, `integration_testing`, `itf`, `feature_integration_tests` or `platform_integration_tests` |
+| `comp_int_tests` | the same patterns in a module repository **inside** a directory named `component`, `integration`, `integration_test(s)`, `integration_testing` or `itf` |
+| `feat_int_tests` | the same patterns in `reference_integration/feature_integration_tests/` |
+| `plat_int_tests` | the same patterns in `reference_integration/platform_integration_tests/` |
 
-The integration count also includes `reference_integration`'s own feature tests.
-Those are read from this checkout (not from a clone) at the release tag, and the
-module is taken from the path segment below `feature_integration_tests/` or
-`platform_integration_tests/` via `RI_ALIASES`. Only the test count is taken
-from there — never the lines of code, which belong to the modules.
+The feature and platform integration tests are read from this checkout (not
+from a clone) at the release tag (`RI_TEST_DIRS`). The module is taken from a
+path segment below that directory via `RI_ALIASES`; a test whose path names no
+module (`ssh`, `platform_run`, `combined`, cross-module feature tests, …) goes to
+the `Platform` slot. Before v0.10.0 the platform-level tests lived in
+`feature_integration_tests/itf/`, so they appear as `Platform` in the feature
+integration test chart of those releases. Only the test count is taken from
+`reference_integration` — never the lines of code, which belong to the modules.
 
 Counts are **totals**, irrespective of `:status:` — the charts visualise scope
 growth, not validation maturity. `chklst_*.rst` files are excluded.
@@ -103,7 +134,11 @@ growth, not validation maturity. `chklst_*.rst` files are excluded.
 - Re-collect **all** columns rather than appending one by hand. The value of the
   series is that every column used the same counter.
 - Adding a module means one entry in `MODULES` (repo, `known_good` keys, score
-  path fragments), one in `MODULE_COLORS` and one in `RI_ALIASES`.
+  path fragments), one in `MODULE_COLORS` (before `Platform`) and one in
+  `RI_ALIASES`.
+- Adding a chart means one entry in `CHARTS`, the metric in `measure()` (or
+  `ri_integration_tests()`), and a `figure::` in `progress_overview.rst`. Delete
+  the SVG of a chart you remove; `--check` does not notice orphaned files.
 - These numbers are source-derived and will **not** match CI dashboards. Test
   counts are test definitions, not parameterised CI runs; expect the CI unit
   test total to be several times larger. Say so if a reader compares them.

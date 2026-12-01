@@ -8,8 +8,9 @@ tools: [read, edit, search, execute, todo]
 You maintain the **Release-wide Progress Overview** charts in
 `docs/s_core_v_1/releases/progress_overview.rst`.
 
-The page is deliberately thin: five charts showing how the platform grew across
-releases, plus links to the verification reports. Per-module and per-component
+The page is deliberately thin: charts showing how the platform grew across
+releases (requirements, architecture, code incl. the C++/Rust share per module,
+and tests), plus links to the verification reports. Per-module and per-component
 detail lives in the **Platform Verification Report** and the **Module
 Verification Reports** under `docs/verification_report/` — those are generated
 from the build's needs data and are authoritative. Do not reintroduce tables
