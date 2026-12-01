@@ -91,7 +91,7 @@ Exit code 2 of the script means at least one module had an error (see the
 - One commit with `known_good.json`, the generated `bazel_common/` files and
   `MODULE.bazel.lock`. Message in English.
 - Draft PR against `main`, title
-  `Pre-release check: latest module releases (<YYYY-MM-DD>)`.
+  `chore(known_good): pin the latest module releases (<YYYY-MM-DD>)`.
 - PR body (English), in this order (reference: PR #508). Sections 4-8 are
   added or updated whenever the branch changes after the first push (section
   6); omit a section only if it would be empty, except *Incompatible Changes*.
