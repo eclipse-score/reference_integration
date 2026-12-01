@@ -52,7 +52,8 @@ Maintain a todo list.
   page — that information now belongs to the verification reports.
 - DO NOT reconcile these numbers against CI dashboards. They are source-derived
   by design and will differ.
-- DO NOT give a module a chart-specific colour. `MODULE_COLORS` applies to every
+- DO NOT give a module a chart-specific colour. The module colour (`PALETTE`, by
+  `target_sw` position) applies to every
   chart so a colour is recognisable across the whole page.
 
 ## Output

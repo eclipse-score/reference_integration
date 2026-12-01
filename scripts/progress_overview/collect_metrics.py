@@ -43,43 +43,6 @@ DATA_FILE = REPO_ROOT / "docs" / "s_core_v_1" / "releases" / "progress_overview_
 API = "https://api.github.com"
 REF_INT = "eclipse-score/reference_integration"
 
-# display name -> (repo, known_good keys oldest-first, score-repo path fragments);
-# must match the target_sw section of known_good.json, see check_modules()
-MODULES = {
-    "Baselibs": ("eclipse-score/baselibs", ["score_baselibs"], ["features/baselibs", "modules/baselibs"]),
-    "Communication": (
-        "eclipse-score/communication",
-        ["score_communication"],
-        ["features/communication", "modules/communication"],
-    ),
-    "Logging": (
-        "eclipse-score/logging",
-        ["score_logging"],
-        ["features/logging", "features/analysis-infra/logging", "features/log_and_trace/logging", "modules/logging"],
-    ),
-    "Persistency": (
-        "eclipse-score/persistency",
-        ["score_persistency"],
-        ["features/persistency", "modules/persistency"],
-    ),
-    "Time": ("eclipse-score/time", ["score_time"], ["features/time", "modules/time"]),
-    "Config Mgmt": (
-        "eclipse-score/config_management",
-        ["score_config_management"],
-        ["features/configuration", "modules/config"],
-    ),
-    "Lifecycle": (
-        "eclipse-score/lifecycle",
-        ["score_lifecycle", "score_lifecycle_health"],
-        ["features/lifecycle", "modules/lifecycle"],
-    ),
-    "Kyron": ("eclipse-score/kyron", ["score_kyron"], ["features/kyron", "modules/kyron"]),
-    "Security/Crypto": (
-        "eclipse-score/crypto",
-        ["score_crypto"],
-        ["features/crypto", "features/security_crypto", "modules/security"],
-    ),
-}
 SCORE_REPO = "eclipse-score/score"
 SCORE_KEY = "score_platform"
 SOMEIP = "some_ip_gateway"
@@ -90,31 +53,63 @@ RI_TEST_DIRS = {"feature_integration_tests": "feat_int_tests", "platform_integra
 # slots for counts that belong to no module
 PLATFORM = "Platform"
 PLATFORM_INTEGRATION = "Platform Integration"
-RI_ALIASES = {
-    "Baselibs": {"baselibs"},
-    "Communication": {"communication"},
-    "Logging": {"logging"},
-    "Persistency": {"persistency"},
-    "Time": {"time"},
-    "Config Mgmt": {"config", "config_management", "configuration"},
-    "Lifecycle": {"lifecycle"},
-    "Kyron": {"kyron"},
-    "Security/Crypto": {"security", "crypto", "security_crypto"},
-}
 
-MODULE_COLORS = {
-    "Baselibs": "#1f77b4",
-    "Communication": "#ff7f0e",
-    "Logging": "#2ca02c",
-    "Persistency": "#d62728",
-    "Time": "#9467bd",
-    "Config Mgmt": "#8c564b",
-    "Lifecycle": "#e377c2",
-    "Kyron": "#17becf",
-    "Security/Crypto": "#bcbd22",
-    PLATFORM: "#7f7f7f",
-    PLATFORM_INTEGRATION: "#c7c7c7",
+# What cannot be derived from a target_sw key score_<id>: older known_good keys, further
+# score-repo path fragments and further reference_integration test names.
+EXTRA_NAMES = {
+    "score_lifecycle": {"keys": ["score_lifecycle_health"]},
+    "score_logging": {"score_paths": ["features/analysis-infra/logging", "features/log_and_trace/logging"]},
+    "score_config_management": {
+        "score_paths": ["features/configuration", "modules/config"],
+        "aliases": ["config", "configuration"],
+    },
+    "score_crypto": {
+        "score_paths": ["features/security_crypto", "modules/security"],
+        "aliases": ["security", "security_crypto"],
+    },
 }
+# module colours in target_sw order
+PALETTE = [
+    "#1f77b4",
+    "#ff7f0e",
+    "#2ca02c",
+    "#d62728",
+    "#9467bd",
+    "#8c564b",
+    "#e377c2",
+    "#17becf",
+    "#bcbd22",
+    "#aec7e8",
+    "#ffbb78",
+    "#98df8a",
+]
+
+
+def target_sw_modules():
+    """Modules, test aliases and colours from the target_sw section of the working tree's known_good.json.
+
+    A module is ``display name -> (repo, known_good keys, score-repo path fragments)``.
+    """
+    known_good = json.loads((REPO_ROOT / "known_good.json").read_text(encoding="utf-8"))
+    target_sw = known_good["modules"]["target_sw"]
+    if len(target_sw) > len(PALETTE):
+        raise SystemExit(f"error: {len(target_sw)} target_sw modules, but only {len(PALETTE)} colours in PALETTE")
+    modules, aliases, colors = {}, {}, {}
+    for (key, entry), color in zip(target_sw.items(), PALETTE, strict=False):
+        ident = key.removeprefix("score_")
+        name = ident.replace("_", " ").title()
+        extra = EXTRA_NAMES.get(key, {})
+        repo = re.sub(r"^https://github\.com/|\.git$", "", entry["repo"])
+        paths = [f"features/{ident}", f"modules/{ident}", *extra.get("score_paths", [])]
+        modules[name] = (repo, [key, *extra.get("keys", [])], paths)
+        aliases[name] = {ident, *extra.get("aliases", [])}
+        colors[name] = color
+    colors[PLATFORM] = "#7f7f7f"
+    colors[PLATFORM_INTEGRATION] = "#c7c7c7"
+    return modules, aliases, colors
+
+
+MODULES, RI_ALIASES, MODULE_COLORS = target_sw_modules()
 
 CHARTS = [
     ("stakeholder_requirements", "stkh_req", "pa1_stkh_req_progress.svg", "Stakeholder requirements per release"),
@@ -470,17 +465,6 @@ def release_pins(cache):
     return out
 
 
-def check_modules():
-    """MODULES must cover exactly the target_sw section of the working tree's known_good.json."""
-    known_good = json.loads((REPO_ROOT / "known_good.json").read_text(encoding="utf-8"))
-    target_sw = set(known_good["modules"]["target_sw"])
-    covered = {k for _, keys, _ in MODULES.values() for k in keys}
-    missing = sorted(target_sw - covered)
-    extra = [name for name, (_, keys, _) in MODULES.items() if not target_sw & set(keys)]
-    if missing or extra:
-        raise SystemExit(f"error: MODULES out of sync with target_sw: add {missing}, remove {extra}")
-
-
 def nice_axis(peak):
     """Round the axis maximum up to a readable step."""
     base = 10 ** math.floor(math.log10(peak))
@@ -499,7 +483,6 @@ def main() -> None:
     parser.add_argument("--collected", default=None, help="data collection date, default today")
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
-    check_modules()
 
     for repo, _, _ in MODULES.values():
         if repo:

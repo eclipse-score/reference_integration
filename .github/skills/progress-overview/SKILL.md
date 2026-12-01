@@ -72,8 +72,8 @@ pre-release such as `v0.5.0-beta` before its final release, `v0.10.0` after
 
 - **Release columns** — the tag's `known_good.json` gives each module's pin.
   Entries carrying only a `version` are resolved to `v<version>` in the module's
-  own repository. Modules without `known_good` keys in `MODULES` (never pinned)
-  fall back to the commit on `main` as of the release date.
+  own repository. A module not pinned in an older release (e.g. integrated
+  later) falls back to the commit on `main` as of the release date.
 - **Release in progress** (`v<major>.<minor>`, no suffix) — the **working
   tree's** `known_good.json`, i.e. the state of the release branch. Its name is
   read from the milestones of
@@ -84,9 +84,10 @@ pre-release such as `v0.5.0-beta` before its final release, `v0.10.0` after
   `known_good.json` equals the one of the latest release tag (the release is
   published and has its own column); there is no forecast for later releases.
 
-Every bar is stacked by module. `MODULE_COLORS` is the single source of truth
-for the colour of a module and is shared by every chart, so a module keeps its
-colour throughout the page; it also fixes the legend order. Its last two
+Every bar is stacked by module. A module's colour comes from `PALETTE` by its
+position in `target_sw` and is shared by every chart (`module_colors` in the
+data file), so a module keeps its colour throughout the page; the same order
+fixes the legend. The last two
 entries are the grey slots for counts that belong to no module: `Platform`
 (stakeholder requirements) and `Platform Integration` (integration tests of the
 platform as a whole). Within a bar
@@ -97,10 +98,14 @@ dropped from the stack and the legend.
 
 Scope:
 
-- **Modules** — exactly the `target_sw` section of the working tree's
-  `known_good.json`. `check_modules()` stops the collector when `MODULES` and
-  `target_sw` differ; add or remove the `MODULES` entry (plus `MODULE_COLORS`
-  and `RI_ALIASES`) instead of working around it. Tooling modules are never counted.
+- **Modules** — the `target_sw` section of the working tree's `known_good.json`
+  is the single source of truth (`target_sw_modules()`). For a key
+  `score_<id>` the display name (`<Id>` title-cased), the repository (from
+  `repo`), the score-repo path fragments `features/<id>` / `modules/<id>` and
+  the test name `<id>` are derived. `EXTRA_NAMES` only holds what cannot be
+  derived: older `known_good` keys (`score_lifecycle_health`), further
+  score-repo paths (e.g. `features/configuration`) and further test names.
+  Tooling modules are never counted.
 - **Release scope** — a need whose `:valid_from:` names a version later than
   the last column (`valid_from_scope` in the data file, e.g. `v1.0`) is not
   counted, in any column. Needs without `:valid_from:` always count. Only `.rst`
@@ -109,9 +114,10 @@ Scope:
   requirements that later got a v2.0.0 `valid_from`; expect a step there.
 
 Per module, metrics are summed over **its own repository** plus the matching
-feature paths in `eclipse-score/score` (`SCORE_PATHS` fragments, which cover
-both the old `modules/<mod>` and the current `features/<area>` layout).
-Communication excludes `some_ip_gateway`, which is its own module.
+feature paths in `eclipse-score/score` (`features/<id>`, `modules/<id>` plus
+`EXTRA_NAMES` score paths, covering both the old `modules/<mod>` and the
+current `features/<area>` layout).
+Communication excludes `some_ip_gateway`, which is not part of it.
 
 | Metric | Counted as |
 |---|---|
@@ -129,7 +135,7 @@ Communication excludes `some_ip_gateway`, which is its own module.
 
 The feature and platform integration tests are read from this checkout (not
 from a clone) at the release tag (`RI_TEST_DIRS`). `ri_module()` attributes a
-test via `RI_ALIASES`: first by a directory below that directory, else by a
+test by its module id and `EXTRA_NAMES` aliases: first by a directory below that directory, else by a
 `_`-separated word of the file name (`itf/test_remote_logging.py` → Logging).
 A test that names no module (`ssh`, `platform_run`, `combined`, …) goes to the
 `Platform Integration` slot. Before v0.10.0 the platform-level tests lived in
@@ -150,9 +156,10 @@ growth, not validation maturity. `chklst_*.rst` files are excluded.
 - Never hand-edit an SVG; regenerate it.
 - Re-collect **all** columns rather than appending one by hand. The value of the
   series is that every column used the same counter.
-- Adding a module means one entry in `MODULES` (repo, `known_good` keys, score
-  path fragments), one in `MODULE_COLORS` (before `Platform`) and one in
-  `RI_ALIASES`. Only `target_sw` modules belong there.
+- Adding or removing a module happens in `known_good.json` (`target_sw`) only;
+  the next collector run picks it up. Add an `EXTRA_NAMES` entry only when its
+  score-repo paths, test directories or former `known_good` keys differ from
+  its id, and extend `PALETTE` if there are more modules than colours.
 - Adding a chart means one entry in `CHARTS`, the metric in `measure()` (or
   `ri_integration_tests()`), and a `figure::` in `progress_overview.rst`. Delete
   the SVG of a chart you remove; `--check` does not notice orphaned files.
