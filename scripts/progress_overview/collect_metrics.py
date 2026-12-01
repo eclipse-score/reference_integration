@@ -76,17 +76,22 @@ MODULES = {
     ),
     "Diagnostic Services": (None, [], ["features/diagnostics", "modules/diagnostic"]),
     "NM": (None, [], ["features/network_management", "features/nm/", "modules/network_management"]),
-    "Some/IP": ("eclipse-score/inc_someip_gateway", [], ["features/communication/some_ip_gateway"]),
+    "SOME/IP Gateway": (
+        "eclipse-score/inc_someip_gateway",
+        ["score_someip_gateway"],
+        ["features/communication/some_ip_gateway"],
+    ),
 }
 SCORE_REPO = "eclipse-score/score"
 SCORE_KEY = "score_platform"
 SOMEIP = "some_ip_gateway"
 
 # reference_integration hosts the feature and platform integration tests; the module a
-# test belongs to is taken from the path segment below these directories.
+# test belongs to is taken from a directory below these directories, else from the file name.
 RI_TEST_DIRS = {"feature_integration_tests": "feat_int_tests", "platform_integration_tests": "plat_int_tests"}
-# slot for platform-wide counts that belong to no module
+# slots for counts that belong to no module
 PLATFORM = "Platform"
+PLATFORM_INTEGRATION = "Platform Integration"
 RI_ALIASES = {
     "Baselibs": {"baselibs"},
     "Communication": {"communication"},
@@ -99,7 +104,7 @@ RI_ALIASES = {
     "Security/Crypto": {"security", "crypto", "security_crypto"},
     "Diagnostic Services": {"diagnostics", "diagnostic_services"},
     "NM": {"nm", "network_management"},
-    "Some/IP": {"some_ip", "someip", "some_ip_gateway"},
+    "SOME/IP Gateway": {"some_ip", "someip", "some_ip_gateway", "someip_gateway"},
 }
 
 MODULE_COLORS = {
@@ -114,8 +119,9 @@ MODULE_COLORS = {
     "Security/Crypto": "#bcbd22",
     "Diagnostic Services": "#aec7e8",
     "NM": "#ffbb78",
-    "Some/IP": "#98df8a",
+    "SOME/IP Gateway": "#98df8a",
     PLATFORM: "#7f7f7f",
+    PLATFORM_INTEGRATION: "#c7c7c7",
 }
 
 CHARTS = [
@@ -135,12 +141,11 @@ CHARTS = [
         "Component architecture elements per release",
     ),
     ("implementation", "loc", "pa4_impl_progress.svg", "Lines of code per release"),
-    ("unit_tests", "unit_tests", "pa5_unit_test_progress.svg", "Unit tests per release"),
     (
-        "component_integration_tests",
-        "comp_int_tests",
-        "pa5_comp_integration_test_progress.svg",
-        "Component integration tests per release",
+        "platform_integration_tests",
+        "plat_int_tests",
+        "pa5_platform_integration_test_progress.svg",
+        "Platform integration tests per release",
     ),
     (
         "feature_integration_tests",
@@ -149,11 +154,12 @@ CHARTS = [
         "Feature integration tests per release",
     ),
     (
-        "platform_integration_tests",
-        "plat_int_tests",
-        "pa5_platform_integration_test_progress.svg",
-        "Platform integration tests per release",
+        "component_integration_tests",
+        "comp_int_tests",
+        "pa5_comp_integration_test_progress.svg",
+        "Component integration tests per release",
     ),
+    ("unit_tests", "unit_tests", "pa5_unit_test_progress.svg", "Unit tests per release"),
 ]
 # language -> (metric, colour) for the per-module language share of the latest column
 LANGUAGES = {"C++": ("loc_cpp", "#00599c"), "Rust": ("loc_rust", "#b7410e")}
@@ -362,6 +368,19 @@ def stakeholder_requirements(repo, sha, cache):
     return sum(len(STKH_RST.findall(body)) for body in read_blobs(repo, docs, cache).values())
 
 
+def ri_module(path):
+    """Module of a reference_integration test: a directory name first, else a word of the file name."""
+    *dirs, name = path.split("/")[1:]
+    stem = f"_{name.rsplit('.', 1)[0]}_"
+    for module, aliases in RI_ALIASES.items():
+        if aliases & set(dirs):
+            return module
+    for module, aliases in RI_ALIASES.items():
+        if any(f"_{alias}_" in stem for alias in aliases):
+            return module
+    return PLATFORM_INTEGRATION
+
+
 def ri_integration_tests(repo, sha, cache):
     """Count reference_integration's own feature and platform tests per module."""
     counts = {metric: Counter() for metric in RI_TEST_DIRS.values()}
@@ -369,11 +388,8 @@ def ri_integration_tests(repo, sha, cache):
     blobs = read_blobs(repo, [s for s, _ in entries], cache)
     for sha_, path in entries:
         n = len(TEST_PAT.findall(blobs.get(sha_, "")))
-        if not n:
-            continue
-        top, *segs = path.split("/")[:-1]
-        module = next((name for name, aliases in RI_ALIASES.items() if aliases & set(segs)), PLATFORM)
-        counts[RI_TEST_DIRS[top]][module] += n
+        if n:
+            counts[RI_TEST_DIRS[path.split("/", 1)[0]]][ri_module(path)] += n
     return counts
 
 
@@ -483,6 +499,7 @@ def main() -> None:
                 counts.update(measure(repo, sha, args.cache))
             totals[name] = counts
         totals[PLATFORM] = Counter(stkh_req=stakeholder_requirements(score_repo, score_sha, args.cache))
+        totals[PLATFORM_INTEGRATION] = Counter()
         for metric, per_module in ri_int.items():
             for name, n in per_module.items():
                 totals[name][metric] += n

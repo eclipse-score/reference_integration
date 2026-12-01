@@ -38,12 +38,13 @@ two commands.
 | Architecture | Component architecture | `comp_arc` | `pa3_comp_arc_progress.svg` |
 | Implementation | Lines of code | `loc` | `pa4_impl_progress.svg` |
 | Implementation | C++ / Rust share per module | `loc_cpp`, `loc_rust` | `pa4_language_share.svg` |
-| Verification | Unit tests | `unit_tests` | `pa5_unit_test_progress.svg` |
-| Verification | Component integration tests | `comp_int_tests` | `pa5_comp_integration_test_progress.svg` |
-| Verification | Feature integration tests | `feat_int_tests` | `pa5_feat_integration_test_progress.svg` |
 | Verification | Platform integration tests | `plat_int_tests` | `pa5_platform_integration_test_progress.svg` |
+| Verification | Feature integration tests | `feat_int_tests` | `pa5_feat_integration_test_progress.svg` |
+| Verification | Component integration tests | `comp_int_tests` | `pa5_comp_integration_test_progress.svg` |
+| Verification | Unit tests | `unit_tests` | `pa5_unit_test_progress.svg` |
 
-The stacked charts come from `CHARTS` in `collect_metrics.py`; the language
+The table order is the page order; Verification runs from the widest to the
+narrowest test scope. The stacked charts come from `CHARTS` in `collect_metrics.py`; the language
 share chart is the only one that is not a per-release series — it has one
 100 % bar per module for the **last column** (release in progress, or the
 latest release), split by `LANGUAGES`. Modules without code are left out.
@@ -85,8 +86,10 @@ pre-release such as `v0.5.0-beta` before its final release, `v0.10.0` after
 
 Every bar is stacked by module. `MODULE_COLORS` is the single source of truth
 for the colour of a module and is shared by every chart, so a module keeps its
-colour throughout the page; it also fixes the legend order. Its last entry,
-`Platform` (grey), is the slot for counts that belong to no module. Within a bar
+colour throughout the page; it also fixes the legend order. Its last two
+entries are the grey slots for counts that belong to no module: `Platform`
+(stakeholder requirements) and `Platform Integration` (integration tests of the
+platform as a whole). Within a bar
 the slots are sorted by size, largest at the bottom. Modules contributing `0` are
 dropped from the stack and the legend.
 
@@ -112,12 +115,13 @@ Communication excludes `some_ip_gateway`, which is its own module.
 | `plat_int_tests` | the same patterns in `reference_integration/platform_integration_tests/` |
 
 The feature and platform integration tests are read from this checkout (not
-from a clone) at the release tag (`RI_TEST_DIRS`). The module is taken from a
-path segment below that directory via `RI_ALIASES`; a test whose path names no
-module (`ssh`, `platform_run`, `combined`, cross-module feature tests, …) goes to
-the `Platform` slot. Before v0.10.0 the platform-level tests lived in
-`feature_integration_tests/itf/`, so they appear as `Platform` in the feature
-integration test chart of those releases. Only the test count is taken from
+from a clone) at the release tag (`RI_TEST_DIRS`). `ri_module()` attributes a
+test via `RI_ALIASES`: first by a directory below that directory, else by a
+`_`-separated word of the file name (`itf/test_remote_logging.py` → Logging).
+A test that names no module (`ssh`, `platform_run`, `combined`, …) goes to the
+`Platform Integration` slot. Before v0.10.0 the platform-level tests lived in
+`feature_integration_tests/itf/`, so they appear as `Platform Integration` in
+the feature integration test chart of those releases. Only the test count is taken from
 `reference_integration` — never the lines of code, which belong to the modules.
 
 Counts are **totals**, irrespective of `:status:` — the charts visualise scope

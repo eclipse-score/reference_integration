@@ -23,8 +23,9 @@ Release-wide Progress Overview
 
 This page shows how the S-CORE platform grew across releases. Each chart
 aggregates one metric over all tracked modules; every bar is split into colour
-slots, one slot per contributing module. The grey *Platform* slot holds counts
-that belong to no single module.
+slots, one slot per contributing module. The grey slots hold counts that
+belong to no single module: *Platform* for the stakeholder requirements,
+*Platform Integration* for integration tests of the platform as a whole.
 
 The last column, named after the release in progress (the next release
 milestone), shows the state of the modules pinned in ``known_good.json`` on
@@ -118,11 +119,23 @@ Implementation
 Verification
 ------------
 
-.. figure:: /_assets/pa5_unit_test_progress.svg
-   :alt: Unit tests per release, split by module
+.. figure:: /_assets/pa5_platform_integration_test_progress.svg
+   :alt: Platform integration tests per release, split by module
    :width: 880px
 
-   Unit test definitions across the tracked modules per release.
+   Platform integration test definitions hosted in ``reference_integration``
+   per release, attributed to the module under test. Tests of the platform as
+   a whole, such as SSH access or the combined showcases, form the *Platform
+   Integration* slot.
+
+.. figure:: /_assets/pa5_feat_integration_test_progress.svg
+   :alt: Feature integration tests per release, split by module
+   :width: 880px
+
+   Feature integration test definitions hosted in ``reference_integration``
+   per release, attributed to the module under test. Before the platform
+   integration tests got their own directory, platform-wide tests were kept
+   here and form the *Platform Integration* slot.
 
 .. figure:: /_assets/pa5_comp_integration_test_progress.svg
    :alt: Component integration tests per release, split by module
@@ -131,18 +144,8 @@ Verification
    Component integration test definitions kept in the module repositories per
    release.
 
-.. figure:: /_assets/pa5_feat_integration_test_progress.svg
-   :alt: Feature integration tests per release, split by module
+.. figure:: /_assets/pa5_unit_test_progress.svg
+   :alt: Unit tests per release, split by module
    :width: 880px
 
-   Feature integration test definitions hosted in ``reference_integration``
-   per release, attributed to the module under test.
-
-.. figure:: /_assets/pa5_platform_integration_test_progress.svg
-   :alt: Platform integration tests per release, split by module
-   :width: 880px
-
-   Platform integration test definitions hosted in ``reference_integration``
-   per release, attributed to the module under test. Tests of the platform as
-   a whole, such as SSH access or the combined showcases, form the *Platform*
-   slot.
+   Unit test definitions across the tracked modules per release.
