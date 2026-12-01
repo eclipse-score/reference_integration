@@ -73,7 +73,7 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="Lifecycle Documentation" href="../score_lifecycle/index.html" />
+    <link rel="next" title="Kyron Module" href="module/index.html" />
     <link rel="prev" title="KVS DFA (Dependent Failure Analysis)" href="../score_persistency/components/kvs/safety_analysis/dfa.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -444,11 +444,17 @@
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Functional Modules</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../score_baselibs/index.html">Base Libraries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../score_persistency/index.html">Persistency Documentation</a></li>
-<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Kyron</a></li>
+<li class="toctree-l2 current active has-children"><a aria-current="page" class="current reference internal" href="#">Kyron</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="module/index.html">Kyron Module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="components/index.html">Components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="verification_report/module_verification_report.html">Kyron Module Verification Report</a></li>
+</ul>
+</details></li>
 <li class="toctree-l2"><a class="reference internal" href="../score_lifecycle/index.html">Lifecycle Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../score_logging/index.html">Logging</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../score_time/index.html">time_daemon Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../score_crypto/index.html">Crypto Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../score_config_management/index.html">Config Management</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../score_platform/index.html">S-CORE Platform Documentation</a></li>
 </ul>
 </details></li>
@@ -517,30 +523,41 @@
                 <article class="bd-article">
                   
   <section id="kyron">
-<h1>Kyron<a class="headerlink" href="#kyron" title="Link to this heading">#</a></h1>
-<p>This documentation describes the <strong>Kyron</strong> - the functional safety async runtime for Rust</p>
+<span id="kyron-documentation"></span><h1>Kyron<a class="headerlink" href="#kyron" title="Link to this heading">#</a></h1>
+<p>This documentation describes <strong>Kyron</strong>, an async runtime for Rust designed for functional
+safety.</p>
 <nav class="contents local" id="table-of-contents">
 <p class="topic-title">Table of Contents</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="#overview" id="id1">Overview</a></p></li>
-<li><p><a class="reference internal" href="#requirements" id="id2">Requirements</a></p></li>
-<li><p><a class="reference internal" href="#quick-start" id="id3">Quick Start</a></p></li>
+<li><p><a class="reference internal" href="#module-documentation" id="id2">Module Documentation</a></p></li>
+<li><p><a class="reference internal" href="#component-documentation" id="id3">Component Documentation</a></p></li>
+<li><p><a class="reference internal" href="#quick-start" id="id4">Quick Start</a></p></li>
 </ul>
 </nav>
+<div class="toctree-wrapper compound">
+</div>
 <section id="overview">
 <h2><a class="toc-backref" href="#id1" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
-<p>This repository provides a standardized setup for projects using <strong>C++</strong> or <strong>Rust</strong> and <strong>Bazel</strong> as a build system.
-It integrates best practices for build, test, CI/CD and documentation.</p>
+<p>Kyron is an <code class="docutils literal notranslate"><span class="pre">async/await</span></code> runtime for Rust, built with Bazel and Cargo. Its configurable
+execution engines give fine-grained control over scheduling, thread management and
+workload isolation.</p>
 </section>
-<section id="requirements">
-<h2><a class="toc-backref" href="#id2" role="doc-backlink">Requirements</a><a class="headerlink" href="#requirements" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p>TODO add linkage once it works</p></li>
-</ul>
+<section id="module-documentation">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Module Documentation</a><a class="headerlink" href="#module-documentation" title="Link to this heading">#</a></h2>
+<p>The module view, the manuals, the release note and the safety and security management
+documents are described in <a class="reference internal" href="module/index.html#kyron-module"><span class="std std-ref">Kyron Module</span></a>.</p>
+<p class="needs_filter_warning" id="needtable-modules/functional_modules/score_kyron/index-0">No needs passed the filters</p>
+</section>
+<section id="component-documentation">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Component Documentation</a><a class="headerlink" href="#component-documentation" title="Link to this heading">#</a></h2>
+<p>Requirements, architecture, detailed design and the safety and security analyses are
+documented per component in <a class="reference internal" href="components/index.html#kyron-components"><span class="std std-ref">Components</span></a>.</p>
+<p class="needs_filter_warning" id="needtable-modules/functional_modules/score_kyron/index-1">No needs passed the filters</p>
 </section>
 <section id="quick-start">
-<h2><a class="toc-backref" href="#id3" role="doc-backlink">Quick Start</a><a class="headerlink" href="#quick-start" title="Link to this heading">#</a></h2>
-<p>To build the module for host platform:</p>
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Quick Start</a><a class="headerlink" href="#quick-start" title="Link to this heading">#</a></h2>
+<p>To build the module for the host platform:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bazel<span class="w"> </span>build<span class="w"> </span>//src/...
 </pre></div>
 </div>
@@ -548,7 +565,11 @@ It integrates best practices for build, test, CI/CD and documentation.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./scripts/build_qnx8.sh
 </pre></div>
 </div>
-<p>To run component tests:</p>
+<p>To run the unit tests:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bazel<span class="w"> </span><span class="nb">test</span><span class="w"> </span>//:unit_tests
+</pre></div>
+</div>
+<p>To run the component integration tests:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./scripts/run_component_tests.sh
 </pre></div>
 </div>
@@ -575,11 +596,11 @@ It integrates best practices for build, test, CI/CD and documentation.</p>
       </div>
     </a>
     <a class="right-next"
-       href="../score_lifecycle/index.html"
+       href="module/index.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Lifecycle Documentation</p>
+        <p class="prev-next-title">Kyron Module</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -603,7 +624,8 @@ It integrates best practices for build, test, CI/CD and documentation.</p>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#requirements">Requirements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-documentation">Module Documentation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#component-documentation">Component Documentation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start">Quick Start</a></li>
 </ul>
   </nav></div>
