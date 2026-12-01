@@ -24,6 +24,7 @@ from module_tests import (
     lcov_percentages,
     normalize_lcov,
     override_rc,
+    reached_pins,
     report,
 )
 
@@ -38,6 +39,30 @@ def test_graph_modules_walks_nested_and_indirect_deps():
         "indirectDependencies": [{"name": "zlib", "version": "1.3.1"}],
     }
     assert graph_modules(graph) == {"rules_cc", "platforms", "zlib"}
+
+
+def _node(name, *deps, unexpanded=False):
+    node = {"key": name, "name": name, "dependencies": list(deps)}
+    return {**node, "unexpanded": True} if unexpanded else node
+
+
+def test_pins_the_module_no_longer_reaches_with_ref_int_versions_are_dropped():
+    # The module's version of "b" needs "c"; ref_int's does not and gets "c" through "d" instead.
+    own = _node("root", _node("a", _node("b", _node("c"))))
+    ref = _node("score_ref_int", _node("a", _node("b")), _node("d", _node("c")))
+    assert reached_pins("root", own, ref, {"a", "b", "c"}) == {"a", "b"}
+
+
+def test_unpinned_modules_keep_their_own_dependencies():
+    own = _node("root", _node("unfetched", _node("c")))
+    ref = _node("score_ref_int", _node("unfetched"), _node("d", _node("c")))
+    assert reached_pins("root", own, ref, {"c"}) == {"c"}
+
+
+def test_reached_pins_follow_deps_listed_on_another_occurrence_of_an_unexpanded_module():
+    own = _node("root", _node("a", _node("zlib", unexpanded=True)), _node("zlib", _node("platforms")))
+    ref = _node("score_ref_int", _node("zlib", _node("platforms")), _node("a", _node("zlib", unexpanded=True)))
+    assert reached_pins("root", own, ref, {"a", "zlib", "platforms"}) == {"a", "zlib", "platforms"}
 
 
 def test_override_rc_is_sorted_one_line_per_module():
