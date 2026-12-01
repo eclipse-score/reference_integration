@@ -14,7 +14,7 @@
 # Mark "Check PR title and description" as a required status check in the main branch ruleset.
 #
 # pull_request_target gives the job a token that may comment on PRs from forks.
-# It checks out only the checker of the base branch and reads the title and description
+# It checks out only the checker script of the base branch and reads the title and description
 # from the event through environment variables, so no code of the PR runs.
 name: PR description
 on:
@@ -41,7 +41,8 @@ jobs:
         if: env.RUN_CHECK == 'true'
         uses: actions/checkout@v7
         with:
-          sparse-checkout: .github
+          sparse-checkout: .github/tools/check_pr_description.py
+          sparse-checkout-cone-mode: false
           persist-credentials: false
       - name: Check title and description
         if: env.RUN_CHECK == 'true'
