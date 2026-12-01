@@ -103,7 +103,11 @@ def body_results(body):
     """Returns one (rule, status, detail) triple per description rule."""
     length = len(body_text(body))
     rule = f"Description is at most {BODY_MAX} characters long"
-    failure = f"It has {length}. Keep what changes and why; move logs and reports into a PR comment." if length > BODY_MAX else ""
+    failure = (
+        f"It has {length}. Keep what changes and why; move logs and reports into a PR comment."
+        if length > BODY_MAX
+        else ""
+    )
     return [_result(rule, failure)]
 
 
