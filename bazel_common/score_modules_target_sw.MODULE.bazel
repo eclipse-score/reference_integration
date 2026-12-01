@@ -47,6 +47,7 @@ single_version_override(
     patches = [
         "//patches/persistency:003-undev-deps-for-root-module.patch",
         "//patches/persistency:005-undev-integration-test-deps.patch",
+        "//patches/persistency:006-module-specific-quick-start-label.patch",
     ],
     version = "0.6.0",
 )
@@ -54,7 +55,11 @@ single_version_override(
 bazel_dep(name = "score_kyron")
 git_override(
     module_name = "score_kyron",
-    commit = "85219c4d71e8ec33297534b63143b042f1a41818",
+    commit = "2f78c4d3494c6e1626b7323ec87e08ab777c7008",
+    patch_strip = 1,
+    patches = [
+        "//patches/kyron:001-undev-integration-test-deps.patch",
+    ],
     remote = "https://github.com/eclipse-score/kyron.git",
 )
 
@@ -100,6 +105,7 @@ single_version_override(
     patch_strip = 1,
     patches = [
         "//patches/crypto:001-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch",
+        "//patches/crypto:002-module-specific-quick-start-label.patch",
     ],
     version = "0.1.0",
 )
