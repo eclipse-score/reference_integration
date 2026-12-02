@@ -536,7 +536,7 @@
                   
   <section id="requirements">
 <span id="fault-lib-requirements"></span><h1>Requirements<a class="headerlink" href="#requirements" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-10d223e4">
+<div class="need_container docutils container" id="SNCB-2b85e3ba">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__fault_lib_requirements">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -583,7 +583,7 @@
 </div>
 <section id="functional-requirements">
 <h2>Functional Requirements<a class="headerlink" href="#functional-requirements" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-c94923ba">
+<div class="need_container docutils container" id="SNCB-972951e1">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__fault_lib__catalog">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -613,8 +613,10 @@
 </td>
 <td class="meta" colspan="3"></td>
 </tr>
-<tr class="content row-odd"><td class="content" colspan="6"><p>The fault library shall provide an API for defining and managing component fault catalogs. Fault catalogs can be
-initialized from a JSON file, a JSON string, or constructed programmatically using the provided API.</p></td>
+<tr class="content row-odd"><td class="content" colspan="6"><p>The fault library shall provide an API for defining and managing component fault catalogs. A fault catalog can be
+loaded from a JSON file on the filesystem, from a JSON string passed by the caller, or constructed programmatically
+using the provided API. A JSON catalog shall conform to the configuration type <code class="docutils literal notranslate"><span class="pre">FaultCatalogConfig</span></code> of the fault
+library.</p></td>
 </tr>
 <tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
 <div class="line"><span><span class="needs-id"><a class="reference internal" href="#comp_req__fault_lib__catalog" title="comp_req__fault_lib__catalog">comp_req__fault_lib__catalog</a></span></span></div>
@@ -630,7 +632,7 @@ initialized from a JSON file, a JSON string, or constructed programmatically usi
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-92f5ec97">
+<div class="need_container docutils container" id="SNCB-b0914c2f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__fault_lib__catalog_unique_ids">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -676,7 +678,7 @@ initialized from a JSON file, a JSON string, or constructed programmatically usi
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-db9efbae">
+<div class="need_container docutils container" id="SNCB-c2435bc0">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__fault_lib__reporting">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -723,7 +725,7 @@ the report and optional environment data, through a reporter bound once to the f
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-5c06940f">
+<div class="need_container docutils container" id="SNCB-41043383">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__fault_lib__framework_agnostic">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -754,7 +756,7 @@ the report and optional environment data, through a reporter bound once to the f
 <td class="meta" colspan="3"></td>
 </tr>
 <tr class="content row-odd"><td class="content" colspan="6"><p>The fault library shall be usable from synchronous code without an async runtime and from several threads,
-particularly also at the same point in time.</p></td>
+particularly also concurrently at the same point in time.</p></td>
 </tr>
 <tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
 <div class="line"><span><span class="needs-id"><a class="reference internal" href="#comp_req__fault_lib__framework_agnostic" title="comp_req__fault_lib__framework_agnostic">comp_req__fault_lib__framework_agnostic</a></span></span></div>
@@ -770,7 +772,7 @@ particularly also at the same point in time.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-4089ecb6">
+<div class="need_container docutils container" id="SNCB-4c0aec18">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__fault_lib__debounce">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -817,7 +819,7 @@ fault catalog: a minimum count within a time window, a hold time, and/or an edge
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-041c37e3">
+<div class="need_container docutils container" id="SNCB-32a22f9a">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__fault_lib__enabling_conditions">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -864,7 +866,7 @@ query it.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-f9a0ba00">
+<div class="need_container docutils container" id="SNCB-597b0063">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__fault_lib__relay">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -895,9 +897,12 @@ query it.</p></td>
 <td class="meta" colspan="3"></td>
 </tr>
 <tr class="content row-odd"><td class="content" colspan="6"><p>The fault library shall relay reports to the diagnostic fault manager over IPC. A report whose send fails
-with a transient error (transport down, timeout, queue full or rate limited) shall be kept in a retry queue of
-512 reports, which drops the oldest report when full. Each report shall be retried up to 10 times, with the
-delay doubling from 100 ms up to 5 s, and shall be dropped after the tenth failed attempt.</p></td>
+with a transient error (transport down, timeout, queue full or rate limited) shall be kept in a retry queue,
+which drops the oldest report when full. The retry queue shall hold a configurable number of reports, 512 by
+default. Each report shall be queued separately, so a new report for a fault that already has a queued report
+is queued as well and is not merged with it. A later report is sent without waiting for an earlier report of
+the same fault that is still in the retry queue, so the fault manager may receive reports of the same fault
+in a different order than they were reported.</p></td>
 </tr>
 <tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
 <div class="line"><span><span class="needs-id"><a class="reference internal" href="#comp_req__fault_lib__relay" title="comp_req__fault_lib__relay">comp_req__fault_lib__relay</a></span></span></div>
@@ -913,7 +918,101 @@ delay doubling from 100 ms up to 5 s, and shall be dropped after the tenth faile
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-512031ff">
+<div class="need_container docutils container" id="SNCB-83d3edec">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__fault_lib__relay_retry">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">Relay Retries</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">invalid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_diagnostics</span></span></div>
+<div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../score_platform/features/diagnostics/requirements/index.html#feat_req__diagnostics__fault_lib" title="comp_req__fault_lib__relay_retry">feat_req__diagnostics__fault_lib</a>, <a class="reference internal" href="../../../../score_platform/features/diagnostics/requirements/index.html#feat_req__diagnostics__fault_manager" title="comp_req__fault_lib__relay_retry">feat_req__diagnostics__fault_manager</a></span></span></div>
+<div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../index.html#comp__fault_lib" title="comp_req__fault_lib__relay_retry">comp__fault_lib</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Each report in the retry queue shall be retried a configurable number of times, 10 by default, with the delay
+doubling from 100 ms up to 5 s, and shall be dropped after the last failed attempt.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#comp_req__fault_lib__relay_retry" title="comp_req__fault_lib__relay_retry">comp_req__fault_lib__relay_retry</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Component Requirement</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-0d2dbb45">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__fault_lib__relay_drop_logging">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">Relay Drop Logging</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">invalid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_diagnostics</span></span></div>
+<div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../score_platform/features/diagnostics/requirements/index.html#feat_req__diagnostics__fault_lib" title="comp_req__fault_lib__relay_drop_logging">feat_req__diagnostics__fault_lib</a>, <a class="reference internal" href="../../../../score_platform/features/diagnostics/requirements/index.html#feat_req__diagnostics__fault_manager" title="comp_req__fault_lib__relay_drop_logging">feat_req__diagnostics__fault_manager</a></span></span></div>
+<div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../index.html#comp__fault_lib" title="comp_req__fault_lib__relay_drop_logging">comp__fault_lib</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>The fault library shall log each report it drops, whether the retry queue evicts it, its retries are exhausted,
+or its send fails with an error that is not transient.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#comp_req__fault_lib__relay_drop_logging" title="comp_req__fault_lib__relay_drop_logging">comp_req__fault_lib__relay_drop_logging</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Component Requirement</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-2be241a1">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__fault_lib__relay_permanent_error">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -959,7 +1058,7 @@ delay doubling from 100 ms up to 5 s, and shall be dropped after the tenth faile
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-4f9897a1">
+<div class="need_container docutils container" id="SNCB-f2b4f97e">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__fault_lib__relay_success">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1006,7 +1105,7 @@ fault manager.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-51d0180f">
+<div class="need_container docutils container" id="SNCB-a2994b8a">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__fault_lib__report_errors">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1056,7 +1155,7 @@ queued.</p></td>
 </section>
 <section id="assumptions-of-use-aou">
 <h2>Assumptions of Use (AoU)<a class="headerlink" href="#assumptions-of-use-aou" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-e38aff44">
+<div class="need_container docutils container" id="SNCB-7f91329e">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_aou_req table" id="aou_req__fault_lib__fault_ids">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1136,7 +1235,13 @@ not tag its tests with requirement IDs yet, so they are listed here instead of b
 <td><p><a class="reference external" href="https://github.com/eclipse-opensovd/fault-lib/blob/12dac502616701734f90a61edca1326ae2ac6506/tests/integration/src/test_debounce_aging_cycles_ec.rs">enabling_condition_status_transitions</a></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#comp_req__fault_lib__relay" title="comp_req__fault_lib__relay"><em class="xref need">Relay to the Fault Manager (comp_req__fault_lib__relay)</em></a></p></td>
-<td><p><a class="reference external" href="https://github.com/eclipse-opensovd/fault-lib/blob/12dac502616701734f90a61edca1326ae2ac6506/src/fault_lib/src/ipc_worker.rs">cache_for_retry_evicts_oldest_when_full</a>, <a class="reference external" href="https://github.com/eclipse-opensovd/fault-lib/blob/12dac502616701734f90a61edca1326ae2ac6506/src/fault_lib/src/ipc_worker.rs">backoff_delay_grows_exponentially</a>, <a class="reference external" href="https://github.com/eclipse-opensovd/fault-lib/blob/12dac502616701734f90a61edca1326ae2ac6506/src/fault_lib/src/ipc_worker.rs">handle_send_failure_caches_on_transient_error</a>, <a class="reference external" href="https://github.com/eclipse-opensovd/fault-lib/blob/12dac502616701734f90a61edca1326ae2ac6506/src/fault_lib/src/ipc_worker.rs">retry_config_defaults_are_sensible</a>, <a class="reference external" href="https://github.com/eclipse-opensovd/fault-lib/blob/12dac502616701734f90a61edca1326ae2ac6506/src/fault_lib/src/ipc_worker.rs">process_retries_drops_after_max_retries</a></p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-opensovd/fault-lib/blob/12dac502616701734f90a61edca1326ae2ac6506/src/fault_lib/src/ipc_worker.rs">cache_for_retry_evicts_oldest_when_full</a>, <a class="reference external" href="https://github.com/eclipse-opensovd/fault-lib/blob/12dac502616701734f90a61edca1326ae2ac6506/src/fault_lib/src/ipc_worker.rs">cache_for_retry_adds_to_queue</a>, <a class="reference external" href="https://github.com/eclipse-opensovd/fault-lib/blob/12dac502616701734f90a61edca1326ae2ac6506/src/fault_lib/src/ipc_worker.rs">handle_send_failure_caches_on_transient_error</a>, <a class="reference external" href="https://github.com/eclipse-opensovd/fault-lib/blob/12dac502616701734f90a61edca1326ae2ac6506/src/fault_lib/src/ipc_worker.rs">retry_config_defaults_are_sensible</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#comp_req__fault_lib__relay_retry" title="comp_req__fault_lib__relay_retry"><em class="xref need">Relay Retries (comp_req__fault_lib__relay_retry)</em></a></p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-opensovd/fault-lib/blob/12dac502616701734f90a61edca1326ae2ac6506/src/fault_lib/src/ipc_worker.rs">backoff_delay_grows_exponentially</a>, <a class="reference external" href="https://github.com/eclipse-opensovd/fault-lib/blob/12dac502616701734f90a61edca1326ae2ac6506/src/fault_lib/src/ipc_worker.rs">process_retries_drops_after_max_retries</a>, <a class="reference external" href="https://github.com/eclipse-opensovd/fault-lib/blob/12dac502616701734f90a61edca1326ae2ac6506/src/fault_lib/src/ipc_worker.rs">retry_config_defaults_are_sensible</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#comp_req__fault_lib__relay_drop_logging" title="comp_req__fault_lib__relay_drop_logging"><em class="xref need">Relay Drop Logging (comp_req__fault_lib__relay_drop_logging)</em></a></p></td>
+<td><p>No fault-lib test checks the log entries yet.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#comp_req__fault_lib__relay_permanent_error" title="comp_req__fault_lib__relay_permanent_error"><em class="xref need">Relay Permanent Errors (comp_req__fault_lib__relay_permanent_error)</em></a></p></td>
 <td><p><a class="reference external" href="https://github.com/eclipse-opensovd/fault-lib/blob/12dac502616701734f90a61edca1326ae2ac6506/src/fault_lib/src/ipc_worker.rs">handle_send_failure_drops_on_permanent_error</a>, <a class="reference external" href="https://github.com/eclipse-opensovd/fault-lib/blob/12dac502616701734f90a61edca1326ae2ac6506/src/fault_lib/src/ipc_worker.rs">permanent_errors_classified_correctly</a></p></td>
