@@ -28,7 +28,7 @@ from showcase_runner import run_showcases
     derivation_technique="requirements-analysis",
 )
 def test_diagnostics_stack(target):
-    """The gateway listens on 127.0.0.1:7690, the CDA loads the ECU databases and reports ready."""
+    """The gateway listens on 127.0.0.1:7690 and lists the app of the CDA next to its own."""
 
     output = run_showcases(target, "Diagnostics Stack")
     assert "diagnostics_check: PASSED" in output, f"The diagnostics stack did not start:\n{output}"

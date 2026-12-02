@@ -13,43 +13,27 @@
 
 load("@rules_pkg//pkg:mappings.bzl", "pkg_filegroup")
 load("@rules_python//python:defs.bzl", "py_test")
-load("@score_lifecycle//:defs.bzl", "launch_manager_config")
 load("//bazel_common:bundlers.bzl", "score_pkg_bundle")
 
-# The launch manager starts the CDA and the gateway, like it starts the daemons of the platform run.
-launch_manager_config(
-    name = "diagnostics_lm_config",
-    config = "launch_manager_config.json",
-    flatbuffer_out_dir = "etc",
-)
-
 py_test(
-    name = "diagnostics_service_test",
-    srcs = ["diagnostics_service_test.py"],
-    args = [
-        "$(location :check.sh)",
-        "$(location :service.sh)",
-    ],
-    data = [
-        ":check.sh",
-        ":service.sh",
-    ],
+    name = "diagnostics_check_test",
+    srcs = ["diagnostics_check_test.py"],
+    args = ["$(location :check.sh)"],
+    data = [":check.sh"],
 )
 
 # Showcase for the OpenSOVD gateway and the classic diagnostic adapter (CDA) that the platform
 # deploys in /usr/bin/diagnostics. The ECU databases are test data (the databases of the CDA's ECU
-# simulator), so they are part of the showcases and not of the platform.
+# simulator), so they are part of the showcases and not of the platform. Like the other showcases of
+# deployed daemons, diagnostics.score.json starts the CDA and the gateway; check.sh checks them and
+# stops them with lifecycle_signal.sh of //showcases/simple_lifecycle.
 score_pkg_bundle(
     name = "diagnostics",
     bins = [],
     config_data = [":diagnostics.score.json"],
     custom_layout = {
         ":check.sh": "check.sh",
-        ":service.sh": "service.sh",
         ":opensovd-cda.toml": "opensovd-cda.toml",
-        ":diagnostics_lm_config": "etc/",
-        # The launch manager offers its control service over mw::com and needs this config to start.
-        "@score_lifecycle//score/launch_manager:example_com_config": "etc/mw_com_config.json",
     },
     package_dir = "diagnostics",
 )

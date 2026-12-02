@@ -1,8 +1,27 @@
 [
     {
         "name": "Diagnostics Stack",
-        "description": "The OpenSOVD gateway and the classic diagnostic adapter deployed by the platform must start; the adapter must load the ECU databases and become ready",
+        "description": "Starts the classic diagnostic adapter (CDA) with the ECU databases of the showcases and the OpenSOVD gateway in front of it, then checks with the OpenSOVD client that the gateway forwards to the CDA. Prints PASSED or FAILED.",
         "apps": [
+            {
+                "path": "/bin/sh",
+                "args": [
+                    "-c",
+                    "mkdir -p /data/diagnostics/flash /data/diagnostics/storage && exec /usr/bin/diagnostics/opensovd-cda"
+                ],
+                "env": {
+                    "CDA_CONFIG_FILE": "/showcases/data/diagnostics/opensovd-cda.toml"
+                }
+            },
+            {
+                "path": "/usr/bin/diagnostics/opensovd-gateway",
+                "args": [],
+                "env": {
+                    "SOVD_URL": "http://0.0.0.0:7690/sovd",
+                    "SOVD_UPSTREAM_URL": "unix:///run/opensovd-cda.sock:/vehicle/v15"
+                },
+                "delay": 1
+            },
             {
                 "path": "/bin/sh",
                 "args": [

@@ -12,71 +12,45 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
-# The Diagnostics Stack showcase. Like the other showcases, it runs its own launch manager
-# (service.sh), which starts the classic diagnostic adapter (CDA) and then the OpenSOVD gateway, and
-# stops it again at exit. It checks with the OpenSOVD client that the gateway answers and forwards
-# to the CDA: the gateway lists the app of the CDA next to its own. There is no ECU here.
-# Prints "diagnostics_check: PASSED" on success.
+# The check of the Diagnostics Stack showcase. The showcase starts the classic diagnostic adapter
+# (CDA) and the OpenSOVD gateway (diagnostics.score.json). This checks with the OpenSOVD client that
+# the gateway answers and forwards to the CDA: the gateway lists the app of the CDA next to its own.
+# There is no ECU here. Prints "diagnostics_check: PASSED" on success, and stops the gateway and the
+# CDA at the end.
 
-set -eu
+set -u
 
-DATA=/showcases/data/diagnostics
 CLIENT=/usr/bin/diagnostics/sovd-client
+SIGNAL=/showcases/bin/lifecycle_signal.sh
 URL=http://127.0.0.1:7690/sovd/v1
-LOG_DIR=
-launch_manager=
-passed=false
-# Not "stop": QNX ksh predefines the alias stop='kill -STOP', which breaks the definition.
-stop_service() {
-  [ -n "$launch_manager" ] || return 0
-  kill -s TERM "$launch_manager" 2>/dev/null || true
-  wait "$launch_manager" 2>/dev/null || true
-}
-# Any other exit (an unexpected command failure under set -e) is reported too, with its status.
-on_exit() {
-  status=$?
-  stop_service
-  if ! "$passed" && [ "$status" != 0 ] && [ ! -f "${LOG_DIR:-/nonexistent}/failed" ]; then
-    echo "diagnostics_check: FAILED: unexpected exit (status $status)"
-  fi
-}
-trap on_exit EXIT
 
-# /data/diagnostics is writable on all images (the CDA keeps its state there). /tmp does not
-# work on QNX, where it is /dev/shmem, which cannot hold directories.
-mkdir -p /data/diagnostics
-LOG_DIR="$(mktemp -d /data/diagnostics/check.XXXXXX)"
+# Also on failure: the CLI waits for every app of the showcase, so the daemons must not outlive the
+# check. Not "stop": QNX ksh predefines the alias stop='kill -STOP', which breaks the definition.
+stop_stack() {
+  "$SIGNAL" opensovd-gateway SIGTERM >/dev/null 2>&1 || true
+  "$SIGNAL" opensovd-cda SIGTERM >/dev/null 2>&1 || true
+}
+trap stop_stack EXIT
 
 fail() {
-  : >"$LOG_DIR/failed"
   echo "diagnostics_check: FAILED: $1"
-  for log in "$LOG_DIR"/*.log; do
-    echo "--- $log"
-    tail -n 20 "$log"
-  done
   exit 1
 }
 
 # Prints the app ids that the gateway lists, one per line. Fails if the gateway does not answer.
 # The gateway of the showcase accepts any non-empty development credentials.
 list_apps() {
-  SOVD_CLIENT_ID=diagnostics-check SOVD_CLIENT_SECRET=test "$CLIENT" list-apps "$URL" 2>>"$LOG_DIR/client.log"
+  SOVD_CLIENT_ID=diagnostics-check SOVD_CLIENT_SECRET=test "$CLIENT" list-apps "$URL"
 }
 
 # The CDA offers the app sovd2uds, the gateway its own app score-diagnostics: both are listed only
 # if the gateway forwards to the CDA.
 lists_both_apps() {
-  if printf '%s\n' "$1" | grep -qx sovd2uds && printf '%s\n' "$1" | grep -qx score-diagnostics; then
-    return 0
-  fi
-  return 1
+  printf '%s\n' "$1" | grep -qx sovd2uds && printf '%s\n' "$1" | grep -qx score-diagnostics
 }
 
-"$DATA/service.sh" >"$LOG_DIR/service.log" 2>&1 &
-launch_manager=$!
-
-# The gateway starts after the CDA, and it can answer with its own app only while the CDA still
-# loads the databases: wait until it lists both.
+# The gateway can answer with its own app only while the CDA still loads the databases: wait until
+# it lists both.
 answered=false
 apps=
 for _ in $(seq 1 120); do
@@ -85,12 +59,6 @@ for _ in $(seq 1 120); do
     if lists_both_apps "$apps"; then
       break
     fi
-  fi
-  if ! kill -0 "$launch_manager" 2>/dev/null; then
-    status=0
-    wait "$launch_manager" || status=$?
-    launch_manager=
-    fail "the launch manager exited (status $status)"
   fi
   sleep 1
 done
@@ -102,6 +70,4 @@ if ! lists_both_apps "$apps"; then
   fail "the gateway does not list the apps of the CDA next to its own: $apps"
 fi
 echo "diagnostics_check: the gateway lists the app of the CDA next to its own"
-
-passed=true
 echo "diagnostics_check: PASSED"
