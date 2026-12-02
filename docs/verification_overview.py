@@ -426,7 +426,7 @@ def _status_bar(status: Status, word: str) -> nodes.raw:
 
 def _coverage_cell(lines_covered: int, lines_total: int) -> nodes.Node:
     if not lines_total:
-        return nodes.Text("no data")
+        return nodes.Text("—")
     percent = 100 * lines_covered / lines_total
     color = next(c for limit, c in COVERAGE_BANDS if percent >= limit)
     return _dot(f"{round(percent)}%", color)

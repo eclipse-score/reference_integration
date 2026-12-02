@@ -58,12 +58,13 @@ How to read the tables
   requirement, orange: only partially verifying tests, red: no verifying test.
 * **Line coverage** — lines covered by unit tests over all instrumented
   components of the row; green from 85 %, yellow from 44 %, red below.
-  ``no data`` means none of these components has a coverage measurement.
+  ``—`` means none of these components has a coverage measurement.
 * **Work products** — requirements, architecture and implementation
   inspection, DFA and FMEA per component: documents found over documents
   expected.
 
-Hover over a bar to see the counts behind it.
+``—`` in any cell means there is nothing to count or no measurement. Hover
+over a bar to see the counts behind it.
 
 .. note::
 
