@@ -47,6 +47,8 @@ extensions = [
     # Workaround: remove it (and docs/duplicate_labels.py) once
     # https://github.com/eclipse-score/docs-as-code/issues/1126 is fixed.
     "duplicate_labels",
+    # Summary table over the module verification reports (prototype for docs-as-code).
+    "verification_overview",
 ]
 
 # Some mounted baselibs and logging docs lack required architecture links.
@@ -85,6 +87,7 @@ html_theme_options = {
         "**": ["page-toc"],
         "feature_and_process_status": [],
         "s_core_v_1/releases/progress_overview": [],
+        "verification_report/verification_overview": [],
     },
     "show_toc_level": 2,
     "navigation_with_keys": False,
