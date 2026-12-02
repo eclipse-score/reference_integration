@@ -454,7 +454,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../containers_rust/index.html">containers_rust</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../filesystem/index.html">filesystem</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../flatbuffers/index.html">FlatBuffers-Library</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../hash/index.html">hash</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../hash/index.html">Hash</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../json/index.html">JSON-Library</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../language/index.html">language</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../memory/index.html">Memory</a></li>
@@ -465,7 +465,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../shared_layout/index.html">Cross-Language Shared-Layout Data Types</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../static_reflection_with_serialization/index.html">static_reflection_with_serialization</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../string_manipulation/index.html">String Manipulation</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../utils/index.html">utils</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../utils/index.html">Utils</a></li>
 </ul>
 </details></li>
 
@@ -477,6 +477,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../../score_logging/index.html">Logging</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../score_time/index.html">time_daemon Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../score_crypto/index.html">Crypto Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../score_config_management/index.html">Config Management</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../score_platform/index.html">S-CORE Platform Documentation</a></li>
 </ul>
 </details></li>
@@ -599,7 +600,7 @@ html[data-theme="dark"] .score-testcase-result--disabled {
 </style>
 <section id="requirements">
 <h1>Requirements<a class="headerlink" href="#requirements" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-4a768123">
+<div class="need_container docutils container" id="SNCB-0f3c9163">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__scope_exit_requirements">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -619,6 +620,7 @@ html[data-theme="dark"] .score-testcase-result--disabled {
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">requirements</span><span class="needs_spacer">, </span><span class="needs_data">scope_exit</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="reference internal" href="../../../../../../process_methods_tools/score_process_description/process_areas/requirements_engineering/requirements_workproducts.html#wp__requirements_comp" title="doc__scope_exit_requirements">wp__requirements_comp</a></span></span></div>
@@ -645,7 +647,7 @@ html[data-theme="dark"] .score-testcase-result--disabled {
 </div>
 <section id="functional-requirements">
 <h2>Functional Requirements<a class="headerlink" href="#functional-requirements" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-7c476557">
+<div class="need_container docutils container" id="SNCB-e9bff0db">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__scope_exit__invoke_on_destruction">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -664,8 +666,9 @@ html[data-theme="dark"] .score-testcase-result--disabled {
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
-<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/scope_exit/scope_exit_test.cpp#L64">ScopeExitFixture__CreatingDoesNotCallDestructionHandler<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/scope_exit/scope_exit_test.cpp#L81">ScopeExitFixture__DestroyingCallsDestructionHandler<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/scope_exit/scope_exit_test.cpp#L102">ScopeExitFixture__DestroyingWithScopedFunctionCallsDestructionHandler<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
+<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/scope_exit/scope_exit_test.cpp#L64">ScopeExitFixture__CreatingDoesNotCallDestructionHandler<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/scope_exit/scope_exit_test.cpp#L81">ScopeExitFixture__DestroyingCallsDestructionHandler<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/scope_exit/scope_exit_test.cpp#L102">ScopeExitFixture__DestroyingWithScopedFunctionCallsDestructionHandler<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/requirements/index.html#feat_req__baselibs__utils_library" title="comp_req__scope_exit__invoke_on_destruction">feat_req__baselibs__utils_library</a></span></span></div>
@@ -692,7 +695,7 @@ html[data-theme="dark"] .score-testcase-result--disabled {
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-7feee4da">
+<div class="need_container docutils container" id="SNCB-30c07962">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__scope_exit__release">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -711,8 +714,9 @@ html[data-theme="dark"] .score-testcase-result--disabled {
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
-<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/scope_exit/scope_exit_test.cpp#L124">ScopeExitFixture__DestroyingAfterCallingReleaseDoesNotCallDestructionHandler<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
+<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/scope_exit/scope_exit_test.cpp#L124">ScopeExitFixture__DestroyingAfterCallingReleaseDoesNotCallDestructionHandler<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/requirements/index.html#feat_req__baselibs__utils_library" title="comp_req__scope_exit__release">feat_req__baselibs__utils_library</a></span></span></div>
@@ -739,7 +743,7 @@ html[data-theme="dark"] .score-testcase-result--disabled {
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-0e820405">
+<div class="need_container docutils container" id="SNCB-8827a905">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__scope_exit__move_transfer">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -758,8 +762,9 @@ html[data-theme="dark"] .score-testcase-result--disabled {
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
-<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/scope_exit/scope_exit_test.cpp#L143">ScopeExitFixture__MoveConstructingGuardDoesNotCallDestructionHandler<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/scope_exit/scope_exit_test.cpp#L160">ScopeExitFixture__DestroyingMoveConstructedMovedFromGuardDoesNotCallDestructionHandler<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/scope_exit/scope_exit_test.cpp#L179">ScopeExitFixture__DestroyingMoveConstructedMovedToGuardCallsDestructionHandler<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/scope_exit/scope_exit_test.cpp#L216">ScopeExitFixture__DestroyingMoveAssignedMovedFromGuardDoesNotCallDestructionHandler<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/scope_exit/scope_exit_test.cpp#L235">ScopeExitFixture__DestroyingMoveAssignedMovedToGuardCallsDestructionHandler<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
+<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/scope_exit/scope_exit_test.cpp#L143">ScopeExitFixture__MoveConstructingGuardDoesNotCallDestructionHandler<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/scope_exit/scope_exit_test.cpp#L160">ScopeExitFixture__DestroyingMoveConstructedMovedFromGuardDoesNotCallDestructionHandler<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/scope_exit/scope_exit_test.cpp#L179">ScopeExitFixture__DestroyingMoveConstructedMovedToGuardCallsDestructionHandler<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/scope_exit/scope_exit_test.cpp#L216">ScopeExitFixture__DestroyingMoveAssignedMovedFromGuardDoesNotCallDestructionHandler<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/scope_exit/scope_exit_test.cpp#L235">ScopeExitFixture__DestroyingMoveAssignedMovedToGuardCallsDestructionHandler<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/requirements/index.html#feat_req__baselibs__utils_library" title="comp_req__scope_exit__move_transfer">feat_req__baselibs__utils_library</a></span></span></div>
@@ -786,7 +791,7 @@ html[data-theme="dark"] .score-testcase-result--disabled {
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-0d7e4076">
+<div class="need_container docutils container" id="SNCB-7e2df3c3">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__scope_exit__replace_on_assignment">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -805,8 +810,9 @@ html[data-theme="dark"] .score-testcase-result--disabled {
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
-<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/scope_exit/scope_exit_test.cpp#L198">ScopeExitFixture__MoveAssigningGuardCallsDestructionHandlerOnMovedToGuard<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
+<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/scope_exit/scope_exit_test.cpp#L198">ScopeExitFixture__MoveAssigningGuardCallsDestructionHandlerOnMovedToGuard<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/requirements/index.html#feat_req__baselibs__utils_library" title="comp_req__scope_exit__replace_on_assignment">feat_req__baselibs__utils_library</a></span></span></div>

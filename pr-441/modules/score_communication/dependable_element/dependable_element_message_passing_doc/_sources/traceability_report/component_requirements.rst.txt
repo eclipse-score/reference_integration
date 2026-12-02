@@ -160,7 +160,7 @@ Component Requirements
 
    .. pull-quote::
 
-      The server shall not dispatch a new sent-with-reply message callback on a given \`ServerConnection\` until the preceding request has been replied to.
+      The server shall not dispatch a new sent-with-reply message callback on a given `ServerConnection` until the preceding request has been replied to.
 
    .. raw:: html
 
@@ -197,7 +197,7 @@ Component Requirements
 
    .. pull-quote::
 
-      The \`ClientConnection\` shall maintain a state machine with the states \`Starting\`, \`Ready\`, \`Stopping\`, and \`Stopped\`.
+      The `ClientConnection` shall maintain a state machine with the states `Starting`, `Ready`, `Stopping`, and `Stopped`.
 
    .. raw:: html
 
@@ -234,7 +234,7 @@ Component Requirements
 
    .. pull-quote::
 
-      The \`ClientConnection\` shall issue the \`Send\` message via an immediate OS-level transport call, which may block the calling thread, unless \`ClientConfig::truly\_async\` is configured, or a \`SendWaitReply\`/\`SendWithCallback\` reply is currently pending on the same connection while \`ClientConfig::fully\_ordered\` is configured.
+      The `ClientConnection` shall issue the `Send` message via an immediate OS-level transport call, which may block the calling thread, unless `ClientConfig::truly_async` is configured, or a `SendWaitReply`/`SendWithCallback` reply is currently pending on the same connection while `ClientConfig::fully_ordered` is configured.
 
    .. raw:: html
 
@@ -271,7 +271,7 @@ Component Requirements
 
    .. pull-quote::
 
-      The \`ClientConnection\` shall enqueue the \`Send\` message for asynchronous delivery by the background transport, returning after local acceptance, whenever \`ClientConfig::truly\_async\` is configured, or whenever a \`SendWaitReply\`/\`SendWithCallback\` reply is currently pending on the same connection while \`ClientConfig::fully\_ordered\` is configured.
+      The `ClientConnection` shall enqueue the `Send` message for asynchronous delivery by the background transport, returning after local acceptance, whenever `ClientConfig::truly_async` is configured, or whenever a `SendWaitReply`/`SendWithCallback` reply is currently pending on the same connection while `ClientConfig::fully_ordered` is configured.
 
    .. raw:: html
 
@@ -345,7 +345,7 @@ Component Requirements
 
    .. pull-quote::
 
-      The message passing component shall deliver messages of the same delivery type from the same \`IClientConnection\` instance to the server in the order they were sent.
+      The message passing component shall deliver messages of the same delivery type from the same `IClientConnection` instance to the server in the order they were sent.
 
    .. raw:: html
 
@@ -382,7 +382,7 @@ Component Requirements
 
    .. pull-quote::
 
-      The message passing component shall prevent more than one active \`IServer\` instance serves any given service identifier at any point in time.
+      The message passing component shall prevent more than one active `IServer` instance serves any given service identifier at any point in time.
 
    .. raw:: html
 
@@ -419,7 +419,7 @@ Component Requirements
 
    .. pull-quote::
 
-      \`IServer\` shall provide a \`StartListening\` method that registers connection, disconnection, fire-and-forget message, and sent-with-reply message callbacks.
+      `IServer` shall provide a `StartListening` method that registers connection, disconnection, fire-and-forget message, and sent-with-reply message callbacks.
 
    .. raw:: html
 
@@ -456,7 +456,7 @@ Component Requirements
 
    .. pull-quote::
 
-      \`IServer\` shall provide a \`StopListening\` method that releases all registered callbacks and closes all active server connections.
+      `IServer` shall provide a `StopListening` method that releases all registered callbacks and closes all active server connections.
 
    .. raw:: html
 
@@ -493,7 +493,7 @@ Component Requirements
 
    .. pull-quote::
 
-      \`IClientConnection\` shall provide a Send method that accepts a byte-span message and transmits it to the server.
+      `IClientConnection` shall provide a Send method that accepts a byte-span message and transmits it to the server.
 
    .. raw:: html
 
@@ -530,7 +530,7 @@ Component Requirements
 
    .. pull-quote::
 
-      \`IClientConnection\` shall provide a \`SendWaitReply\` method that accepts a message byte span and a reply buffer span and returns the received reply payload trimmed to its actual size.
+      `IClientConnection` shall provide a `SendWaitReply` method that accepts a message byte span and a reply buffer span and returns the received reply payload trimmed to its actual size.
 
    .. raw:: html
 
@@ -567,7 +567,7 @@ Component Requirements
 
    .. pull-quote::
 
-      \`IClientConnection\` shall provide a \`SendWithCallback\` method that accepts a message byte span and a reply callback and returns after the message has been accepted by the local message passing layer.
+      `IClientConnection` shall provide a `SendWithCallback` method that accepts a message byte span and a reply callback and returns after the message has been accepted by the local message passing layer.
 
    .. raw:: html
 
@@ -604,7 +604,7 @@ Component Requirements
 
    .. pull-quote::
 
-      \`IServerConnection\` shall provide a Reply method that accepts a byte-span message and delivers it as the reply to the pending REQUEST from the client.
+      `IServerConnection` shall provide a Reply method that accepts a byte-span message and delivers it as the reply to the pending REQUEST from the client.
 
    .. raw:: html
 
@@ -641,7 +641,7 @@ Component Requirements
 
    .. pull-quote::
 
-      \`IServerConnection\` shall provide a \`Notify\` method that accepts a byte-span message and sends it as an asynchronous notification to the client.
+      `IServerConnection` shall provide a `Notify` method that accepts a byte-span message and sends it as an asynchronous notification to the client.
 
    .. raw:: html
 
@@ -678,7 +678,7 @@ Component Requirements
 
    .. pull-quote::
 
-      \`IClientFactory\` shall provide a \`Create\` method that accepts a \`ServiceProtocolConfig\` and a \`ClientConfig\` and returns a new \`IClientConnection\` instance configured for the service specified by the \`ServiceProtocolConfig\`.
+      `IClientFactory` shall provide a `Create` method that accepts a `ServiceProtocolConfig` and a `ClientConfig` and returns a new `IClientConnection` instance configured for the service specified by the `ServiceProtocolConfig`.
 
    .. raw:: html
 
@@ -715,7 +715,7 @@ Component Requirements
 
    .. pull-quote::
 
-      \`IServerFactory\` shall provide a \`Create\` method that accepts a \`ServiceProtocolConfig\` and a \`ServerConfig\` and returns a new \`IServer\` instance configured for the service specified by the \`ServiceProtocolConfig\`.
+      `IServerFactory` shall provide a `Create` method that accepts a `ServiceProtocolConfig` and a `ServerConfig` and returns a new `IServer` instance configured for the service specified by the `ServiceProtocolConfig`.
 
    .. raw:: html
 
@@ -752,7 +752,7 @@ Component Requirements
 
    .. pull-quote::
 
-      \`ClientFactory\` shall provide a constructor accepting a \`shared\_ptr<Engine>\` and a \`GetEngine\` accessor, so that it can share a single \`Engine\` instance with other \`ClientFactory\`/\`ServerFactory\` instances in the same process instead of each owning its own.
+      `ClientFactory` shall provide a constructor accepting a `shared_ptr<Engine>` and a `GetEngine` accessor, so that it can share a single `Engine` instance with other `ClientFactory`/`ServerFactory` instances in the same process instead of each owning its own.
 
    .. raw:: html
 
@@ -789,7 +789,7 @@ Component Requirements
 
    .. pull-quote::
 
-      \`ServerFactory\` shall provide a constructor accepting a \`shared\_ptr<Engine>\` and a \`GetEngine\` accessor, so that it can share a single \`Engine\` instance with other \`ClientFactory\`/\`ServerFactory\` instances in the same process instead of each owning its own.
+      `ServerFactory` shall provide a constructor accepting a `shared_ptr<Engine>` and a `GetEngine` accessor, so that it can share a single `Engine` instance with other `ClientFactory`/`ServerFactory` instances in the same process instead of each owning its own.
 
    .. raw:: html
 
@@ -826,7 +826,7 @@ Component Requirements
 
    .. pull-quote::
 
-      \`IClientConnection\` shall provide a \`GetState\` method that returns the current connection state.
+      `IClientConnection` shall provide a `GetState` method that returns the current connection state.
 
    .. raw:: html
 
@@ -863,7 +863,7 @@ Component Requirements
 
    .. pull-quote::
 
-      \`IClientConnection\` shall provide a \`GetStopReason\` method that returns the reason for the most recent transition to the \`Stopping\`/\`Stopped\` state.
+      `IClientConnection` shall provide a `GetStopReason` method that returns the reason for the most recent transition to the `Stopping`/`Stopped` state.
 
    .. raw:: html
 
@@ -900,7 +900,7 @@ Component Requirements
 
    .. pull-quote::
 
-      \`IClientConnection\` shall provide a \`Start\` method that begins connecting to the server, registering the state and notification callbacks for the connection's lifetime.
+      `IClientConnection` shall provide a `Start` method that begins connecting to the server, registering the state and notification callbacks for the connection's lifetime.
 
    .. raw:: html
 
@@ -937,7 +937,7 @@ Component Requirements
 
    .. pull-quote::
 
-      \`IClientConnection\` shall provide a \`Stop\` method that ends the existing connection.
+      `IClientConnection` shall provide a `Stop` method that ends the existing connection.
 
    .. raw:: html
 
@@ -974,7 +974,7 @@ Component Requirements
 
    .. pull-quote::
 
-      \`IClientConnection\` shall provide a \`Restart\` method that attempts to bring a stopped connection back to the \`Starting\` state.
+      `IClientConnection` shall provide a `Restart` method that attempts to bring a stopped connection back to the `Starting` state.
 
    .. raw:: html
 
@@ -1011,7 +1011,7 @@ Component Requirements
 
    .. pull-quote::
 
-      \`IServerConnection\` shall provide a \`GetClientIdentity\` method that returns the client's OS-provided process ID (PID), user ID (UID), and primary group ID (GID), established once when the connection was accepted.
+      `IServerConnection` shall provide a `GetClientIdentity` method that returns the client's OS-provided process ID (PID), user ID (UID), and primary group ID (GID), established once when the connection was accepted.
 
    .. raw:: html
 
@@ -1048,7 +1048,7 @@ Component Requirements
 
    .. pull-quote::
 
-      \`IServerConnection\` shall provide a \`GetUserData\` method that returns the \`UserData\` object associated with the connection, as returned by the connection callback when the connection was accepted.
+      `IServerConnection` shall provide a `GetUserData` method that returns the `UserData` object associated with the connection, as returned by the connection callback when the connection was accepted.
 
    .. raw:: html
 
@@ -1085,7 +1085,7 @@ Component Requirements
 
    .. pull-quote::
 
-      The server shall preallocate memory for the number of \`IServerConnection\` objects specified by \`ServerConfig::pre\_alloc\_connections\` at construction time, without allocating additional memory for each incoming client connection.
+      The server shall preallocate memory for the number of `IServerConnection` objects specified by `ServerConfig::pre_alloc_connections` at construction time, without allocating additional memory for each incoming client connection.
 
    .. raw:: html
 
@@ -1122,7 +1122,7 @@ Component Requirements
 
    .. pull-quote::
 
-      The server shall implement the shared incoming message queue as a ring buffer with the number of slots equal to \`ServerConfig::max\_queued\_sends\`, configured at construction time.
+      The server shall implement the shared incoming message queue as a ring buffer with the number of slots equal to `ServerConfig::max_queued_sends`, configured at construction time.
 
    .. raw:: html
 
@@ -1196,7 +1196,7 @@ Component Requirements
 
    .. pull-quote::
 
-      The server shall invoke the \`IConnectionHandler\` virtual methods of the \`UserData\` object for a given \`IServerConnection\` instead of the server-wide callbacks, when the UserData holds an \`IConnectionHandler\` instance.
+      The server shall invoke the `IConnectionHandler` virtual methods of the `UserData` object for a given `IServerConnection` instead of the server-wide callbacks, when the UserData holds an `IConnectionHandler` instance.
 
    .. raw:: html
 
@@ -1233,7 +1233,7 @@ Component Requirements
 
    .. pull-quote::
 
-      The \`ClientConnection\` shall preallocate send queue storage for the number of asynchronous messages specified by \`ClientConfig::max\_queued\_sends\` at construction time.
+      The `ClientConnection` shall preallocate send queue storage for the number of asynchronous messages specified by `ClientConfig::max_queued_sends` at construction time.
 
    .. raw:: html
 
@@ -1270,7 +1270,7 @@ Component Requirements
 
    .. pull-quote::
 
-      The \`ClientConnection\` shall accept an \`ISharedResourceEngine\` instance as a constructor parameter, which shouldbe the exclusive provider forall shared resources.
+      The `ClientConnection` shall accept an `ISharedResourceEngine` instance as a constructor parameter, which shouldbe the exclusive provider forall shared resources.
 
    .. raw:: html
 
@@ -1307,7 +1307,7 @@ Component Requirements
 
    .. pull-quote::
 
-      The \`ClientConnection\` shall use the \`ISharedResourceEngine\` interface for all OS interactions.
+      The `ClientConnection` shall use the `ISharedResourceEngine` interface for all OS interactions.
 
    .. raw:: html
 
@@ -1344,7 +1344,7 @@ Component Requirements
 
    .. pull-quote::
 
-      The \`ClientConnection\` shall return an error for a Send call when the connection is in the \`Stopped\` state.
+      The `ClientConnection` shall return an error for a Send call when the connection is in the `Stopped` state.
 
    .. raw:: html
 
@@ -1381,7 +1381,7 @@ Component Requirements
 
    .. pull-quote::
 
-      The \`ClientConnection\` shall return an error for a \`SendWaitReply\` call when the connection is in the \`Stopped\` state.
+      The `ClientConnection` shall return an error for a `SendWaitReply` call when the connection is in the `Stopped` state.
 
    .. raw:: html
 
@@ -1418,7 +1418,7 @@ Component Requirements
 
    .. pull-quote::
 
-      The \`ClientConnection\` shall return an error for a \`SendWithCallback\` call when the connection is in the \`Stopped\` state.
+      The `ClientConnection` shall return an error for a `SendWithCallback` call when the connection is in the `Stopped` state.
 
    .. raw:: html
 
@@ -1455,7 +1455,7 @@ Component Requirements
 
    .. pull-quote::
 
-      The \`ClientConnection\` shall invoke the registered \`StateCallback\` each time the connection state changes, passing the new state as the argument.
+      The `ClientConnection` shall invoke the registered `StateCallback` each time the connection state changes, passing the new state as the argument.
 
    .. raw:: html
 
@@ -1504,6 +1504,15 @@ Component Requirements
    * :ref:`ClientConnectionTest:SuccessfullyConnectingAtFirstAttemptThenSpuriousReadGetsIgnored <lobster-item-0059dbe3b59ec8de9ecca4efb1ca283efd7c6f7d>`
    * :ref:`ClientConnectionTest:SendWaitReplyFailsWhenCannotSendMessageDirectly <lobster-item-c6262094690d74233f5472a959d4b2c5536e8f48>`
    * :ref:`ClientConnectionTest:SendWaitReplyFailsDirectlyButUnblocksQueue <lobster-item-49110a5404bb26e2b6b91039ab843c6909aec652>`
+   * :ref:`ClientConnectionTest:QueuedAdmissionsArmOnceAndPreservePendingReply <lobster-item-931e2d02003c96d0bc6c2a590558a7e1b11d6265>`
+   * :ref:`ClientConnectionTest:SendWaitReplyDirectErrorPreservesQueuedRequestCallback <lobster-item-011cf7c4571707f25700a3a9b6fd43a4ce8d4b89>`
+   * :ref:`ClientConnectionTest:SendWaitReplyStopDefersCloseAndRestartUntilTransportReturns <lobster-item-d8766de752107c8155f79c498916599058e3697f>`
+   * :ref:`ClientConnectionTest:DirectSendsAllowQueuedAdmissionWhileTransportIsDelayed <lobster-item-34f0021d08e45c4159b6279845965b7aa4f35168>`
+   * :ref:`ClientConnectionTest:SendStopDefersCloseUntilTransportReturns <lobster-item-c8cf389fe5a65ab4d3d06232bd2ac7d0b8a02ca3>`
+   * :ref:`ClientConnectionTest:SendWithCallbackStopCompletesOnceBeforeTransportReturns <lobster-item-bc695f0784678747dd9789058cc5aea2ebc0607f>`
+   * :ref:`ClientConnectionTest:QueuedRequestStopPreservesActiveSendBufferAndPoolCapacity <lobster-item-8d9fce971440eb9e9d0275d91436cfe306f55e09>`
+   * :ref:`ClientConnectionTest:SendWithCallbackEarlyReplyPreservesLaterRequestOnLateTransportError <lobster-item-6a15783b83107b113f2380a8a303197edd2d0108>`
+   * :ref:`ClientConnectionTest:CloseRunsOutsideSendMutexAndBeforeStoppedPublication <lobster-item-1ac4bffc59df0a5ec4bc38492acdd7dfdfca9ee7>`
    * :ref:`ClientConnectionTest:SendWaitReplyFailsWhenQueuedMessageCancels <lobster-item-cb1dc0c2307e084a275d484e3f553b93c46c5473>`
    * :ref:`ClientConnectionTest:SendWithCallbackFailsWhenCannotSendMessageDirectly <lobster-item-30abf3e870d05cc021ca3ed486c29358fd0b3246>`
    * :ref:`ClientConnectionTest:SendWithCallbackReportsFailureWhenQueuedSendFailsTrulyAsync <lobster-item-1870d9d4265965d4bf46d46bd2ebbdb71c2d031e>`
@@ -1511,6 +1520,7 @@ Component Requirements
    * :ref:`ClientConnectionTest:ConnectedStopsIfReceivesIoError <lobster-item-2c36ce1c440144890b02b023d4821992af678b83>`
    * :ref:`ClientConnectionTest:ConnectedStopsIfReceivesInvalidCode <lobster-item-21a9aace5c1dc9ec5a7ac21d5a44ccf5aa842946>`
    * :ref:`ClientConnectionTest:ConnectedStopsIfReceivesReplyWithoutSend <lobster-item-844a439ce3b390eee4cb67029065cb43a6df21b8>`
+   * :ref:`ClientConnectionTest:ReplyDuringDrainMarkerStopsWithoutInvokingEmptyCallback <lobster-item-dcbafa9e2cd0b9908750610c8b59a4148f28de73>`
    * :ref:`//score/message\_passing/dependability:component\_message\_passing <lobster-item-6d680e73e2c22a36691c6c0ac0074f9b7dd00a20>`
 
    .. card::
@@ -1583,7 +1593,7 @@ Component Requirements
 
    .. pull-quote::
 
-      The component shall enforce the configured max\_send\_size, max\_reply\_size, and max\_notify\_size limits on every client send path and every server Reply and Notify path.
+      The component shall enforce the configured max_send_size, max_reply_size, and max_notify_size limits on every client send path and every server Reply and Notify path.
 
    .. raw:: html
 

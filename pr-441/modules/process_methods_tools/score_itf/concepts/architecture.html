@@ -73,8 +73,8 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="Decisions" href="../decisions/index.html" />
-    <link rel="prev" title="Concepts" href="index.html" />
+    <link rel="next" title="Modeling a target" href="modeling.html" />
+    <link rel="prev" title="The ITF platform: lifecycle, fronts and packs" href="platform.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -444,10 +444,16 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../functional_modules/index.html">Functional Modules</a></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../../index.html">Process, Methods, and Tools</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="../index.html">Score ITF</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../how-to/start_here.html">Start here</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/tutorial.html">Tutorial</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../how-to/index.html">How To</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../reference/index.html">Reference</a></li>
 <li class="toctree-l3 current active has-children"><a class="reference internal" href="index.html">Concepts</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="manifesto.html">The ITF manifesto: what ITF is for, what goes where</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.html">The ITF model: what things are called, where each fact lives, who decides</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform.html">The ITF platform: lifecycle, fronts and packs</a></li>
 <li class="toctree-l4 current active"><a aria-current="page" class="current reference internal" href="#">Architecture</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modeling.html">Modeling a target</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3"><a class="reference internal" href="../decisions/index.html">Decisions</a></li>
@@ -533,127 +539,73 @@
                   
   <section id="architecture">
 <span id="itf-architecture"></span><h1>Architecture<a class="headerlink" href="#architecture" title="Link to this heading">#</a></h1>
-<p>This page explains the core design decisions in ITF: the target abstraction
-layer, the capability system, the plugin lifecycle, and how ITF integrates
-bidirectionally with Bazel.</p>
+<figure class="align-default" id="id1">
 <p class="plantuml">
-<object data="../../../../_images/plantuml-5dbf9788abf51cc6b9eb869cdfab579683b0ec8d.svg" type="image/svg+xml" style="width:1038px;height:1009px;background:#FFFFFF;"></object></p>
-<section id="target-abstraction-layer">
-<h2>Target abstraction layer<a class="headerlink" href="#target-abstraction-layer" title="Link to this heading">#</a></h2>
-<p>The central concept in ITF is the <code class="docutils literal notranslate"><span class="pre">Target</span></code>. A target represents the device
-or environment under test — a Docker container, a QEMU virtual machine, or
-real hardware. All target types expose the same interface, so test code does
-not need to know which environment it runs on.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Target</span><span class="p">:</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">command</span><span class="p">):</span> <span class="o">...</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">upload</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">local_path</span><span class="p">,</span> <span class="n">remote_path</span><span class="p">):</span> <span class="o">...</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">download</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">remote_path</span><span class="p">,</span> <span class="n">local_path</span><span class="p">):</span> <span class="o">...</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">restart</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="o">...</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_capabilities</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Set</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span> <span class="o">...</span>
+<object data="../../../../_images/plantuml-5cdbe4b74cd2371a8eda6d55c30166eb1fb2cfca.svg" type="image/svg+xml" style="width:1487px;height:673px;background:#FFFFFF;"></object></p>
+<figcaption>
+<p><span class="caption-number">Fig. 84 </span><span class="caption-text">Target composition: declarations and offline planning are separate from resource execution.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>ITF composes a test target from declarations instead of coding it as a class. The words are defined in
+<a class="reference internal" href="model.html"><span class="doc">The ITF model: what things are called, where each fact lives, who decides</span></a>. Three layers, each depending only on the one below:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>pytest adapter      score/itf/core/adapters/pytest   discovery, gating, bring-up, fixtures
+ITF core            score/itf/core                   session, realization, probes, execution,
+                                                      unwind, the target file format
+OCTO                score/itf/core/octo               the planner: pure standard library
 </pre></div>
 </div>
-<p>A test that calls <code class="docutils literal notranslate"><span class="pre">target.execute(&quot;uname</span> <span class="pre">-a&quot;)</span></code> runs unchanged against a
-Docker container or a QEMU VM. The target type is determined at build time by
-the <code class="docutils literal notranslate"><span class="pre">plugins</span></code> attribute on <code class="docutils literal notranslate"><span class="pre">py_itf_test</span></code>, and at run time by the CLI
-args (e.g. <code class="docutils literal notranslate"><span class="pre">--docker-image</span></code>) that configure the chosen plugin.</p>
+<p>Packs (<code class="docutils literal notranslate"><span class="pre">score/itf/packs</span></code>) and a project’s own parts (its <code class="docutils literal notranslate"><span class="pre">policy.py</span></code>) depend on the core’s public
+API only, and never on each other. Gates in <code class="docutils literal notranslate"><span class="pre">//test/core:gates_test</span></code> keep OCTO free of imports and both
+OCTO and the core free of domain words (<code class="docutils literal notranslate"><span class="pre">ssh</span></code>, <code class="docutils literal notranslate"><span class="pre">docker</span></code>, <code class="docutils literal notranslate"><span class="pre">dlt</span></code>, …): domain code lives in packs.</p>
+<section id="contracts-instead-of-a-class-per-target">
+<h2>Contracts instead of a class per target<a class="headerlink" href="#contracts-instead-of-a-class-per-target" title="Link to this heading">#</a></h2>
+<p>A <em>capability contract</em> (<code class="docutils literal notranslate"><span class="pre">exec.command</span></code>) is fulfilled by a <em>capability factory</em> (<code class="docutils literal notranslate"><span class="pre">&#64;capability</span></code>, label
+<code class="docutils literal notranslate"><span class="pre">docker.exec</span></code>); a target file places it under a <em>role</em> (<code class="docutils literal notranslate"><span class="pre">command</span></code>), and a test uses it as
+<code class="docutils literal notranslate"><span class="pre">target.command</span></code>. A <em>state contract</em> (<code class="docutils literal notranslate"><span class="pre">platform.up</span></code>) is fulfilled by an <em>action</em> (<code class="docutils literal notranslate"><span class="pre">&#64;state</span></code>, label
+<code class="docutils literal notranslate"><span class="pre">docker.start</span></code>) with a probe that checks it. Factories and actions are <em>parts</em>. Docker and QEMU are two packs
+that fulfil <code class="docutils literal notranslate"><span class="pre">platform.instance</span></code>: a test written against <code class="docutils literal notranslate"><span class="pre">command</span></code> runs on either. To the planner every name
+is an opaque string; ITF knows no contracts (see <a class="reference internal" href="model.html"><span class="doc">The ITF model: what things are called, where each fact lives, who decides</span></a>).</p>
+<p>Packs never share code. A factory publishes the shape of what it returns; a consumer (another factory’s slot,
+an action, a test’s <code class="docutils literal notranslate"><span class="pre">&#64;itf.requires(...,</span> <span class="pre">shape=...)</span></code>) states the members it needs with its own Protocol. OCTO
+compares the two at every seam.</p>
 </section>
-<section id="capability-system">
-<h2>Capability system<a class="headerlink" href="#capability-system" title="Link to this heading">#</a></h2>
-<p>Different target environments support different operations. A plain Docker
-container supports <code class="docutils literal notranslate"><span class="pre">exec</span></code> and file transfer but not SSH or SFTP unless an
-SSH server is installed. A QEMU VM provides SSH, SFTP, and network-level
-operations.</p>
-<p>Each <code class="docutils literal notranslate"><span class="pre">Target</span></code> subclass declares its capabilities, either by passing them
-to the base constructor or by relying on <code class="docutils literal notranslate"><span class="pre">Target.REQUIRED_CAPABILITIES</span></code>
-(<code class="docutils literal notranslate"><span class="pre">exec</span></code>, <code class="docutils literal notranslate"><span class="pre">file_transfer</span></code>, <code class="docutils literal notranslate"><span class="pre">restart</span></code>), which is always merged in.
-<code class="docutils literal notranslate"><span class="pre">DockerTarget</span></code> uses only the required capabilities, so it passes no
-extras:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">DockerTarget</span><span class="p">(</span><span class="n">Target</span><span class="p">):</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">container</span><span class="p">):</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>  <span class="c1"># capabilities come from REQUIRED_CAPABILITIES</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">container</span> <span class="o">=</span> <span class="n">container</span>
-</pre></div>
-</div>
-<p>Tests can be guarded against targets that lack required capabilities using the
-<code class="docutils literal notranslate"><span class="pre">&#64;requires_capabilities</span></code> decorator:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">score.itf.plugins.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">requires_capabilities</span>
-
-<span class="nd">@requires_capabilities</span><span class="p">(</span><span class="s2">"ssh"</span><span class="p">,</span> <span class="s2">"sftp"</span><span class="p">)</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">test_file_roundtrip</span><span class="p">(</span><span class="n">target</span><span class="p">):</span>
-    <span class="o">...</span>
-</pre></div>
-</div>
-<p>If the active target does not provide all listed capabilities, pytest skips the
-test with a clear message. This keeps test suites portable: the same file can
-run against Docker for fast feedback and against a QEMU VM for full-system
-integration, skipping tests that do not apply.</p>
-<p>Tests can also query capabilities at runtime and branch accordingly:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_adaptive</span><span class="p">(</span><span class="n">target</span><span class="p">):</span>
-    <span class="k">if</span> <span class="n">target</span><span class="o">.</span><span class="n">has_capability</span><span class="p">(</span><span class="s2">"ssh"</span><span class="p">):</span>
-        <span class="k">with</span> <span class="n">target</span><span class="o">.</span><span class="n">ssh</span><span class="p">()</span> <span class="k">as</span> <span class="n">ssh</span><span class="p">:</span>
-            <span class="n">ssh</span><span class="o">.</span><span class="n">execute_command</span><span class="p">(</span><span class="s2">"echo hello"</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">exit_code</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"echo hello"</span><span class="p">)</span>
-</pre></div>
-</div>
-</section>
-<section id="plugin-lifecycle">
-<h2>Plugin lifecycle<a class="headerlink" href="#plugin-lifecycle" title="Link to this heading">#</a></h2>
-<p>Each plugin contributes a <code class="docutils literal notranslate"><span class="pre">target_init</span></code> pytest fixture. ITF’s core plugin
-calls this fixture to obtain the target instance, then wraps it in the
-<code class="docutils literal notranslate"><span class="pre">target</span></code> fixture that test functions receive.</p>
-<p>The lifecycle for a single test is:</p>
+<section id="two-gates">
+<h2>Two gates<a class="headerlink" href="#two-gates" title="Link to this heading">#</a></h2>
+<p>Before any test is collected, OCTO resolves:</p>
 <ol class="arabic simple">
-<li><p><strong>Setup</strong>: The plugin’s <code class="docutils literal notranslate"><span class="pre">target_init</span></code> fixture starts the target
-(spins up a container, boots a QEMU VM, connects to hardware).</p></li>
-<li><p><strong>Test execution</strong>: The test function receives the <code class="docutils literal notranslate"><span class="pre">target</span></code> fixture
-and exercises the system under test.</p></li>
-<li><p><strong>Teardown</strong>: <code class="docutils literal notranslate"><span class="pre">target_init</span></code> tears down the target (stops the
-container, shuts down the VM).</p></li>
+<li><p><strong>Gate 1, what must exist</strong>: factories bound to roles, slots bound, shapes checked, settings validated,
+construction order. Shapes are always checked.</p></li>
+<li><p><strong>Gate 2, what must happen</strong>: from the goals, the actions to run and their order, from <code class="docutils literal notranslate"><span class="pre">after</span></code> (what must
+hold first) and <code class="docutils literal notranslate"><span class="pre">breaks</span></code> (what an action destroys), which the actions state themselves and the
+target file adds to with <code class="docutils literal notranslate"><span class="pre">relations:</span></code>. An action takes part in a scope only if all its slots can be filled
+there (<code class="docutils literal notranslate"><span class="pre">actions:</span></code> says which role fills a slot with several candidates). At runtime, probes establish what
+already holds and Session requests a delta plan. Actions sharing an implementation collapse into one step that verifies
+each state with its own probe.</p></li>
 </ol>
-<p>With <code class="docutils literal notranslate"><span class="pre">--keep-target</span></code>, steps 1 and 3 run once per session instead of once
-per test function. This is faster but means tests share target state, so it
-should only be used when tests are designed to be order-independent.</p>
-<p><strong>Plugin loading order is deterministic but should not be relied upon.</strong>
-The core plugin is always registered first. The remaining plugins are
-registered with pytest in the exact order they are listed in
-<code class="docutils literal notranslate"><span class="pre">py_itf_test.plugins</span></code>. While this order is stable, plugins are designed
-to be independent of each other — no plugin should depend on another
-plugin’s initialisation having completed first.</p>
+<p>A failure is one diagnostic naming the gate, not hundreds of red tests. <code class="docutils literal notranslate"><span class="pre">itf</span> <span class="pre">validate</span></code>, <code class="docutils literal notranslate"><span class="pre">itf</span> <span class="pre">plan</span></code> and
+<code class="docutils literal notranslate"><span class="pre">--itf-plan</span></code> stop here. Resolving is a pure plan: <code class="docutils literal notranslate"><span class="pre">Session.resolve()</span></code> builds nothing and probes nothing.</p>
 </section>
-<section id="why-a-plugin-based-design">
-<h2>Why a plugin-based design<a class="headerlink" href="#why-a-plugin-based-design" title="Link to this heading">#</a></h2>
-<p>Plugin-based design was chosen for three reasons:</p>
-<p><strong>Separation of concerns.</strong> Target management logic (starting containers,
-booting VMs) is entirely isolated from test logic. A test that calls
-<code class="docutils literal notranslate"><span class="pre">target.execute()</span></code> has no dependency on Docker or QEMU APIs.</p>
-<p><strong>Extensibility without forking.</strong> Custom targets (real hardware, emulators,
-cloud VMs) are added by implementing <code class="docutils literal notranslate"><span class="pre">Target</span></code> and <code class="docutils literal notranslate"><span class="pre">target_init</span></code> in a new
-plugin. No changes to the ITF core are needed.</p>
-<p><strong>Bazel-native composition.</strong> Because plugins are declared as Bazel targets
-with <code class="docutils literal notranslate"><span class="pre">py_itf_plugin</span></code>, they carry their own Python libraries, data files,
-and CLI args. Combining plugins — for example Docker + DLT — is as simple as
-listing both labels in <code class="docutils literal notranslate"><span class="pre">py_itf_test.plugins</span></code>. Bazel resolves transitive
-dependencies automatically.</p>
+<section id="lifecycle">
+<h2>Lifecycle<a class="headerlink" href="#lifecycle" title="Link to this heading">#</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>load packs from labels → register → publish → compile target file → gate 1 → gate 2
+   → select (gating) → bring-up (probe, plan delta, execute, verify) → itf_verify → tests → itf_teardown → unwind
+</pre></div>
+</div>
+<p>Roles are realized lazily: a deselected test’s capabilities are never built. State changes only through the
+planner: <code class="docutils literal notranslate"><span class="pre">session.reach(state)</span></code>; <code class="docutils literal notranslate"><span class="pre">session.discard(role)</span></code>, which dismantles a role and its dependents and
+reaches nothing, so the next access builds them afresh; and <code class="docutils literal notranslate"><span class="pre">session.renew(role)</span></code>, which is <code class="docutils literal notranslate"><span class="pre">discard</span></code>
+followed by reaching the goals again.</p>
 </section>
-<section id="bidirectional-bazel-integration">
-<h2>Bidirectional Bazel integration<a class="headerlink" href="#bidirectional-bazel-integration" title="Link to this heading">#</a></h2>
-<p>ITF integrates with Bazel in both directions:</p>
-<p><strong>Build-time</strong> (Bazel → ITF): The <code class="docutils literal notranslate"><span class="pre">py_itf_test</span></code> symbolic macro creates a
-<code class="docutils literal notranslate"><span class="pre">py_test</span></code> binary that bundles the test code and all plugin Python
-libraries. Plugin CLI args (e.g. <code class="docutils literal notranslate"><span class="pre">--docker-image</span></code>, paths from
-<code class="docutils literal notranslate"><span class="pre">$(location</span> <span class="pre">...)</span></code>) are resolved at analysis time and baked into a launcher
-script. This means test hermetically carry their full dependency graph,
-including container images or QEMU images referenced via Bazel labels.</p>
-<p><strong>Run-time</strong> (ITF → Bazel): ITF uses Bazel’s runfiles mechanism to locate
-data files at runtime. The <code class="docutils literal notranslate"><span class="pre">$(location</span> <span class="pre">...)</span></code> substitution in <code class="docutils literal notranslate"><span class="pre">args</span></code>
-produces runfiles-relative paths that work regardless of where Bazel places
-files in the output tree. Test results are reported via JUnit XML to
-<code class="docutils literal notranslate"><span class="pre">$XML_OUTPUT_FILE</span></code>, integrating with Bazel’s native test reporting and
-caching.</p>
-<p>This design means ITF tests participate fully in Bazel’s incremental build
-and caching: a test is only re-run if its source, its dependencies, or its
-configuration changes.</p>
+<section id="bazel-integration">
+<h2>Bazel integration<a class="headerlink" href="#bazel-integration" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">itf_target</span></code> compiles a target file in a build action and writes its plan. <code class="docutils literal notranslate"><span class="pre">py_itf_test(target</span> <span class="pre">=</span> <span class="pre">...)</span></code>
+builds a <code class="docutils literal notranslate"><span class="pre">py_test</span></code> that loads the ITF adapter, the packs the target file names, its policy (from the rule’s
+<code class="docutils literal notranslate"><span class="pre">srcs</span></code>), and the target file and its override files (<code class="docutils literal notranslate"><span class="pre">ITF_TARGET</span></code> and <code class="docutils literal notranslate"><span class="pre">ITF_OVERRIDE</span></code>);
+<code class="docutils literal notranslate"><span class="pre">$(location)</span></code> in <code class="docutils literal notranslate"><span class="pre">env</span></code> is expanded. Packs ship their tools (dlt-receive, tcpdump) as Bazel-built data found
+through runfiles. Run artifacts go to <code class="docutils literal notranslate"><span class="pre">$TEST_UNDECLARED_OUTPUTS_DIR/itf-run</span></code>; <code class="docutils literal notranslate"><span class="pre">--itf-artifacts</span></code> (<code class="docutils literal notranslate"><span class="pre">none</span></code>, <code class="docutils literal notranslate"><span class="pre">standard</span></code>,
+<code class="docutils literal notranslate"><span class="pre">full</span></code>) says how many.</p>
+<p>The compatibility layer (<code class="docutils literal notranslate"><span class="pre">score/itf/compat</span></code>) retains common entry points from the original <code class="docutils literal notranslate"><span class="pre">Target</span></code> API
+over the packs. Some target-specific behaviors and helpers differ; see <a class="reference internal" href="../how-to/migrate.html"><span class="doc">Migrate from the original plugin API</span></a>.</p>
 </section>
 </section>
 
@@ -668,20 +620,20 @@ configuration changes.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="index.html"
+       href="platform.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Concepts</p>
+        <p class="prev-next-title">The ITF platform: lifecycle, fronts and packs</p>
       </div>
     </a>
     <a class="right-next"
-       href="../decisions/index.html"
+       href="modeling.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Decisions</p>
+        <p class="prev-next-title">Modeling a target</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -704,11 +656,10 @@ configuration changes.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#target-abstraction-layer">Target abstraction layer</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#capability-system">Capability system</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plugin-lifecycle">Plugin lifecycle</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-a-plugin-based-design">Why a plugin-based design</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bidirectional-bazel-integration">Bidirectional Bazel integration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contracts-instead-of-a-class-per-target">Contracts instead of a class per target</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-gates">Two gates</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lifecycle">Lifecycle</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bazel-integration">Bazel integration</a></li>
 </ul>
   </nav></div>
 
