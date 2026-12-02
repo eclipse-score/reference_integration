@@ -21,17 +21,16 @@ from the needs of this documentation build like the verification reports
 themselves. The feature requirements are the feature's own; the components are
 all components that belong to the feature, summed over every module that
 includes them. A feature name leads to its section in the platform report, a
-module name to the :doc:`module verification report <modules/index>`.
+module name to its :doc:`module verification report <modules/index>` — the
+reports whose ``report_version`` or ``applies_to_module_version`` is ``v1.0``.
 
 .. score-verification-overview::
    :report_version: v1.0
-   :report: doc__platform_verification_report_latest
 
 How to read the table
 ---------------------
 
-* **Scope** — ``v1.0``, the ``report_version`` of the platform report;
-  requirements whose
+* **Scope** — ``v1.0``; requirements whose
   ``valid_from`` is later are not counted. Only features with at least one
   feature requirement in scope are listed, and only components with at least one
   component requirement in scope are counted.
