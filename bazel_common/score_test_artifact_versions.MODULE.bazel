@@ -47,10 +47,6 @@ single_version_override(
         # resolve crate annotation patches of a dependency's lockfile against that dependency instead
         # of the root module. Drop with the first rules_rust release after 0.75.0.
         "//patches/rules_rust:004-crate-universe-resolve-annotation-patches.patch",
-        # Partial backport of upstream rules_rust 0.74.0 (https://github.com/bazelbuild/rules_rust/pull/4133,
-        # read side only): accept the compact lockfiles written by rules_rust >= 0.74. Drop with
-        # rules_rust >= 0.74.0.
-        "//patches/rules_rust:005-crate-universe-read-compact-lockfiles.patch",
     ],
     version = "0.68.2-score",
 )
