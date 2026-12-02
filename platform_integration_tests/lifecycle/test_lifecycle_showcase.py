@@ -22,20 +22,24 @@ import re
 from attribute_plugin import add_test_properties
 from showcase_runner import run_showcases
 
-# Printed by control_daemon's run target activation callback for every
-# completed transition, whether requested via lmcontrol or by a recovery action.
-ACTIVATED_RUN_TARGET = re.compile(r"Successfully activated Run Target (\S+)")
+# Printed by the launch manager for every completed run target transition, whether
+# requested via lmcontrol or by a recovery action. Unlike control_daemon's
+# "Successfully activated" message, it is not interleaved with other log output.
+COMPLETED_RUN_TARGET = re.compile(r"Completed the request for Run Target (\S+)")
 
 
 def activated_run_targets(output: str) -> list[str]:
     """Return the run targets the launch manager activated, in order.
 
-    The initial ``Startup`` activation may complete before control_daemon
-    registers its callback, so a leading ``Startup`` is dropped.
+    The initial ``Startup`` activation may complete before the test's lmcontrol
+    commands start, so a leading ``Startup`` is dropped. The final ``Off``
+    transition is the shutdown triggered by SIGTERM and is also dropped.
     """
-    activated = ACTIVATED_RUN_TARGET.findall(output)
+    activated = COMPLETED_RUN_TARGET.findall(output)
     if activated[:1] == ["Startup"]:
         activated = activated[1:]
+    if activated[-1:] == ["Off"]:
+        activated = activated[:-1]
     return activated
 
 
