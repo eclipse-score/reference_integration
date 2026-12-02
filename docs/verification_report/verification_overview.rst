@@ -50,10 +50,10 @@ How to read the tables
   ``report_version`` of the platform report. Only components with at least one
   requirement in scope are counted, and only features with at least one feature
   requirement in scope are listed.
-* **Status** columns — green is done: ASIL B
-  elements in ``valid_inspected``, QM elements in ``valid`` (QM is not formally
-  inspected). Yellow is ``valid`` but not yet inspected (ASIL B only), red is
-  ``invalid``.
+* **Status** columns — green is ``valid`` or ``valid_inspected``, red is
+  ``invalid``. The overview does not split by safety class, so it does not
+  tell inspected from not yet inspected elements; the module and platform
+  reports do.
 * **Test coverage** columns — green: at least one test fully verifies the
   requirement, orange: only partially verifying tests, red: no verifying test.
 * **Line coverage** — lines covered by unit tests over all instrumented

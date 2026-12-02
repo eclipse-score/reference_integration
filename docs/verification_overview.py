@@ -67,27 +67,21 @@ COVERAGE_BANDS = ((85, GREEN), (44, YELLOW), (0, RED))
 
 @dataclass
 class Status:
-    """Status split as in the report charts; QM ``valid`` already counts as done."""
+    """``valid`` and ``valid_inspected`` both count as valid: the overview does not split by safety class."""
 
-    done: int = 0
-    pending: int = 0
+    valid: int = 0
     invalid: int = 0
 
     @property
     def total(self) -> int:
-        return self.done + self.pending + self.invalid
+        return self.valid + self.invalid
 
-    def add(self, counts: Mapping[str, int], safety: str) -> None:
-        if safety == "QM":
-            self.done += counts["valid"] + counts["valid_inspected"]
-        else:
-            self.done += counts["valid_inspected"]
-            self.pending += counts["valid"]
+    def add(self, counts: Mapping[str, int]) -> None:
+        self.valid += counts["valid"] + counts["valid_inspected"]
         self.invalid += counts["invalid"]
 
     def __iadd__(self, other: Status) -> Status:
-        self.done += other.done
-        self.pending += other.pending
+        self.valid += other.valid
         self.invalid += other.invalid
         return self
 
@@ -252,7 +246,7 @@ def _component_figures(relevant: list[Any], component_id: str, version: str | No
     for safety in SAFETY_CLASSES:
         args = (relevant, component_id, "requirements", version, req_in_report_version, safety)
         req_status = count_status_filtered(*args)
-        figures.req_status.add(req_status, safety)
+        figures.req_status.add(req_status)
         if safety == "QM":
             figures.reqs_qm += sum(req_status.values())
         else:
@@ -262,8 +256,7 @@ def _component_figures(relevant: list[Any], component_id: str, version: str | No
             req_coverage["fully_covered"], req_coverage["partially_covered"], req_coverage["not_covered"]
         )
         figures.arc_status.add(
-            count_status_filtered(relevant, component_id, "architecture", None, req_in_report_version, safety),
-            safety,
+            count_status_filtered(relevant, component_id, "architecture", None, req_in_report_version, safety)
         )
     return figures
 
@@ -286,7 +279,7 @@ def _tally(reqs: Iterable[Mapping[str, Any]]) -> tuple[Status, Coverage]:
         counts = {
             state: sum(r.get("status") == state for r in in_class) for state in ("valid", "valid_inspected", "invalid")
         }
-        status.add(counts, safety)
+        status.add(counts)
         for req in in_class:
             if req.get("status") not in counts:
                 continue
@@ -405,11 +398,10 @@ def _dot(text: str, color: str) -> nodes.raw:
 def _status_bar(status: Status, word: str) -> nodes.raw:
     return _bar(
         [
-            (status.done, GREEN, word),
-            (status.pending, YELLOW, "valid, not inspected"),
+            (status.valid, GREEN, word),
             (status.invalid, RED, "invalid"),
         ],
-        f"{_percent(status.done, status.total)} {word}",
+        f"{_percent(status.valid, status.total)} {word}",
     )
 
 
@@ -474,10 +466,10 @@ def _cells(row: ModuleRow, module_cell: nodes.Node) -> list[nodes.Node | str]:
         row.scope,
         str(row.components),
         f"{row.req_status.total} ({row.reqs_asil_b} / {row.reqs_qm})",
-        _status_bar(row.req_status, "done"),
+        _status_bar(row.req_status, "valid"),
         _test_coverage_bar(row.req_coverage),
         str(row.arc_status.total),
-        _status_bar(row.arc_status, "done"),
+        _status_bar(row.arc_status, "valid"),
         _coverage_cell(row.lines_covered, row.lines_total),
         _workproduct_cell(row),
     ]
@@ -489,9 +481,9 @@ def _feature_cells(row: FeatureRow, feature_cell: nodes.Node) -> list[nodes.Node
         feature_cell,
         modules,
         str(row.components),
-        _status_bar(row.feat_status, "done"),
+        _status_bar(row.feat_status, "valid"),
         _test_coverage_bar(row.feat_coverage),
-        _status_bar(row.comp_status, "done"),
+        _status_bar(row.comp_status, "valid"),
         _test_coverage_bar(row.comp_coverage),
         _coverage_cell(row.lines_covered, row.lines_total),
     ]
