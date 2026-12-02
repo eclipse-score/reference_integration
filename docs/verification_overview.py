@@ -33,7 +33,7 @@ from __future__ import annotations
 
 import html
 from collections import defaultdict
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, ClassVar
 
@@ -296,7 +296,8 @@ def _tally(reqs: Iterable[Mapping[str, Any]]) -> tuple[Status, Coverage]:
 class FeatureRow:
     title: str
     anchor: str
-    modules: dict[str, str] = field(default_factory=dict)
+    # module title -> (maturity, docname of its module verification report or "")
+    modules: dict[str, tuple[str, str]] = field(default_factory=dict)
     components: int = 0
     feat_status: Status = field(default_factory=Status)
     feat_coverage: Coverage = field(default_factory=Coverage)
@@ -304,6 +305,8 @@ class FeatureRow:
     comp_coverage: Coverage = field(default_factory=Coverage)
     lines_covered: int = 0
     lines_total: int = 0
+    workproducts_found: int = 0
+    workproducts_expected: int = 0
 
     def __iadd__(self, other: FeatureRow) -> FeatureRow:
         self.modules.update(other.modules)
@@ -314,6 +317,8 @@ class FeatureRow:
         self.comp_coverage += other.comp_coverage
         self.lines_covered += other.lines_covered
         self.lines_total += other.lines_total
+        self.workproducts_found += other.workproducts_found
+        self.workproducts_expected += other.workproducts_expected
         return self
 
 
@@ -335,6 +340,8 @@ def collect_feature_rows(
     feat_reqs: dict[str, list[Any]] = defaultdict(list)
     components_of: dict[str, list[str]] = defaultdict(list)
     modules_of: dict[str, list[Mapping[str, Any]]] = defaultdict(list)
+    report_of: dict[str, str] = {}
+    documents = []
     for need in needs.values():
         if need["type"] == "feat_req":
             for feature_id in map(_base, _as_list(need.get("satisfied_by"))):
@@ -345,6 +352,11 @@ def collect_feature_rows(
         elif need["type"] == "mod":
             for component_id in dict.fromkeys(map(_base, _as_list(need.get("includes")))):
                 modules_of[component_id].append(need)
+        elif need["type"] == "mod_ver_report":
+            for module_id in map(_base, _as_list(need.get("belongs_to"))):
+                report_of[module_id] = str(need["docname"])
+        elif need["type"] == "document":
+            documents.append(need)
 
     rows = []
     for feature in needs.values():
@@ -360,11 +372,18 @@ def collect_feature_rows(
                 continue
             row.components += 1
             for module in modules_of[component_id]:
-                row.modules[str(module["title"])] = str(module.get("maturity") or "—")
+                row.modules[str(module["title"])] = (
+                    str(module.get("maturity") or "—"),
+                    report_of.get(module["id"], ""),
+                )
             figures = _component_figures(relevant, component_id, version)
             row.comp_status += figures.req_status
             row.comp_coverage += figures.req_coverage
             row.lines_covered, row.lines_total = _add_lines(row.lines_covered, row.lines_total, coverage, component_id)
+            row.workproducts_expected += len(WORKPRODUCTS)
+            row.workproducts_found += sum(
+                _workproduct_present(documents, wp, needs[component_id]) for wp in WORKPRODUCTS
+            )
         rows.append(row)
     return sorted(rows, key=lambda r: r.title.lower()), report
 
@@ -413,8 +432,7 @@ def _coverage_cell(lines_covered: int, lines_total: int) -> nodes.Node:
     return _dot(f"{round(percent)}%", color)
 
 
-def _workproduct_cell(row: ModuleRow) -> nodes.Node:
-    found, expected = row.workproducts_found, row.workproducts_expected
+def _workproduct_cell(found: int, expected: int) -> nodes.Node:
     if not expected:
         return nodes.Text("—")
     color = GREEN if found == expected else (YELLOW if found else RED)
@@ -456,6 +474,7 @@ FEATURE_HEADERS = (
     "Component requirement status",
     "Component requirement test coverage",
     "Line coverage",
+    "Work products",
 )
 
 
@@ -471,21 +490,29 @@ def _cells(row: ModuleRow, module_cell: nodes.Node) -> list[nodes.Node | str]:
         str(row.arc_status.total),
         _status_bar(row.arc_status, "valid"),
         _coverage_cell(row.lines_covered, row.lines_total),
-        _workproduct_cell(row),
+        _workproduct_cell(row.workproducts_found, row.workproducts_expected),
     ]
 
 
-def _feature_cells(row: FeatureRow, feature_cell: nodes.Node) -> list[nodes.Node | str]:
-    modules = ", ".join(f"{title} ({maturity})" for title, maturity in sorted(row.modules.items())) or "—"
+def _feature_cells(
+    row: FeatureRow, feature_cell: nodes.Node, module_link: Callable[[str, str], nodes.Node]
+) -> list[nodes.Node | str]:
+    modules = nodes.inline()
+    for i, (title, (maturity, report_doc)) in enumerate(sorted(row.modules.items())):
+        if i:
+            modules += nodes.Text(", ")
+        modules += module_link(title, report_doc)
+        modules += nodes.Text(f" ({maturity})")
     return [
         feature_cell,
-        modules,
+        modules if row.modules else "—",
         str(row.components),
         _status_bar(row.feat_status, "valid"),
         _test_coverage_bar(row.feat_coverage),
         _status_bar(row.comp_status, "valid"),
         _test_coverage_bar(row.comp_coverage),
         _coverage_cell(row.lines_covered, row.lines_total),
+        _workproduct_cell(row.workproducts_found, row.workproducts_expected),
     ]
 
 
@@ -547,8 +574,15 @@ def _feature_table(app: Sphinx, docname: str, needs: Any, coverage: Any) -> node
     total = FeatureRow(title="All features", anchor="")
     for row in rows:
         total += row
-    table_rows = [_feature_cells(row, _link(app, docname, row.title, report_doc, row.anchor)) for row in rows]
-    table_rows.append(_feature_cells(total, nodes.strong(text=total.title)))
+    table_rows = [
+        _feature_cells(
+            row,
+            _link(app, docname, row.title, report_doc, row.anchor),
+            lambda title, doc: _link(app, docname, title, doc),
+        )
+        for row in rows
+    ]
+    table_rows.append(_feature_cells(total, nodes.strong(text=total.title), lambda title, _doc: nodes.Text(title)))
     return _table(FEATURE_HEADERS, table_rows)
 
 
