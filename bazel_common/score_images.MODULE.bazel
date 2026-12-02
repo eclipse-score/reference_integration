@@ -27,21 +27,8 @@ oci.pull(
     platforms = ["linux/amd64"],
     tag = "22.04",
 )
-oci.pull(
-    name = "eclipse_autosd10_qemu",
-    digest = "sha256:91560c5c7e80b00347ad0ce8de0ec38c3682b989d3ca2bc63cb35976cb518c5c",
-    image = "ghcr.io/eclipse-autosd/eclipse-autosd-bootc-qemu",
-    platforms = [
-        "linux/amd64",
-        "linux/arm64",
-    ],
-    tag = "latest",
-)
 use_repo(
     oci,
-    "eclipse_autosd10_qemu",
-    "eclipse_autosd10_qemu_linux_amd64",
-    "eclipse_autosd10_qemu_linux_arm64",
     "ubuntu_22_04",
     "ubuntu_22_04_linux_amd64",
 )
@@ -51,8 +38,8 @@ http_file = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_
 http_file(
     name = "ebclfsa_qemu_release_archive",
     downloaded_file_path = "score-image-trixie-ebclfsa-ebcl-qemuarm64.tar.gz",
-    sha256 = "f9f0b775ea0a5ad05d72337068d9d2877bb5b9b135118c9760c0e55498293942",
-    urls = ["https://github.com/eclipse-score/os_images/releases/download/v0.0.4/score-image-trixie-ebclfsa-ebcl-qemuarm64.tar.gz"],
+    sha256 = "e73f80a967c39767be1aad51d937733c24e587bbe184b188b15902fcfb69624c",
+    urls = ["https://github.com/eclipse-score/os_images/releases/download/v0.0.6/score-image-trixie-ebclfsa-ebcl-qemuarm64.tar.gz"],
 )
 
 imagefs = use_extension("@score_rules_imagefs//extensions:imagefs.bzl", "imagefs", dev_dependency = True)
