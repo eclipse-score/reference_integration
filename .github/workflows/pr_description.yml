@@ -1,0 +1,70 @@
+# *******************************************************************************
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This program and the accompanying materials are made available under the
+# terms of the Apache License Version 2.0 which is available at
+# https://www.apache.org/licenses/LICENSE-2.0
+#
+# SPDX-License-Identifier: Apache-2.0
+# *******************************************************************************
+# Blocks merging while the PR title breaks Conventional Commits or the description is too long.
+# Mark "Check PR title and description" as a required status check in the main branch ruleset.
+#
+# pull_request_target gives the job a token that may comment on PRs from forks.
+# It checks out only the checker of the base branch and reads the title and description
+# from the event through environment variables, so no code of the PR runs.
+name: PR description
+on:
+  pull_request_target:
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+  merge_group:
+    types: [checks_requested]
+permissions:
+  contents: read
+  pull-requests: write
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  pr-description:
+    name: Check PR title and description
+    runs-on: ubuntu-24.04
+    env:
+      # The merge queue only holds PRs that already passed this check, and the dependency bots
+      # (Dependabot, Renovate as eclipse-score-bot) write their own descriptions, so the job passes there without work.
+      RUN_CHECK: ${{ github.event_name == 'pull_request_target' && github.event.pull_request.user.type != 'Bot' && github.event.pull_request.user.login != 'eclipse-score-bot' }}
+    steps:
+      - name: Checkout checker
+        if: env.RUN_CHECK == 'true'
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github
+          persist-credentials: false
+      - name: Check title and description
+        if: env.RUN_CHECK == 'true'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_COMMENT_FILE: ${{ runner.temp }}/pr_description_comment.md
+        run: python3 .github/tools/check_pr_description.py
+      # Deletes the previous findings comment and, on failure, posts a new one, so it is always the newest in the PR.
+      - name: Comment the findings on the PR
+        if: always() && env.RUN_CHECK == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          PR_COMMENT_FILE: ${{ runner.temp }}/pr_description_comment.md
+        run: |
+          gh api "repos/$REPO/issues/$PR/comments" --paginate --jq \
+            '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- pr-description-check -->"))) | .id' \
+            | while read -r id; do
+              gh api --method DELETE "repos/$REPO/issues/comments/$id"
+            done
+          if [[ -s "$PR_COMMENT_FILE" ]]; then
+            jq -n --rawfile body "$PR_COMMENT_FILE" '{body: $body}' \
+              | gh api --method POST "repos/$REPO/issues/$PR/comments" --input - > /dev/null
+          fi

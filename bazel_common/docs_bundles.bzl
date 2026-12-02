@@ -11,7 +11,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
-# Generated from known_good.json at 2026-11-25T13:53:19Z
+# Generated from known_good.json at 2026-11-29T09:18:59Z
 # Do not edit manually - use scripts/known_good/update_module_from_known_good.py --known known_good.json --output-dir-modules bazel_common
 
 # Documentation bundle mounts for the docs() macro in the root BUILD file.
@@ -43,6 +43,10 @@ DOCS_BUNDLES = [
     {
         "bundle": "@score_crypto//:docs_bundle",
         "mount_at": "modules/functional_modules/score_crypto",
+    },
+    {
+        "bundle": "@score_config_management//:docs_bundle",
+        "mount_at": "modules/functional_modules/score_config_management",
     },
     {
         "bundle": "@score_itf//:docs_bundle",

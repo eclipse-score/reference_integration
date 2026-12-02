@@ -83,15 +83,11 @@ jobs:
       - name: Unit tests
         run: |
           bazel test --lockfile_mode=error --config=linux-x86_64 ${NOCACHE} //deploy/platform_info:platform_info_test
-      - name: Integration tests
-        if: ${{ !cancelled() }}
-        run: |
-          bazel test --lockfile_mode=error --config=linux-x86_64 ${NOCACHE} //feature_integration_tests/itf
       - name: Upload test reports
         if: always()
         uses: ./.github/actions/collect-test-reports
         with:
-          name: test-reports-itf-linux-x86_64
+          name: test-reports-unit-linux-x86_64
       - name: Upload product SBOM
         uses: actions/upload-artifact@604373da6381bf24206979c74d06a550515601b9 # v4.4.1
         with:

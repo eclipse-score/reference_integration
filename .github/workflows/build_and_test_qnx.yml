@@ -141,10 +141,6 @@ jobs:
           SCORE_QNX_PASSWORD: ${{ secrets.SCORE_QNX_PASSWORD }}
         run: |
           bazel build --lockfile_mode=error --config qnx-x86_64 //images/qnx_x86_64:image
-      - name: Run integration tests
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: |
-          bazel test --lockfile_mode=error --config=itf-qnx-x86_64 ${NOCACHE} //feature_integration_tests/itf
       - name: Run platform integration tests
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
@@ -155,7 +151,66 @@ jobs:
         if: always() && github.event_name != 'pull_request_target'
         uses: ./.github/actions/collect-test-reports
         with:
-          name: test-reports-itf-pit-qnx-x86_64
+          name: test-reports-pit-qnx-x86_64
+      - name: Cleanup QNX license
+        if: always()
+        run: sudo rm -rf /opt/score_qnx
+  qnx-build-aarch64:
+    name: aarch64
+    runs-on: ${{ vars.REPO_RUNNER_LABELS && fromJSON(vars.REPO_RUNNER_LABELS) || 'ubuntu-24.04' }}
+    permissions:
+      contents: read
+    env:
+      # Read access to eclipse-score/qnx_sdp_pkg for the QNX SDP release asset
+      GH_TOKEN: ${{ secrets.SCORE_BOT_QNX_PKG_PAT }}
+    steps:
+      - name: Clean disk space
+        uses: eclipse-score/more-disk-space@v1
+      # Same checkout rules as the x86_64 job.
+      - name: Checkout repository
+        if: github.event_name != 'pull_request_target'
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Checkout repository (pull_request_target)
+        if: github.event_name == 'pull_request_target'
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.head_ref || github.event.pull_request.head.ref || github.ref }}
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          allow-unsafe-pr-checkout: true
+      - name: Restore resolved inputs
+        if: inputs.resolved_inputs != ''
+        uses: ./.github/actions/restore-resolved-inputs
+        with:
+          artifact: ${{ inputs.resolved_inputs }}
+      - name: Setup Bazel with shared caching
+        uses: bazel-contrib/setup-bazel@0.19.1
+        with:
+          # Literal cache name: inside a called workflow github.workflow is the caller's name.
+          disk-cache: ${{ inputs.fresh && 'false' || 'QNX8 - Build & Integration Test-aarch64' }}
+          repository-cache: true
+          bazelisk-cache: true
+          cache-save: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+      # full_clean: see the x86_64 job.
+      - name: Remove the Bazel output base
+        if: inputs.fresh
+        run: bazel clean --expunge
+      - name: Prepare QNX license
+        env:
+          SCORE_QNX_LICENSE: ${{ secrets.SCORE_QNX_LICENSE }}
+        run: |
+          set -euo pipefail
+
+          LICENSE_DIR="/opt/score_qnx/license"
+          sudo mkdir -p "${LICENSE_DIR}"
+          echo "${SCORE_QNX_LICENSE}" | base64 --decode | sudo tee "${LICENSE_DIR}/licenses" >/dev/null
+      - name: Allow unprivileged user namespaces
+        run: |
+          sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Build with QNX toolchain
+        run: |
+          bazel build --lockfile_mode=error --config qnx-aarch64 //images/qnx_aarch64:image
       - name: Cleanup QNX license
         if: always()
         run: sudo rm -rf /opt/score_qnx

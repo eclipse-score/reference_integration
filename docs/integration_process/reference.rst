@@ -47,7 +47,7 @@ declared in the workflows.
      - Gating
      - Your action
    * - `build_and_test_qnx.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_qnx.yml>`_
-     - Builds the QNX IFS and runs integration tests on QEMU.
+     - Builds the QNX IFS and runs the platform integration tests on QEMU.
      - **yes**
      - none (graph-wide)
    * - `build_and_test_autosd.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_autosd.yml>`_
@@ -75,7 +75,8 @@ declared in the workflows.
      - **yes**
      - none
    * - `test_and_docs.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/test_and_docs.yml>`_
-     - Code-quality checks, builds the docs and reports, publishes to Pages.
+     - Code-quality checks and the feature and Linux platform integration tests;
+       builds the docs and reports, publishes to Pages.
      - **yes**
      - wire docs in Step 2, reports in Step 7
    * - `check_release_approvals.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/check_release_approvals.yml>`_
@@ -83,7 +84,8 @@ declared in the workflows.
      - release branches only
      - none
    * - `build_and_test_linux.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_linux.yml>`_
-     - Builds the Linux x86_64 image and runs feature integration tests on Docker.
+     - Builds the Linux x86_64 image and product SBOM and runs the unit tests of
+       ``deploy/``; the Linux platform integration tests run in ``test_and_docs.yml``.
      - no
      - none (graph-wide)
    * - `build_and_test_linux_target.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_linux_target.yml>`_
@@ -167,7 +169,7 @@ Test levels
 The levels are cumulative: ``pr`` < ``merge`` < ``full`` < ``full_clean``.
 
 - **pr**: fast checks (common checks for format, copyright and the Bzlmod lockfile,
-  internal tooling tests, known_good consistency), module unit/coverage tests, Linux FIT/ITF/PIT and
+  internal tooling tests, known_good consistency), module unit/coverage tests, Linux FIT/PIT and
   module integration tests, Linux image and SBOM, Linux release archives on stock
   distributions, EB corbos Linux and AutoSD, documentation build.
 - **merge**: ``pr`` on the merge-queue candidate, where QNX is mandatory. Test results
@@ -184,7 +186,7 @@ The levels are cumulative: ``pr`` < ``merge`` < ``full`` < ``full_clean``.
   output base or local action cache survives from an earlier run. ``~/.bazelrc`` is
   never modified for this, because it persists on self-hosted runners.
 
-The QNX x86_64 image, ITF and PIT run whenever the QNX secrets
+The QNX x86_64 image and PIT and the QNX aarch64 image run whenever the QNX secrets
 (``SCORE_QNX_LICENSE``, ``SCORE_QNX_USER``, ``SCORE_QNX_PASSWORD``,
 ``SCORE_BOT_QNX_PKG_PAT``) are available to the run. Pull requests from branches of
 this repository therefore build QNX; fork and Dependabot pull requests, which GitHub
@@ -222,7 +224,7 @@ Pipeline stages
        subgraph Intensive["Builds and tests (parallel)"]
            direction LR
            Modules["Module tests"]
-           Linux["Linux image,<br/>ITF and SBOM"]
+           Linux["Linux image,<br/>unit tests and SBOM"]
            Integration["Linux FIT, PIT and<br/>module integration tests"]
            Target["Linux release<br/>archives"]
            Ebclfsa["EB corbos Linux"]

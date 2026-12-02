@@ -17,7 +17,8 @@
 
 Every module in the module's dependency graph that ref_int also resolves is pinned with
 ``--override_module``, pointing at ref_int's own fetched copy (so ref_int's patches come along);
-ones ref_int cannot fetch are reported as not pinned. ``bazel_common/unified.bazelrc`` and the
+ones ref_int cannot fetch, or that only the module's own versions of other modules depend on, are
+reported as not pinned. ``bazel_common/unified.bazelrc`` and the
 module's ``extra_test_config`` are layered over the module's .bazelrc. The only edits to the module
 are one ``include()`` of ref_int's ``unified_toolchains.MODULE.bazel``, as toolchains can only be
 defined in MODULE files, and a ``bazel_dep`` raising score_devcontainer to its known_good version.
@@ -84,6 +85,34 @@ def graph_modules(graph: dict) -> set[str]:
             names.add(dep["name"])
             stack.append(dep)
     return names - {"bazel_tools"}
+
+
+def graph_deps(graph: dict) -> dict[str, set[str]]:
+    """Each module's direct dependencies in a ``bazel mod graph --output=json`` dump."""
+    deps, stack = {}, [graph]
+    while stack:
+        node = stack.pop()
+        children = node.get("dependencies", []) + node.get("indirectDependencies", [])
+        if not node.get("unexpanded"):  # a repeated module lists its deps only once
+            deps.setdefault(node["name"], set()).update(child["name"] for child in children)
+        stack.extend(children)
+    return deps
+
+
+def reached_pins(root: str, own_graph: dict, ref_graph: dict, pinned: set[str]) -> set[str]:
+    """The pinned modules ``root`` still depends on once they come in ref_int's versions.
+
+    A pinned module brings the dependencies of ref_int's version, so a module only the module's own
+    versions needed leaves the graph, and Bazel rejects an override of a module not in it.
+    """
+    own, ref = graph_deps(own_graph), graph_deps(ref_graph)
+    seen, stack = set(), [root]
+    while stack:
+        name = stack.pop()
+        if name not in seen:
+            seen.add(name)
+            stack.extend((ref if name in pinned else own).get(name, ()))
+    return pinned & seen
 
 
 def mod_graph(cwd: Path, env: dict | None = None, lockfile_mode: str = "update") -> dict:
@@ -307,7 +336,15 @@ def _collect_coverage(workspace: Path, out: Path, env: dict) -> int:
 
 
 def _write_summary(
-    name: str, out: Path, exit_code: int, log: str, *, no_tests: bool, pinned: dict, unpinned: list[str]
+    name: str,
+    out: Path,
+    exit_code: int,
+    log: str,
+    *,
+    no_tests: bool,
+    pinned: dict,
+    unpinned: list[str],
+    dropped: list[str],
 ) -> None:
     failed = STATUS_LINE.findall(log)
     summary = [f"## {name}: bazel exit code {exit_code}", ""]
@@ -318,6 +355,8 @@ def _write_summary(
         summary.append("- no per-target results: the build or analysis failed, see the job log")
     if unpinned:
         summary.append(f"- not pinned (ref_int could not fetch them): {', '.join(unpinned)}")
+    if dropped:
+        summary.append(f"- not pinned (no longer in the graph with ref_int's versions): {', '.join(dropped)}")
     summary.append(f"- {len(pinned)} modules pinned to ref_int's versions (overrides.bazelrc)")
     text = "\n".join(summary) + "\n"
     (out / "summary.md").write_text(text)
@@ -350,7 +389,8 @@ def run(args: argparse.Namespace) -> int:
     if module is None:
         sys.exit(f"{args.module} is not a target_sw module in known_good.json")
     # ref_int's committed lock plus --lockfile_mode=error make this the same set in every job.
-    resolved = graph_modules(mod_graph(REF_INT, None, "error"))
+    ref_graph = mod_graph(REF_INT, None, "error")
+    resolved = graph_modules(ref_graph)
 
     work = args.work_dir.resolve()
     workspace, out = _setup_working_dir(work, module.name)
@@ -382,9 +422,12 @@ def run(args: argparse.Namespace) -> int:
     # used, and the test run below gets ref_int's versions.
     own_graph = mod_graph(workspace, {**env, "BZLMOD_ALLOW_YANKED_VERSIONS": "all"})
     shared = (graph_modules(own_graph) & resolved) - {module.name}
-    pinned = fetch(shared)
+    fetched = fetch(shared)
+    unpinned = sorted(shared - set(fetched))
+    reached = reached_pins(module.name, own_graph, ref_graph, set(fetched))
+    pinned = {name: path for name, path in fetched.items() if name in reached}
+    dropped = sorted(set(fetched) - reached)
     rc.write_text(override_rc(pinned, module.metadata.extra_test_config))
-    unpinned = sorted(shared - set(pinned))
     shutil.copy(rc, out / "overrides.bazelrc")
 
     coverage_enabled = module.name in COVERAGE_MODULES
@@ -411,7 +454,9 @@ def run(args: argparse.Namespace) -> int:
         exit_code = exit_code or coverage_exit
     _collect_dependable_element_docs(workspace, out, module.metadata.dependable_element_docs, env)
     (out / "result.json").write_text(json.dumps({"exit_code": exit_code}) + "\n")
-    _write_summary(module.name, out, exit_code, log, no_tests=no_tests, pinned=pinned, unpinned=unpinned)
+    _write_summary(
+        module.name, out, exit_code, log, no_tests=no_tests, pinned=pinned, unpinned=unpinned, dropped=dropped
+    )
     return exit_code
 
 

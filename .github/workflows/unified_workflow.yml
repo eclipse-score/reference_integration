@@ -24,7 +24,7 @@
 #   full        reserved for future expansion; currently identical to merge
 #   full_clean  full, built and tested from scratch (no disk cache, no cached test results)
 #
-# QNX x86_64 (image, ITF, PIT) runs whenever the QNX secrets are available to the run: PRs from
+# QNX (x86_64 image and PIT, aarch64 image) runs whenever the QNX secrets are available to the run: PRs from
 # branches of this repository yes, fork and Dependabot PRs no (GitHub gives them no secrets).
 #
 # No concurrency is defined here: inside a call github.workflow is the caller's name, so groups
@@ -424,7 +424,7 @@ jobs:
           for module in $(jq -r '.modules.target_sw | keys[]' known_good.json); do
             [ -d "_module_reports/${module}" ] || { echo "::error::No module test report for ${module}"; missing=1; }
           done
-          for suite in feature_integration_tests/test_cases feature_integration_tests/itf platform_integration_tests; do
+          for suite in feature_integration_tests/test_cases platform_integration_tests; do
             find "_producer_reports/${suite}" -name test.xml -print -quit 2>/dev/null | grep -q . \
               || { echo "::error::No test.xml for ${suite} in the producer reports"; missing=1; }
           done

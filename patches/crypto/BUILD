@@ -12,7 +12,8 @@
 # *******************************************************************************
 exports_files(
     [
-        "001-bazel-cpp-toolchains-1.1-qnx-sdp-pkg.patch",
+        "001-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch",
+        "002-module-specific-quick-start-label.patch",
     ],
     visibility = ["//visibility:public"],
 )

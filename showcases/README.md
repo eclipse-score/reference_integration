@@ -60,10 +60,10 @@ no `FAILED` line, and in the DLT trace:
 | `LGGG` / `LOGG`  | `DLT generator finished`                                                    |
 | `PINC` / `PINF`  | `platform_info_consumer: S-CORE version check passed`                       |
 | `LM` / `LM`      | `Completed the request for Run Target PlatformRun`                          |
-| `LM` / `LM`      | per test application: `Starting process ( <app> )` and `Process <app> ( pid <n> ) terminated with status 0` |
+| `LM` / `LM`      | per test application: `Component: <app> pid: <n> is ready` and `Component: <app> pid: <n> terminated while starting (expected)` |
 
-It fails on any launch manager warning in the trace (`unexpected termination of
-process`, `Problem discovered`, `did not meet its ready condition`).
+It fails on any launch manager warning in the trace (`terminated while … (unexpected)`,
+`Problem discovered`, `did not meet its ready condition`).
 
 To add a check, extend `EXPECTED_DLT` or `FORBIDDEN_DLT` in
 [test_platform_run.py](../platform_integration_tests/platform_run/test_platform_run.py).
