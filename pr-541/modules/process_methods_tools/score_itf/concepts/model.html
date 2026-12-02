@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>The ITF model: what things are called, where each fact lives, who decides &#8212; REF_INT  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/score.css?v=5737673c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/score_needs.css?v=6a6a7ab0" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/score_design.css?v=f381fa98" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=ae300126" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
+    <script src="../../../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
+    <script src="../../../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
+    <script src="../../../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
+    <script src="../../../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'modules/process_methods_tools/score_itf/concepts/model';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://eclipse-score.github.io/reference_integration/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="The ITF platform: lifecycle, fronts and packs" href="platform.html" />
+    <link rel="prev" title="The ITF manifesto: what ITF is for, what goes where" href="manifesto.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/Eclipse-S-CORE-colour-horizontal.png" class="logo__image only-light" alt="Eclipse S-CORE documentation - Home"/>
+    <img src="../../../../_static/Eclipse-S-CORE-dark.png" class="logo__image only-dark pst-js-only" alt="Eclipse S-CORE documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../index.html">
+    Modules
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../verification_report/index.html">
+    Verification Reports
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../status_dashboard.html">
+    Integration Status
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../s_core_v_1/roadmap/roadmap.html">
+    S-CORE v1.x
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../s_core_v_1/releases/releases.html">
+    Releases
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../integration_process/integration_process.html">
+    Integration Process
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/eclipse-score" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../index.html">
+    Modules
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../verification_report/index.html">
+    Verification Reports
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../status_dashboard.html">
+    Integration Status
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../s_core_v_1/roadmap/roadmap.html">
+    S-CORE v1.x
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../s_core_v_1/releases/releases.html">
+    Releases
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../integration_process/integration_process.html">
+    Integration Process
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/eclipse-score" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../functional_modules/index.html">Functional Modules</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../index.html">Process, Methods, and Tools</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../index.html">Score ITF</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../how-to/start_here.html">Start here</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/tutorial.html">Tutorial</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/index.html">How To</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l3 current active has-children"><a class="reference internal" href="index.html">Concepts</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="manifesto.html">The ITF manifesto: what ITF is for, what goes where</a></li>
+<li class="toctree-l4 current active"><a aria-current="page" class="current reference internal" href="#">The ITF model: what things are called, where each fact lives, who decides</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform.html">The ITF platform: lifecycle, fronts and packs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modeling.html">Modeling a target</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../decisions/index.html">Decisions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual/index.html">Manual</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release/index.html">Release Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../safety_mgt/index.html">Safety Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../security_mgt/index.html">Security Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification_report/index.html">Verification Report</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../score_docs_as_code/index.html">Docs-As-Code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../score_process_description/index.html">Process description</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Modules</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Process, Methods, and Tools</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Score ITF</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Concepts</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">The ITF model: what things are called, where each fact lives, who decides</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <!--
+*******************************************************************************
+Copyright (c) 2026 Contributors to the Eclipse Foundation
+
+See the NOTICE file(s) distributed with this work for additional
+information regarding copyright ownership.
+
+This program and the accompanying materials are made available under the
+terms of the Apache License Version 2.0 which is available at
+https://www.apache.org/licenses/LICENSE-2.0
+
+SPDX-License-Identifier: Apache-2.0
+*******************************************************************************
+-->
+<section id="the-itf-model-what-things-are-called-where-each-fact-lives-who-decides">
+<h1>The ITF model: what things are called, where each fact lives, who decides<a class="headerlink" href="#the-itf-model-what-things-are-called-where-each-fact-lives-who-decides" title="Link to this heading">#</a></h1>
+<p>ITF is a platform to <strong>compose test targets from self-describing parts</strong>. A part says what it offers, what it
+needs, what it makes true, what it breaks and how to check that it did its job. OCTO (Open Contract Topology
+Orchestration) reads those descriptions, and only those, checks that every part’s rules are met by the others,
+and produces a plan before anything exists. The plan can be validated, drawn, brought up and torn down. Tests
+are one consumer of the composed target; a person at a terminal is another; an old framework behind a facade is
+a third.</p>
+<p>The principles behind it, and who owns what, are in <a class="reference internal" href="manifesto.html"><span class="std std-doc">the manifesto</span></a>.</p>
+<p>Nothing is trusted on its name. Every claim is checked by the party that depends on it (see
+<a class="reference internal" href="#no-trust-every-part-brings-its-rules-and-they-check-each-other">No trust</a>).</p>
+<section id="the-vocabulary">
+<h2>The vocabulary<a class="headerlink" href="#the-vocabulary" title="Link to this heading">#</a></h2>
+<p>This is the one glossary. Every other page, the README and the agent skill use these words and no others; they
+link here. A word that is not on the list is not ITF’s.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Word</p></th>
+<th class="head"><p>What it is</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>target file</strong></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">*.itf.yaml</span></code> document that says what a target is made of: roles, settings, goals; with its includes and override files. The Bazel rule that compiles one is <code class="docutils literal notranslate"><span class="pre">itf_target</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">target.itf.yaml</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>target</strong></p></td>
+<td><p>what ITF builds for tests to use: the system under test with everything needed to reach it, made of the roles a target file lists. Described by a target file, compiled by <code class="docutils literal notranslate"><span class="pre">itf_target</span></code>, used as <code class="docutils literal notranslate"><span class="pre">target.&lt;role&gt;</span></code> in a test and <code class="docutils literal notranslate"><span class="pre">session.target</span></code> in Python. ITF <em>composes</em> a target from parts</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">target.command</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>part</strong></p></td>
+<td><p>a capability factory or an action: one piece of code that a pack or a project contributes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docker.exec</span></code>, <code class="docutils literal notranslate"><span class="pre">ssh.open</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>capability factory</strong> (factory)</p></td>
+<td><p>a part that builds a capability a test uses: <code class="docutils literal notranslate"><span class="pre">&#64;capability(&quot;exec.command&quot;)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docker.exec</span></code>, <code class="docutils literal notranslate"><span class="pre">ssh.shell</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>action</strong></p></td>
+<td><p>a part that makes a state true, with a probe that checks it: <code class="docutils literal notranslate"><span class="pre">&#64;state(&quot;platform.up&quot;,</span> <span class="pre">...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docker.start</span></code>, <code class="docutils literal notranslate"><span class="pre">ssh.open</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>capability contract</strong></p></td>
+<td><p>a contract fulfilled by a factory: something a test uses</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">exec.command</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>state contract</strong></p></td>
+<td><p>a contract fulfilled by an action: a condition that can be made true and checked</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">platform.up</span></code>, <code class="docutils literal notranslate"><span class="pre">shell.open</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>contract</strong></p></td>
+<td><p>any name that parts agree on, optionally with a version, a shape, a meaning and a conformance suite</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">exec.command</span></code>, <code class="docutils literal notranslate"><span class="pre">acme/power.relay&#64;1</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>state</strong></p></td>
+<td><p>the name of a condition. <code class="docutils literal notranslate"><span class="pre">&#64;state</span></code> is only the decorator that declares an action</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">platform.up</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>goal</strong></p></td>
+<td><p>a state listed under <code class="docutils literal notranslate"><span class="pre">goals:</span></code>: what must be true once the target is up. Goals are listed, never inferred</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">platform.up</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>slot</strong></p></td>
+<td><p>a parameter of a part: what the part needs, written as the part’s own Protocol with a <code class="docutils literal notranslate"><span class="pre">__contract__</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">platform:</span> <span class="pre">Platform</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>role</strong></p></td>
+<td><p>a key under <code class="docutils literal notranslate"><span class="pre">capabilities:</span></code>: the name a placed factory answers to, <code class="docutils literal notranslate"><span class="pre">target.&lt;role&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">command</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>label</strong></p></td>
+<td><p>the name of a part: <code class="docutils literal notranslate"><span class="pre">&lt;pack&gt;.&lt;name&gt;</span></code>, or <code class="docutils literal notranslate"><span class="pre">local.&lt;name&gt;</span></code> for a part in the project’s policy (<code class="docutils literal notranslate"><span class="pre">policy.py</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docker.exec</span></code>, <code class="docutils literal notranslate"><span class="pre">local.status_led</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>pack</strong></p></td>
+<td><p>a directory with a <code class="docutils literal notranslate"><span class="pre">pack.yaml</span></code> and its parts</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docker</span></code>, <code class="docutils literal notranslate"><span class="pre">ssh</span></code>, <code class="docutils literal notranslate"><span class="pre">dlt</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>policy</strong></p></td>
+<td><p>Python modules explicitly selected by the target file’s <code class="docutils literal notranslate"><span class="pre">policies:</span></code> list: the project’s own ITF code (<code class="docutils literal notranslate"><span class="pre">itf_verify</span></code>, <code class="docutils literal notranslate"><span class="pre">itf_teardown</span></code>, its own parts, labelled <code class="docutils literal notranslate"><span class="pre">local.&lt;name&gt;</span></code>). No native directory discovery; <code class="docutils literal notranslate"><span class="pre">local</span></code> is reserved for project parts</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">local.start_dlt_daemon</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>contract rules</strong></p></td>
+<td><p>a project’s rules over contracts, enforced by <code class="docutils literal notranslate"><span class="pre">itf</span> <span class="pre">contracts</span> <span class="pre">check</span> <span class="pre">--rules</span> <span class="pre">rules.yaml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rules.yaml</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>scope</strong></p></td>
+<td><p>one device of a multi-device target; the roles of a scope are <code class="docutils literal notranslate"><span class="pre">target.&lt;scope&gt;.&lt;role&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gw</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>override file</strong></p></td>
+<td><p>a target file that holds only what changes; merged by role over another target file</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">override.itf.yaml</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>plan</strong></p></td>
+<td><p>what OCTO resolves from a target file: which factory fills which role, and which actions run in which order</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">itf</span> <span class="pre">plan</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>gate</strong></p></td>
+<td><p>one of the two checks that produce the plan: gate 1 decides what must exist (factories, slots, shapes, settings), gate 2 decides what must happen (actions and their order, from the goals)</p></td>
+<td><p>“plan failed at gate 2”</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>probe</strong></p></td>
+<td><p>the check that says whether a state holds right now; it never changes anything</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&#64;open_session.probe</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>OCTO</strong></p></td>
+<td><p>Open Contract Topology Orchestration, ITF’s planner for resolving part dependencies and state actions</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">itf</span> <span class="pre">plan</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>contract map</strong></p></td>
+<td><p>the generated page, and <code class="docutils literal notranslate"><span class="pre">itf</span> <span class="pre">contracts</span> <span class="pre">map</span></code>, that lists every contract in use: who offers it, who needs it, which tests ask for it</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docs/_generated/catalog.html</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ITF</strong></p></td>
+<td><p>the product: this framework</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Two more words appear in target files. An <strong>assumption</strong> (<code class="docutils literal notranslate"><span class="pre">assume:</span></code>) is a state that holds without ITF, with an
+owner and a reason. A <strong>relation</strong> (<code class="docutils literal notranslate"><span class="pre">relations:</span></code>) is a statement about the order of states that a target file
+adds to what the actions already say about themselves.</p>
+</section>
+<section id="a-part-declared">
+<h2>A part, declared<a class="headerlink" href="#a-part-declared" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Shell</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>                  <span class="c1"># the consumer's own Protocol, never shared code</span>
+    <span class="n">__contract__</span> <span class="o">=</span> <span class="s2">"exec.shell"</span>         <span class="c1"># which contract this shape describes</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">command</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span> <span class="o">...</span>
+
+<span class="nd">@capability</span><span class="p">(</span><span class="s2">"exec.command"</span><span class="p">)</span>             <span class="c1"># label: &lt;pack&gt;.exec, from the function name</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">exec</span><span class="p">(</span><span class="n">shell</span><span class="p">:</span> <span class="n">Shell</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SshExec</span><span class="p">:</span>      <span class="c1"># the parameter is a slot: contract and shape from its annotation</span>
+    <span class="k">return</span> <span class="n">SshExec</span><span class="p">(</span><span class="n">shell</span><span class="p">)</span>
+
+<span class="nd">@state</span><span class="p">(</span><span class="s2">"shell.open"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">open_session</span><span class="p">(</span><span class="n">shell</span><span class="p">:</span> <span class="n">Shell</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">shell</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
+
+<span class="nd">@open_session</span><span class="o">.</span><span class="n">probe</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">session_open</span><span class="p">(</span><span class="n">shell</span><span class="p">:</span> <span class="n">Shell</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">shell</span><span class="o">.</span><span class="n">connected</span><span class="p">()</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&#64;capability</span></code> wraps a capability factory, <code class="docutils literal notranslate"><span class="pre">&#64;state</span></code> an action. <code class="docutils literal notranslate"><span class="pre">after=</span></code> and <code class="docutils literal notranslate"><span class="pre">breaks=</span></code> are an action’s own
+state relations; <code class="docutils literal notranslate"><span class="pre">also=</span></code> lists further states one action makes true. A pack states no ordering that depends on
+other packs: a target file adds those with <code class="docutils literal notranslate"><span class="pre">relations:</span></code>.</p></li>
+<li><p>A <strong>slot</strong> is a parameter. Its annotation’s <code class="docutils literal notranslate"><span class="pre">__contract__</span></code> names the contract; its members are the shape the
+part expects. No other parameter is allowed, except <code class="docutils literal notranslate"><span class="pre">config</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">config:</span> <span class="pre">&lt;dataclass&gt;</span></code> is the settings schema: what a target file gives under <code class="docutils literal notranslate"><span class="pre">with:</span></code>.</p></li>
+<li><p>The label is <code class="docutils literal notranslate"><span class="pre">&lt;pack&gt;.&lt;function</span> <span class="pre">name&gt;</span></code>, or <code class="docutils literal notranslate"><span class="pre">label=</span></code>. Capability contracts accept <code class="docutils literal notranslate"><span class="pre">&#64;major</span></code>; pinned consumers
+require an explicitly offered matching major, checked by preflight and policy. State names use the exact
+full runtime token, including <code class="docutils literal notranslate"><span class="pre">&#64;major</span></code>: no suffix stripping or implicit latest. Reports retain the state major.</p></li>
+</ul>
+</section>
+<section id="a-target-file">
+<h2>A target file<a class="headerlink" href="#a-target-file" title="Link to this heading">#</a></h2>
+<p>This is a whole target file, a container running sshd and a shell session into it
+(<code class="docutils literal notranslate"><span class="pre">examples/examples/starter/ssh/targets/target.itf.yaml</span></code>). <code class="docutils literal notranslate"><span class="pre">itf</span> <span class="pre">validate</span></code> accepts it.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">capabilities</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">platform</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">factory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker.platform</span><span class="w">      </span><span class="c1"># &lt;pack&gt;.&lt;name&gt;</span>
+<span class="w">    </span><span class="nt">with</span><span class="p">:</span><span class="w">                         </span><span class="c1"># the factory's settings, checked against its schema</span>
+<span class="w">      </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">linuxserver/openssh-server:version-10.2_p1-r0</span>
+<span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">      </span><span class="nt">init</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">      </span><span class="nt">environment</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PASSWORD_ACCESS=true,USER_NAME=score,USER_PASSWORD=score</span>
+<span class="w">      </span><span class="nt">ports</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2222/tcp</span>
+<span class="w">  </span><span class="nt">endpoint</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">factory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker.endpoint</span>
+<span class="w">    </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2222</span>
+<span class="w">  </span><span class="nt">credentials</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">factory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">net.password</span>
+<span class="w">    </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">user</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">score</span>
+<span class="w">      </span><span class="nt">password</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">score</span>
+<span class="w">  </span><span class="nt">shell</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ssh.shell</span><span class="w">                </span><span class="c1"># short form: just the factory</span>
+<span class="w">  </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ssh.exec</span>
+<span class="nt">goals</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">platform.up</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">shell.open</span>
+<span class="nt">relations</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">shell.open</span><span class="w">             </span><span class="c1"># the session connects to a service of the container</span>
+<span class="w">    </span><span class="nt">after</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">platform.up</span>
+</pre></div>
+</div>
+<p>The keys of a target file, in the order they are merged:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Says</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">include</span></code></p></td>
+<td><p>target files merged first, in order; this file wins</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">packs</span></code></p></td>
+<td><p>where a pack that is not installed lives: <code class="docutils literal notranslate"><span class="pre">acme:</span> <span class="pre">acme.plugin</span></code> (pack name to the module of its entry point)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">capabilities</span></code></p></td>
+<td><p>the roles. Each is a factory label, or a mapping with <code class="docutils literal notranslate"><span class="pre">factory</span></code>, <code class="docutils literal notranslate"><span class="pre">with</span></code> (settings), <code class="docutils literal notranslate"><span class="pre">bind</span></code> (slot to role, only when a slot has more than one candidate) or <code class="docutils literal notranslate"><span class="pre">remove:</span> <span class="pre">true</span></code> (take the role out, see override files)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actions</span></code></p></td>
+<td><p>how an action’s slots are filled, when a slot has more than one candidate: the action’s label with <code class="docutils literal notranslate"><span class="pre">bind:</span></code> (slot to role)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">goals</span></code></p></td>
+<td><p>the states to reach: a state name, or <code class="docutils literal notranslate"><span class="pre">state:</span></code> with <code class="docutils literal notranslate"><span class="pre">by:</span></code> (an action label) when two actions could make it true</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">relations</span></code></p></td>
+<td><p>order between states, added to what the actions say about themselves: <code class="docutils literal notranslate"><span class="pre">state:</span></code> with <code class="docutils literal notranslate"><span class="pre">after:</span></code> and/or <code class="docutils literal notranslate"><span class="pre">breaks:</span></code> (lists of states)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">assume</span></code></p></td>
+<td><p>states that hold without ITF: <code class="docutils literal notranslate"><span class="pre">state:</span></code> with an optional <code class="docutils literal notranslate"><span class="pre">owner:</span></code> and <code class="docutils literal notranslate"><span class="pre">reason:</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scopes</span></code></p></td>
+<td><p>more devices, each with <code class="docutils literal notranslate"><span class="pre">capabilities</span></code>, <code class="docutils literal notranslate"><span class="pre">actions</span></code>, <code class="docutils literal notranslate"><span class="pre">goals</span></code>, <code class="docutils literal notranslate"><span class="pre">relations</span></code> and <code class="docutils literal notranslate"><span class="pre">share</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">actions</span></code> and <code class="docutils literal notranslate"><span class="pre">relations</span></code> are also keys of a scope, and mean the same there with that scope’s roles and states.
+Unknown keys are errors that name the keys that exist.</p>
+<p><strong>Everything is explicit, and nothing is required.</strong> Goals are listed, not inferred. No part enters a target
+unless the target file lists it. An empty target file is valid.</p>
+<section id="how-the-wiring-is-decided">
+<h3>How the wiring is decided<a class="headerlink" href="#how-the-wiring-is-decided" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Question</p></th>
+<th class="head"><p>Answer, in this order</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>which role fills a factory’s slot</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bind:</span></code> on the role; else the one role of the slot’s contract in the scope; else an error naming the candidates</p></td>
+</tr>
+<tr class="row-odd"><td><p>which role fills an action’s slot</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">actions:</span></code> with <code class="docutils literal notranslate"><span class="pre">bind:</span></code>; else the one role of the slot’s contract in the scope; else the action cannot run there</p></td>
+</tr>
+<tr class="row-even"><td><p>which action makes a goal true</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">by:</span></code> on the goal; else the one action that can run in the scope; else an error naming both</p></td>
+</tr>
+<tr class="row-odd"><td><p>in which order</p></td>
+<td><p>the actions’ own <code class="docutils literal notranslate"><span class="pre">after</span></code>/<code class="docutils literal notranslate"><span class="pre">breaks</span></code>, plus the target file’s <code class="docutils literal notranslate"><span class="pre">relations:</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The actions considered are those of the packs of the listed factories plus the project’s own. An action is a
+candidate for a state in a scope only if all of its slots can be filled. A state that no listed action makes
+true or that is not assumed, and that a relation names, is a compile error.</p>
+<p>Two consoles on one board show <code class="docutils literal notranslate"><span class="pre">actions:</span></code>: <code class="docutils literal notranslate"><span class="pre">serial.open</span></code> has one slot, <code class="docutils literal notranslate"><span class="pre">console</span></code>, and two roles fit it.
+<code class="docutils literal notranslate"><span class="pre">itf</span> <span class="pre">validate</span></code> says so and what to write:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">capabilities</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">console</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">factory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">serial.pty_console</span>
+<span class="w">    </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">shell</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/bin/sh</span>
+<span class="w">  </span><span class="nt">debug</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">factory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">serial.pty_console</span>
+<span class="w">    </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">shell</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/bin/sh</span>
+<span class="w">  </span><span class="nt">command</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">factory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">serial.exec</span>
+<span class="w">    </span><span class="nt">bind</span><span class="p">:</span><span class="w">                         </span><span class="c1"># a factory's slot with two candidates</span>
+<span class="w">      </span><span class="nt">console</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">console</span>
+<span class="nt">goals</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">console.open</span>
+<span class="nt">actions</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">serial.open</span><span class="p">:</span><span class="w">                    </span><span class="c1"># an action's slot with two candidates</span>
+<span class="w">    </span><span class="nt">bind</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">console</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">console</span>
+</pre></div>
+</div>
+<p>Roles are keyed by name because a role is the stable key for everything else: duplicates (two consoles on one
+board are two roles), overrides, includes, scopes and tests all use it. It is also what Docker Compose does.</p>
+</section>
+<section id="order-between-states-relations">
+<h3>Order between states: <code class="docutils literal notranslate"><span class="pre">relations:</span></code><a class="headerlink" href="#order-between-states-relations" title="Link to this heading">#</a></h3>
+<p>An action says what it needs of the states it knows: its own <code class="docutils literal notranslate"><span class="pre">after=</span></code> and <code class="docutils literal notranslate"><span class="pre">breaks=</span></code>. A pack does not know which
+other pack a project combines it with, so it states nothing about them. The target file does:</p>
+<p>A fragment of a target file:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">relations</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">shell.open</span>
+<span class="w">    </span><span class="nt">after</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">platform.up</span><span class="w">          </span><span class="c1"># open the session only once the platform is up</span>
+<span class="w">    </span><span class="nt">breaks</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">network.reachable</span><span class="w">    </span><span class="c1"># and opening it ends this state</span>
+</pre></div>
+</div>
+<p>These are added to the claim of the action that makes <code class="docutils literal notranslate"><span class="pre">shell.open</span></code> true.</p>
+<p><code class="docutils literal notranslate"><span class="pre">after</span></code> and <code class="docutils literal notranslate"><span class="pre">breaks</span></code> say different things, and one cannot replace the other. <code class="docutils literal notranslate"><span class="pre">after</span></code> orders: the state must hold
+before the action runs. <code class="docutils literal notranslate"><span class="pre">breaks</span></code> says the action makes a state false. That matters when a probe found the state
+holding before bring-up: a step whose state holds is skipped, so without <code class="docutils literal notranslate"><span class="pre">breaks</span></code> nothing would run it again after
+the action ended it. For example, with <code class="docutils literal notranslate"><span class="pre">flash</span></code> breaking <code class="docutils literal notranslate"><span class="pre">application.running</span></code>, an application left running by an
+earlier run is restarted after flashing instead of being reported as running. The planner adds every step whose
+state an active step breaks back to the plan and orders it after that step, and bring-up stops trusting the
+earlier observation of that state once the action has run.</p>
+</section>
+<section id="several-devices">
+<h3>Several devices<a class="headerlink" href="#several-devices" title="Link to this heading">#</a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">capabilities</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">platform</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">localhost.platform</span>
+<span class="w">  </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">localhost.exec</span>
+<span class="nt">scopes</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">gw</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">capabilities</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">localhost.exec</span>
+<span class="w">    </span><span class="nt">share</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">platform</span><span class="w">             </span><span class="c1"># gw uses the root's platform role</span>
+</pre></div>
+</div>
+<p>Tests use <code class="docutils literal notranslate"><span class="pre">target.gw.command</span></code>. A scope never falls back to the root; what it uses of the root, it lists under
+<code class="docutils literal notranslate"><span class="pre">share:</span></code>.</p>
+</section>
+</section>
+<section id="override-files">
+<h2>Override files<a class="headerlink" href="#override-files" title="Link to this heading">#</a></h2>
+<p>An override file is a target file holding only what changes: for one setup (an image, a login, a retry count),
+or for one kind of run. It is merged by role over the target file, after its includes, in the order given. This
+one points the SSH target file above at a real machine (<code class="docutils literal notranslate"><span class="pre">itf</span> <span class="pre">validate</span> <span class="pre">targets/target.itf.yaml</span> <span class="pre">--override</span> <span class="pre">targets/override.itf.yaml</span></code> accepts the pair):</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">capabilities</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">platform</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">remove</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">                  </span><span class="c1"># no container here: the machine already runs</span>
+<span class="w">  </span><span class="nt">endpoint</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">factory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">net.endpoint</span><span class="w">         </span><span class="c1"># a different factory fills this role</span>
+<span class="w">    </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">host</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0.0.7</span>
+<span class="w">      </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">22</span>
+<span class="w">  </span><span class="nt">credentials</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">user</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lab</span><span class="w">                   </span><span class="c1"># only this setting changes</span>
+<span class="nt">assume</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">platform.up</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lab</span>
+<span class="w">    </span><span class="nt">reason</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">the machine is powered and booted by the lab</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">with:</span></code> and <code class="docutils literal notranslate"><span class="pre">bind:</span></code> keys are merged, any other key replaces, goals and assumptions merge by state, and <code class="docutils literal notranslate"><span class="pre">relations:</span></code>
+of one state are joined. <code class="docutils literal notranslate"><span class="pre">remove:</span> <span class="pre">true</span></code> stands alone and takes a role out (and a role can be added back by a later
+file). A factory that replaces another starts from nothing: the old settings do not carry over. <code class="docutils literal notranslate"><span class="pre">${NAME}</span></code> and
+<code class="docutils literal notranslate"><span class="pre">${NAME:-default}</span></code> in a <code class="docutils literal notranslate"><span class="pre">with:</span></code> value read the environment, else a <code class="docutils literal notranslate"><span class="pre">.env</span></code> file beside the target file (<code class="docutils literal notranslate"><span class="pre">NAME=value</span></code>
+lines; git should ignore it, so logins stay out of a shared target file; commit a <code class="docutils literal notranslate"><span class="pre">.env.example</span></code> instead), else the
+default (a value that is exactly one reference is read as a
+YAML scalar, so <code class="docutils literal notranslate"><span class="pre">port:</span> <span class="pre">${SSH_PORT:-22}</span></code> is an integer; <code class="docutils literal notranslate"><span class="pre">$${</span></code> is a literal <code class="docutils literal notranslate"><span class="pre">${</span></code>).</p>
+<p><strong>Mark sensitive settings.</strong> A field marked <code class="docutils literal notranslate"><span class="pre">field(metadata={&quot;sensitive&quot;:</span> <span class="pre">True})</span></code> is treated as sensitive.
+ITF redacts those fields when it serializes its own plans, claims and target reports. Runtime configuration
+retains the original scalar and type so providers can use it normally. Redaction is field-aware, so short values
+are handled without replacing matching text in unrelated keys or metadata. ITF also redacts known long values in
+designated error, detail, failure and reason fields of its own reports and structured events. It does not install
+a global logging hook or rewrite arbitrary component logs, component exception objects, command/test output,
+JUnit data or files emitted by packs or projects. Pack and project code must not emit credentials, and external
+artifacts need their own protection.</p>
+</section>
+<section id="which-target-file-a-run-uses">
+<h2>Which target file a run uses<a class="headerlink" href="#which-target-file-a-run-uses" title="Link to this heading">#</a></h2>
+<p>Said once, in configuration, never in the policy. The pytest adapter, the <code class="docutils literal notranslate"><span class="pre">itf</span></code> command line and Bazel all
+read it the same way, first match wins:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Source</p></th>
+<th class="head"><p>Target file</p></th>
+<th class="head"><p>Override files</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the command line</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--itf-target</span></code> (pytest), the <code class="docutils literal notranslate"><span class="pre">target</span></code> argument (<code class="docutils literal notranslate"><span class="pre">itf</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--itf-override</span></code> (pytest, repeatable), <code class="docutils literal notranslate"><span class="pre">--override</span></code> (<code class="docutils literal notranslate"><span class="pre">itf</span></code>, repeatable)</p></td>
+</tr>
+<tr class="row-odd"><td><p>the environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ITF_TARGET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ITF_OVERRIDE</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pytest.ini</span></code> or <code class="docutils literal notranslate"><span class="pre">[tool.pytest.ini_options]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">itf_target</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">itf_override</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[tool.itf]</span> <span class="pre">target</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[tool.itf]</span> <span class="pre">override</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Bazel</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_itf_test(target</span> <span class="pre">=</span> <span class="pre">&quot;:x&quot;)</span></code></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">overrides</span></code> of the <code class="docutils literal notranslate"><span class="pre">itf_target</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Several override files are separated by <code class="docutils literal notranslate"><span class="pre">os.pathsep</span></code> in the environment, the ini and <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>.
+The target file explicitly lists policy modules in <code class="docutils literal notranslate"><span class="pre">policies:</span></code>; filenames and locations are unrestricted.
+Relative paths use the declaring YAML’s directory; inline YAML uses the invocation directory. Includes and
+overrides merge policy lists in order; <code class="docutils literal notranslate"><span class="pre">policies:</span> <span class="pre">[]</span></code> clears inherited entries. See
+<a class="reference internal" href="../how-to/write_tests.html#code-the-policy"><span class="std std-ref">Writing tests: policy paths</span></a>.</p>
+<p>Policies hold <code class="docutils literal notranslate"><span class="pre">itf_verify</span></code>, <code class="docutils literal notranslate"><span class="pre">itf_teardown</span></code> and project parts labelled <code class="docutils literal notranslate"><span class="pre">local.&lt;name&gt;</span></code>; pytest fixtures stay in
+<code class="docutils literal notranslate"><span class="pre">conftest.py</span></code>. Contributions alone do not trigger actions absent goals. See
+<a class="reference internal" href="../how-to/get_started.html#add-readiness-and-evidence-the-policy"><span class="std std-ref">Get started</span></a> for YAML and Bazel examples.</p>
+</section>
+<section id="tests-ask-for-roles">
+<h2>Tests ask for roles<a class="headerlink" href="#tests-ask-for-roles" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">&#64;itf.requires(&quot;command&quot;)</span></code> means the target has a role <code class="docutils literal notranslate"><span class="pre">command</span></code>. A consumer-owned Protocol with
+<code class="docutils literal notranslate"><span class="pre">__contract__</span> <span class="pre">=</span> <span class="pre">&quot;exec.command&quot;</span></code> narrows it via <code class="docutils literal notranslate"><span class="pre">&#64;itf.requires(&quot;command&quot;,</span> <span class="pre">shape=Command)</span></code>; the test then uses
+<code class="docutils literal notranslate"><span class="pre">target.command</span></code>. Protocol checks cover call structure, not type assignability or semantics. Older member-name
+lists (<code class="docutils literal notranslate"><span class="pre">shape=[&quot;exec&quot;]</span></code>) remain supported but do not check call structure.
+Collection preflight groups exact consumer profiles by scope, role, contract and required major, without merging
+different signatures. Loose gating deselects incompatible or unknown tests; <code class="docutils literal notranslate"><span class="pre">--itf-strict-gating</span></code> rejects
+collection for applicable incompatible or unknown APIs. Missing roles/scopes and explicit contract/major
+differences remain not applicable and deselected; missing provider-major metadata is unknown for a pinned major.
+Policy <code class="docutils literal notranslate"><span class="pre">itf_expect</span> <span class="pre">=</span> <span class="pre">[YourProtocol]</span></code> checks all matching capabilities in every scope during resolution, even
+without test consumers. It does not require missing contracts; violations reject resolution in either mode.
+Which role names a project uses is the project’s convention; <code class="docutils literal notranslate"><span class="pre">itf</span> <span class="pre">contracts</span> <span class="pre">check</span></code> can enforce it (the role
+<code class="docutils literal notranslate"><span class="pre">command</span></code> is always an <code class="docutils literal notranslate"><span class="pre">exec.command</span></code>).</p>
+</section>
+<section id="changing-state-while-tests-run-reach-discard-renew">
+<h2>Changing state while tests run: <code class="docutils literal notranslate"><span class="pre">reach</span></code>, <code class="docutils literal notranslate"><span class="pre">discard</span></code>, <code class="docutils literal notranslate"><span class="pre">renew</span></code><a class="headerlink" href="#changing-state-while-tests-run-reach-discard-renew" title="Link to this heading">#</a></h2>
+<p>A session is the one run of a target file: <code class="docutils literal notranslate"><span class="pre">resolve()</span></code> makes the plan and nothing else, <code class="docutils literal notranslate"><span class="pre">bring_up()</span></code> runs the
+actions, <code class="docutils literal notranslate"><span class="pre">session.target</span></code> is the target, <code class="docutils literal notranslate"><span class="pre">close()</span></code> unwinds. Tests change state only through the planner:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Call</p></th>
+<th class="head"><p>Does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">session.reach(&quot;shell.open&quot;)</span></code></p></td>
+<td><p>runs the actions needed to make the state true again (what an action invalidated)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">session.discard(&quot;platform&quot;)</span></code></p></td>
+<td><p>dismantles the role and every built role bound to it, and reaches nothing: the next access builds them afresh, so a caller can adjust the new object first. States whose evidence ran through them are forgotten until the next <code class="docutils literal notranslate"><span class="pre">reach</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">session.renew(&quot;platform&quot;)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">discard</span></code> followed by a reach of every goal reached so far</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">session.probe()</span></code></p></td>
+<td><p>runs the probes and returns the states that hold</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Per-test isolation is a fixture you own that calls <code class="docutils literal notranslate"><span class="pre">renew</span></code>: pytest’s scopes decide when, the planner what.</p>
+</section>
+<section id="itf-knows-no-contracts">
+<h2>ITF knows no contracts<a class="headerlink" href="#itf-knows-no-contracts" title="Link to this heading">#</a></h2>
+<p>A contract is whatever name two parts agree on, with whatever shape they publish and expect. ITF does not ship a
+vocabulary everyone must follow: it is the platform that lets a project discover, map, define and enforce its own.
+Plans are the compiler: they tell you, from metadata, whether a target file would work. The ITF team
+maintains the contracts its own packs use, with conformance checks, as a <strong>supported set</strong>, not a standard.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tool</p></th>
+<th class="head"><p>Does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">itf</span> <span class="pre">contracts</span> <span class="pre">map</span> <span class="pre">[target...]</span></code></p></td>
+<td><p>every contract name in use, from the loaded parts and tests: who offers it (with which shape), who needs it (expecting which members), which tests ask for it, whether a definition exists, and every disagreement; <code class="docutils literal notranslate"><span class="pre">--format</span> <span class="pre">text|json|mermaid|html</span></code>, <code class="docutils literal notranslate"><span class="pre">--output</span> <span class="pre">FILE</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">itf</span> <span class="pre">contracts</span> <span class="pre">new</span> <span class="pre">&lt;name&gt;</span> <span class="pre">--from-usage</span> <span class="pre">[target...]</span></code></p></td>
+<td><p>writes a definition skeleton, built from the shapes observed in the map, to <code class="docutils literal notranslate"><span class="pre">contracts/&lt;name&gt;.yaml</span></code> (or <code class="docutils literal notranslate"><span class="pre">--out</span> <span class="pre">FILE</span></code>); it never overwrites</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">itf</span> <span class="pre">contracts</span> <span class="pre">check</span> <span class="pre">--rules</span> <span class="pre">rules.yaml</span> <span class="pre">[target...]</span></code></p></td>
+<td><p>the project’s rules: which namespaces need definitions, a role-to-contract convention, forbidden stabilities; <code class="docutils literal notranslate"><span class="pre">--conformance</span></code> also runs the conformance checks; exit 1 on violations, for pipelines</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">itf</span> <span class="pre">contracts</span> <span class="pre">reference</span> <span class="pre">--output</span> <span class="pre">FILE</span></code></p></td>
+<td><p>the Markdown reference of the defined contracts</p></td>
+</tr>
+<tr class="row-even"><td><p>contract definitions</p></td>
+<td><p>optional files, in a pack, a project, a distribution or <code class="docutils literal notranslate"><span class="pre">ITF_CONTRACTS_PATH</span></code>: meaning, members, version, stability, a suggested role, conformance</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Without any definition a target file still compiles: wiring and gating use names, and the no-trust checks use the
+shapes the parts publish and expect. Definitions add meaning, versions and conformance where a project wants them.
+See <a class="reference internal" href="../how-to/contracts.html"><span class="std std-doc">Use, define and enforce contracts</span></a> and the <code class="docutils literal notranslate"><span class="pre">vendor_contract</span></code> example.</p>
+</section>
+<section id="no-trust-every-part-brings-its-rules-and-they-check-each-other">
+<h2>No trust: every part brings its rules, and they check each other<a class="headerlink" href="#no-trust-every-part-brings-its-rules-and-they-check-each-other" title="Link to this heading">#</a></h2>
+<p>Nothing is accepted because a name matches. Each rule comes from the party that cares about it.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Rule</p></th>
+<th class="head"><p>Brought by</p></th>
+<th class="head"><p>Checked against</p></th>
+<th class="head"><p>When</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>“I need a shell with <code class="docutils literal notranslate"><span class="pre">run</span></code> and <code class="docutils literal notranslate"><span class="pre">exec</span></code>”</p></td>
+<td><p>the part that needs it (its slot’s annotation)</p></td>
+<td><p>the shape the offering part publishes</p></td>
+<td><p>target file, from metadata</p></td>
+</tr>
+<tr class="row-odd"><td><p>“I fulfil <code class="docutils literal notranslate"><span class="pre">exec.command&#64;1</span></code>”</p></td>
+<td><p>the offering factory</p></td>
+<td><p>the contract definition, when there is one (the offered major is no newer than the definition, every required member is offered)</p></td>
+<td><p>target file</p></td>
+</tr>
+<tr class="row-even"><td><p>“I make <code class="docutils literal notranslate"><span class="pre">shell.open</span></code> true; I need <code class="docutils literal notranslate"><span class="pre">platform.up</span></code>; I break <code class="docutils literal notranslate"><span class="pre">network.reachable</span></code>”</p></td>
+<td><p>the action, and the target file’s <code class="docutils literal notranslate"><span class="pre">relations:</span></code></p></td>
+<td><p>every other action’s claims; OCTO orders or refuses</p></td>
+<td><p>target file</p></td>
+</tr>
+<tr class="row-odd"><td><p>“My settings are <code class="docutils literal notranslate"><span class="pre">port:</span> <span class="pre">int</span></code>, <code class="docutils literal notranslate"><span class="pre">password</span></code> is secret”</p></td>
+<td><p>the part’s config schema</p></td>
+<td><p>the target file and override values</p></td>
+<td><p>target file</p></td>
+</tr>
+<tr class="row-even"><td><p>“I need tcpdump on PATH”</p></td>
+<td><p>the pack</p></td>
+<td><p>the host (<code class="docutils literal notranslate"><span class="pre">itf</span> <span class="pre">doctor</span></code>)</p></td>
+<td><p>before bring-up</p></td>
+</tr>
+<tr class="row-odd"><td><p>“I need a <code class="docutils literal notranslate"><span class="pre">command</span></code>, version 1, with <code class="docutils literal notranslate"><span class="pre">exec</span></code>”</p></td>
+<td><p>the test (<code class="docutils literal notranslate"><span class="pre">&#64;itf.requires</span></code>)</p></td>
+<td><p>the composed target</p></td>
+<td><p>collection (gating)</p></td>
+</tr>
+<tr class="row-even"><td><p>“I did make <code class="docutils literal notranslate"><span class="pre">shell.open</span></code> true”</p></td>
+<td><p>the action</p></td>
+<td><p>its own probe, run right after</p></td>
+<td><p>bring-up</p></td>
+</tr>
+<tr class="row-odd"><td><p>“It is still true”</p></td>
+<td><p>the probe</p></td>
+<td><p>the target, again, before reuse and at teardown</p></td>
+<td><p>every run</p></td>
+</tr>
+<tr class="row-even"><td><p>“A fulfiller of <code class="docutils literal notranslate"><span class="pre">exec.command</span></code> behaves like this”</p></td>
+<td><p>the contract’s conformance checks</p></td>
+<td><p>each part claiming it</p></td>
+<td><p>CI, certification</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The engine’s only job is to hold every party to its own word and to the words of its neighbours.</p>
+</section>
+<section id="who-decides-what">
+<h2>Who decides what<a class="headerlink" href="#who-decides-what" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Question</p></th>
+<th class="head"><p>Decided by</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>what a target is made of</p></td>
+<td><p>the target file</p></td>
+</tr>
+<tr class="row-odd"><td><p>which factory fills a role</p></td>
+<td><p>the target file (<code class="docutils literal notranslate"><span class="pre">bind</span></code> and <code class="docutils literal notranslate"><span class="pre">by</span></code> only where a choice is real)</p></td>
+</tr>
+<tr class="row-even"><td><p>what must exist, and in which order</p></td>
+<td><p>gate 1, from the parts’ needs</p></td>
+</tr>
+<tr class="row-odd"><td><p>what must happen, and in which order</p></td>
+<td><p>gate 2, from the goals, the actions’ <code class="docutils literal notranslate"><span class="pre">after</span></code> and <code class="docutils literal notranslate"><span class="pre">breaks</span></code>, and the target file’s <code class="docutils literal notranslate"><span class="pre">relations:</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>whether a state holds</p></td>
+<td><p>its probe, never the plan</p></td>
+</tr>
+<tr class="row-odd"><td><p>which tests run</p></td>
+<td><p>gating, against the composed target</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="where-each-fact-lives">
+<h2>Where each fact lives<a class="headerlink" href="#where-each-fact-lives" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Fact</p></th>
+<th class="head"><p>Lives in</p></th>
+<th class="head"><p>Only there</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>a contract’s meaning, version, members, role, conformance</p></td>
+<td><p>its definition, if the project wants one</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>a part’s label, contract, slots, shape, settings, probes</p></td>
+<td><p>the pack’s code: decorators, slots, annotations, dataclasses</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-even"><td><p>a pack’s prerequisites and version</p></td>
+<td><p>its <code class="docutils literal notranslate"><span class="pre">pack.yaml</span></code></p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>what a target is made of, its goals, its orderings</p></td>
+<td><p>its target file</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-even"><td><p>what differs in one setup</p></td>
+<td><p>its override file</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>what a test needs</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&#64;itf.requires</span></code></p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-even"><td><p>which target file a run uses</p></td>
+<td><p>configuration (see above)</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>ITF code: readiness, evidence, project parts</p></td>
+<td><p>the policy (<code class="docutils literal notranslate"><span class="pre">policy.py</span></code>)</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-even"><td><p>pytest fixtures</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">conftest.py</span></code></p></td>
+<td><p>yes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="what-successful-platforms-got-right-and-what-itf-takes">
+<h2>What successful platforms got right, and what ITF takes<a class="headerlink" href="#what-successful-platforms-got-right-and-what-itf-takes" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Platform</p></th>
+<th class="head"><p>What works</p></th>
+<th class="head"><p>ITF</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Terraform</p></td>
+<td><p>declarative desired state; <code class="docutils literal notranslate"><span class="pre">validate</span></code>, <code class="docutils literal notranslate"><span class="pre">plan</span></code>, <code class="docutils literal notranslate"><span class="pre">apply</span></code>, <code class="docutils literal notranslate"><span class="pre">destroy</span></code>; variables files per environment; <code class="docutils literal notranslate"><span class="pre">graph</span></code>; drift shown by <code class="docutils literal notranslate"><span class="pre">plan</span></code></p></td>
+<td><p>a target file; <code class="docutils literal notranslate"><span class="pre">itf</span> <span class="pre">validate</span></code>, <code class="docutils literal notranslate"><span class="pre">plan</span></code>, <code class="docutils literal notranslate"><span class="pre">up</span></code>, <code class="docutils literal notranslate"><span class="pre">down</span></code>; override files per setup; <code class="docutils literal notranslate"><span class="pre">itf</span> <span class="pre">graph</span></code>; drift shown by probes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Docker Compose</p></td>
+<td><p>one file says what runs; <code class="docutils literal notranslate"><span class="pre">up</span></code>, <code class="docutils literal notranslate"><span class="pre">down</span></code>; an override file per environment</p></td>
+<td><p>one file says what the target is made of; <code class="docutils literal notranslate"><span class="pre">itf</span> <span class="pre">up</span></code>, <code class="docutils literal notranslate"><span class="pre">down</span></code>; an override file per setup</p></td>
+</tr>
+<tr class="row-even"><td><p>Bazel</p></td>
+<td><p>labels say where a thing comes from; analysis before execution; typed information is carried between rules</p></td>
+<td><p>part labels say which pack a part comes from; the plan before bring-up; contracts carry names and shapes between parts</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>ITF adds what none of them needs: probes, because test targets are physical and their state changes outside
+the tool.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="manifesto.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">The ITF manifesto: what ITF is for, what goes where</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="platform.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">The ITF platform: lifecycle, fronts and packs</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-vocabulary">The vocabulary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-part-declared">A part, declared</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-target-file">A target file</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-the-wiring-is-decided">How the wiring is decided</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#order-between-states-relations">Order between states: <code class="docutils literal notranslate"><span class="pre">relations:</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#several-devices">Several devices</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#override-files">Override files</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-target-file-a-run-uses">Which target file a run uses</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-ask-for-roles">Tests ask for roles</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-state-while-tests-run-reach-discard-renew">Changing state while tests run: <code class="docutils literal notranslate"><span class="pre">reach</span></code>, <code class="docutils literal notranslate"><span class="pre">discard</span></code>, <code class="docutils literal notranslate"><span class="pre">renew</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#itf-knows-no-contracts">ITF knows no contracts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#no-trust-every-part-brings-its-rules-and-they-check-each-other">No trust: every part brings its rules, and they check each other</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#who-decides-what">Who decides what</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-each-fact-lives">Where each fact lives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-successful-platforms-got-right-and-what-itf-takes">What successful platforms got right, and what ITF takes</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
