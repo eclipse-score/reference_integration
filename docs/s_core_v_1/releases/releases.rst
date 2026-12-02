@@ -34,8 +34,7 @@ Modules are versioned according to `Semantic Versioning <https://semver.org/>`_:
 From S-CORE v1.0 on, SemVer applies strictly. A module may still release
 ``0.x.y`` versions as long as its quality does not yet justify a stable
 release; with the first ``1.x.y`` release, the module has to follow the SemVer
-concept strictly. Modules that do not yet follow SemVer correctly should
-contact the technical leads.
+concept strictly.
 
 Platform (S-CORE releases)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -47,8 +46,6 @@ The platform, i.e. the S-CORE releases built in reference_integration, does
   breaking API changes are allowed with every release.
 * Further ideas, such as a stable release every six months, will be discussed
   later, once a stable platform exists.
-* This is comparable to the practice of projects like Python 3.x,
-  Kubernetes 1.x or Yocto.
 
 Release Notes
 -------------
