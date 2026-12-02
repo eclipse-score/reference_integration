@@ -38,7 +38,7 @@
                 }
             }
         },
-        "alive_supervision" : {
+        "alive_supervision": {
             "evaluation_cycle_ms": 500
         }
     },
@@ -101,7 +101,11 @@
     "run_targets": {
         "Startup": {
             "description": "Minimal functionality of the system",
-            "depends_on": ["cpp_supervised_app", "rust_supervised_app", "state_manager"],
+            "depends_on": [
+                "cpp_supervised_app",
+                "rust_supervised_app",
+                "state_manager"
+            ],
             "recovery_action": {
                 "switch_run_target": {
                     "run_target": "fallback_run_target"
@@ -112,10 +116,12 @@
     "initial_run_target": "Startup",
     "fallback_run_target": {
         "description": "Switching off everything",
-        "depends_on": ["state_manager"],
+        "depends_on": [
+            "state_manager"
+        ],
         "transition_timeout_ms": 1500
     },
-    "alive_supervision" : {
+    "alive_supervision": {
         "evaluation_cycle_ms": 500
     }
 }
