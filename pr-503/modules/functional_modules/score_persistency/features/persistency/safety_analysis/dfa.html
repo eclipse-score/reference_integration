@@ -465,6 +465,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_logging/index.html">Logging</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_time/index.html">time_daemon Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_crypto/index.html">Crypto Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_config_management/index.html">Config Management</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_platform/index.html">S-CORE Platform Documentation</a></li>
 </ul>
 </details></li>
@@ -540,7 +541,7 @@
                   
   <section id="persistency-dependent-failure-analysis">
 <h1>Persistency Dependent Failure Analysis<a class="headerlink" href="#persistency-dependent-failure-analysis" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-c17a0977">
+<div class="need_container docutils container" id="SNCB-63f7726b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__persistency_dfa">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -560,6 +561,7 @@
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">persistency</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_persistency</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="reference internal" href="../../../../../process_methods_tools/score_process_description/process_areas/safety_analysis/safety_analysis_workproducts.html#wp__feature_dfa" title="doc__persistency_dfa">wp__feature_dfa</a></span></span></div>
@@ -730,7 +732,7 @@
 <tr class="row-odd"><td><p>UI_01_04</p></td>
 <td><p>Deadlocks</p></td>
 <td><p>no</p></td>
-<td><p>One mutex per instance (Rust additionally one for the instance pool in the builder). Both implementations wait for the lock. A call holds at most one lock and does not call back into the application while holding it. Exception: the C++ move assignment takes the locks of both instances at once with <code class="docutils literal notranslate"><span class="pre">std::scoped_lock</span></code>, which avoids deadlock.</p></td>
+<td><p>One mutex per instance. Rust additionally has one for the instance pool in the builder, C++ one for the process-wide instance registry that build and unregister take. Both implementations wait for the lock. A call holds at most one lock and does not call back into the application while holding it.</p></td>
 </tr>
 <tr class="row-even"><td><p>UI_01_05</p></td>
 <td><p>Livelocks</p></td>
@@ -779,7 +781,7 @@
 </section>
 <section id="dfa">
 <h2>DFA<a class="headerlink" href="#dfa" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-985a9a85">
+<div class="need_container docutils container" id="SNCB-a8ccf077">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_saf_dfa table" id="feat_saf_dfa__persistency__execution_blocking">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -798,7 +800,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Blocking of execution, persistency is not available.</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_persistency</span></span></div>
+<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Blocking of execution, persistency is not available.</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">UI_01_06</span></span></div>
 <div class="line"><span class="needs_safety_relevant"><span class="needs_label">safety_relevant: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">yes</span></span></div>
@@ -815,7 +818,8 @@
 <a class="reference internal" href="aou_requirements.html#aou_req__persistency__error_handling" title="aou_req__persistency__error_handling"><em class="xref need">Persistency Error handling (aou_req__persistency__error_handling)</em></a>.</p>
 <p>Causes: the application or OS scheduling, and waiting for the instance lock while another thread of the
 process uses the same instance. The wait lasts until that call returns, including its file access (e.g.
-flush or snapshot restore).</p>
+flush or snapshot restore).
+In C++, building and unregistering an instance also wait for the process-wide registry lock while another instance is built, including its file reads.</p>
 </td>
 </tr>
 <tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
@@ -832,7 +836,7 @@ flush or snapshot restore).</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-6f38b454">
+<div class="need_container docutils container" id="SNCB-ef44d984">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_saf_dfa table" id="feat_saf_dfa__persistency__data_corruption">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -851,7 +855,8 @@ flush or snapshot restore).</p>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Data exchanged with the file system is corrupted, lost or inconsistent.</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_persistency</span></span></div>
+<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Data exchanged with the file system is corrupted, lost or inconsistent.</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">CO_01_02</span></span></div>
 <div class="line"><span class="needs_safety_relevant"><span class="needs_label">safety_relevant: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">yes</span></span></div>
@@ -883,7 +888,7 @@ flush or snapshot restore).</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-cbd1a646">
+<div class="need_container docutils container" id="SNCB-496cb42f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_saf_dfa table" id="feat_saf_dfa__persistency__shared_instance">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -902,7 +907,8 @@ flush or snapshot restore).</p>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Two software elements of a process use the same KVS instance and modify each other's data.</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_persistency</span></span></div>
+<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Two software elements of a process use the same KVS instance and modify each other's data.</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">SI_01_03</span></span></div>
 <div class="line"><span class="needs_safety_relevant"><span class="needs_label">safety_relevant: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">yes</span></span></div>
@@ -932,7 +938,7 @@ flush or snapshot restore).</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-268e4a16">
+<div class="need_container docutils container" id="SNCB-54a2f2d9">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_saf_dfa table" id="feat_saf_dfa__persistency__multi_process">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -951,7 +957,8 @@ flush or snapshot restore).</p>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Unsynchronized access of two processes makes the persisted data inconsistent.</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_persistency</span></span></div>
+<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Unsynchronized access of two processes makes the persisted data inconsistent.</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">UI_01_09</span></span></div>
 <div class="line"><span class="needs_safety_relevant"><span class="needs_label">safety_relevant: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">yes</span></span></div>
@@ -983,7 +990,7 @@ flush or snapshot restore).</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-8742f1a8">
+<div class="need_container docutils container" id="SNCB-f5199733">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_saf_dfa table" id="feat_saf_dfa__persistency__memory_depletion">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1002,7 +1009,8 @@ flush or snapshot restore).</p>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Runtime allocation of the kvs depletes the heap shared with other software elements.</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_persistency</span></span></div>
+<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Runtime allocation of the kvs depletes the heap shared with other software elements.</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">UI_01_11</span></span></div>
 <div class="line"><span class="needs_safety_relevant"><span class="needs_label">safety_relevant: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">yes</span></span></div>
@@ -1031,7 +1039,7 @@ flush or snapshot restore).</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-d8caee57">
+<div class="need_container docutils container" id="SNCB-d9aaa8df">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_saf_dfa table" id="feat_saf_dfa__persistency__callback_deadlock">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1050,7 +1058,8 @@ flush or snapshot restore).</p>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">The application and the persistency block each other, persistency and the calling application are not available.</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_persistency</span></span></div>
+<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">The application and the persistency block each other, persistency and the calling application are not available.</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">UI_01_04</span></span></div>
 <div class="line"><span class="needs_safety_relevant"><span class="needs_label">safety_relevant: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">yes</span></span></div>

@@ -460,6 +460,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_logging/index.html">Logging</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_time/index.html">time_daemon Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_crypto/index.html">Crypto Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_config_management/index.html">Config Management</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_platform/index.html">S-CORE Platform Documentation</a></li>
 </ul>
 </details></li>
@@ -706,7 +707,9 @@ Allowed values:</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;Terminated&quot;</span></code>: The process has started, reached its running state, and then terminated successfully.</p></li>
 </ul>
 </dd>
-<dt>ready_condition.file_state (object, optional)</dt><dd><p>Description: Specifies a ready condition based on the existence of a file at a given path.</p>
+<dt>ready_condition.file_state (object, optional)</dt><dd><p>Description: Specifies a ready condition based on the existence of a file at a given path.
+If the component’s process terminates before the file has reached the required state, the file state is checked once more and the component fails to become ready if it is not met.
+Exception: if <code class="docutils literal notranslate"><span class="pre">application_profile.is_self_terminating</span></code> is <code class="docutils literal notranslate"><span class="pre">true</span></code> and the process exits with status 0, the <strong>Launch Manager</strong> keeps checking the file state until it is met or the <code class="docutils literal notranslate"><span class="pre">ready_timeout_ms</span></code> expires.</p>
 </dd>
 <dt>ready_condition.file_state.file_path (string, required)</dt><dd><p>Description: Specifies the absolute path to the file being watched.</p>
 </dd>

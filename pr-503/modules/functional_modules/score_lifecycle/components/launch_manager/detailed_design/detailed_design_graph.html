@@ -460,6 +460,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_logging/index.html">Logging</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_time/index.html">time_daemon Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_crypto/index.html">Crypto Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_config_management/index.html">Config Management</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_platform/index.html">S-CORE Platform Documentation</a></li>
 </ul>
 </details></li>
@@ -576,7 +577,7 @@ is only scheduled on a thread pool.</p>
 <p>The component activation sequence is executed synchronously on a worker thread.</p>
 <figure class="align-center">
 <p class="plantuml">
-<object data="../../../../../../_images/plantuml-1891c9814f58a61d9a7a0c043139487bd4cffb9f.svg" type="image/svg+xml" style="width:2282px;height:2310px;background:#FFFFFF;"></object></p>
+<object data="../../../../../../_images/plantuml-caaa02a532c79d670d71ec9bb6337be503261d3c.svg" type="image/svg+xml" style="width:2948px;height:2439px;background:#FFFFFF;"></object></p>
 </figure>
 </section>
 <section id="component-deactivation">
@@ -593,7 +594,23 @@ is only scheduled on a thread pool.</p>
 <p>The component deactivation sequence is executed synchronously on a worker thread.</p>
 <figure class="align-center">
 <p class="plantuml">
-<object data="../../../../../../_images/plantuml-e0131197d41ce32d4e51e55ae578cf58aab9eb3d.svg" type="image/svg+xml" style="width:2535px;height:1589px;background:#FFFFFF;"></object></p>
+<object data="../../../../../../_images/plantuml-4f8b6649346211c8af12ee09567aca08c133da49.svg" type="image/svg+xml" style="width:2653px;height:2186px;background:#FFFFFF;"></object></p>
+</figure>
+</section>
+<section id="component-state-machine">
+<h3>Component State Machine<a class="headerlink" href="#component-state-machine" title="Link to this heading">#</a></h3>
+<p>A component manages one resource, currently only a POSIX process, and is always in one of four states:</p>
+<ul class="simple">
+<li><p><strong>Terminated</strong>: no resource is running. This is the initial state and the state every failure ends in,
+so a component can always be activated again.</p></li>
+<li><p><strong>Starting</strong>: the resource has been started and the component waits for its ready condition.</p></li>
+<li><p><strong>Ready</strong>: the resource has finished its startup and, if configured, is supervised.</p></li>
+<li><p><strong>Terminating</strong>: the resource has been asked to stop and the component waits for its termination,
+first gracefully up to the shutdown timeout, then forcefully terminating it.</p></li>
+</ul>
+<figure class="align-center">
+<p class="plantuml">
+<object data="../../../../../../_images/plantuml-8a1d62c068cde63ff7ca78a63e96ee34f8087211.svg" type="image/svg+xml" style="width:1562px;height:1090px;background:#FFFFFF;"></object></p>
 </figure>
 </section>
 <section id="process-termination">
@@ -603,7 +620,7 @@ time after activation in case of a process crash or a self-terminating process.
 The latter is the focus of the diagram below.</p>
 <figure class="align-center">
 <p class="plantuml">
-<object data="../../../../../../_images/plantuml-0dc9d26f914ddbc8ec0f31da394d4f0f75116922.svg" type="image/svg+xml" style="width:2219px;height:1838px;background:#FFFFFF;"></object></p>
+<object data="../../../../../../_images/plantuml-6a43940f4eb2ba647c46ddd9f54f6f5138341c0e.svg" type="image/svg+xml" style="width:2473px;height:1738px;background:#FFFFFF;"></object></p>
 </figure>
 </section>
 <section id="supervision-failure">
@@ -641,8 +658,31 @@ in a well-defined state.</p>
 may be safely cancelled.</p>
 <figure class="align-center">
 <p class="plantuml">
-<object data="../../../../../../_images/plantuml-e919ed01f3b310a9394a65bbdcc2ecf06bf0e6e7.svg" type="image/svg+xml" style="width:2618px;height:2678px;background:#FFFFFF;"></object></p>
+<object data="../../../../../../_images/plantuml-43b3cf2f45f8976d467a0df71f0cf4c34a1b5749.svg" type="image/svg+xml" style="width:2558px;height:2518px;background:#FFFFFF;"></object></p>
 </figure>
+<p>A cancellation is observed at three points, each of which leaves the component
+in a state the next transition can reason about:</p>
+<ol class="arabic simple">
+<li><p><strong>Before the task is executed.</strong> A worker that picks up a task for which
+cancellation was already requested does not run it and reports it as skipped.
+The component keeps the state it had before the transition.</p></li>
+<li><p><strong>While waiting for the ready condition.</strong> Every ready condition is abortable:
+the wait for the Running report, a configured file, the termination of the
+process, or a sequence of these is interrupted and the startup attempt fails.
+Its process is stopped (SIGTERM, then SIGKILL after the shutdown timeout), no
+further attempt is started and the activation returns. The component is left
+stopped.</p></li>
+<li><p><strong>Between two startup attempts.</strong> Every failed attempt is stopped before the
+cancellation is checked. No further attempt is started and the activation
+returns. The component is left stopped.</p></li>
+</ol>
+<p>Stopping a process is not abortable, whether after a failed attempt or for a
+deactivation, and always runs to its end. The process may be writing its state
+to disk, so it always keeps its full shutdown timeout before SIGKILL follows.</p>
+<p>A component that reaches its ready condition despite the cancellation is
+reported as activated and left running. The next transition stops it if its
+target does not need it. The time a cancellation needs is therefore bounded by
+the shutdown timeouts of the components still in flight.</p>
 </section>
 </section>
 <section id="units-within-the-component">
@@ -714,6 +754,7 @@ This detailed design focuses on the central dependency graph logic and its inter
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-state-machine">Graph State Machine</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#component-activation">Component Activation</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#component-deactivation">Component Deactivation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#component-state-machine">Component State Machine</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#process-termination">Process Termination</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#supervision-failure">Supervision Failure</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#run-target-transition">Run Target transition</a></li>
