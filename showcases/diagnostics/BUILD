@@ -43,25 +43,14 @@ score_pkg_bundle(
 # a Unix domain socket only, /run/opensovd-cda.sock: its clients use the gateway.
 genrule(
     name = "cda_config",
-    srcs = [
-        ":cda-config.toml",
-        "@score_diagnostics//score/opensovd-cda:cda-ecu-sim.toml",
-    ] + select({
+    srcs = select({
         "@platforms//os:qnx": [":cda-config-qnx.toml"],
-        "//conditions:default": [],
-    }),
+        "//conditions:default": [":cda-config.toml"],
+    }) + [
+        "@score_diagnostics//score/opensovd-cda:cda-ecu-sim.toml",
+    ],
     outs = ["opensovd-cda.toml"],
-    # On QNX the settings of cda-config-qnx.toml go into the [doip] section, since TOML allows a
-    # table only once.
-    cmd = select({
-        "@platforms//os:qnx": " ".join([
-            "awk -v extra=$(location :cda-config-qnx.toml)",
-            "'{ print } /^\\[doip\\]$$/ { while ((getline line < extra) > 0) print line }'",
-            "$(location :cda-config.toml) > $@ &&",
-            "cat $(location @score_diagnostics//score/opensovd-cda:cda-ecu-sim.toml) >> $@",
-        ]),
-        "//conditions:default": "cat $(SRCS) > $@",
-    }),
+    cmd = "cat $(SRCS) > $@",
 )
 
 pkg_filegroup(
