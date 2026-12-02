@@ -25,3 +25,46 @@ diff --git a/examples/integration/log_custom/BUILD b/examples/integration/log_cu
      deps = [
          "@score_baselibs//score/log_rust/score_log",
      ],
+diff --git a/examples/integration/flatbuffers/config_usecase/demo_config_test.cpp b/examples/integration/flatbuffers/config_usecase/demo_config_test.cpp
+--- a/examples/integration/flatbuffers/config_usecase/demo_config_test.cpp
++++ b/examples/integration/flatbuffers/config_usecase/demo_config_test.cpp
+@@ -16,7 +16,7 @@
+ 
+ #include "score/flatbuffers/load_buffer.hpp"
+ // Generated C++ accessor header produced by generate_cpp() for demo.fbs
+-#include "flatbuffers/config_usecase/component_config.h"
++#include "examples/integration/flatbuffers/config_usecase/component_config.h"
+ 
+ #include "flatbuffers/verifier.h"
+
+@@ -30,7 +30,7 @@
+     // -------------------------------------------------------------------------
+     // Step 1: Load the binary FlatBuffer file from disk (standard file I/O)
+     // -------------------------------------------------------------------------
+-    const std::string_view bin_path = "flatbuffers/config_usecase/demo_config.bin";
++    const std::string_view bin_path = "examples/integration/flatbuffers/config_usecase/demo_config.bin";
+     const auto buffer = score::flatbuffers::LoadBuffer(bin_path);
+     ASSERT_TRUE(buffer.has_value()) << buffer.error().ToString();
+ 
+
+diff --git a/examples/integration/flatbuffers/config_usecase/demo_config_versioned_test.cpp b/examples/integration/flatbuffers/config_usecase/demo_config_versioned_test.cpp
+--- a/examples/integration/flatbuffers/config_usecase/demo_config_versioned_test.cpp
++++ b/examples/integration/flatbuffers/config_usecase/demo_config_versioned_test.cpp
+@@ -20,7 +20,7 @@
+ #include "score/flatbuffers/load_buffer.hpp"
+ #include "score/flatbuffers/version_reader.hpp"
+ // Generated C++ accessor header produced by generate_cpp() for demo_versioned.fbs
+-#include "flatbuffers/config_usecase/component_config_versioned.h"
++#include "examples/integration/flatbuffers/config_usecase/component_config_versioned.h"
+ 
+ #include "flatbuffers/verifier.h"
+ 
+@@ -33,7 +33,7 @@
+     // -------------------------------------------------------------------------
+     // Step 1: Load the binary FlatBuffer file from disk
+     // -------------------------------------------------------------------------
+-    const std::string_view bin_path = "flatbuffers/config_usecase/demo_config_versioned.bin";
++    const std::string_view bin_path = "examples/integration/flatbuffers/config_usecase/demo_config_versioned.bin";
+     const auto buffer = score::flatbuffers::LoadBuffer(bin_path);
+     ASSERT_TRUE(buffer.has_value()) << buffer.error().ToString();
+ 
