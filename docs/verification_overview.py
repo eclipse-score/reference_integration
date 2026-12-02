@@ -10,15 +10,20 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
-"""One summary row per module verification report: ``.. verification-overview::``.
+"""Summary tables over the verification reports: ``.. verification-overview::``.
 
-The figures are counted like the module verification reports of docs-as-code
-(``module_verification_report.need``): the module of a ``mod_ver_report`` is its
-``belongs_to`` target, the components are the module's ``includes`` with at least
-one requirement in the report's ``applies_to_module_version`` scope, and status
-and test coverage come from the same shared helpers. Both pages therefore agree.
+``:by: module`` (default) gives one row per module verification report, counted
+like ``module_verification_report.need`` of docs-as-code: the module of a
+``mod_ver_report`` is its ``belongs_to`` target, the components are the module's
+``includes`` with at least one requirement in the report's
+``applies_to_module_version`` scope, and status and test coverage come from the
+same shared helpers. Both pages therefore agree.
 
-The table is built once all Needs are collected (``doctree-resolved``); the
+``:by: feature`` gives one row per Feature of the platform verification report,
+in its ``report_version`` scope: the Feature's own requirements, plus the
+components that ``belongs_to`` the Feature, summed over all modules including them.
+
+The tables are built once all Needs are collected (``doctree-resolved``); the
 directive itself only leaves a placeholder.
 
 Prototype: candidate for a docs-as-code template once the columns are settled.
@@ -30,9 +35,10 @@ import html
 from collections import defaultdict
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from docutils import nodes
+from docutils.parsers.rst import directives
 from score_coverage import read_coverage_summaries
 from score_sphinx_needs_templates import any_req_in_report_version, req_in_report_version
 from sphinx.util.docutils import SphinxDirective
@@ -177,12 +183,7 @@ def _workproduct_present(documents: Iterable[Mapping[str, Any]], wp_id: str, com
 
 def collect_rows(needs: Mapping[str, Mapping[str, Any]], coverage: Mapping[str, Mapping[str, Any]]) -> list[ModuleRow]:
     """Summarise every ``mod_ver_report`` Need, sorted by module title."""
-    relevant = [_PlainLinks(n) for n in needs.values() if n["type"] in COMPONENT_TYPES]
-    reqs_of: dict[str, list[Any]] = defaultdict(list)
-    for need in relevant:
-        if need["type"] == "comp_req":
-            for component_id in need.get("satisfied_by"):
-                reqs_of[component_id].append(need)
+    relevant, reqs_of = _component_needs(needs)
     documents = [n for n in needs.values() if n["type"] == "document"]
 
     rows = []
@@ -211,31 +212,168 @@ def collect_rows(needs: Mapping[str, Mapping[str, Any]], coverage: Mapping[str, 
             if not any_req_in_report_version(reqs_of[component_id], version):
                 continue
             row.components += 1
-            for safety in SAFETY_CLASSES:
-                args = (relevant, component_id, "requirements", version, req_in_report_version, safety)
-                req_status = count_status_filtered(*args)
-                row.req_status.add(req_status, safety)
-                if safety == "QM":
-                    row.reqs_qm += sum(req_status.values())
-                else:
-                    row.reqs_asil_b += sum(req_status.values())
-                req_coverage = count_coverage_filtered(*args)
-                row.req_coverage += Coverage(
-                    req_coverage["fully_covered"], req_coverage["partially_covered"], req_coverage["not_covered"]
-                )
-                row.arc_status.add(
-                    count_status_filtered(relevant, component_id, "architecture", None, req_in_report_version, safety),
-                    safety,
-                )
-            lines = coverage.get(component_id, {}).get("lines", {})
-            if lines.get("total") and lines.get("percent") is not None:
-                row.lines_total += lines["total"]
-                row.lines_covered += round(lines["total"] * lines["percent"] / 100)
+            figures = _component_figures(relevant, component_id, version)
+            row.req_status += figures.req_status
+            row.req_coverage += figures.req_coverage
+            row.arc_status += figures.arc_status
+            row.reqs_asil_b += figures.reqs_asil_b
+            row.reqs_qm += figures.reqs_qm
+            row.lines_covered, row.lines_total = _add_lines(row.lines_covered, row.lines_total, coverage, component_id)
             component = needs[component_id]
             row.workproducts_expected += len(WORKPRODUCTS)
             row.workproducts_found += sum(_workproduct_present(documents, wp, component) for wp in WORKPRODUCTS)
         rows.append(row)
     return sorted(rows, key=lambda r: r.title.lower())
+
+
+def _component_needs(needs: Mapping[str, Mapping[str, Any]]) -> tuple[list[Any], dict[str, list[Any]]]:
+    """Component requirements and architecture, and the requirements per component."""
+    relevant = [_PlainLinks(n) for n in needs.values() if n["type"] in COMPONENT_TYPES]
+    reqs_of: dict[str, list[Any]] = defaultdict(list)
+    for need in relevant:
+        if need["type"] == "comp_req":
+            for component_id in need.get("satisfied_by"):
+                reqs_of[component_id].append(need)
+    return relevant, reqs_of
+
+
+@dataclass
+class Figures:
+    req_status: Status = field(default_factory=Status)
+    req_coverage: Coverage = field(default_factory=Coverage)
+    arc_status: Status = field(default_factory=Status)
+    reqs_asil_b: int = 0
+    reqs_qm: int = 0
+
+
+def _component_figures(relevant: list[Any], component_id: str, version: str | None) -> Figures:
+    """Count one component like its section in the module verification report."""
+    figures = Figures()
+    for safety in SAFETY_CLASSES:
+        args = (relevant, component_id, "requirements", version, req_in_report_version, safety)
+        req_status = count_status_filtered(*args)
+        figures.req_status.add(req_status, safety)
+        if safety == "QM":
+            figures.reqs_qm += sum(req_status.values())
+        else:
+            figures.reqs_asil_b += sum(req_status.values())
+        req_coverage = count_coverage_filtered(*args)
+        figures.req_coverage += Coverage(
+            req_coverage["fully_covered"], req_coverage["partially_covered"], req_coverage["not_covered"]
+        )
+        figures.arc_status.add(
+            count_status_filtered(relevant, component_id, "architecture", None, req_in_report_version, safety),
+            safety,
+        )
+    return figures
+
+
+def _add_lines(
+    covered: int, total: int, coverage: Mapping[str, Mapping[str, Any]], component_id: str
+) -> tuple[int, int]:
+    lines = coverage.get(component_id, {}).get("lines", {})
+    if lines.get("total") and lines.get("percent") is not None:
+        return covered + round(lines["total"] * lines["percent"] / 100), total + lines["total"]
+    return covered, total
+
+
+def _tally(reqs: Iterable[Mapping[str, Any]]) -> tuple[Status, Coverage]:
+    """Status and test coverage of requirements counted directly, as for feature requirements."""
+    reqs = list(reqs)
+    status, coverage = Status(), Coverage()
+    for safety in SAFETY_CLASSES:
+        in_class = [r for r in reqs if r.get("safety") == safety]
+        counts = {
+            state: sum(r.get("status") == state for r in in_class) for state in ("valid", "valid_inspected", "invalid")
+        }
+        status.add(counts, safety)
+        for req in in_class:
+            if req.get("status") not in counts:
+                continue
+            if req.get("fully_verifies_back"):
+                coverage.fully += 1
+            elif req.get("partially_verifies_back"):
+                coverage.partially += 1
+            else:
+                coverage.not_covered += 1
+    return status, coverage
+
+
+@dataclass
+class FeatureRow:
+    title: str
+    anchor: str
+    modules: dict[str, str] = field(default_factory=dict)
+    components: int = 0
+    feat_status: Status = field(default_factory=Status)
+    feat_coverage: Coverage = field(default_factory=Coverage)
+    comp_status: Status = field(default_factory=Status)
+    comp_coverage: Coverage = field(default_factory=Coverage)
+    lines_covered: int = 0
+    lines_total: int = 0
+
+    def __iadd__(self, other: FeatureRow) -> FeatureRow:
+        self.modules.update(other.modules)
+        self.components += other.components
+        self.feat_status += other.feat_status
+        self.feat_coverage += other.feat_coverage
+        self.comp_status += other.comp_status
+        self.comp_coverage += other.comp_coverage
+        self.lines_covered += other.lines_covered
+        self.lines_total += other.lines_total
+        return self
+
+
+def collect_feature_rows(
+    needs: Mapping[str, Mapping[str, Any]], coverage: Mapping[str, Mapping[str, Any]]
+) -> tuple[list[FeatureRow], Mapping[str, Any] | None]:
+    """Summarise every Feature of the platform verification report over its components.
+
+    A component belongs to a Feature through its ``belongs_to`` link; the modules
+    are the ``mod`` Needs including such a component. Scope is the platform
+    report's ``report_version``. Returns the rows and the platform report Need.
+    """
+    report = next(
+        (n for n in needs.values() if n.get("post_template") == "platform_verification_report"),
+        None,
+    )
+    version = (report.get("report_version") if report else None) or None
+    relevant, reqs_of = _component_needs(needs)
+    feat_reqs: dict[str, list[Any]] = defaultdict(list)
+    components_of: dict[str, list[str]] = defaultdict(list)
+    modules_of: dict[str, list[Mapping[str, Any]]] = defaultdict(list)
+    for need in needs.values():
+        if need["type"] == "feat_req":
+            for feature_id in map(_base, _as_list(need.get("satisfied_by"))):
+                feat_reqs[feature_id].append(need)
+        elif need["type"] == "comp":
+            for feature_id in map(_base, _as_list(need.get("belongs_to"))):
+                components_of[feature_id].append(need["id"])
+        elif need["type"] == "mod":
+            for component_id in dict.fromkeys(map(_base, _as_list(need.get("includes")))):
+                modules_of[component_id].append(need)
+
+    rows = []
+    for feature in needs.values():
+        if feature["type"] != "feat" or not any_req_in_report_version(feat_reqs[feature["id"]], version):
+            continue
+        title = str(feature["title"])
+        row = FeatureRow(title=title, anchor=nodes.make_id("feat-" + title.replace("_", "-").replace(" ", "-")))
+        row.feat_status, row.feat_coverage = _tally(
+            r for r in feat_reqs[feature["id"]] if req_in_report_version(r, version)
+        )
+        for component_id in dict.fromkeys(components_of[feature["id"]]):
+            if not any_req_in_report_version(reqs_of[component_id], version):
+                continue
+            row.components += 1
+            for module in modules_of[component_id]:
+                row.modules[str(module["title"])] = str(module.get("maturity") or "—")
+            figures = _component_figures(relevant, component_id, version)
+            row.comp_status += figures.req_status
+            row.comp_coverage += figures.req_coverage
+            row.lines_covered, row.lines_total = _add_lines(row.lines_covered, row.lines_total, coverage, component_id)
+        rows.append(row)
+    return sorted(rows, key=lambda r: r.title.lower()), report
 
 
 def _percent(part: int, total: int) -> str:
@@ -275,10 +413,10 @@ def _status_bar(status: Status, word: str) -> nodes.raw:
     )
 
 
-def _coverage_cell(row: ModuleRow) -> nodes.Node:
-    if not row.lines_total:
+def _coverage_cell(lines_covered: int, lines_total: int) -> nodes.Node:
+    if not lines_total:
         return nodes.Text("no data")
-    percent = 100 * row.lines_covered / row.lines_total
+    percent = 100 * lines_covered / lines_total
     color = next(c for limit, c in COVERAGE_BANDS if percent >= limit)
     return _dot(f"{round(percent)}%", color)
 
@@ -291,7 +429,19 @@ def _workproduct_cell(row: ModuleRow) -> nodes.Node:
     return _dot(f"{found}/{expected}", color)
 
 
-HEADERS = (
+def _test_coverage_bar(coverage: Coverage) -> nodes.raw:
+    total = coverage.fully + coverage.partially + coverage.not_covered
+    return _bar(
+        [
+            (coverage.fully, GREEN, "fully covered"),
+            (coverage.partially, ORANGE, "partially covered"),
+            (coverage.not_covered, RED, "not covered"),
+        ],
+        f"{_percent(coverage.fully, total)} fully, {_percent(coverage.partially, total)} partly",
+    )
+
+
+MODULE_HEADERS = (
     "Module",
     "Maturity",
     "Scope",
@@ -305,10 +455,19 @@ HEADERS = (
     "Work products",
 )
 
+FEATURE_HEADERS = (
+    "Feature",
+    "Involved modules (maturity)",
+    "Components",
+    "Feature requirement status",
+    "Feature requirement test coverage",
+    "Component requirement status",
+    "Component requirement test coverage",
+    "Line coverage",
+)
+
 
 def _cells(row: ModuleRow, module_cell: nodes.Node) -> list[nodes.Node | str]:
-    coverage = row.req_coverage
-    covered_total = coverage.fully + coverage.partially + coverage.not_covered
     return [
         module_cell,
         row.maturity,
@@ -316,28 +475,35 @@ def _cells(row: ModuleRow, module_cell: nodes.Node) -> list[nodes.Node | str]:
         str(row.components),
         f"{row.req_status.total} ({row.reqs_asil_b} / {row.reqs_qm})",
         _status_bar(row.req_status, "done"),
-        _bar(
-            [
-                (coverage.fully, GREEN, "fully covered"),
-                (coverage.partially, ORANGE, "partially covered"),
-                (coverage.not_covered, RED, "not covered"),
-            ],
-            f"{_percent(coverage.fully, covered_total)} fully, {_percent(coverage.partially, covered_total)} partly",
-        ),
+        _test_coverage_bar(row.req_coverage),
         str(row.arc_status.total),
         _status_bar(row.arc_status, "done"),
-        _coverage_cell(row),
+        _coverage_cell(row.lines_covered, row.lines_total),
         _workproduct_cell(row),
     ]
 
 
-def _table(rows: list[list[nodes.Node | str]]) -> nodes.table:
+def _feature_cells(row: FeatureRow, feature_cell: nodes.Node) -> list[nodes.Node | str]:
+    modules = ", ".join(f"{title} ({maturity})" for title, maturity in sorted(row.modules.items())) or "—"
+    return [
+        feature_cell,
+        modules,
+        str(row.components),
+        _status_bar(row.feat_status, "done"),
+        _test_coverage_bar(row.feat_coverage),
+        _status_bar(row.comp_status, "done"),
+        _test_coverage_bar(row.comp_coverage),
+        _coverage_cell(row.lines_covered, row.lines_total),
+    ]
+
+
+def _table(headers: tuple[str, ...], rows: list[list[nodes.Node | str]]) -> nodes.table:
     table = nodes.table(classes=["verification-overview"])
-    group = nodes.tgroup(cols=len(HEADERS))
+    group = nodes.tgroup(cols=len(headers))
     table += group
-    group.extend(nodes.colspec(colwidth=1) for _ in HEADERS)
+    group.extend(nodes.colspec(colwidth=1) for _ in headers)
     head = nodes.thead()
-    head += _row(list(HEADERS))
+    head += _row(list(headers))
     body = nodes.tbody()
     body.extend(_row(r) for r in rows)
     group += [head, body]
@@ -358,8 +524,40 @@ class VerificationOverviewPlaceholder(nodes.General, nodes.Element):
 
 
 class VerificationOverviewDirective(SphinxDirective):
+    """``.. verification-overview::`` with ``:by: module`` (default) or ``:by: feature``."""
+
+    option_spec: ClassVar[dict[str, Any]] = {"by": lambda arg: directives.choice(arg, ("module", "feature"))}
+
     def run(self) -> list[nodes.Node]:
-        return [VerificationOverviewPlaceholder()]
+        return [VerificationOverviewPlaceholder(by=self.options.get("by", "module"))]
+
+
+def _link(app: Sphinx, fromdocname: str, text: str, docname: str, anchor: str = "") -> nodes.Node:
+    if app.builder.format != "html" or not docname:
+        return nodes.Text(text)
+    uri = app.builder.get_relative_uri(fromdocname, docname) + (f"#{anchor}" if anchor else "")
+    return nodes.reference("", text, refuri=uri, internal=True)
+
+
+def _module_table(app: Sphinx, docname: str, needs: Any, coverage: Any) -> nodes.table:
+    rows = collect_rows(needs, coverage)
+    total = ModuleRow(title="All modules", docname="", maturity="", scope="")
+    for row in rows:
+        total += row
+    table_rows = [_cells(row, _link(app, docname, row.title, row.docname)) for row in rows]
+    table_rows.append(_cells(total, nodes.strong(text=total.title)))
+    return _table(MODULE_HEADERS, table_rows)
+
+
+def _feature_table(app: Sphinx, docname: str, needs: Any, coverage: Any) -> nodes.table:
+    rows, report = collect_feature_rows(needs, coverage)
+    report_doc = str(report["docname"]) if report else ""
+    total = FeatureRow(title="All features", anchor="")
+    for row in rows:
+        total += row
+    table_rows = [_feature_cells(row, _link(app, docname, row.title, report_doc, row.anchor)) for row in rows]
+    table_rows.append(_feature_cells(total, nodes.strong(text=total.title)))
+    return _table(FEATURE_HEADERS, table_rows)
 
 
 def _render(app: Sphinx, doctree: nodes.document, docname: str) -> None:
@@ -367,21 +565,10 @@ def _render(app: Sphinx, doctree: nodes.document, docname: str) -> None:
     if not placeholders:
         return
     needs = SphinxNeedsData(app.env).get_needs_view()
-    rows = collect_rows(needs, read_coverage_summaries(app))
-    total = ModuleRow(title="All modules", docname="", maturity="", scope="")
-    for row in rows:
-        total += row
-
-    def module_cell(row: ModuleRow) -> nodes.Node:
-        if app.builder.format != "html":
-            return nodes.Text(row.title)
-        uri = app.builder.get_relative_uri(docname, row.docname)
-        return nodes.reference("", row.title, refuri=uri, internal=True)
-
-    table_rows = [_cells(row, module_cell(row)) for row in rows]
-    table_rows.append(_cells(total, nodes.strong(text=total.title)))
+    coverage = read_coverage_summaries(app)
     for placeholder in placeholders:
-        placeholder.replace_self(_table(table_rows))
+        build = _feature_table if placeholder["by"] == "feature" else _module_table
+        placeholder.replace_self(build(app, docname, needs, coverage))
 
 
 def setup(app: Sphinx) -> dict[str, Any]:
