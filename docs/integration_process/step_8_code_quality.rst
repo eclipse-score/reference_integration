@@ -18,14 +18,14 @@ Step 8 — Code quality
 .. admonition:: What it unlocks
    :class: tip
 
-   **Static analysis & style checks** — Your module's source is **statically
-   analysed and style-checked** on every pull request, on top of the unit,
-   component and integration tests of the previous steps.
+   **Static analysis** — Your module's C++ source is **statically analysed**
+   on every pull request, on top of the unit, component and integration tests of
+   the previous steps.
 
-The integration runs several language-specific code-quality checks. They operate
-on ``//...`` (or on the pinned module checkouts), so they pick up your module
-automatically once it is in the graph — there is nothing module-specific to wire
-in.
+The CodeQL scan checks out every module pinned in ``known_good.json``, so it
+picks up your module automatically once it is listed there — there is nothing
+module-specific to wire in. The formatting and copyright checks cover the files
+of this repository, e.g. your showcase and tests.
 
 What runs today
 ---------------
@@ -36,8 +36,10 @@ What runs today
   `cicd-workflows <https://github.com/eclipse-score/cicd-workflows>`_) and fails
   if any file is not formatted. Reproduce / fix locally by running the format
   targets before pushing.
-* **Bazel Clippy** (Rust) — Rust static analysis runs through the ``rules_rust``
-  Clippy aspect over the Rust targets, flagging lint violations as build errors.
+* **Copyright check** (all files of this repository) —
+  `copyright.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/copyright.yml>`_
+  runs ``cr_checker`` from ``score_tooling`` and fails on files without a
+  copyright header. It checks this repository only, not the module sources.
 * **CodeQL multi-repo scan** (C++) —
   `codeql-multiple-repo-scan.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/codeql-multiple-repo-scan.yml>`_
   checks out every module pinned in ``known_good.json`` and runs CodeQL with the
@@ -45,10 +47,10 @@ What runs today
 
 .. note::
 
-   **Missing — to be introduced.** There is no **clang-tidy** stage for C++ yet.
-   clang-tidy is planned to complement the CodeQL / MISRA scan for C++ static
-   analysis, but it is currently not wired into the integration or its CI. Until
-   then, C++ static analysis relies on the CodeQL scan only.
+   **Missing — to be introduced.** There is no **clang-tidy** stage for C++ and
+   no **Clippy** stage for Rust in the integration yet. Until then, static
+   analysis in the integration relies on the CodeQL scan only; Rust code is not
+   statically analysed here, only in the modules' own CI.
 
 Generated reports
 -----------------
@@ -62,6 +64,7 @@ The CodeQL scan exports its findings as build artifacts on the workflow run:
   artifact.
 
 Download these from the *Artifacts* section of the CodeQL workflow run to review
-the C++ findings. The formatting and Clippy checks do not produce a separate
-report — they pass or fail directly on the workflow run, with the offending
-files / lints shown in the job log.
+the C++ findings. The SARIF is also uploaded to GitHub code scanning. The
+formatting and copyright checks do not produce a separate report — they pass or
+fail directly on the workflow run, with the offending files shown in the job
+log.

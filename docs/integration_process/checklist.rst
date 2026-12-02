@@ -24,27 +24,30 @@ Use this as a final review before opening your pull request:
    * - Step
      - Done when…
    * - 1 · Add module (register, regenerate, patches)
-     - module entry added under ``modules.target_sw`` with ``repo`` + ``hash``;
-       ``update_module_from_known_good.py`` ran and generated files committed;
-       patches referenced if needed; ``known_good_correct`` and ``bzlmod-lock``
-       checks green.
+     - module entry added under ``modules.target_sw`` with ``repo`` +
+       ``version`` (or ``hash``); ``update_module_from_known_good.py`` ran,
+       ``MODULE.bazel.lock`` refreshed and both committed; patches referenced if
+       needed; ``known_good_correct`` and ``bzlmod-lock`` checks green.
    * - 2 · Documentation
      - mounted automatically from ``known_good.json`` (no ``"docs": false``);
        ``bazel run //:docs`` shows the module in its section.
    * - 3 · Unit tests (default platform)
-     - module compiles and unit tests pass on ``--config=linux-x86_64`` via
-       ``quality_runners.py``; ``metadata`` tuned if needed.
+     - ``metadata.test_args`` set; ``module_tests.py run <module>`` passes
+       (``Test <module>`` job of ``module_tests``); exclusions documented in
+       ``metadata.test_notes``.
    * - 4 · Platforms (build & test)
-     - ``score_pkg_bundle`` + ``*.score.json`` added and registered in
-       ``showcases/BUILD`` (ships into every image); ``bazel test
-       @score_my_module//...`` passes.
+     - showcase (``score_pkg_bundle`` + ``*.score.json``, registered in
+       ``showcases/BUILD``) and/or platform component (``deploy/<module>``,
+       registered in ``//deploy:platform_bundle``); the image builds are green.
    * - 5 · Component tests
-     - *not available yet — to be introduced.*
+     - *no own stage yet;* module component/integration suites declared in
+       ``metadata.integration_test_targets`` if available.
    * - 6 · Integration tests
      - platform integration test for the showcase under
        ``platform_integration_tests/<module>`` (in the ``pit`` suite); feature
        integration tests under ``feature_integration_tests`` where needed.
    * - 7 · Reporting
-     - Rust coverage generated; verification/status tables updated.
+     - module listed in the unit-test summary; added to ``COVERAGE_MODULES``
+       once its integrated version supports ``coverage_tool``.
    * - 8 · Code quality
-     - formatting, Bazel Clippy (Rust) and the CodeQL/MISRA C++ scan pass.
+     - formatting, copyright and the CodeQL/MISRA C++ scan pass.

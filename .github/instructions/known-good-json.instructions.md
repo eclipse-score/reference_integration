@@ -6,8 +6,8 @@ applyTo: "known_good.json,scripts/known_good/**"
 # known_good.json workflow
 
 `known_good.json` is the single source of truth for which modules — and at
-which commit/version — are part of the integration. `bazel_common/score_modules_*.MODULE.bazel`,
-`rust_coverage/BUILD` and `bazel_common/docs_bundles.bzl` are all **generated**
+which commit/version — are part of the integration. `bazel_common/score_modules_*.MODULE.bazel`
+and `bazel_common/docs_bundles.bzl` are **generated**
 from it — never edit those generated files by hand.
 
 ## After every edit to known_good.json, always run:
@@ -20,7 +20,6 @@ This regenerates, in one go:
 
 - `bazel_common/score_modules_target_sw.MODULE.bazel` / `score_modules_tooling.MODULE.bazel`
   (`bazel_dep` + `git_override`/`single_version_override` + `patches = [...]` per module)
-- `rust_coverage/BUILD` (a `rust_coverage_report` target for every module with `"rust"` in `langs`)
 - `bazel_common/docs_bundles.bzl` (the `DOCS_BUNDLES` mounts consumed by the `docs()` macro)
 
 Then commit the regenerated files **together with** the `known_good.json` change.

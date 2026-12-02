@@ -20,15 +20,15 @@ Step 4 — Get built and tested on the target platforms
 
    **Target-platform builds & tests** — Your module is actually **compiled and
    tested by the pipelines** — built for and deployed to every target platform
-   (Linux x86_64, QNX, AutoSD, EBcLfSA aarch64), offered in the interactive CLI,
+   (Linux, QNX, AutoSD, EBcLfSA), offered in the interactive CLI,
    and exercised by CI. This is the rung that turns a library into something
    that *runs* inside the integration images.
 
-The integration provides build definitions for four target images, each built
-and tested by its own gating CI job — it does not distribute ready-to-flash
-images; you build them yourself from these definitions. The table lists the
-platforms, the image target, the runner used to execute it, and the per-platform
-CI check.
+The integration provides build definitions for the target platforms below, each
+built (and, where noted, tested) by its own CI job — it does not distribute
+ready-to-flash images; you build them yourself from these definitions. The table
+lists the platforms, the image target, the runner used to execute it, and the
+per-platform CI check.
 
 .. _supported_platforms:
 
@@ -51,8 +51,14 @@ CI check.
      - `images/qnx_x86_64 <https://github.com/eclipse-score/reference_integration/tree/main/images/qnx_x86_64>`_
      - QEMU (`runners/qemu_x86_64 <https://github.com/eclipse-score/reference_integration/tree/main/runners/qemu_x86_64>`_)
      - `build_and_test_qnx.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_qnx.yml>`_
+   * - QNX 8
+     - aarch64
+     - `images/qnx_aarch64 <https://github.com/eclipse-score/reference_integration/tree/main/images/qnx_aarch64>`_
+     - QEMU (`runners/qemu_aarch64 <https://github.com/eclipse-score/reference_integration/tree/main/runners/qemu_aarch64>`_)
+     - `build_and_test_qnx.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_qnx.yml>`_
+       (build only)
    * - Red Hat AutoSD
-     - x86_64
+     - x86_64, aarch64
      - `images/autosd <https://github.com/eclipse-score/reference_integration/tree/main/images/autosd>`_
      - Docker (`runners/docker_x86_64 <https://github.com/eclipse-score/reference_integration/tree/main/runners/docker_x86_64>`_)
      - `build_and_test_autosd.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_autosd.yml>`_
@@ -61,6 +67,12 @@ CI check.
      - `images/ebclfsa_aarch64 <https://github.com/eclipse-score/reference_integration/tree/main/images/ebclfsa_aarch64>`_
      - QEMU (`runners/qemu_aarch64 <https://github.com/eclipse-score/reference_integration/tree/main/runners/qemu_aarch64>`_)
      - `build_and_test_ebclfsa.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_ebclfsa.yml>`_
+   * - Linux (stock distributions, e.g. Raspberry Pi OS)
+     - x86_64, aarch64
+     - no image: release archives ``//deploy:platform_tar`` and
+       ``//showcases:showcases_pkg_tar``
+     - Ubuntu and Debian containers
+     - `build_and_test_linux_target.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_linux_target.yml>`_
 
 .. note::
 
@@ -74,42 +86,41 @@ link flags instead of the toolchain's generic Linux ``default_link_flags``.
 The generic flags request static ``libstdc++``, which the AutoSD SDK does not
 provide; AutoSD binaries must link against the SDK's shared C++ runtime.
 
-Run any image locally in QEMU
------------------------------
+Run any image locally
+---------------------
 
-Every image exposes a ``:run`` target that boots it in an emulator, so you can
-try your module on the real target without hardware:
+Every image exposes a ``:run`` target that boots it in Docker or QEMU, so you
+can try your module on the real target without hardware:
 
 .. code-block:: bash
 
-   bazel run //images/linux_x86_64:run
-   bazel run //images/qnx_x86_64:run
-   bazel run //images/autosd:run
-   bazel run //images/ebclfsa_aarch64:run
+   bazel run --config=linux-x86_64 //images/linux_x86_64:run
+   bazel run --config=qnx-x86_64 //images/qnx_x86_64:run
+   bazel run --config=qnx-aarch64 //images/qnx_aarch64:run
+   bazel run --config=autosd-x86_64 //images/autosd:run
+   bazel run --config=eb-aarch64 //images/ebclfsa_aarch64:run
 
 The QNX and aarch64 images boot under QEMU, which needs a one-time host setup
 (TUN device, bridge helper, libvirt network). Follow the QEMU runner how-to in
 `runners/qemu_x86_64/README.md <https://github.com/eclipse-score/reference_integration/blob/main/runners/qemu_x86_64/README.md>`_ before the
-first run.
+first run. The release archives for stock Linux distributions are installed and
+run as described in
+`deploy/README.md <https://github.com/eclipse-score/reference_integration/blob/main/deploy/README.md>`_.
 
 Two ways to get your module onto the images
 -------------------------------------------
 
-There are two ways to make your binary part of the images:
+There are two ways to make your binary part of the images. Both are done once
+and reach every image:
 
-* **As a showcase (recommended).** Bundle your binary once into the aggregate
-  ``//showcases`` package; it is then deployed into **every** image
-  automatically — one change covers all four platforms, and the binary is also
-  offered in the interactive CLI. See :ref:`add_showcase` below.
-* **Directly into each image.** Wire the binary into each image's build
-  description by hand. This is **per-image work that you repeat four times**
-  (once per image) and is only needed for components that are not run as a CLI
-  showcase — typically a daemon. The ``datarouter`` is integrated this way; see
-  how the QNX image does it in
-  `images/qnx_x86_64/build/BUILD <https://github.com/eclipse-score/reference_integration/blob/main/images/qnx_x86_64/build/BUILD>`_ (the
-  ``datarouter`` source and the ``DATAROUTER_PATH`` mapping). See
-  :ref:`add_directly` below. Prefer the showcase route unless you have a reason
-  not to.
+* **As a showcase.** Bundle your binary into the aggregate ``//showcases``
+  package; it is deployed into every image and offered in the interactive CLI.
+  This is the route for applications that demonstrate or exercise a module.
+  See :ref:`add_showcase` below.
+* **As part of the platform.** Package the component under ``deploy/`` and add
+  it to ``//deploy:platform_bundle``, which every image consumes. This is the
+  route for components that must always be present, typically a daemon such as
+  the ``datarouter`` or the ``launch_manager``. See :ref:`add_directly` below.
 
 .. _add_showcase:
 
@@ -217,9 +228,10 @@ so nothing has to be added to ``system.build``:
        strip_prefix = strip_prefix.files_only(),
    )
 
-**2. Register it in the platform bundle.** Unlike the showcase route this is
-*not* per-image work: every image already consumes the aggregate, so adding
-your target to it is enough.
+**2. Register it in the platform bundle.** This is *not* per-image work: every
+image already consumes the aggregate — the QNX images as ``platform_bundle``,
+the container-based images and the release archives as ``platform_tar`` — so
+adding your target to it is enough.
 
 .. code-block:: python
 
@@ -253,6 +265,8 @@ for the contract between the platform and the showcase layer, and
 `images/qnx_x86_64/build/BUILD <https://github.com/eclipse-score/reference_integration/blob/main/images/qnx_x86_64/build/BUILD>`_
 for how an image consumes it.
 
-If your module simply cannot run on a given platform, exclude its targets via
-``metadata.exclude_test_targets`` / ``metadata.extra_test_config`` in
-``known_good.json`` (Step 1) rather than editing the workflow.
+If your module simply cannot run on a given platform, mark the affected targets
+with ``target_compatible_with`` in your module, or keep the showcase out of that
+platform's bundle (``//showcases:showcases_bundle`` for QNX leaves out
+``drive_replay`` this way). ``metadata.exclude_test_targets`` only affects the
+unit-test run of Step 3, not the images.

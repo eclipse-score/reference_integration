@@ -18,71 +18,86 @@ Step 3 — Get compiled and unit-tested on the default platform
 .. admonition:: What it unlocks
    :class: tip
 
-   **Default-platform unit tests** — Every module registered in
-   ``known_good.json`` is automatically **compiled and run through its unit
-   tests** on the default platform (Linux ``x86_64``, ``--config=linux-x86_64``)
-   — no per-module wiring is needed. As soon as your module is in the graph
-   (Step 1), its unit tests are part of the integration's quality gate.
+   **Default-platform unit tests** — Every module under ``modules.target_sw``
+   in ``known_good.json`` is automatically **compiled and run through its own
+   unit tests** on the default platform (Linux ``x86_64``), against the
+   dependency versions of the integration. As soon as your module is in the
+   graph (Step 1) and declares its ``metadata.test_args``, its unit tests are
+   part of the integration's quality gate.
 
 Unit tests are driven by
-`scripts/quality_runners.py <https://github.com/eclipse-score/reference_integration/blob/main/scripts/quality_runners.py>`_, which loads
-``known_good.json`` and iterates over **every** module under
-``modules.target_sw``. For each module it runs ``bazel coverage`` with the
-``unit-tests`` config, which builds and tests the module's source tree on the
-default Linux ``x86_64`` platform:
+`scripts/module_tests.py <https://github.com/eclipse-score/reference_integration/blob/main/scripts/module_tests.py>`_.
+The ``module_tests`` workflow
+(`module_tests.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/module_tests.yml>`_)
+starts one job per module under ``modules.target_sw``, each running:
 
 .. code-block:: bash
 
-   # what the runner effectively executes per module
-   bazel coverage --config=unit-tests \
-       --instrumentation_filter=@score_my_module \
-       @score_my_module<code_root_path>
+   python3 scripts/module_tests.py run score_my_module
 
-   # reproduce locally for a single module
-   python3 scripts/quality_runners.py --modules-to-test score_my_module
+The script does **not** test your module inside the integration's workspace. It
+runs your module's own tests in your module's own workspace, but with the
+integration's dependency set:
 
-``--config=unit-tests`` expands to ``--config=linux-x86_64`` (plus
-``--build_tests_only`` and a ``-manual`` tag filter), so this is the **default
-platform** baseline that every module must pass — independent of the
-target-platform images in Step 4.
+#. It copies the integration's fetched copy of your module — the pinned version
+   or commit with the ``bazel_patches`` of Step 1 applied — to
+   ``_module_tests/score_my_module``.
+#. It pins every module that your module and the integration share to the
+   integration's copy with ``--override_module``, so your tests run against the
+   same baselibs, communication, … as the integration. Modules that cannot be
+   pinned are listed in the job summary.
+#. It layers the integration's unified toolchain configuration
+   (`bazel_common/unified.bazelrc <https://github.com/eclipse-score/reference_integration/blob/main/bazel_common/unified.bazelrc>`_)
+   over your module's ``.bazelrc`` and uses the integration's Bazel version.
+#. It runs ``bazel test`` — or ``bazel coverage`` for the modules with coverage
+   enabled, see :ref:`reporting` — with your ``metadata.test_args``, adding the
+   unified configuration (``--config=unified``, or ``--config=unified-base``
+   with ``--config=llvm_cov`` for coverage) before any ``--``.
 
 What you can tune from ``known_good.json``
 ------------------------------------------
 
-You do not edit ``quality_runners.py`` to control what is tested — the per-module
+You do not edit ``module_tests.py`` to control what is tested — the per-module
 ``metadata`` in ``known_good.json`` (Step 1) drives it:
 
-* ``metadata.code_root_path`` — the target pattern that is built and tested
-  (``@score_my_module<code_root_path>``), e.g. ``//src/...``.
-* ``metadata.extra_test_config`` — extra ``--flag=value`` build/test settings
-  injected for this module (feature flags, config selections).
+* ``metadata.test_args`` — the configs, filters and target patterns of your
+  module's own unit-test CI, e.g. ``["--config=x86_64-linux", "//score/..."]``.
+  Without them no test runs and the job fails.
+* ``metadata.extra_test_config`` — extra build settings (without ``--``) for
+  this module, e.g. feature flags.
 * ``metadata.exclude_test_targets`` — test targets that must **not** run
-  (flaky, environment-specific or not meaningful out-of-tree). You list plain
-  module-relative labels such as ``//src/cpp/tests:bm_kvs_cpp``; the runner
-  automatically turns each into a ``-@score_my_module<target>`` exclusion.
-  Supports wildcards such as ``//score/json/examples:*``.
-* ``metadata.rust_coverage_config`` (default ``ferrocene-coverage``) — selects
-  the Rust coverage configuration applied when running ``bazel coverage`` for
-  this module (e.g. ``ferrocene-coverage-per``).
+  (flaky, environment-specific or not meaningful against the integration's
+  versions). The runner turns each into a negative target pattern. Record the
+  reason in ``metadata.test_notes``.
+* ``metadata.langs`` — ``rust`` adds the integration's Rust toolchain
+  (``--config=unified-rust``).
 
 So enrolling your module into unit testing requires no extra step beyond Step 1
-— you only adjust these fields when the defaults do not fit.
+and a correct ``metadata.test_args``.
 
-The unit-test results and the code-coverage numbers produced here are exported
-into the consolidated reports (markdown summaries on the docs site, HTML
-coverage reports and the CI job summary). How and where exactly is described in
-Step 7, see :ref:`reporting`.
+Reproduce locally
+-----------------
 
-This runs in the ``test_and_docs`` workflow
-(`test_and_docs.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/test_and_docs.yml>`_), in the same
-job as the docs build (see :ref:`ci_checks`).
+.. code-block:: bash
+
+   python3 scripts/module_tests.py run score_my_module
+   python3 scripts/module_tests.py report _module_tests/reports
+
+The report of a module run lands under ``_module_tests/reports/<module>``:
+the JUnit ``test.xml`` files, the coverage export (if enabled), the
+``overrides.bazelrc`` that was used and a ``summary.md`` with the failed targets.
+``report`` turns all module reports into the unit-test and coverage summaries of
+the verification report (Step 7).
+
+In CI, ``module_tests.yml`` is called from the ``test_and_docs`` workflow
+(`test_and_docs.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/test_and_docs.yml>`_),
+which then builds the documentation with the results (see :ref:`ci_checks`).
+It can also be started on its own via ``workflow_dispatch``.
 
 .. note::
 
-   **Planned refactoring.** As with the documentation build, unit testing is
-   currently bundled into the monolithic ``test_and_docs`` workflow together with
-   coverage and feature integration tests. This should be split out into a
-   **dedicated, reusable unit-test workflow shared across all S-CORE
-   repositories**, hosted centrally in the
+   **Planned refactoring.** The unit tests already run in their own reusable
+   workflow, but it still lives in this repository. A **unit-test workflow shared
+   across all S-CORE repositories**, hosted centrally in the
    `cicd-workflows <https://github.com/eclipse-score/cicd-workflows>`_
-   repository, instead of being duplicated per repo.
+   repository, is still to be introduced.

@@ -24,9 +24,12 @@ Step 5 — Add component tests
 
 .. warning::
 
-   **Currently missing — needs to be introduced.** There is no component-test
-   stage in the Reference Integration yet. Component tests (testing a single
-   module's components/interfaces in isolation, between unit tests in Step 3 and
-   the runtime integration tests in Step 6) still need to be designed and
-   wired into the integration and its CI. This step is a placeholder so the
-   intended test pyramid is documented; update it once the mechanism exists.
+   **Only partially available.** The Reference Integration has no component-test
+   stage of its own yet. What exists: a module can declare its own component or
+   integration test suites in ``metadata.integration_test_targets`` (e.g.
+   ``//score/kvs/tests/test_cases:cit`` of persistency) and the integration runs
+   them against its dependency set, see :ref:`module_integration_tests` in
+   Step 6. A stage that tests a single module's components and interfaces in
+   isolation, between the unit tests of Step 3 and the runtime integration tests
+   of Step 6, still needs to be designed and wired into the integration and its
+   CI. Update this step once the mechanism exists.
