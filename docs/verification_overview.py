@@ -167,7 +167,7 @@ def _workproduct_present(documents: Iterable[Mapping[str, Any]], wp_id: str, com
     """Mirror the document filter of ``workproduct_rows`` in docs-as-code."""
     slug = str(component["title"]).replace("_", "").replace(" ", "").lower()
     for doc in documents:
-        if wp_id not in _as_list(doc.get("realizes")):
+        if wp_id not in map(_base, _as_list(doc.get("realizes"))):
             continue
         owners = [_base(owner) for owner in _as_list(doc.get("belongs_to"))]
         if component["id"] in owners or (not owners and slug in str(doc["id"]).replace("_", "").lower()):
