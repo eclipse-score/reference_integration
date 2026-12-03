@@ -85,6 +85,7 @@ html_theme_options = {
         "**": ["page-toc"],
         "feature_and_process_status": [],
         "s_core_v_1/releases/progress_overview": [],
+        "verification_report/verification_overview": [],
     },
     "show_toc_level": 2,
     "navigation_with_keys": False,
