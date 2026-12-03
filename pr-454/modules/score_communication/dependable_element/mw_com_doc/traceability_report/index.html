@@ -34,11 +34,11 @@
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/modern.css?v=803738c0" />
     <link rel="stylesheet" type="text/css" href="../_static/css/default_custom.css" />
   
@@ -359,6 +359,7 @@
 <li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">L.O.B.S.T.E.R. Traceability Report</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Overview</a></li>
 <li class="toctree-l2"><a class="reference internal" href="feature_requirements.html">Feature Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="public_api.html">Public API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="failure_modes.html">Failure Modes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="assumptions_of_use.html">Assumptions of Use</a></li>
 <li class="toctree-l2"><a class="reference internal" href="root_cause_assessments.html">Root Cause Assessments</a></li>
@@ -429,22 +430,24 @@
   <section id="l-o-b-s-t-e-r-traceability-report">
 <h1>L.O.B.S.T.E.R. Traceability Report<a class="headerlink" href="#l-o-b-s-t-e-r-traceability-report" title="Link to this heading">#</a></h1>
 <div class="line-block">
-<div class="line">Generated: 2026-11-25 18:27 UTC</div>
+<div class="line">Generated: 2026-11-30 11:17 UTC</div>
 <div class="line">LOBSTER Version: 1.0.4-dev</div>
 </div>
 <p class="rubric">Tracing Policy</p>
-<div class="graphviz"><object data="../_images/graphviz-47645a83379d3329d2473b28be70f08d4a9bd37d.svg" type="image/svg+xml" class="graphviz">
+<div class="graphviz"><object data="../_images/graphviz-6222eda0d265bdf6d42969ab5ce121aa84d27397.svg" type="image/svg+xml" class="graphviz">
 <p class="warning">digraph tracing_policy {
    rankdir=TB;
    node [shape=box, style=filled, fontname=&quot;Helvetica&quot;, margin=&quot;0.3,0.1&quot;];
    edge [arrowhead=open];
 
    &quot;Feature Requirements&quot; [fillcolor=&quot;#2196F3&quot;, fontcolor=&quot;white&quot;];
+   &quot;Public API&quot; [fillcolor=&quot;#2196F3&quot;, fontcolor=&quot;white&quot;];
    &quot;Failure Modes&quot; [fillcolor=&quot;#2196F3&quot;, fontcolor=&quot;white&quot;];
    &quot;Root Causes&quot; [fillcolor=&quot;#FF9800&quot;, fontcolor=&quot;white&quot;];
    &quot;Unit Test&quot; [fillcolor=&quot;#FF9800&quot;, fontcolor=&quot;white&quot;];
    &quot;Assumptions of Use&quot; [fillcolor=&quot;#2196F3&quot;, fontcolor=&quot;white&quot;];
    &quot;Root Cause Assessments&quot; [fillcolor=&quot;#2196F3&quot;, fontcolor=&quot;white&quot;];
+   &quot;Failure Modes&quot; -&gt; &quot;Public API&quot;;
    &quot;Root Causes&quot; -&gt; &quot;Failure Modes&quot;;
    &quot;Root Cause Assessments&quot; -&gt; &quot;Root Causes&quot;;
    &quot;Root Cause Assessments&quot; -&gt; &quot;Assumptions of Use&quot;;
@@ -467,30 +470,35 @@
 <tbody>
 <tr class="row-even"><td><p><a class="reference internal" href="feature_requirements.html"><span class="doc">Feature Requirements</span></a></p></td>
 <td><p>100.0%</p></td>
-<td><p>54</p></td>
-<td><p>54</p></td>
+<td><p>55</p></td>
+<td><p>55</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="failure_modes.html"><span class="doc">Failure Modes</span></a></p></td>
-<td><p>100.0%</p></td>
-<td><p>71</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="public_api.html"><span class="doc">Public API</span></a></p></td>
+<td><p>0.0%</p></td>
+<td><p>0</p></td>
+<td><p>67</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="failure_modes.html"><span class="doc">Failure Modes</span></a></p></td>
+<td><p>0.0%</p></td>
+<td><p>0</p></td>
 <td><p>71</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="root_causes.html"><span class="doc">Root Causes</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="root_causes.html"><span class="doc">Root Causes</span></a></p></td>
 <td><p>0.6%</p></td>
 <td><p>1</p></td>
 <td><p>175</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="unit_test.html"><span class="doc">Unit Test</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="unit_test.html"><span class="doc">Unit Test</span></a></p></td>
 <td><p>0.0%</p></td>
 <td><p>0</p></td>
 <td><p>0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="assumptions_of_use.html"><span class="doc">Assumptions of Use</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="assumptions_of_use.html"><span class="doc">Assumptions of Use</span></a></p></td>
 <td><p>0.0%</p></td>
 <td><p>0</p></td>
 <td><p>38</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="root_cause_assessments.html"><span class="doc">Root Cause Assessments</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="root_cause_assessments.html"><span class="doc">Root Cause Assessments</span></a></p></td>
 <td><p>100.0%</p></td>
 <td><p>1</p></td>
 <td><p>1</p></td>
@@ -500,6 +508,73 @@
 </div>
 <p class="rubric">Issues</p>
 <ul class="simple">
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-486350429849c78be941c8cc77c93820ef2af6d9"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_generic_proxy_and_service_elements_GenericProxyEvent_GetNewSamples</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-b9c6c84aa8429a4478c5f412097a85aa2576b478"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_generic_proxy_and_service_elements_GenericProxyEvent_SetReceiveHandler</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-d4eaccb32878aaa00604dbf4f730e020d862aa7e"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_generic_proxy_and_service_elements_GenericProxyEvent_Subscribe</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-a2591c1746749809089a7d3a0a6484a6b88ce1c4"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_generic_proxy_and_service_elements_GenericProxyEvent_UnsetReceiveHandler</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-33a5f3e208aa4c923c11604d5ba8ed7ec61db3d0"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_generic_proxy_and_service_elements_GenericProxyEvent_Unsubscribe</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-cbb385444799b80a0af94537d687f1fd3023807d"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_generic_proxy_and_service_elements_GenericProxy_Create</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-19c94bf6d9dac98363f78ce9e61202bfd2744fbd"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_generic_proxy_and_service_elements_GenericProxy_FindService</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-1c134a5bb4af50cbc6f2fb6e1d64d2782af7173e"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_generic_proxy_and_service_elements_GenericProxy_StartFindService</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-1812a8afb8654c0ce36e5f7166f6b2ea10b944a9"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_generic_proxy_and_service_elements_GenericProxy_StopFindService</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-407559791396c0fea7125579e947b604cc7b8b4f"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_generic_proxy_and_service_elements_TypeErasedSampleReceiver_Invoke</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-a2c928994f33f0d4b9c6d79cf336d65553877d30"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_generic_skeleton_and_service_elements_GenericSkeletonEvent_Allocate</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-8ea657366825e983c6e7bd6dd5543790737982e2"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_generic_skeleton_and_service_elements_GenericSkeletonEvent_Send</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-26c1286982da4994639c264cfe192f74681537bd"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_generic_skeleton_and_service_elements_GenericSkeleton_Create</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-412a1790e1a929a75e8b5227ef7b245b4a8da02f"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_generic_skeleton_and_service_elements_GenericSkeleton_OfferService</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-3e3d932359dcaa9637361f426c20aefb4995c6a1"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_generic_skeleton_and_service_elements_GenericSkeleton_StopOfferService</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-26139151fc29feec9e3098679f1d738223997f1b"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_proxy_and_service_elements_EventReceiveHandler_Invoke</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-083ed4992ef646fbf699c16a88683643359b11b6"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_proxy_and_service_elements_ProxyEvent_GetNewSamples</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-5360d4d2dd66529602aae5fdcda608383eaafbaf"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_proxy_and_service_elements_ProxyEvent_SetReceiveHandler</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-655cf11c7f29c3f3a9941d9e67d45e263b28da95"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_proxy_and_service_elements_ProxyEvent_Subscribe</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-a1ccd283902c9b4d830c12a875b36b442c6436c0"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_proxy_and_service_elements_ProxyEvent_UnsetReceiveHandler</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-b9c50bca83c45cffd508b495b1684838eb3c2455"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_proxy_and_service_elements_ProxyEvent_Unsubscribe</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-60222105742fcf0eac865c3614d991a364d434a3"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_proxy_and_service_elements_ProxyFieldWithGetter_Get</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-3ea26b7d74b6372a76574523aacb2d1bd708753b"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_proxy_and_service_elements_ProxyFieldWithNotifier_GetNewSamples</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-cb2933c3c7a651147c07f72f200a6b68d4e2f16d"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_proxy_and_service_elements_ProxyFieldWithNotifier_SetReceiveHandler</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-9f45265d5d9c4b74b274f2ab15ed99cc7bffdd12"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_proxy_and_service_elements_ProxyFieldWithNotifier_Subscribe</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-e2c48ee522c2227fe2647c75905ad180eb4d650d"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_proxy_and_service_elements_ProxyFieldWithNotifier_UnsetReceiveHandler</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-faee502d24110d0d19cb2bd2bafa81d11c971b0d"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_proxy_and_service_elements_ProxyFieldWithNotifier_Unsubscribe</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-d9f6416a1840636a9f9e9b593c0d5cf0b54118f9"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_proxy_and_service_elements_ProxyFieldWithSetter_Set</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-182bf7a86c417ea8a0cb6bc940ccff61d6378397"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_proxy_and_service_elements_ProxyMethodWithInArgsAndReturn_Allocate</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-04b5554d7fddfcc1af871114e250abaecb98acef"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_proxy_and_service_elements_ProxyMethodWithInArgsAndReturn_Invoke</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-80e74318e843d09c07913d02ab88e7283304f572"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_proxy_and_service_elements_ProxyMethodWithInArgs_Allocate</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-7beca10c6282126f91cfaf617babf3a4c9aa810f"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_proxy_and_service_elements_ProxyMethodWithInArgs_Invoke</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-b07cf010fc2110063be9e9965d14457cca65afcb"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_proxy_and_service_elements_ProxyMethodWithReturnType_Invoke</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-0de0d3c2690573c3308aa428da4b422d17e0004d"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_proxy_and_service_elements_ProxyMethodWithoutInArgsOrReturn_Invoke</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-ce1b765685234a976494252f3d896fe2f72bc3a3"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_proxy_and_service_elements_Proxy_Create</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-6b9371d377c51a2548a5afb78779074fc831d852"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_proxy_and_service_elements_Proxy_FindService</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-e704a36331bab10983b0cafabdae73421cf4cc73"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_proxy_and_service_elements_Proxy_StartFindService</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-297bca41803fb30320648ed98d97b2c4a5bfd19b"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_proxy_and_service_elements_Proxy_StopFindService</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-b9746d17732e7c16836e5c601be78bab52e7783c"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_proxy_and_service_elements_SampleReceiver_Invoke</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-86c39a22195e617c0fb243a4267e998dad04c21a"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_runtime_runtime_InitializeRuntime</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-708ae56c4a5fe733bf72e153e9c4c235c8908dbd"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_sample_management_pointers_MethodInArgTypePtr_Release</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-d7afe42a10edef13fb125a651a1e0c4b9acf1645"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_sample_management_pointers_MethodInArgTypePtr_WriteSample</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-ea2af4cdbba2c15fd95b042410dd8c7f33f0d2e7"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_sample_management_pointers_MethodReturnTypePtr_Release</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-d19de1da80e7a5decfc5afdb377b2d554e256f3e"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_sample_management_pointers_MethodReturnTypePtr_WriteSample</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-f02b7c973305fbc1df397e20b95a513d3061694f"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_sample_management_pointers_SampleAllocateePtr_Release</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-706a7362fc6218467379852c66b819f023184263"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_sample_management_pointers_SampleAllocateePtr_WriteSample</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-62d651142992d7424770d3041aa314d03ff6caa6"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_sample_management_pointers_SamplePtr_ReadSample</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-cee3a7c3e857b498051328017846d9ed6e818ca3"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_sample_management_pointers_SamplePtr_Release</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-ab6fb5a5a084d11e545899cbc394fe94d5740915"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_sample_management_pointers_TypeErasedSampleAllocateePtr_Release</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-425fb7d55409c2f9403d1fcdc3d8bce3c1a116d0"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_sample_management_pointers_TypeErasedSampleAllocateePtr_WriteSample</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-27d68a6464a4ffc2360a03e99d61a85c2a30013f"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_sample_management_pointers_TypeErasedSamplePtr_ReadSample</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-abd104bb59dd3ea905392bb7a79de2f9c2ecb392"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_sample_management_pointers_TypeErasedSamplePtr_Release</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-d1164b08131e487ccc44a32237152d53bcd939bc"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_service_discovery_FindServiceHandler_Invoke</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-e5eb05842ae54acf8491cba5b1fdf5c3f3831c98"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_skeleton_and_service_elements_MethodHandler_Invoke</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-51925013bff08998121c4f629e860cdfe00ad4ca"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_skeleton_and_service_elements_SetHandler_Invoke</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-800c90576f2a676345fa3d89156bc106b7edec5c"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_skeleton_and_service_elements_SkeletonEvent_Allocate</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-ddb1a31a04ce678e0f195c64d4f7ebf762dcd8f7"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_skeleton_and_service_elements_SkeletonEvent_Send</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-079b0018b3519699e3b6bdc62f3b05f9104c0665"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_skeleton_and_service_elements_SkeletonFieldWithNotifierOrGetter_Allocate</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-ee6ec2b91a3e7e181a79dc9b78fc4723b368f457"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_skeleton_and_service_elements_SkeletonFieldWithNotifierOrGetter_Update</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-b52843d7fb699bf710af649b1bca057dbf3dc980"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_skeleton_and_service_elements_SkeletonFieldWithSetter_Allocate</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-ba4dde75a35cce38097eb50d16f874c86a259291"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_skeleton_and_service_elements_SkeletonFieldWithSetter_RegisterSetHandler</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-3f58c3415809ec01278890a2ed5a6ae45210b216"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_skeleton_and_service_elements_SkeletonFieldWithSetter_Update</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-f31efef187f310baa2b279a51bed8c1129a2b8db"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_skeleton_and_service_elements_SkeletonMethod_RegisterHandler</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-36c0720dcfcf79a0b72d04c010d840726bcfffc2"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_skeleton_and_service_elements_Skeleton_Create</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-27a8b6200c99e3902e21206ca607e48c6cf1e241"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_skeleton_and_service_elements_Skeleton_OfferService</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-97b6901ffc87316a75065aec802824cd142ad3f6"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_binding_independent_skeleton_and_service_elements_Skeleton_StopOfferService</span></a></p></li>
+<li><p>[MISSING — no trace to: Failure Modes] <a class="reference internal" href="public_api.html#lobster-item-a3840ae3e1747c437960aff2c7aa44a40709bb93"><span class="std std-ref">mw_com_api.score_mw_com_mw_com_service_instance_identifiers_InstanceSpecifier_Create</span></a></p></li>
 <li><p>[PARTIAL — no trace to: Root Cause Assessments] <a class="reference internal" href="root_causes.html#lobster-item-fb209f97da887507f1f0e32f3068027cca70dbab"><span class="std std-ref">mw_com_fta.AlgorithmicBug</span></a></p></li>
 <li><p>[PARTIAL — no trace to: Root Cause Assessments] <a class="reference internal" href="root_causes.html#lobster-item-ef8a2c958744ce78eca551cd51e0632ef4073606"><span class="std std-ref">mw_com_fta.AllocateClaimsTooFewMemory</span></a></p></li>
 <li><p>[PARTIAL — no trace to: Root Cause Assessments] <a class="reference internal" href="root_causes.html#lobster-item-fa2c756880e23b01de985a1d3e7db0553b61b7c5"><span class="std std-ref">mw_com_fta.ApiUsedInWrongContext</span></a></p></li>
@@ -712,6 +787,77 @@
 <li><p>[MISSING — no trace to: Root Cause Assessments] <a class="reference internal" href="assumptions_of_use.html#lobster-item-a83740b20ac222d904aa6e21021c45c5810d8c08"><span class="std std-ref">Communication.NoGuaranteeOnSubscriptionStateCorrectness</span></a></p></li>
 <li><p>[MISSING — no trace to: Root Cause Assessments] <a class="reference internal" href="assumptions_of_use.html#lobster-item-76ef31b47fcd4948d791d41e64041ca1d0e1043b"><span class="std std-ref">Communication.NoCreationOfServiceElements</span></a></p></li>
 <li><p>[MISSING — no trace to: Root Cause Assessments] <a class="reference internal" href="assumptions_of_use.html#lobster-item-bd76c37cf7e78b3e3c29a9d24a4f16f99eea66ef"><span class="std std-ref">Communication.NoMoveOfServiceElements</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-6f041fa86e6585486660a0060508342a33f4f5e0"><span class="std std-ref">Communication.AnyFunctionBlocksLongerThanExpected</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-3e098d1c10d54a345dde4df7f87998f619f4869b"><span class="std std-ref">Communication.InMemoryConfigurationWrong</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-0547ced7080ab2e9ad470d0b46e74587814d5a42"><span class="std std-ref">Communication.FunctionCalledFromMultipleThreads</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-0cbf7ebde0eaefc89e68e81aaf218b821a8df804"><span class="std std-ref">Communication.CodeDoesNotMatchConfiguration</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-48d74d95e4523a7fb45da828383c0ee23b69d5f3"><span class="std std-ref">Communication.MisusedApis</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-32215b16de4fa207542356179adc809cb6d273c2"><span class="std std-ref">Communication.CreationOfSkeletonNotPossible</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-6bbbad2a1b2f33c83865436d71c93ee5a53bd5b6"><span class="std std-ref">Communication.ServiceOfferedWithoutInitialFieldValue</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-7441f470201ffecda64bfba3ba199731cc3658da"><span class="std std-ref">Communication.ServiceNotOffered</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-1f88052fd9ecd34d55eea20bd2338d29fc7d0382"><span class="std std-ref">Communication.ServiceOfferedOnWrongBinding</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-5db6fdccb86ec4b398a2d86475f8d532cfb4a0a6"><span class="std std-ref">Communication.ServiceOfferedUnderWrongIds</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-dd5cf4545ef442954c6a41225a47fc45ee08bf48"><span class="std std-ref">Communication.OffersAlreadyOfferedService</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-f0719d938bba5a58e7a068ed8d2db478880b5418"><span class="std std-ref">Communication.ServiceOnlyPartiallyOffered</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-ea8e328d1439ab760ca9819eb8e2e98cf8e9fbae"><span class="std std-ref">Communication.StopOfferNotStoppedInSD</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-41ff9bce797666dc021b75d89329ab0ee7f2f599"><span class="std std-ref">Communication.StopOfferWrongInstanceStoppedInSD</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-c32955021950ec3ba6384715fcaf12aec96a6cb3"><span class="std std-ref">Communication.StopOfferUnlinkWrongSHMObjects</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-5014a6c2c2e182bd3571e2c85311e240d3777fd0"><span class="std std-ref">Communication.StopOfferInconsistent</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-2e44abef080ef0359ee65e3cd96f96730508b8f6"><span class="std std-ref">Communication.MemoryAllocatedInWrongSection</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-e744efca13258865166978a9e873dcff113a8ef4"><span class="std std-ref">Communication.TooFewMemoryAllocated</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-4d6f3af070f5fd367efb1e8e3eb65c1803700393"><span class="std std-ref">Communication.WronglyAlignedMemoryAllocated</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-17f99d9a312f3323af3701ce586335aa0a346d19"><span class="std std-ref">Communication.TooMuchMemoryAllocated</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-a3e9b973da5ade42d409c2f3fd83c172c256a8c9"><span class="std std-ref">Communication.AllocatesAlreadyAllocatedMemory</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-fdb820a5ba189f951909df921d5f446e93a43bbb"><span class="std std-ref">Communication.SendingEventChangesUserData</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-81f9673c42824726089dd0c75145d10aafc1296e"><span class="std std-ref">Communication.SendingAnEventOrFieldSendsDataOnlyPartially</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-31c4f321e8d71fc593bf23c242c1f1ae9cd556fb"><span class="std std-ref">Communication.SendingEventOnlyPartiallyNotifiesConsumer</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-c4d5b547ef7f86a4528855b4ec47c95c20dc1310"><span class="std std-ref">Communication.SendingEventSendsToWrongConsumer</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-6bdb711d0963358e719ef49dcc21de997df5e880"><span class="std std-ref">Communication.SendingAnEventOrFieldSendsSameSampleNtimes</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-5185e749a327bdc9e0cc231ebb8319390452ad54"><span class="std std-ref">Communication.SendingEventDoesNotFreeResources</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-05c6a74816ace148fe7847db30dbcf7aacd31d63"><span class="std std-ref">Communication.WrongResourcesFreed</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-553e75b189ea00e3ee24ac0b0548ab5bab739055"><span class="std std-ref">Communication.NoResourcesFreed</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-309c34a4207acf3ee868bd75ab3bc347fa9a8b3d"><span class="std std-ref">Communication.EarlyCleanUp</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-d8b17c6cb0431e7601b9c98b13ed1ee2594d3a3a"><span class="std std-ref">Communication.WrongMethodInArgsUsed</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-ed896db3872e04764cd70f52587bc80e717a7fae"><span class="std std-ref">Communication.WrongMethodCalled</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-2a85aecf6902edc33e975767c3d25b215e8a2c69"><span class="std std-ref">Communication.WrongResultsProvided</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-2b8545bce5b57402442c715da05cf176ac484ec9"><span class="std std-ref">Communication.StartFindServiceCallbackCalledUnexpectedly</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-a5d0bc81946103361a153d735849ecae6f297ef9"><span class="std std-ref">Communication.ServiceNotFound</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-66ff5798dc16975c75b73c64b0855ec8aed6eccd"><span class="std std-ref">Communication.WrongServiceFound</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-3d58f317539e93211740146e699977aa8585dcd4"><span class="std std-ref">Communication.ServiceIsFoundButDoesNotExist</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-3d1f42ddc8511eef7ff2e2e3f57cd4261fc825b8"><span class="std std-ref">Communication.ProxyCannotBeCreatedWithValidHandleWhenServiceIsOffered</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-30eb7893854c1612d8f983c94fcda7043bc1372e"><span class="std std-ref">Communication.StartedFindServiceIsNotStopped</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-dd30cca2c77202a2a3801df9f089bac454c5c2c7"><span class="std std-ref">Communication.WrongStartfindserviceIsStopped</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-b4fbe99e4807a9fff06daabe15dc0551e8878174"><span class="std std-ref">Communication.SubscribeToWrongEvent</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-2e5c4679933108ccefb3cc4d431ba729f6d5eb84"><span class="std std-ref">Communication.SubscribeWithWrongMaxSampleCount</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-6b66247bd616bf0986d34f1581444aea89772438"><span class="std std-ref">Communication.DoesNotSubscribe</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-c92eb5cd8ef5c3727433959d80e680078d88bf82"><span class="std std-ref">Communication.ReceiveHandlerNotInvoked</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-29da88eb46cc8dbf7adf903860c69b2db9b0a7cd"><span class="std std-ref">Communication.ReceiveHandlerInvokedWithWrongEvent</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-137cf08f474dfb454b6f46303d2016709f692e1b"><span class="std std-ref">Communication.ReceiveHandlerInvokedMultipleTimes</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-ca188da918196f213a95cd5091a7b7a6615e165b"><span class="std std-ref">Communication.ReceiveHandlerInvokedWithoutEventNotification</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-1dcb6863744b5cf9ae9d3481c83b3f43d98e732f"><span class="std std-ref">Communication.CallbackNotInvokedDespiteSamplesAvailable</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-234f3116305a93f5bd9d4b15a68daaeaf30d3661"><span class="std std-ref">Communication.CallbackInvokedWithWrongData</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-01ac0c1135144a4cc8eb983ad729fa0c91e6521f"><span class="std std-ref">Communication.UsesTooManySampleptr</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-fe349804c9094ba4d4fd9a82431b9df0cc522c8b"><span class="std std-ref">Communication.ReturnsWrongSampleCount</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-ea396ae3498f8f4b6d5768a297f19d709ff2890e"><span class="std std-ref">Communication.GetNewSamplesSucceedsDespiteAnError</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-1ba8a77e1f4241b907630ec05c2e42feb0c7fd91"><span class="std std-ref">Communication.ReturnsWrongFreeSampleCount</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-904c71df36d9809380f3e9fdc24a6996528b7155"><span class="std std-ref">Communication.DoesNotUnsubscribe</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-580713db74f3a5832552c7363befd16da78be354"><span class="std std-ref">Communication.UnsubscribesFromWrongEvent</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-9cd5aa45b21aed6cf13f031923d62b7351f2c245"><span class="std std-ref">Communication.DoesNotImplicitRemoveReceiveHandler</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-6dba5007f9fa0aee6a48a9dc937de4afb9fb328e"><span class="std std-ref">Communication.MapContainingNonexistentEvents</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-08e830aa185c798938a8aeacb50f59d0736b8394"><span class="std std-ref">Communication.IncompleteMapOfEvents</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-5fa23afdb656b44063b2a7a01529d04bfd50a897"><span class="std std-ref">Communication.TheSizeReturnedIsBiggerThenTheActualValue</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-938de5e055f4cf04e2077a1a35fd29b42df6e9c3"><span class="std std-ref">Communication.TheSizeReturnedIsSmallerThenTheActualSize</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-b3298ed23dc738162b6afd29ea435312428634b8"><span class="std std-ref">Communication.WrongIndicationIfFormatIsSerialized</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-3a2e66b4b9cb8ce1c6440b56c7a5187a48036a2d"><span class="std std-ref">Communication.MethodCallBlocksLongerThanExpected</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-b3ff2f925fe67a8d606d6a6392a78bc30b6dfe81"><span class="std std-ref">Communication.WrongMethodInArgsProvided</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-2df19c946ac37dd18658c0b66a07384a43d35a3c"><span class="std std-ref">Communication.WrongReturnValueUsed</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-a7e927c15e6d55f370fb254efcebddd61dfc1d6f"><span class="std std-ref">Communication.DoesNotFreeResourcesOnDestruction</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-102d7397c31cde2b2fbb6e6fab533fbb83526213"><span class="std std-ref">Communication.FreesWrongResources</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-cb81cf4aa044e860d61736a6a9a1f1264bf0d58c"><span class="std std-ref">Communication.DoesNotReserveResources</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-9682bf97a1e08888c6264f9b916c5ba9e9e933b2"><span class="std std-ref">Communication.DoesNotUpdateFreeSampleCountCorrectly</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-095592958842a04c6a742f5bfd4e1ef9aa40ccf3"><span class="std std-ref">Communication.ReturnsWrongData</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-cd2f11fe58d1b7ef6805c40cf207cc0454c7914e"><span class="std std-ref">Communication.MethodSignatureElementPtrWrongTarget</span></a></p></li>
+<li><p>[PARTIAL — no upward trace] <a class="reference internal" href="failure_modes.html#lobster-item-d34575ccd6bfc1a5a2fe6fe89dd12537312177b1"><span class="std std-ref">Communication.MethodSignatureElementPtrFailsToFree</span></a></p></li>
 </ul>
 <div class="toctree-wrapper compound">
 </div>

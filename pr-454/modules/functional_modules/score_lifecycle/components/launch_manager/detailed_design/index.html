@@ -460,6 +460,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_logging/index.html">Logging</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_time/index.html">time_daemon Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_crypto/index.html">Crypto Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_config_management/index.html">Config Management</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_platform/index.html">S-CORE Platform Documentation</a></li>
 </ul>
 </details></li>
@@ -538,7 +539,7 @@
                   
   <section id="detailed-design">
 <span id="launch-manager-detailed-design"></span><h1>Detailed Design<a class="headerlink" href="#detailed-design" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-a709ba89">
+<div class="need_container docutils container" id="SNCB-c59d49ee">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__launch_manager_detailed_design">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -557,7 +558,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_lifecycle</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="reference internal" href="../../../../../process_methods_tools/score_process_description/process_areas/implementation/implementation_workproducts.html#wp__sw_implementation" title="doc__launch_manager_detailed_design">wp__sw_implementation</a></span></span></div>
 </span></div>
@@ -593,6 +595,7 @@
 <li class="toctree-l3"><a class="reference internal" href="detailed_design_graph.html#graph-state-machine">Graph State Machine</a></li>
 <li class="toctree-l3"><a class="reference internal" href="detailed_design_graph.html#component-activation">Component Activation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="detailed_design_graph.html#component-deactivation">Component Deactivation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="detailed_design_graph.html#component-state-machine">Component State Machine</a></li>
 <li class="toctree-l3"><a class="reference internal" href="detailed_design_graph.html#process-termination">Process Termination</a></li>
 <li class="toctree-l3"><a class="reference internal" href="detailed_design_graph.html#supervision-failure">Supervision Failure</a></li>
 <li class="toctree-l3"><a class="reference internal" href="detailed_design_graph.html#run-target-transition">Run Target transition</a></li>
@@ -600,6 +603,10 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="detailed_design_graph.html#units-within-the-component">Units within the Component</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="fork_vs_posix_spawn.html">Detailed comparison of fork()+execve() vs posix_spawn (QNX-only)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="fork_vs_posix_spawn.html#error-handling-and-observable-behavior">Error handling and observable behavior</a></li>
 </ul>
 </li>
 </ul>

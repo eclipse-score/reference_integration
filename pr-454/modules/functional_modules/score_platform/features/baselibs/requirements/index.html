@@ -445,6 +445,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_logging/index.html">Logging</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_time/index.html">time_daemon Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_crypto/index.html">Crypto Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_config_management/index.html">Config Management</a></li>
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="../../../index.html">S-CORE Platform Documentation</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../../../users_guide/index.html">User’s Guide</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../architecture/index.html">Platform Architecture</a></li>
@@ -567,9 +568,53 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="baselibs-requirements">
+  
+<style>
+.score-testcase-result {
+  font-weight: bold;
+}
+.score-testcase-result--passed {
+  color: #146c2e;
+}
+.score-testcase-result--failed {
+  color: #b42318;
+}
+.score-testcase-result--skipped {
+  color: #8a5300;
+}
+.score-testcase-result--disabled {
+  color: #5f6368;
+}
+html[data-theme="dark"] .score-testcase-result--passed {
+  color: #7ee787;
+}
+html[data-theme="dark"] .score-testcase-result--failed {
+  color: #ff7b72;
+}
+html[data-theme="dark"] .score-testcase-result--skipped {
+  color: #d29922;
+}
+html[data-theme="dark"] .score-testcase-result--disabled {
+  color: #c4cad2;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .score-testcase-result--passed {
+    color: #7ee787;
+  }
+  html:not([data-theme="light"]) .score-testcase-result--failed {
+    color: #ff7b72;
+  }
+  html:not([data-theme="light"]) .score-testcase-result--skipped {
+    color: #d29922;
+  }
+  html:not([data-theme="light"]) .score-testcase-result--disabled {
+    color: #c4cad2;
+  }
+}
+</style>
+<section id="baselibs-requirements">
 <h1>Baselibs Requirements<a class="headerlink" href="#baselibs-requirements" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-826f716e">
+<div class="need_container docutils container" id="SNCB-255eb0f7">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__baselibs_requirements">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -589,6 +634,7 @@
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="reference internal" href="../../../../../process_methods_tools/score_process_description/process_areas/requirements_engineering/requirements_workproducts.html#wp__requirements_feat" title="doc__baselibs_requirements">wp__requirements_feat</a></span></span></div>
@@ -613,7 +659,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-6c71c7cf">
+<div class="need_container docutils container" id="SNCB-cd61cdb5">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_req table" id="feat_req__baselibs__utils_library">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -633,14 +679,16 @@
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
+<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/1348bf6d360f14cd2b4c6c160bba4c7f354f3a9f/platform_integration_tests/baselibs/test_baselibs_showcase.py#L37">test_baselibs_builtin_logger_showcase<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/1348bf6d360f14cd2b4c6c160bba4c7f354f3a9f/platform_integration_tests/baselibs/test_baselibs_showcase.py#L52">test_baselibs_custom_logger_showcase<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
 <div class="line"><span class="needs_valid_from"><span class="needs_label">valid_from: </span><span class="needs_data">v1.0.0</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../requirements/stakeholder/index.html#stkh_req__dependability__automotive_safety" title="feat_req__baselibs__utils_library">stkh_req__dependability__automotive_safety</a>, <a class="reference internal" href="../../../requirements/stakeholder/index.html#stkh_req__functional_req__base_libraries" title="feat_req__baselibs__utils_library">stkh_req__functional_req__base_libraries</a></span></span></div>
-<div class="line">derives: <span class="derived_from"><span><a class="reference internal" href="../../../../score_baselibs/baselibs/components/language/safecpp/requirements/index.html#comp_req__safecpp__aborts_upon_exception" title="feat_req__baselibs__utils_library">comp_req__safecpp__aborts_upon_exception</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/language/safecpp/requirements/index.html#comp_req__safecpp__coverage_termination" title="feat_req__baselibs__utils_library">comp_req__safecpp__coverage_termination</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/language/safecpp/requirements/index.html#comp_req__safecpp__nullstring" title="feat_req__baselibs__utils_library">comp_req__safecpp__nullstring</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/language/safecpp/requirements/index.html#comp_req__safecpp__safe_atomic" title="feat_req__baselibs__utils_library">comp_req__safecpp__safe_atomic</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/language/safecpp/requirements/index.html#comp_req__safecpp__safe_math" title="feat_req__baselibs__utils_library">comp_req__safecpp__safe_math</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/scope_exit/requirements/index.html#comp_req__scope_exit__invoke_on_destruction" title="feat_req__baselibs__utils_library">comp_req__scope_exit__invoke_on_destruction</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/scope_exit/requirements/index.html#comp_req__scope_exit__move_transfer" title="feat_req__baselibs__utils_library">comp_req__scope_exit__move_transfer</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/scope_exit/requirements/index.html#comp_req__scope_exit__release" title="feat_req__baselibs__utils_library">comp_req__scope_exit__release</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/scope_exit/requirements/index.html#comp_req__scope_exit__replace_on_assignment" title="feat_req__baselibs__utils_library">comp_req__scope_exit__replace_on_assignment</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/string_manipulation/requirements/index.html#comp_req__string_manipulation__args_conv" title="feat_req__baselibs__utils_library">comp_req__string_manipulation__args_conv</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/string_manipulation/requirements/index.html#comp_req__string_manipulation__cmp_adaptor" title="feat_req__baselibs__utils_library">comp_req__string_manipulation__cmp_adaptor</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/string_manipulation/requirements/index.html#comp_req__string_manipulation__lazy_split" title="feat_req__baselibs__utils_library">comp_req__string_manipulation__lazy_split</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/utils/requirements/index.html#comp_req__utils__base64_decoding" title="feat_req__baselibs__utils_library">comp_req__utils__base64_decoding</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/utils/requirements/index.html#comp_req__utils__base64_encoding" title="feat_req__baselibs__utils_library">comp_req__utils__base64_encoding</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/utils/requirements/index.html#comp_req__utils__registry_string_view" title="feat_req__baselibs__utils_library">comp_req__utils__registry_string_view</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/utils/requirements/index.html#comp_req__utils__string_registry" title="feat_req__baselibs__utils_library">comp_req__utils__string_registry</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/utils/requirements/index.html#comp_req__utils__threadsafe_singleton" title="feat_req__baselibs__utils_library">comp_req__utils__threadsafe_singleton</a></span></span></div>
+<div class="line">derives: <span class="derived_from"><span><a class="reference internal" href="../../../../score_baselibs/baselibs/components/language/safecpp/requirements/index.html#comp_req__safecpp__aborts_upon_exception" title="feat_req__baselibs__utils_library">comp_req__safecpp__aborts_upon_exception</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/language/safecpp/requirements/index.html#comp_req__safecpp__coverage_termination" title="feat_req__baselibs__utils_library">comp_req__safecpp__coverage_termination</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/language/safecpp/requirements/index.html#comp_req__safecpp__nullstring" title="feat_req__baselibs__utils_library">comp_req__safecpp__nullstring</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/language/safecpp/requirements/index.html#comp_req__safecpp__safe_atomic" title="feat_req__baselibs__utils_library">comp_req__safecpp__safe_atomic</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/language/safecpp/requirements/index.html#comp_req__safecpp__safe_math" title="feat_req__baselibs__utils_library">comp_req__safecpp__safe_math</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/scope_exit/requirements/index.html#comp_req__scope_exit__invoke_on_destruction" title="feat_req__baselibs__utils_library">comp_req__scope_exit__invoke_on_destruction</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/scope_exit/requirements/index.html#comp_req__scope_exit__move_transfer" title="feat_req__baselibs__utils_library">comp_req__scope_exit__move_transfer</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/scope_exit/requirements/index.html#comp_req__scope_exit__release" title="feat_req__baselibs__utils_library">comp_req__scope_exit__release</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/scope_exit/requirements/index.html#comp_req__scope_exit__replace_on_assignment" title="feat_req__baselibs__utils_library">comp_req__scope_exit__replace_on_assignment</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/string_manipulation/requirements/index.html#comp_req__string_manipulation__args_conv" title="feat_req__baselibs__utils_library">comp_req__string_manipulation__args_conv</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/string_manipulation/requirements/index.html#comp_req__string_manipulation__cmp_adaptor" title="feat_req__baselibs__utils_library">comp_req__string_manipulation__cmp_adaptor</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/string_manipulation/requirements/index.html#comp_req__string_manipulation__lazy_split" title="feat_req__baselibs__utils_library">comp_req__string_manipulation__lazy_split</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/utils/requirements/index.html#comp_req__utils__base64_decoding" title="feat_req__baselibs__utils_library">comp_req__utils__base64_decoding</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/utils/requirements/index.html#comp_req__utils__base64_encoding" title="feat_req__baselibs__utils_library">comp_req__utils__base64_encoding</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/utils/requirements/index.html#comp_req__utils__registry_string_view" title="feat_req__baselibs__utils_library">comp_req__utils__registry_string_view</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/utils/requirements/index.html#comp_req__utils__static_destruction_guard" title="feat_req__baselibs__utils_library">comp_req__utils__static_destruction_guard</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/utils/requirements/index.html#comp_req__utils__string_registry" title="feat_req__baselibs__utils_library">comp_req__utils__string_registry</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/utils/requirements/index.html#comp_req__utils__threadsafe_singleton" title="feat_req__baselibs__utils_library">comp_req__utils__threadsafe_singleton</a></span></span></div>
 <div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/index.html#feat__baselibs" title="feat_req__baselibs__utils_library">feat__baselibs</a></span></span></div>
-<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../architecture/index.html#logic_arc_int__baselibs__safeatomics" title="feat_req__baselibs__utils_library">logic_arc_int__baselibs__safeatomics</a>, <a class="reference internal" href="../architecture/index.html#logic_arc_int__baselibs__safemath" title="feat_req__baselibs__utils_library">logic_arc_int__baselibs__safemath</a>, <a class="reference internal" href="../architecture/index.html#logic_arc_int__baselibs__scoped_function" title="feat_req__baselibs__utils_library">logic_arc_int__baselibs__scoped_function</a>, <a class="reference internal" href="../architecture/index.html#logic_arc_int__baselibs__string_view" title="feat_req__baselibs__utils_library">logic_arc_int__baselibs__string_view</a>, <a class="reference internal" href="../architecture/index.html#logic_arc_int__baselibs__utils_base64" title="feat_req__baselibs__utils_library">logic_arc_int__baselibs__utils_base64</a>, <a class="reference internal" href="../architecture/index.html#logic_arc_int__baselibs__utils_scoped_op" title="feat_req__baselibs__utils_library">logic_arc_int__baselibs__utils_scoped_op</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../architecture/index.html#logic_arc_int__baselibs__base64_decoding" title="feat_req__baselibs__utils_library">logic_arc_int__baselibs__base64_decoding</a>, <a class="reference internal" href="../architecture/index.html#logic_arc_int__baselibs__base64_encoding" title="feat_req__baselibs__utils_library">logic_arc_int__baselibs__base64_encoding</a>, <a class="reference internal" href="../architecture/index.html#logic_arc_int__baselibs__registry_string_view" title="feat_req__baselibs__utils_library">logic_arc_int__baselibs__registry_string_view</a>, <a class="reference internal" href="../architecture/index.html#logic_arc_int__baselibs__safeatomics" title="feat_req__baselibs__utils_library">logic_arc_int__baselibs__safeatomics</a>, <a class="reference internal" href="../architecture/index.html#logic_arc_int__baselibs__safemath" title="feat_req__baselibs__utils_library">logic_arc_int__baselibs__safemath</a>, <a class="reference internal" href="../architecture/index.html#logic_arc_int__baselibs__scope_exit" title="feat_req__baselibs__utils_library">logic_arc_int__baselibs__scope_exit</a>, <a class="reference internal" href="../architecture/index.html#logic_arc_int__baselibs__scoped_function" title="feat_req__baselibs__utils_library">logic_arc_int__baselibs__scoped_function</a>, <a class="reference internal" href="../architecture/index.html#logic_arc_int__baselibs__static_guard" title="feat_req__baselibs__utils_library">logic_arc_int__baselibs__static_guard</a>, <a class="reference internal" href="../architecture/index.html#logic_arc_int__baselibs__string_registry" title="feat_req__baselibs__utils_library">logic_arc_int__baselibs__string_registry</a>, <a class="reference internal" href="../architecture/index.html#logic_arc_int__baselibs__string_view" title="feat_req__baselibs__utils_library">logic_arc_int__baselibs__string_view</a>, <a class="reference internal" href="../architecture/index.html#logic_arc_int__baselibs__threadsafe_singleton" title="feat_req__baselibs__utils_library">logic_arc_int__baselibs__threadsafe_singleton</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -662,7 +710,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-eb8f05d0">
+<div class="need_container docutils container" id="SNCB-b055ebb5">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_req table" id="feat_req__baselibs__multi_language_apis">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -682,7 +730,9 @@
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
+<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/1348bf6d360f14cd2b4c6c160bba4c7f354f3a9f/platform_integration_tests/baselibs/test_baselibs_showcase.py#L65">test_baselibs_cpp_logger_init_showcase<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
 <div class="line"><span class="needs_valid_from"><span class="needs_label">valid_from: </span><span class="needs_data">v1.0.0</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
 </span></span></div>
@@ -711,7 +761,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-1d03903b">
+<div class="need_container docutils container" id="SNCB-24639c1f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_req table" id="feat_req__baselibs__json_library">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -731,12 +781,13 @@
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_valid_from"><span class="needs_label">valid_from: </span><span class="needs_data">v1.0.0</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../requirements/stakeholder/index.html#stkh_req__dependability__automotive_safety" title="feat_req__baselibs__json_library">stkh_req__dependability__automotive_safety</a>, <a class="reference internal" href="../../../requirements/stakeholder/index.html#stkh_req__functional_req__base_libraries" title="feat_req__baselibs__json_library">stkh_req__functional_req__base_libraries</a></span></span></div>
-<div class="line">derives: <span class="derived_from"><span><a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/requirements/index.html#comp_req__json__asil" title="feat_req__baselibs__json_library">comp_req__json__asil</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/requirements/index.html#comp_req__json__deserialization" title="feat_req__baselibs__json_library">comp_req__json__deserialization</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/requirements/index.html#comp_req__json__duplicate_member_names" title="feat_req__baselibs__json_library">comp_req__json__duplicate_member_names</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/requirements/index.html#comp_req__json__full_testability" title="feat_req__baselibs__json_library">comp_req__json__full_testability</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/requirements/index.html#comp_req__json__lang_idioms" title="feat_req__baselibs__json_library">comp_req__json__lang_idioms</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/requirements/index.html#comp_req__json__lang_infra" title="feat_req__baselibs__json_library">comp_req__json__lang_infra</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/requirements/index.html#comp_req__json__parsing_error_reason" title="feat_req__baselibs__json_library">comp_req__json__parsing_error_reason</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/requirements/index.html#comp_req__json__serialization" title="feat_req__baselibs__json_library">comp_req__json__serialization</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/requirements/index.html#comp_req__json__type_compatibility" title="feat_req__baselibs__json_library">comp_req__json__type_compatibility</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/requirements/index.html#comp_req__json__user_format" title="feat_req__baselibs__json_library">comp_req__json__user_format</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/vajson/requirements/index.html#comp_req__vajson__asil" title="feat_req__baselibs__json_library">comp_req__vajson__asil</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/vajson/requirements/index.html#comp_req__vajson__hex_integers" title="feat_req__baselibs__json_library">comp_req__vajson__hex_integers</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/vajson/requirements/index.html#comp_req__vajson__number_grammar" title="feat_req__baselibs__json_library">comp_req__vajson__number_grammar</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/vajson/requirements/index.html#comp_req__vajson__trailing_commas" title="feat_req__baselibs__json_library">comp_req__vajson__trailing_commas</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/vajson/requirements/index.html#comp_req__vajson__unicode" title="feat_req__baselibs__json_library">comp_req__vajson__unicode</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/vajson/requirements/index.html#comp_req__vajson__validation" title="feat_req__baselibs__json_library">comp_req__vajson__validation</a></span></span></div>
+<div class="line">derives: <span class="derived_from"><span><a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/requirements/index.html#comp_req__json__asil" title="feat_req__baselibs__json_library">comp_req__json__asil</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/requirements/index.html#comp_req__json__deserialization" title="feat_req__baselibs__json_library">comp_req__json__deserialization</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/requirements/index.html#comp_req__json__deserialization_error_field" title="feat_req__baselibs__json_library">comp_req__json__deserialization_error_field</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/requirements/index.html#comp_req__json__duplicate_member_names" title="feat_req__baselibs__json_library">comp_req__json__duplicate_member_names</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/requirements/index.html#comp_req__json__full_testability" title="feat_req__baselibs__json_library">comp_req__json__full_testability</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/requirements/index.html#comp_req__json__io_error" title="feat_req__baselibs__json_library">comp_req__json__io_error</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/requirements/index.html#comp_req__json__lang_idioms" title="feat_req__baselibs__json_library">comp_req__json__lang_idioms</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/requirements/index.html#comp_req__json__lang_infra" title="feat_req__baselibs__json_library">comp_req__json__lang_infra</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/requirements/index.html#comp_req__json__max_file_size" title="feat_req__baselibs__json_library">comp_req__json__max_file_size</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/requirements/index.html#comp_req__json__out_of_range_error" title="feat_req__baselibs__json_library">comp_req__json__out_of_range_error</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/requirements/index.html#comp_req__json__parsing_error_reason" title="feat_req__baselibs__json_library">comp_req__json__parsing_error_reason</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/requirements/index.html#comp_req__json__regular_file" title="feat_req__baselibs__json_library">comp_req__json__regular_file</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/requirements/index.html#comp_req__json__serialization" title="feat_req__baselibs__json_library">comp_req__json__serialization</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/requirements/index.html#comp_req__json__type_compatibility" title="feat_req__baselibs__json_library">comp_req__json__type_compatibility</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/requirements/index.html#comp_req__json__user_format" title="feat_req__baselibs__json_library">comp_req__json__user_format</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/vajson/requirements/index.html#comp_req__vajson__asil" title="feat_req__baselibs__json_library">comp_req__vajson__asil</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/vajson/requirements/index.html#comp_req__vajson__hex_integers" title="feat_req__baselibs__json_library">comp_req__vajson__hex_integers</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/vajson/requirements/index.html#comp_req__vajson__number_grammar" title="feat_req__baselibs__json_library">comp_req__vajson__number_grammar</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/vajson/requirements/index.html#comp_req__vajson__trailing_commas" title="feat_req__baselibs__json_library">comp_req__vajson__trailing_commas</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/vajson/requirements/index.html#comp_req__vajson__unicode" title="feat_req__baselibs__json_library">comp_req__vajson__unicode</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/json/vajson/requirements/index.html#comp_req__vajson__validation" title="feat_req__baselibs__json_library">comp_req__vajson__validation</a></span></span></div>
 <div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/index.html#feat__baselibs" title="feat_req__baselibs__json_library">feat__baselibs</a></span></span></div>
 <div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../architecture/index.html#logic_arc_int__baselibs__json" title="feat_req__baselibs__json_library">logic_arc_int__baselibs__json</a></span></span></div>
 </span></div>
@@ -760,7 +811,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-df24b127">
+<div class="need_container docutils container" id="SNCB-dd0d5e92">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_req table" id="feat_req__baselibs__flatbuffers_library">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -780,6 +831,7 @@
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_valid_from"><span class="needs_label">valid_from: </span><span class="needs_data">v1.0.0</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
@@ -816,7 +868,7 @@ the separation is done on component level.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-05335ad5">
+<div class="need_container docutils container" id="SNCB-e7959cee">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_req table" id="feat_req__baselibs__static_reflection_library">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -836,6 +888,7 @@ the separation is done on component level.</p>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_valid_from"><span class="needs_label">valid_from: </span><span class="needs_data">v1.0.0</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
@@ -865,7 +918,7 @@ the separation is done on component level.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-ccc42c10">
+<div class="need_container docutils container" id="SNCB-729caf63">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_req table" id="feat_req__baselibs__result_library">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -885,6 +938,7 @@ the separation is done on component level.</p>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_valid_from"><span class="needs_label">valid_from: </span><span class="needs_data">v1.0.0</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
@@ -914,7 +968,7 @@ the separation is done on component level.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-5ccddef0">
+<div class="need_container docutils container" id="SNCB-7b0ce996">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_req table" id="feat_req__baselibs__panic_free_development">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -934,6 +988,7 @@ the separation is done on component level.</p>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_valid_from"><span class="needs_label">valid_from: </span><span class="needs_data">v1.0.0</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
@@ -963,7 +1018,7 @@ Where an idiomatic interface requires panics, an additional non-panicking option
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-caf042e8">
+<div class="need_container docutils container" id="SNCB-83263e30">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_req table" id="feat_req__baselibs__containers_library">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -983,6 +1038,7 @@ Where an idiomatic interface requires panics, an additional non-panicking option
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_valid_from"><span class="needs_label">valid_from: </span><span class="needs_data">v1.0.0</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
@@ -1012,7 +1068,7 @@ Where an idiomatic interface requires panics, an additional non-panicking option
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-925abc56">
+<div class="need_container docutils container" id="SNCB-a4180d70">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_req table" id="feat_req__baselibs__abi_containers">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1032,6 +1088,7 @@ Where an idiomatic interface requires panics, an additional non-panicking option
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_valid_from"><span class="needs_label">valid_from: </span><span class="needs_data">v1.0.0</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
@@ -1060,7 +1117,7 @@ Where an idiomatic interface requires panics, an additional non-panicking option
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-d2de3fb6">
+<div class="need_container docutils container" id="SNCB-c04eeb92">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_req table" id="feat_req__baselibs__bitmanipulation">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1080,6 +1137,7 @@ Where an idiomatic interface requires panics, an additional non-panicking option
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_valid_from"><span class="needs_label">valid_from: </span><span class="needs_data">v1.0.0</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
@@ -1109,7 +1167,7 @@ Where an idiomatic interface requires panics, an additional non-panicking option
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-6a0028e1">
+<div class="need_container docutils container" id="SNCB-167a18e9">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_req table" id="feat_req__baselibs__filesystem_library">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1129,6 +1187,7 @@ Where an idiomatic interface requires panics, an additional non-panicking option
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_valid_from"><span class="needs_label">valid_from: </span><span class="needs_data">v1.0.0</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
@@ -1158,7 +1217,7 @@ Where an idiomatic interface requires panics, an additional non-panicking option
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-c824713a">
+<div class="need_container docutils container" id="SNCB-0488aefa">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_req table" id="feat_req__baselibs__osal">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1178,6 +1237,7 @@ Where an idiomatic interface requires panics, an additional non-panicking option
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_valid_from"><span class="needs_label">valid_from: </span><span class="needs_data">v1.0.0</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
@@ -1213,7 +1273,7 @@ corresponding libraries’ Bazel targets.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-10cf032c">
+<div class="need_container docutils container" id="SNCB-9272323b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_req table" id="feat_req__baselibs__memory_library">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1233,6 +1293,7 @@ corresponding libraries’ Bazel targets.</p>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_valid_from"><span class="needs_label">valid_from: </span><span class="needs_data">v1.0.0</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
@@ -1262,7 +1323,7 @@ corresponding libraries’ Bazel targets.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-7c5e87b4">
+<div class="need_container docutils container" id="SNCB-653eb8f3">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_req table" id="feat_req__baselibs__concurrency_library">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1282,12 +1343,13 @@ corresponding libraries’ Bazel targets.</p>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_valid_from"><span class="needs_label">valid_from: </span><span class="needs_data">v1.0.0</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../requirements/stakeholder/index.html#stkh_req__dependability__automotive_safety" title="feat_req__baselibs__concurrency_library">stkh_req__dependability__automotive_safety</a>, <a class="reference internal" href="../../../requirements/stakeholder/index.html#stkh_req__functional_req__base_libraries" title="feat_req__baselibs__concurrency_library">stkh_req__functional_req__base_libraries</a></span></span></div>
-<div class="line">derives: <span class="derived_from"><span><a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__condition_variable" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__condition_variable</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__delayed_task" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__delayed_task</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__error_handling" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__error_handling</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__executor_interface" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__executor_interface</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__interruptible_wait" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__interruptible_wait</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__long_running_threads" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__long_running_threads</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__memory_reservation" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__memory_reservation</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__memory_usage_control" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__memory_usage_control</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__notification" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__notification</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__operation_timeout" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__operation_timeout</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__periodic_task" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__periodic_task</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__simple_task" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__simple_task</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__synchronized_queue" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__synchronized_queue</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__synchronized_try_lock" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__synchronized_try_lock</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__task_cancellation" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__task_cancellation</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__task_interface" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__task_interface</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__task_result" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__task_result</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__thread_count_reporting" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__thread_count_reporting</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__thread_pool" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__thread_pool</a></span></span></div>
+<div class="line">derives: <span class="derived_from"><span><a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__condition_variable" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__condition_variable</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__delayed_task" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__delayed_task</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__error_handling" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__error_handling</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__executor_interface" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__executor_interface</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__interruptible_wait" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__interruptible_wait</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__long_running_threads" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__long_running_threads</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__memory_reservation" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__memory_reservation</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__memory_usage_control" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__memory_usage_control</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__notification" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__notification</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__operation_timeout" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__operation_timeout</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__periodic_task" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__periodic_task</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__simple_task" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__simple_task</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__synchronized_for" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__synchronized_for</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__synchronized_queue" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__synchronized_queue</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__synchronized_try_lock" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__synchronized_try_lock</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__synchronized_until" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__synchronized_until</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__task_cancellation" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__task_cancellation</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__task_interface" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__task_interface</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__task_result" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__task_result</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__thread_count_reporting" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__thread_count_reporting</a>, <a class="reference internal" href="../../../../score_baselibs/baselibs/components/concurrency/requirements/index.html#comp_req__concurrency__thread_pool" title="feat_req__baselibs__concurrency_library">comp_req__concurrency__thread_pool</a></span></span></div>
 <div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/index.html#feat__baselibs" title="feat_req__baselibs__concurrency_library">feat__baselibs</a></span></span></div>
 <div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../architecture/index.html#logic_arc_int__baselibs__condition_variable" title="feat_req__baselibs__concurrency_library">logic_arc_int__baselibs__condition_variable</a>, <a class="reference internal" href="../architecture/index.html#logic_arc_int__baselibs__executor" title="feat_req__baselibs__concurrency_library">logic_arc_int__baselibs__executor</a>, <a class="reference internal" href="../architecture/index.html#logic_arc_int__baselibs__future" title="feat_req__baselibs__concurrency_library">logic_arc_int__baselibs__future</a>, <a class="reference internal" href="../architecture/index.html#logic_arc_int__baselibs__promise" title="feat_req__baselibs__concurrency_library">logic_arc_int__baselibs__promise</a>, <a class="reference internal" href="../architecture/index.html#logic_arc_int__baselibs__shared_future" title="feat_req__baselibs__concurrency_library">logic_arc_int__baselibs__shared_future</a>, <a class="reference internal" href="../architecture/index.html#logic_arc_int__baselibs__synchronized_queue" title="feat_req__baselibs__concurrency_library">logic_arc_int__baselibs__synchronized_queue</a>, <a class="reference internal" href="../architecture/index.html#logic_arc_int__baselibs__task" title="feat_req__baselibs__concurrency_library">logic_arc_int__baselibs__task</a>, <a class="reference internal" href="../architecture/index.html#logic_arc_int__baselibs__task_result" title="feat_req__baselibs__concurrency_library">logic_arc_int__baselibs__task_result</a></span></span></div>
 </span></div>
@@ -1311,7 +1373,7 @@ corresponding libraries’ Bazel targets.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-23f78d62">
+<div class="need_container docutils container" id="SNCB-bea2d3e2">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_req table" id="feat_req__baselibs__hash_library">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1331,6 +1393,7 @@ corresponding libraries’ Bazel targets.</p>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_valid_from"><span class="needs_label">valid_from: </span><span class="needs_data">v1.0.0</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
