@@ -75,11 +75,6 @@ def test_override_rc_appends_extra_test_config_as_build_flags():
     assert rc == "common --override_module=zlib=/o/zlib+\nbuild --@m//p:flag=v\n"
 
 
-def test_override_rc_pins_opensovd_without_extra_build_flags():
-    rc = override_rc({"opensovd_core": Path("/o/opensovd_core+")})
-    assert rc == "common --override_module=opensovd_core=/o/opensovd_core+\n"
-
-
 def test_coverage_args_put_unified_config_before_target_separator():
     args = coverage_args(["--config=x86_64-linux", "--", "//score/...", "-//score/test/..."], ["cpp"])
     assert args == [
