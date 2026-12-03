@@ -30,7 +30,7 @@ launch_manager_config(
 score_pkg_bundle(
     name = "simple_lifecycle",
     bins = [
-        "@score_lifecycle//examples/cpp_supervised_app",
+        "@score_lifecycle//examples/cpp_health_monitor_supervised_app",
         "@score_lifecycle//examples/rust_supervised_app",
         "@score_lifecycle//examples/control_application:control_daemon",
         ":lifecycle_signal.sh",
@@ -41,5 +41,7 @@ score_pkg_bundle(
     custom_layout = {
         ":lifecycle_configs": "etc/",
         "//showcases/simple_lifecycle/configs:logging.json": "etc/logging.json",
+        # The launch manager offers its control service over mw::com and needs this config to start.
+        "@score_lifecycle//score/launch_manager:example_com_config": "etc/mw_com_config.json",
     },
 )

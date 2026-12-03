@@ -17,7 +17,8 @@ Every release is a stacked bar whose colour slots map to the contributing
 modules, so the per-module split is comparable across releases. Colours come
 from the shared ``module_colors`` map, which makes a module recognisable by the
 same colour in every chart. Within a bar the slots are ordered by size,
-largest at the bottom.
+largest at the bottom. The language share chart has one 100 % bar per module
+instead, split into C++ and Rust.
 """
 
 import argparse
@@ -41,6 +42,14 @@ LEGEND_ROW_H = 20
 LEGEND_COLS = 3
 # segments thinner than this get no inline label, it would not fit
 MIN_LABEL_PX = 12
+
+LANG_NAME_X = 60
+LANG_BAR_LEFT = 230
+LANG_BAR_RIGHT = 740
+LANG_ROW_TOP = 50
+LANG_ROW_H = 28
+LANG_BAR_H = 18
+MIN_LANG_LABEL_PX = 60
 
 
 def fmt(value: int) -> str:
@@ -139,6 +148,63 @@ def render(chart: dict, module_colors: dict) -> str:
     return "\n".join(o) + "\n"
 
 
+def render_language_share(chart: dict, module_colors: dict) -> str:
+    langs = chart["language_colors"]
+    rows = [(m, loc) for m, loc in chart["modules"].items() if sum(loc.values()) > 0]
+    legend_y = LANG_ROW_TOP + len(rows) * LANG_ROW_H + 12
+    height = legend_y + 26
+    span = LANG_BAR_RIGHT - LANG_BAR_LEFT
+    title = escape(chart["title"])
+
+    o = [
+        (
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {height}"'
+            ' font-family="Arial, sans-serif" font-size="13" role="img">'
+        ),
+        f"  <title>{title}</title>",
+        text(WIDTH // 2, 26, title, font_size="15", font_weight="bold"),
+    ]
+    for i, (module, loc) in enumerate(rows):
+        y = LANG_ROW_TOP + i * LANG_ROW_H
+        total = sum(loc.values())
+        o.append(f'  <rect x="{LANG_NAME_X}" y="{y + 3}" width="12" height="12" fill="{module_colors[module]}"/>')
+        o.append(f'  <text x="{LANG_NAME_X + 18}" y="{y + 13}" font-weight="bold">{escape(module)}</text>')
+        cursor = float(LANG_BAR_LEFT)
+        for lang, color in langs.items():
+            value = loc.get(lang, 0)
+            if not value:
+                continue
+            w = span * value / total
+            pct = round(100 * value / total)
+            o.append(
+                f'  <rect x="{round(cursor, 1)}" y="{y}" width="{round(w, 1)}" height="{LANG_BAR_H}"'
+                f' fill="{color}" stroke="#fff" stroke-width="0.5">'
+                f"<title>{escape(module)} {escape(lang)}: {fmt(value)} lines ({pct}%)</title></rect>"
+            )
+            if w >= MIN_LANG_LABEL_PX:
+                o.append(
+                    text(
+                        round(cursor + w / 2, 1),
+                        y + 13,
+                        f"{escape(lang)} {pct}%",
+                        font_size="10",
+                        fill="#fff",
+                        font_weight="bold",
+                    )
+                )
+            cursor += w
+        o.append(f'  <text x="{LANG_BAR_RIGHT + 8}" y="{y + 13}" font-size="11" fill="#555">{fmt(total)} lines</text>')
+
+    o.append('  <g font-size="12">')
+    for i, (lang, color) in enumerate(langs.items()):
+        lx = LANG_BAR_LEFT + i * 120
+        o.append(f'    <rect x="{lx}" y="{legend_y}" width="13" height="13" fill="{color}"/>')
+        o.append(f'    <text x="{lx + 19}" y="{legend_y + 11}">{escape(lang)}</text>')
+    o.append("  </g>")
+    o.append("</svg>")
+    return "\n".join(o) + "\n"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=DATA_FILE)
@@ -151,10 +217,12 @@ def main() -> None:
     args = parser.parse_args()
 
     data = json.loads(args.data.read_text(encoding="utf-8"))
+    outputs = [(chart["file"], render(chart, data["module_colors"])) for chart in data["charts"].values()]
+    share = data["language_share"]
+    outputs.append((share["file"], render_language_share(share, data["module_colors"])))
     stale = []
-    for chart in data["charts"].values():
-        svg = render(chart, data["module_colors"])
-        target = args.out_dir / chart["file"]
+    for fname, svg in outputs:
+        target = args.out_dir / fname
         if args.check:
             if not target.exists() or target.read_text(encoding="utf-8") != svg:
                 stale.append(target)

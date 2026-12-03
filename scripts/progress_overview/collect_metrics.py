@@ -18,6 +18,10 @@ that tag's ``known_good.json``; the working tree's ``known_good.json`` supplies
 the column of the release in progress. Metrics are then counted from bare clones using git
 plumbing, which keeps the whole run local and free of API rate limits.
 
+Only the modules of the ``target_sw`` section of the working tree's
+``known_good.json`` are counted, and only needs whose ``valid_from`` is not
+later than the last column.
+
 Requires ``GITHUB_PAT`` for the tag/pin lookups. Writes
 ``progress_overview_data.json``; run ``generate_progress_charts.py`` afterwards.
 """
@@ -39,105 +43,143 @@ DATA_FILE = REPO_ROOT / "docs" / "s_core_v_1" / "releases" / "progress_overview_
 API = "https://api.github.com"
 REF_INT = "eclipse-score/reference_integration"
 
-# display name -> (repo, known_good keys oldest-first, score-repo path fragments)
-MODULES = {
-    "Baselibs": ("eclipse-score/baselibs", ["score_baselibs"], ["features/baselibs", "modules/baselibs"]),
-    "Communication": (
-        "eclipse-score/communication",
-        ["score_communication"],
-        ["features/communication", "modules/communication"],
-    ),
-    "Logging": (
-        "eclipse-score/logging",
-        ["score_logging"],
-        ["features/logging", "features/analysis-infra/logging", "features/log_and_trace/logging", "modules/logging"],
-    ),
-    "Persistency": (
-        "eclipse-score/persistency",
-        ["score_persistency"],
-        ["features/persistency", "modules/persistency"],
-    ),
-    "Time": ("eclipse-score/time", ["score_time"], ["features/time", "modules/time"]),
-    "Config Mgmt": (
-        "eclipse-score/config_management",
-        ["score_config_management"],
-        ["features/configuration", "modules/config"],
-    ),
-    "Lifecycle": (
-        "eclipse-score/lifecycle",
-        ["score_lifecycle", "score_lifecycle_health"],
-        ["features/lifecycle", "modules/lifecycle"],
-    ),
-    "Kyron": ("eclipse-score/kyron", ["score_kyron"], ["features/kyron", "modules/kyron"]),
-    "Security/Crypto": ("eclipse-score/inc_security_crypto", [], ["features/security_crypto", "modules/security"]),
-    "Diagnostic Services": (None, [], ["features/diagnostics", "modules/diagnostic"]),
-    "NM": (None, [], ["features/network_management", "features/nm/", "modules/network_management"]),
-    "Some/IP": ("eclipse-score/inc_someip_gateway", [], ["features/communication/some_ip_gateway"]),
-}
 SCORE_REPO = "eclipse-score/score"
 SCORE_KEY = "score_platform"
 SOMEIP = "some_ip_gateway"
 
-# reference_integration hosts the feature-level integration tests; the module a
-# test belongs to is taken from the path segment below these directories.
-RI_TEST_DIRS = ("feature_integration_tests", "platform_integration_tests")
-RI_ALIASES = {
-    "Baselibs": {"baselibs"},
-    "Communication": {"communication"},
-    "Logging": {"logging"},
-    "Persistency": {"persistency"},
-    "Time": {"time"},
-    "Config Mgmt": {"config", "config_management", "configuration"},
-    "Lifecycle": {"lifecycle"},
-    "Kyron": {"kyron"},
-    "Security/Crypto": {"security", "crypto", "security_crypto"},
-    "Diagnostic Services": {"diagnostics", "diagnostic_services"},
-    "NM": {"nm", "network_management"},
-    "Some/IP": {"some_ip", "someip", "some_ip_gateway"},
-}
+# reference_integration hosts the feature and platform integration tests; the module a
+# test belongs to is taken from a directory below these directories, else from the file name.
+RI_TEST_DIRS = {"feature_integration_tests": "feat_int_tests", "platform_integration_tests": "plat_int_tests"}
+# slots for counts that belong to no module
+PLATFORM = "Platform"
+PLATFORM_INTEGRATION = "Platform Integration"
 
-MODULE_COLORS = {
-    "Baselibs": "#1f77b4",
-    "Communication": "#ff7f0e",
-    "Logging": "#2ca02c",
-    "Persistency": "#d62728",
-    "Time": "#9467bd",
-    "Config Mgmt": "#8c564b",
-    "Lifecycle": "#e377c2",
-    "Kyron": "#17becf",
-    "Security/Crypto": "#bcbd22",
-    "Diagnostic Services": "#aec7e8",
-    "NM": "#ffbb78",
-    "Some/IP": "#98df8a",
+# What cannot be derived from a target_sw key score_<id>: older known_good keys, further
+# score-repo path fragments and further reference_integration test names.
+EXTRA_NAMES = {
+    "score_lifecycle": {"keys": ["score_lifecycle_health"]},
+    "score_logging": {"score_paths": ["features/analysis-infra/logging", "features/log_and_trace/logging"]},
+    "score_config_management": {
+        "score_paths": ["features/configuration", "modules/config"],
+        "aliases": ["config", "configuration"],
+    },
+    "score_crypto": {
+        "score_paths": ["features/security_crypto", "modules/security"],
+        "aliases": ["security", "security_crypto"],
+    },
 }
-
-CHARTS = [
-    ("requirements", "req", "pa2_impl_progress.svg", "Requirements per release (feature + component)"),
-    ("architecture", "arc", "pa3_arch_progress.svg", "Architecture elements per release (feature + component)"),
-    ("implementation", "loc", "pa4_impl_progress.svg", "Lines of code per release"),
-    ("unit_tests", "unit_tests", "pa5_unit_test_progress.svg", "Unit tests per release"),
-    (
-        "integration_tests",
-        "int_tests",
-        "pa5_integration_test_progress.svg",
-        "Component and feature integration tests per release",
-    ),
+# module colours in target_sw order
+PALETTE = [
+    "#1f77b4",
+    "#ff7f0e",
+    "#2ca02c",
+    "#d62728",
+    "#9467bd",
+    "#8c564b",
+    "#e377c2",
+    "#17becf",
+    "#bcbd22",
+    "#aec7e8",
+    "#ffbb78",
+    "#98df8a",
 ]
 
-REQ_RST = re.compile(r"^\s*\.\.\s+(feat_req|comp_req|aou_req)::", re.M)
-ARC_RST = re.compile(
-    r"^\s*\.\.\s+(feat|feat_arc|feat_arc_sta|feat_arc_dyn|comp|comp_arc|comp_arc_sta"
-    r"|comp_arc_dyn|logic_arc_int|logic_arc_int_op|real_arc_int|real_arc_int_op)::",
-    re.M,
-)
+
+def target_sw_modules():
+    """Modules, test aliases and colours from the target_sw section of the working tree's known_good.json.
+
+    A module is ``display name -> (repo, known_good keys, score-repo path fragments)``.
+    """
+    known_good = json.loads((REPO_ROOT / "known_good.json").read_text(encoding="utf-8"))
+    target_sw = known_good["modules"]["target_sw"]
+    if len(target_sw) > len(PALETTE):
+        raise SystemExit(f"error: {len(target_sw)} target_sw modules, but only {len(PALETTE)} colours in PALETTE")
+    modules, aliases, colors = {}, {}, {}
+    for (key, entry), color in zip(target_sw.items(), PALETTE, strict=False):
+        ident = key.removeprefix("score_")
+        name = ident.replace("_", " ").title()
+        extra = EXTRA_NAMES.get(key, {})
+        repo = re.sub(r"^https://github\.com/|\.git$", "", entry["repo"])
+        paths = [f"features/{ident}", f"modules/{ident}", *extra.get("score_paths", [])]
+        modules[name] = (repo, [key, *extra.get("keys", [])], paths)
+        aliases[name] = {ident, *extra.get("aliases", [])}
+        colors[name] = color
+    colors[PLATFORM] = "#7f7f7f"
+    colors[PLATFORM_INTEGRATION] = "#c7c7c7"
+    return modules, aliases, colors
+
+
+MODULES, RI_ALIASES, MODULE_COLORS = target_sw_modules()
+
+CHARTS = [
+    ("stakeholder_requirements", "stkh_req", "pa1_stkh_req_progress.svg", "Stakeholder requirements per release"),
+    ("feature_requirements", "feat_req", "pa2_feat_req_progress.svg", "Feature requirements per release"),
+    (
+        "component_requirements",
+        "comp_req",
+        "pa2_comp_req_progress.svg",
+        "Component requirements per release (incl. assumptions of use)",
+    ),
+    ("feature_architecture", "feat_arc", "pa3_feat_arc_progress.svg", "Feature architecture elements per release"),
+    (
+        "component_architecture",
+        "comp_arc",
+        "pa3_comp_arc_progress.svg",
+        "Component architecture elements per release",
+    ),
+    ("implementation", "loc", "pa4_impl_progress.svg", "Lines of code per release"),
+    (
+        "platform_integration_tests",
+        "plat_int_tests",
+        "pa5_platform_integration_test_progress.svg",
+        "Platform integration tests per release",
+    ),
+    (
+        "feature_integration_tests",
+        "feat_int_tests",
+        "pa5_feat_integration_test_progress.svg",
+        "Feature integration tests per release",
+    ),
+    (
+        "component_integration_tests",
+        "comp_int_tests",
+        "pa5_comp_integration_test_progress.svg",
+        "Component integration tests per release",
+    ),
+    ("unit_tests", "unit_tests", "pa5_unit_test_progress.svg", "Unit tests per release"),
+]
+# language -> (metric, colour) for the per-module language share of the latest column
+LANGUAGES = {"C++": ("loc_cpp", "#00599c"), "Rust": ("loc_rust", "#b7410e")}
+LANGUAGE_CHART = "pa4_language_share.svg"
+
+DIRECTIVE = re.compile(r"^\s*\.\.\s+(\w+)::")
+VALID_FROM = re.compile(r"^\s+:valid_from:\s*v?(\d+)\.(\d+)(?:\.(\d+))?")
+NEED_METRICS = {
+    "feat_req": "feat_req",
+    "comp_req": "comp_req",
+    "aou_req": "comp_req",
+    **dict.fromkeys(
+        ("feat", "feat_arc", "feat_arc_sta", "feat_arc_dyn", "logic_arc_int", "logic_arc_int_op"), "feat_arc"
+    ),
+    **dict.fromkeys(
+        ("comp", "comp_arc", "comp_arc_sta", "comp_arc_dyn", "real_arc_int", "real_arc_int_op"), "comp_arc"
+    ),
+}
 TRLC_OBJ = re.compile(r"^[ \t]*(?:\w+\.)?([A-Z]\w*)[ \t]+\w+[ \t]*\{", re.M)
-TRLC_REQ_TYPES = {"CompReq", "FeatReq", "AoU", "ExternalCompReq", "AssumedSystemReq"}
+TRLC_REQ_TYPES = {
+    "FeatReq": "feat_req",
+    "CompReq": "comp_req",
+    "ExternalCompReq": "comp_req",
+    "AoU": "comp_req",
+    "AssumedSystemReq": "comp_req",
+}
 TEST_PAT = re.compile(
     r"\bTEST(?:_F|_P)?\s*\(|\bTYPED_TEST(?:_P)?\s*\(|^\s*#\[\s*test\s*\]"
     r"|^\s*(?:async\s+)?def\s+test_",
     re.M,
 )
-SRC_EXT = (".cpp", ".cc", ".cxx", ".c", ".h", ".hpp", ".hh", ".rs", ".py")
+CPP_EXT = (".cpp", ".cc", ".cxx", ".c", ".h", ".hpp", ".hh")
+SRC_EXT = (*CPP_EXT, ".rs", ".py")
 # a test whose path crosses one of these directories is not a unit test
 INT_TEST_DIRS = {
     "component",
@@ -274,7 +316,27 @@ def is_integration_test(path):
     return bool(INT_TEST_DIRS & set(path.split("/")[:-1]))
 
 
-def measure(repo, sha, cache, path_ok=None, *, with_code=True):
+def rst_needs(body):
+    """Yield (directive, valid_from) for every directive; valid_from is a version tuple or None."""
+    kind, since = None, None
+    for line in body.splitlines():
+        if m := DIRECTIVE.match(line):
+            if kind:
+                yield kind, since
+            kind, since = m.group(1), None
+        elif kind and (v := VALID_FROM.match(line)):
+            since = tuple(int(x or 0) for x in v.groups())
+    if kind:
+        yield kind, since
+
+
+def count_needs(body, scope, counts, metrics=NEED_METRICS):
+    for kind, since in rst_needs(body):
+        if kind in metrics and (since is None or since <= scope):
+            counts[metrics[kind]] += 1
+
+
+def measure(repo, sha, cache, scope, path_ok=None, *, with_code=True):
     entries = [e for e in ls_tree(repo, sha, cache) if path_ok is None or path_ok(e[1])]
     counts = Counter()
     if not entries:
@@ -283,43 +345,62 @@ def measure(repo, sha, cache, path_ok=None, *, with_code=True):
     docs = [s for s, p in entries if is_doc(p)]
     blobs = read_blobs(repo, docs, cache)
     for sha_ in docs:
-        body = blobs.get(sha_, "")
-        counts["req"] += len(REQ_RST.findall(body))
-        counts["arc"] += len(ARC_RST.findall(body))
+        count_needs(blobs.get(sha_, ""), scope, counts)
 
     trlc = [s for s, p in entries if p.endswith(".trlc")]
     blobs = read_blobs(repo, trlc, cache)
     for sha_ in trlc:
         for kind in TRLC_OBJ.findall(blobs.get(sha_, "")):
             if kind in TRLC_REQ_TYPES:
-                counts["req"] += 1
+                counts[TRLC_REQ_TYPES[kind]] += 1
 
     if with_code:
         src = [(s, p) for s, p in entries if is_src(p)]
         blobs = read_blobs(repo, [s for s, _ in src], cache)
         for sha_, path in src:
             body = blobs.get(sha_, "")
-            counts["loc"] += body.count("\n")
-            bucket = "int_tests" if is_integration_test(path) else "unit_tests"
+            lines = body.count("\n")
+            counts["loc"] += lines
+            if path.lower().endswith(CPP_EXT):
+                counts["loc_cpp"] += lines
+            elif path.lower().endswith(".rs"):
+                counts["loc_rust"] += lines
+            bucket = "comp_int_tests" if is_integration_test(path) else "unit_tests"
             counts[bucket] += len(TEST_PAT.findall(body))
     return counts
 
 
+def stakeholder_requirements(repo, sha, cache, scope):
+    docs = [s for s, p in ls_tree(repo, sha, cache) if is_doc(p)]
+    counts = Counter()
+    for body in read_blobs(repo, docs, cache).values():
+        count_needs(body, scope, counts, {"stkh_req": "stkh_req"})
+    return counts["stkh_req"]
+
+
+def ri_module(path):
+    """Module of a reference_integration test: a directory name first, else a word of the file name."""
+    *dirs, name = path.split("/")[1:]
+    stem = f"_{name.rsplit('.', 1)[0]}_"
+    for module, aliases in RI_ALIASES.items():
+        if aliases & set(dirs):
+            return module
+    for module, aliases in RI_ALIASES.items():
+        if any(f"_{alias}_" in stem for alias in aliases):
+            return module
+    return PLATFORM_INTEGRATION
+
+
 def ri_integration_tests(repo, sha, cache):
-    """Count reference_integration's own feature tests per module."""
-    per_module = Counter()
-    entries = [(s, p) for s, p in ls_tree(repo, sha, cache) if p.startswith(RI_TEST_DIRS) and is_src(p)]
+    """Count reference_integration's own feature and platform tests per module."""
+    counts = {metric: Counter() for metric in RI_TEST_DIRS.values()}
+    entries = [(s, p) for s, p in ls_tree(repo, sha, cache) if p.split("/", 1)[0] in RI_TEST_DIRS and is_src(p)]
     blobs = read_blobs(repo, [s for s, _ in entries], cache)
     for sha_, path in entries:
         n = len(TEST_PAT.findall(blobs.get(sha_, "")))
-        if not n:
-            continue
-        segs = set(path.split("/")[1:-1])
-        for name, aliases in RI_ALIASES.items():
-            if aliases & segs:
-                per_module[name] += n
-                break
-    return per_module
+        if n:
+            counts[RI_TEST_DIRS[path.split("/", 1)[0]]][ri_module(path)] += n
+    return counts
 
 
 VERSION = re.compile(r"^v(\d+)\.(\d+)(?:\.(\d+))?(?:-(.+))?$")
@@ -408,8 +489,11 @@ def main() -> None:
             ensure_clone(repo, args.cache)
     ensure_clone(SCORE_REPO, args.cache)
 
+    pins = release_pins(args.cache)
+    scope_label = pins[-1][0]
+    scope = version_key(scope_label)[:3]
     per_release = []
-    for label, resolved in release_pins(args.cache):
+    for label, resolved in pins:
         print(f"== {label}")
         score_repo, score_sha = resolved["__score__"]
         ri_int = ri_integration_tests(*resolved["__ri__"], args.cache)
@@ -422,20 +506,26 @@ def main() -> None:
                     return False
                 return not (name == "Communication" and SOMEIP in path)
 
-            counts.update(measure(score_repo, score_sha, args.cache, score_ok, with_code=False))
+            counts.update(measure(score_repo, score_sha, args.cache, scope, score_ok, with_code=False))
             if name in resolved:
                 repo, sha = resolved[name]
-                counts.update(measure(repo, sha, args.cache))
-            counts["int_tests"] += ri_int[name]
+                counts.update(measure(repo, sha, args.cache, scope))
             totals[name] = counts
-            summary = " ".join(f"{m}={counts[m]:>7d}" for _, m, _, _ in CHARTS)
-            print(f"   {name:22s} {summary}")
+        totals[PLATFORM] = Counter(stkh_req=stakeholder_requirements(score_repo, score_sha, args.cache, scope))
+        totals[PLATFORM_INTEGRATION] = Counter()
+        for metric, per_module in ri_int.items():
+            for name, n in per_module.items():
+                totals[name][metric] += n
+        for name, counts in totals.items():
+            summary = " ".join(f"{m}={counts[m]:>6d}" for _, m, _, _ in CHARTS)
+            print(f"   {name:20s} {summary}")
         per_release.append((label, totals))
 
     from datetime import date
 
     data = {
         "data_collected": args.collected or date.today().isoformat(),
+        "valid_from_scope": scope_label,
         "module_colors": MODULE_COLORS,
         "charts": {},
     }
@@ -452,6 +542,15 @@ def main() -> None:
             "axis_step": axis_step,
             "releases": releases,
         }
+
+    latest_label, latest = per_release[-1]
+    data["language_share"] = {
+        "file": LANGUAGE_CHART,
+        "title": f"C++ and Rust share of the code per module ({latest_label})",
+        "release": latest_label,
+        "language_colors": {lang: color for lang, (_, color) in LANGUAGES.items()},
+        "modules": {m: {lang: latest[m][metric] for lang, (metric, _) in LANGUAGES.items()} for m in MODULES},
+    }
 
     args.out.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     print(f"\nwrote {args.out}")

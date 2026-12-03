@@ -34,6 +34,7 @@ qnx_ifs(
     extra_build_files = [
         "//images/qnx_common/build:common_init.build",
         "//images/qnx_common/build:common_system.build",
+        "system.build",
     ],
     visibility = [
         "//visibility:public",

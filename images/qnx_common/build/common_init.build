@@ -15,8 +15,10 @@
 #
 # Architecture-independent init.build body shared by all QNX images.
 # Included (via qnx_ifs extra_build_files) right after each image's
-# architecture-specific boot block, so the [+script] startup-script below
-# still immediately follows the [virtual=...] boot {} block.
+# architecture-specific boot block and console script. mkifs merges all
+# [+script] files in buildfile order, so the image's console script, which
+# starts the serial driver for its UART and reopens /dev/ser1, runs before the
+# startup-script below.
 #
 ###############################################################################
 
@@ -29,10 +31,6 @@
     # These env variables get inherited by all programs which follow
     SYSNAME=nto                          # Set system name to "nto" (Neutrino)
     TERM=qansi                           # Set terminal type to QNX ANSI
-
-    devc-ser8250 &                       # Start serial driver in background
-    waitfor /dev/ser1                    # Wait for serial device to be available
-    reopen /dev/ser1                     # Reopen serial device for console I/O
 
     display_msg Placeholder for startup script  # Display startup message
     etc/startup.sh                       # Execute main startup script
@@ -57,9 +55,6 @@ pidin                      # Process information display - shows running process
 mount                      # File system mount utility - mounts/unmounts file systems
 getconf               # System configuration query utility - retrieves system parameters
 [type=link] setconf=getconf   # Create symbolic link: setconf -> getconf (sets configuration parameters)
-
-# Device drivers for hardware access
-devc-ser8250             # Serial port driver for 8250/16550 UART controllers (console access)
 
 # System logging utilities
 slog2info                 # System log viewer - displays logged messages

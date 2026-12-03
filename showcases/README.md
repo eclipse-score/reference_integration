@@ -13,6 +13,22 @@ manager: a hanging or crashing warning function is detected, the system falls ba
 degraded mode and recovers, visible step by step in the DLT log. See
 [drive_replay/README.md](drive_replay/README.md).
 
+# Simple Lifecycle Demo
+
+The [simple lifecycle showcase](simple_lifecycle/simple_lifecycle.score.json)
+uses SIGUSR1 to stop C++ heartbeat reporting, after which the launch manager
+kills the app and enters its fallback run target. SIGTERM then shuts down the
+launch manager.
+
+Its [configuration](simple_lifecycle/configs/launch_manager_config.json) allows
+1-30 heartbeats per 1000 ms window and tolerates one failed window. The apps
+normally report every 50 ms (about 20 heartbeats per window). This gives QEMU
+scheduling delays more headroom than a 100 ms window without disabling
+supervision. Both health-monitor apps use a 1000 ms deadline bound.
+The integration test requires the signal script to start before the C++ app's
+unexpected termination; a premature supervision failure must not pass as the
+intended malfunction.
+
 # S-CORE Platform Run
 
 `/showcases/bin/cli --examples 'S-CORE Platform Run'` starts the launch manager
@@ -60,10 +76,10 @@ no `FAILED` line, and in the DLT trace:
 | `LGGG` / `LOGG`  | `DLT generator finished`                                                    |
 | `PINC` / `PINF`  | `platform_info_consumer: S-CORE version check passed`                       |
 | `LM` / `LM`      | `Completed the request for Run Target PlatformRun`                          |
-| `LM` / `LM`      | per test application: `Starting process ( <app> )` and `Process <app> ( pid <n> ) terminated with status 0` |
+| `LM` / `LM`      | per test application: `Component: <app> pid: <n> is ready` and `Component: <app> pid: <n> terminated while starting (expected)` |
 
-It fails on any launch manager warning in the trace (`unexpected termination of
-process`, `Problem discovered`, `did not meet its ready condition`).
+It fails on any launch manager warning in the trace (`terminated while … (unexpected)`,
+`Problem discovered`, `did not meet its ready condition`).
 
 To add a check, extend `EXPECTED_DLT` or `FORBIDDEN_DLT` in
 [test_platform_run.py](../platform_integration_tests/platform_run/test_platform_run.py).

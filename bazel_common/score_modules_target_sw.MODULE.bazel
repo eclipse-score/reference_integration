@@ -11,7 +11,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
-# Generated from known_good.json at 2026-11-21T16:52:15Z
+# Generated from known_good.json at 2026-11-29T09:18:59Z
 # Do not edit manually - use scripts/known_good/update_module_from_known_good.py --known known_good.json --output-dir-modules bazel_common
 
 bazel_dep(name = "score_baselibs")
@@ -22,18 +22,21 @@ single_version_override(
         "//patches/baselibs:001-restore-trace-library-mock-visibility.patch",
         "//patches/baselibs:002-restore-qnx8-poll-workaround.patch",
         "//patches/baselibs:003-export-aou-requirements.patch",
+        "//patches/baselibs:004-platform-log-and-trace-feature-ids.patch",
+        "//patches/baselibs:005-relative-verification-report-links.patch",
+        "//patches/baselibs:004-expose-integration-examples.patch",
     ],
-    version = "0.2.19",
+    version = "0.2.21",
 )
 
 bazel_dep(name = "score_communication")
 git_override(
     module_name = "score_communication",
-    commit = "3b42d226c59b91690fb952a737a123ddb48b0a7d",
+    commit = "5fb9ce19b40dd745232ebbf379f766f0b9d4ed20",
     patch_strip = 1,
     patches = [
         "//patches/communication:001-expose-comm-examples.patch",
-        "//patches/communication:002-bazel-cpp-toolchains-1.1-qnx-sdp-pkg.patch",
+        "//patches/communication:002-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch",
     ],
     remote = "https://github.com/eclipse-score/communication.git",
 )
@@ -44,43 +47,44 @@ single_version_override(
     patch_strip = 1,
     patches = [
         "//patches/persistency:003-undev-deps-for-root-module.patch",
-        "//patches/persistency:004-bazel-cpp-toolchains-1.1-qnx-sdp-pkg.patch",
         "//patches/persistency:005-undev-integration-test-deps.patch",
+        "//patches/persistency:006-module-specific-quick-start-label.patch",
     ],
-    version = "0.5.0",
+    version = "0.6.0",
 )
 
 bazel_dep(name = "score_kyron")
-single_version_override(
+git_override(
     module_name = "score_kyron",
-    version = "0.1.6",
+    commit = "2f78c4d3494c6e1626b7323ec87e08ab777c7008",
+    patch_strip = 1,
+    patches = [
+        "//patches/kyron:001-undev-integration-test-deps.patch",
+    ],
+    remote = "https://github.com/eclipse-score/kyron.git",
 )
 
 bazel_dep(name = "score_lifecycle")
-git_override(
+single_version_override(
     module_name = "score_lifecycle",
-    commit = "cc65b0b12596ea6dcb4da8ef438e7a3617486ab5",
     patch_strip = 1,
     patches = [
         "//patches/lifecycle:002-undev-integration-test-deps.patch",
         "//patches/lifecycle:003-dev-only-codeql-pip-hub.patch",
-        "//patches/lifecycle:005-bazel-cpp-toolchains-1.1-qnx-sdp-pkg.patch",
-        "//patches/lifecycle:006-undev-cpp-policies.patch",
-        "//patches/lifecycle:007-integration-image-without-sanitizer-runtimes.patch",
+        "//patches/lifecycle:005-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch",
     ],
-    remote = "https://github.com/eclipse-score/lifecycle.git",
+    version = "0.11.0",
 )
 
 bazel_dep(name = "score_logging")
 git_override(
     module_name = "score_logging",
-    commit = "dc2973f775d13a0bfc07615014ca56bf93a59c9b",
+    commit = "a0a162e630eaca176d607529b1159400983ffea5",
     patch_strip = 1,
     patches = [
         "//patches/logging:002-undev-component-test-deps.patch",
-        "//patches/logging:003-relative-verification-report-links.patch",
-        "//patches/logging:006-bazel-cpp-toolchains-1.1-qnx-sdp-pkg.patch",
-        "//patches/logging:007-docs-drop-generated-dependency-pages.patch",
+        "//patches/logging:006-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch",
+        "//patches/logging:008-platform-log-and-trace-feature-ids.patch",
     ],
     remote = "https://github.com/eclipse-score/logging.git",
 )
@@ -90,21 +94,31 @@ single_version_override(
     module_name = "score_time",
     patch_strip = 1,
     patches = [
-        "//patches/time:007-bazel-cpp-toolchains-1.1-qnx-sdp-pkg.patch",
+        "//patches/time:007-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch",
         "//patches/time:003-undev-rules-imagefs.patch",
     ],
-    version = "0.3.3",
+    version = "0.4.0",
+)
+
+bazel_dep(name = "score_crypto")
+single_version_override(
+    module_name = "score_crypto",
+    patch_strip = 1,
+    patches = [
+        "//patches/crypto:001-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch",
+        "//patches/crypto:002-module-specific-quick-start-label.patch",
+    ],
+    version = "0.1.0",
 )
 
 bazel_dep(name = "score_config_management")
-single_version_override(
+git_override(
     module_name = "score_config_management",
+    commit = "efeac15ace9565df08701fc84c60f281fc9b0d3c",
     patch_strip = 1,
     patches = [
         "//patches/config_management:001-expose-mw-com-config.patch",
-        "//patches/config_management:004-bazel-cpp-toolchains-1.1-qnx-sdp-pkg.patch",
-        "//patches/config_management:005-persistency-0.5-shared-kvs.patch",
-        "//patches/config_management:006-config-daemon-remote-logging.patch",
+        "//patches/config_management:004-qnx-sdp-8.0.5.patch",
     ],
-    version = "0.3.5",
+    remote = "https://github.com/eclipse-score/config_management.git",
 )

@@ -48,8 +48,7 @@ test_suite(
         "manual",
     ],
     tests = [
-        # TODO: re-enable with the baselibs showcase (showcases/standalone/BUILD).
-        # "//platform_integration_tests/baselibs",
+        "//platform_integration_tests/baselibs",
         "//platform_integration_tests/combined",
         "//platform_integration_tests/communication",
         "//platform_integration_tests/config_management",
@@ -57,9 +56,11 @@ test_suite(
         "//platform_integration_tests/kyron",
         "//platform_integration_tests/lifecycle",
         "//platform_integration_tests/logging",
+        "//platform_integration_tests/logging:remote_logging",
         "//platform_integration_tests/persistency",
         "//platform_integration_tests/platform_info",
         "//platform_integration_tests/platform_run",
+        "//platform_integration_tests/ssh",
         "//platform_integration_tests/time",
     ],
 )

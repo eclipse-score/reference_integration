@@ -86,17 +86,16 @@ score_pkg_bundle(
     package_dir = "standalone",
 )
 
-# TODO: baselibs 0.2.19 moved examples/log_* into the separate module examples/integration; re-enable once consumable.
-# score_pkg_bundle(
-#     name = "baselibs",
-#     bins = [
-#         "@score_baselibs//examples/log_builtin:log_builtin",
-#         "@score_baselibs//examples/log_custom:log_custom",
-#         "@score_baselibs//examples/log_cpp_init:log_cpp_init",
-#     ],
-#     config_data = ["//showcases/standalone:baselibs.score.json"],
-#     package_dir = "standalone",
-# )
+score_pkg_bundle(
+    name = "baselibs",
+    bins = [
+        "@score_baselibs//examples/integration/log_builtin:log_builtin",
+        "@score_baselibs//examples/integration/log_custom:log_custom",
+        "@score_baselibs//examples/integration/log_cpp_init:log_cpp_init",
+    ],
+    config_data = ["//showcases/standalone:baselibs.score.json"],
+    package_dir = "standalone",
+)
 
 score_pkg_bundle(
     name = "persistency",
@@ -125,5 +124,17 @@ score_pkg_bundle(
     custom_layout = {
         "//showcases/standalone/configs:platform_info_consumer.json": "etc/logging.json",
     },
+    package_dir = "standalone",
+)
+
+# Build-only bundle: it is part of the showcases solely to make sure the crypto
+# daemon and cryptoki get built for QNX, which would otherwise not be verified
+# in the integration. Running them is a follow-up activity.
+score_pkg_bundle(
+    name = "crypto",
+    bins = [
+        "@score_crypto//score/crypto/src/daemon:crypto_daemon",
+        "@score_crypto//score/cryptoki:cryptoki_cdylib",
+    ],
     package_dir = "standalone",
 )

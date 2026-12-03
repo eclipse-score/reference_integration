@@ -159,8 +159,8 @@ The consolidated reports live under
 and the release-wide progress overview next to the release notes under
 `docs/s_core_v_1/releases <https://github.com/eclipse-score/reference_integration/tree/main/docs/s_core_v_1/releases>`_.
 Your module appears in the platform and module
-verification reports as soon as its documentation is part of the build; add it
-to ``scripts/progress_overview/collect_metrics.py`` to give it a colour slot in
-the per-release progress charts of
-``docs/s_core_v_1/releases/progress_overview.rst``.
+verification reports as soon as its documentation is part of the build. Once it
+is listed in the ``target_sw`` section of ``known_good.json`` it also gets a
+colour slot in the per-release progress charts of
+``docs/s_core_v_1/releases/progress_overview.rst`` with the next refresh.
 The full catalogue of reports is under :ref:`reports`.

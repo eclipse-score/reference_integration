@@ -29,6 +29,14 @@
     [+keeplinked] procnto-smp-instr      # Keep process manager linked and instrumented for SMP
 }
 
+[+script] console-script = {             # Serial console, merged before the common startup-script
+    devc-ser8250 &                       # Start serial driver in background
+    waitfor /dev/ser1                    # Wait for serial device to be available
+    reopen /dev/ser1                     # Reopen serial device for console I/O
+}
+
+devc-ser8250                             # Serial port driver for 8250/16550 UART controllers (console access)
+
 # The architecture-independent startup script, essential utilities and libraries
 # are shared via //images/qnx_common/build:common_init.build, included right
 # after this boot block through qnx_ifs extra_build_files. x86-specific drivers
