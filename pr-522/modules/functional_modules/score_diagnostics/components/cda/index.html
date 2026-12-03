@@ -449,12 +449,14 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../score_logging/index.html">Logging</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../score_time/index.html">time_daemon Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../score_crypto/index.html">Crypto Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../score_config_management/index.html">Config Management</a></li>
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="../../index.html">Module Template Documentation</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../../module/index.html">Diagnostics Module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../sovd_gateway/index.html">SOVD Gateway</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../uds_data_bridge/index.html">UDS Data Bridge</a></li>
 <li class="toctree-l3 current active has-children"><a aria-current="page" class="current reference internal" href="#">Classic Diagnostic Adapter</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="requirements/index.html">Requirements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="upstream/index.html">CDA Requirements</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3"><a class="reference internal" href="../fault_lib/index.html">Fault Library</a></li>
@@ -533,7 +535,7 @@
                   
   <section id="classic-diagnostic-adapter">
 <h1>Classic Diagnostic Adapter<a class="headerlink" href="#classic-diagnostic-adapter" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-2217c98c">
+<div class="need_container docutils container" id="SNCB-d857c3dd">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__classic_diagnostic_adapter">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -553,6 +555,7 @@
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">classic_diagnostic_adapter</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_diagnostics</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="reference internal" href="../../../../process_methods_tools/score_process_description/process_areas/change_management/change_management_workproducts.html#wp__cmpt_request" title="doc__classic_diagnostic_adapter">wp__cmpt_request</a></span></span></div>
@@ -587,14 +590,14 @@ requests into UDS for classic ECUs. It is one of the upstream SOVD servers that 
 </section>
 <section id="motivation-and-rationale">
 <h2>Motivation and Rationale<a class="headerlink" href="#motivation-and-rationale" title="Link to this heading">#</a></h2>
-<p>The CDA is specified and developed in <a class="github reference external" href="https://github.com/eclipse-opensovd/classic-diagnostic-adapter">eclipse-opensovd/classic-diagnostic-adapter</a>. Its
-requirements are built from the pinned CDA sources (<code class="docutils literal notranslate"><span class="pre">//score/opensovd-cda:needs_json</span></code>) and referenced
-directly. The requirements below state the CDA behavior that the v1.0 integration relies on, refine the
+<p>The CDA is specified and developed in <a class="github reference external" href="https://github.com/eclipse-opensovd/classic-diagnostic-adapter">eclipse-opensovd/classic-diagnostic-adapter</a>. The
+CDA requirements that this module relies on are taken from the pinned CDA sources (<code class="docutils literal notranslate"><span class="pre">&#64;cda_requirements</span></code>)
+and listed under <a class="reference internal" href="upstream/index.html"><span class="doc">CDA Requirements</span></a>. The requirements below state the CDA behavior that the v1.0 integration relies on, refine the
 upstream CDA requirement they come from, and trace them to <a class="reference internal" href="../../../score_platform/features/diagnostics/requirements/index.html#feat_req__diagnostics__classic_adapter" title="feat_req__diagnostics__classic_adapter"><em class="xref need">Classic Diagnostic Adapter (feat_req__diagnostics__classic_adapter)</em></a>.</p>
 </section>
 <section id="component">
 <h2>Component<a class="headerlink" href="#component" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-f8c41abb">
+<div class="need_container docutils container" id="SNCB-60204858">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp table" id="comp__classic_diagnostic_adapter">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -614,10 +617,11 @@ upstream CDA requirement they come from, and trace them to <a class="reference i
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">classic_diagnostic_adapter</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_diagnostics</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="../../../score_platform/features/diagnostics/architecture/index.html#feat__diagnostics" title="comp__classic_diagnostic_adapter">feat__diagnostics</a></span></span></div>
-<div class="line">satisfies: <span class="satisfied_by"><span><a class="reference internal" href="requirements/index.html#comp_req__cda__faults" title="comp__classic_diagnostic_adapter">comp_req__cda__faults</a>, <a class="reference internal" href="requirements/index.html#comp_req__cda__http_server_port" title="comp__classic_diagnostic_adapter">comp_req__cda__http_server_port</a>, <a class="reference internal" href="requirements/index.html#comp_req__cda__lock_api" title="comp__classic_diagnostic_adapter">comp_req__cda__lock_api</a>, <a class="reference internal" href="requirements/index.html#comp_req__cda__lock_enforcement" title="comp__classic_diagnostic_adapter">comp_req__cda__lock_enforcement</a>, <a class="reference internal" href="requirements/index.html#comp_req__cda__operations" title="comp__classic_diagnostic_adapter">comp_req__cda__operations</a>, <a class="reference internal" href="requirements/index.html#comp_req__cda__resource_mapping" title="comp__classic_diagnostic_adapter">comp_req__cda__resource_mapping</a></span></span></div>
+<div class="line">satisfies: <span class="satisfied_by"><span><a class="reference internal" href="requirements/index.html#comp_req__cda__faults" title="comp__classic_diagnostic_adapter">comp_req__cda__faults</a>, <a class="reference internal" href="requirements/index.html#comp_req__cda__http_server_port" title="comp__classic_diagnostic_adapter">comp_req__cda__http_server_port</a>, <a class="reference internal" href="requirements/index.html#comp_req__cda__lock_api" title="comp__classic_diagnostic_adapter">comp_req__cda__lock_api</a>, <a class="reference internal" href="requirements/index.html#comp_req__cda__lock_enforcement" title="comp__classic_diagnostic_adapter">comp_req__cda__lock_enforcement</a>, <a class="reference internal" href="requirements/index.html#comp_req__cda__operations" title="comp__classic_diagnostic_adapter">comp_req__cda__operations</a>, <a class="reference internal" href="requirements/index.html#comp_req__cda__resource_mapping" title="comp__classic_diagnostic_adapter">comp_req__cda__resource_mapping</a>, <a class="reference internal" href="upstream/index.html#comp_req__cda__upstream_faults" title="comp__classic_diagnostic_adapter">comp_req__cda__upstream_faults</a>, <a class="reference internal" href="upstream/index.html#comp_req__cda__upstream_http_port" title="comp__classic_diagnostic_adapter">comp_req__cda__upstream_http_port</a>, <a class="reference internal" href="upstream/index.html#comp_req__cda__upstream_lock_api" title="comp__classic_diagnostic_adapter">comp_req__cda__upstream_lock_api</a>, <a class="reference internal" href="upstream/index.html#comp_req__cda__upstream_lock_ecu" title="comp__classic_diagnostic_adapter">comp_req__cda__upstream_lock_ecu</a>, <a class="reference internal" href="upstream/index.html#comp_req__cda__upstream_operations" title="comp__classic_diagnostic_adapter">comp_req__cda__upstream_operations</a>, <a class="reference internal" href="upstream/index.html#comp_req__cda__upstream_resource_mapping" title="comp__classic_diagnostic_adapter">comp_req__cda__upstream_resource_mapping</a></span></span></div>
 <div class="line">included by: <span class="includes"><span><a class="reference internal" href="../../module/index.html#mod__diagnostics" title="comp__classic_diagnostic_adapter">mod__diagnostics</a></span></span></div>
 </span></div>
 </div>

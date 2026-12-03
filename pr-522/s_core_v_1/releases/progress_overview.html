@@ -511,15 +511,22 @@
 <h1>Release-wide Progress Overview<a class="headerlink" href="#release-wide-progress-overview" title="Link to this heading">#</a></h1>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
-<p><strong>Data collected on: 2026-11-03</strong></p>
+<p><strong>Data collected on: 2026-12-01</strong></p>
 </div>
 <p>This page shows how the S-CORE platform grew across releases. Each chart
 aggregates one metric over all tracked modules; every bar is split into colour
-slots, one slot per contributing module.</p>
+slots, one slot per contributing module. The grey slots hold counts that
+belong to no single module: <em>Platform</em> for the stakeholder requirements,
+<em>Platform Integration</em> for integration tests of the platform as a whole.</p>
 <p>The last column, named after the release in progress (the next release
 milestone), shows the state of the modules pinned in <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> on
 the release branch; it is replaced by the release tag once the release is
 published.</p>
+<p>The charts cover the modules integrated as target software, i.e. the
+<code class="docutils literal notranslate"><span class="pre">target_sw</span></code> section of <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code>. Requirements and architecture
+elements whose <code class="docutils literal notranslate"><span class="pre">valid_from</span></code> names a release later than the last column
+(currently v1.0) are left out; elements without <code class="docutils literal notranslate"><span class="pre">valid_from</span></code> are always
+counted.</p>
 <p>For the <strong>current</strong> state — per-module and per-component requirements,
 architecture, traceability, coverage and work-product status — use the
 verification reports, which are generated from the needs data of this
@@ -542,52 +549,102 @@ reports are the authoritative source.</p>
 <section id="requirements">
 <span id="progress-overview-requirements"></span><h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading">#</a></h2>
 <figure class="align-default" id="id1">
-<a class="reference internal image-reference" href="../../_images/pa2_impl_progress.svg"><img alt="Requirements per release, split by module" src="../../_images/pa2_impl_progress.svg" style="width: 880px;" />
+<a class="reference internal image-reference" href="../../_images/pa1_stkh_req_progress.svg"><img alt="Stakeholder requirements per release" src="../../_images/pa1_stkh_req_progress.svg" style="width: 880px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 90 </span><span class="caption-text">Feature and component requirements across the tracked modules per release.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 113 </span><span class="caption-text">Stakeholder requirements of the platform per release. They belong to the
+platform as a whole, not to a module.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="../../_images/pa2_feat_req_progress.svg"><img alt="Feature requirements per release, split by module" src="../../_images/pa2_feat_req_progress.svg" style="width: 880px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 114 </span><span class="caption-text">Feature requirements across the tracked modules per release.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="../../_images/pa2_comp_req_progress.svg"><img alt="Component requirements per release, split by module" src="../../_images/pa2_comp_req_progress.svg" style="width: 880px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 115 </span><span class="caption-text">Component requirements, including assumptions of use, across the tracked
+modules per release.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
 <section id="architecture">
 <span id="progress-overview-architecture"></span><h2>Architecture<a class="headerlink" href="#architecture" title="Link to this heading">#</a></h2>
-<figure class="align-default" id="id2">
-<a class="reference internal image-reference" href="../../_images/pa3_arch_progress.svg"><img alt="Architecture elements per release, split by module" src="../../_images/pa3_arch_progress.svg" style="width: 880px;" />
+<figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="../../_images/pa3_feat_arc_progress.svg"><img alt="Feature architecture elements per release, split by module" src="../../_images/pa3_feat_arc_progress.svg" style="width: 880px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 91 </span><span class="caption-text">Feature and component architecture elements across the tracked modules per
-release.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 116 </span><span class="caption-text">Feature architecture elements, including logical interfaces, across the
+tracked modules per release.</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="../../_images/pa3_comp_arc_progress.svg"><img alt="Component architecture elements per release, split by module" src="../../_images/pa3_comp_arc_progress.svg" style="width: 880px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 117 </span><span class="caption-text">Component architecture elements, including real interfaces, across the
+tracked modules per release.</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
 <section id="implementation">
 <span id="progress-overview-implementation"></span><h2>Implementation<a class="headerlink" href="#implementation" title="Link to this heading">#</a></h2>
-<figure class="align-default" id="id3">
+<figure class="align-default" id="id6">
 <a class="reference internal image-reference" href="../../_images/pa4_impl_progress.svg"><img alt="Lines of code per release, split by module" src="../../_images/pa4_impl_progress.svg" style="width: 880px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 92 </span><span class="caption-text">Lines of code across the tracked modules per release, excluding
-documentation and third-party sources.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 118 </span><span class="caption-text">Lines of code across the tracked modules per release, excluding
+documentation and third-party sources.</span><a class="headerlink" href="#id6" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id7">
+<a class="reference internal image-reference" href="../../_images/pa4_language_share.svg"><img alt="C++ and Rust share of the code per module" src="../../_images/pa4_language_share.svg" style="width: 880px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 119 </span><span class="caption-text">Share of C++ and Rust in the code of each module, for the last column of
+the charts above. Other languages, such as Python, are left out.</span><a class="headerlink" href="#id7" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
 <section id="verification">
 <span id="progress-overview-verification"></span><h2>Verification<a class="headerlink" href="#verification" title="Link to this heading">#</a></h2>
-<figure class="align-default" id="id4">
+<figure class="align-default" id="id8">
+<a class="reference internal image-reference" href="../../_images/pa5_platform_integration_test_progress.svg"><img alt="Platform integration tests per release, split by module" src="../../_images/pa5_platform_integration_test_progress.svg" style="width: 880px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 120 </span><span class="caption-text">Platform integration test definitions hosted in <code class="docutils literal notranslate"><span class="pre">reference_integration</span></code>
+per release, attributed to the module under test. Tests of the platform as
+a whole, such as SSH access or the combined showcases, form the <em>Platform
+Integration</em> slot.</span><a class="headerlink" href="#id8" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id9">
+<a class="reference internal image-reference" href="../../_images/pa5_feat_integration_test_progress.svg"><img alt="Feature integration tests per release, split by module" src="../../_images/pa5_feat_integration_test_progress.svg" style="width: 880px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 121 </span><span class="caption-text">Feature integration test definitions hosted in <code class="docutils literal notranslate"><span class="pre">reference_integration</span></code>
+per release, attributed to the module under test. Before the platform
+integration tests got their own directory, platform-wide tests were kept
+here and form the <em>Platform Integration</em> slot.</span><a class="headerlink" href="#id9" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id10">
+<a class="reference internal image-reference" href="../../_images/pa5_comp_integration_test_progress.svg"><img alt="Component integration tests per release, split by module" src="../../_images/pa5_comp_integration_test_progress.svg" style="width: 880px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 122 </span><span class="caption-text">Component integration test definitions kept in the module repositories per
+release.</span><a class="headerlink" href="#id10" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id11">
 <a class="reference internal image-reference" href="../../_images/pa5_unit_test_progress.svg"><img alt="Unit tests per release, split by module" src="../../_images/pa5_unit_test_progress.svg" style="width: 880px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 93 </span><span class="caption-text">Unit test definitions across the tracked modules per release.</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
-</figcaption>
-</figure>
-<figure class="align-default" id="id5">
-<a class="reference internal image-reference" href="../../_images/pa5_integration_test_progress.svg"><img alt="Component and feature integration tests per release, split by module" src="../../_images/pa5_integration_test_progress.svg" style="width: 880px;" />
-</a>
-<figcaption>
-<p><span class="caption-number">Fig. 94 </span><span class="caption-text">Component and feature integration test definitions per release. Alongside
-the integration tests kept in the module repositories this includes the
-feature tests hosted in <code class="docutils literal notranslate"><span class="pre">reference_integration</span></code> itself, attributed to the
-module under test.</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 123 </span><span class="caption-text">Unit test definitions across the tracked modules per release.</span><a class="headerlink" href="#id11" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>

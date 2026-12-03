@@ -73,7 +73,7 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../../search.html" />
-    <link rel="next" title="Parent bundle" href="examples/nested/index.html" />
+    <link rel="next" title="Integrate Generated Documentation" href="../generated_docs.html" />
     <link rel="prev" title="Use Documentation Bundles" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -564,7 +564,7 @@ consuming project chooses where the assembled bundle appears.</p>
 <span class="p">)</span>
 </pre></div>
 </div>
-<p>See the <a class="reference external" href="https://github.com/eclipse-score/docs-as-code/tree/main/src/tests/docs_bzl/scenarios/nested_bundles">complete nested-bundles fixture on GitHub</a>.</p>
+<p>See the <a class="reference external" href="https://github.com/eclipse-score/docs-as-code/tree/main/src/tests/end_to_end/scenarios/nested_bundles">complete nested-bundles fixture on GitHub</a>.</p>
 <p>If the parent is mounted at <code class="docutils literal notranslate"><span class="pre">guides/example</span></code>, its page is rendered at
 <code class="docutils literal notranslate"><span class="pre">guides/example/index.html</span></code> and the child landing page at
 <code class="docutils literal notranslate"><span class="pre">guides/example/child/landing.html</span></code>. The consuming project can change
@@ -602,7 +602,7 @@ and mount a page like this:</p>
 <span class="p">)</span>
 </pre></div>
 </div>
-<p>See the <a class="reference external" href="https://github.com/eclipse-score/docs-as-code/tree/main/src/tests/docs_bzl/scenarios/data_files_runfiles">complete generated-data fixture on GitHub</a>.</p>
+<p>See the <a class="reference external" href="https://github.com/eclipse-score/docs-as-code/tree/main/src/tests/end_to_end/scenarios/data_files_runfiles">complete generated-data fixture on GitHub</a>.</p>
 <p>The generated page is rendered at <code class="docutils literal notranslate"><span class="pre">data_test/index.html</span></code> and is added to the
 consuming project’s index page’s toctree. A generated source bundle is mounted
 and navigated in exactly the same way as a bundle with workspace sources.</p>
@@ -614,7 +614,6 @@ and navigated in exactly the same way as a bundle with workspace sources.</p>
 like this:</p>
 <div class="highlight-starlark notranslate"><div class="highlight"><pre><span></span><span class="n">docs</span><span class="p">(</span>
     <span class="n">source_dir</span> <span class="o">=</span> <span class="s2">"host_docs"</span><span class="p">,</span>
-    <span class="n">test_sources</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"src/tests/docs_bzl/scenarios/external_bundle"</span><span class="p">],</span>
     <span class="n">bundles</span> <span class="o">=</span> <span class="p">[{</span>
         <span class="s2">"bundle"</span><span class="p">:</span> <span class="s2">"@score_process_description//:docs_bundle"</span><span class="p">,</span>
         <span class="s2">"mount_at"</span><span class="p">:</span> <span class="s2">"process"</span><span class="p">,</span>
@@ -622,7 +621,7 @@ like this:</p>
 <span class="p">)</span>
 </pre></div>
 </div>
-<p>See the <a class="reference external" href="https://github.com/eclipse-score/docs-as-code/tree/main/src/tests/docs_bzl/scenarios/external_bundle">complete external-bundle fixture on GitHub</a>.</p>
+<p>See the <a class="reference external" href="https://github.com/eclipse-score/docs-as-code/tree/main/src/tests/end_to_end/scenarios/external_bundle">complete external-bundle fixture on GitHub</a>.</p>
 <p>The external bundle’s entry page is rendered at <code class="docutils literal notranslate"><span class="pre">process/index.html</span></code> and is
 added to the consuming project’s index by <code class="docutils literal notranslate"><span class="pre">attach_to</span></code>. Mounted sources also
 bring their Need directives with them, so do not import the same module’s
@@ -633,16 +632,6 @@ bring their Need directives with them, so do not import the same module’s
 <a class="reference internal" href="../../reference/bazel_macros.html#docs-bazel-macros"><span class="std std-ref">Bazel macro: docs</span></a> for the <code class="docutils literal notranslate"><span class="pre">docs</span></code> and <code class="docutils literal notranslate"><span class="pre">docs_bundle</span></code> attributes.</p>
 </div>
 </section>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="examples/nested/index.html">Parent bundle</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="examples/nested/child/landing.html">Child landing page</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="examples/nested/child/index.html">Child bundle</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="examples/generated-data/index.html">Generated Data Page</a></li>
-</ul>
 </section>
 
 
@@ -665,11 +654,11 @@ bring their Need directives with them, so do not import the same module’s
       </div>
     </a>
     <a class="right-next"
-       href="examples/nested/index.html"
+       href="../generated_docs.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Parent bundle</p>
+        <p class="prev-next-title">Integrate Generated Documentation</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
