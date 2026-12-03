@@ -42,6 +42,14 @@ http_file(
     urls = ["https://github.com/eclipse-score/os_images/releases/download/v0.0.6/score-image-trixie-ebclfsa-ebcl-qemuarm64.tar.gz"],
 )
 
+# Keep in step with the QEMU archive above and with score_os_images in known_good.json.
+http_file(
+    name = "ebclfsa_rpi4b_release_archive",
+    downloaded_file_path = "score-image-trixie-ebclfsa-rpi4b.tar.gz",
+    sha256 = "eb7335af3f93c101336dab9b5b1302bd10a0f5c59aa34bb741aa941d4bb56d49",
+    urls = ["https://github.com/eclipse-score/os_images/releases/download/v0.0.6/score-image-trixie-ebclfsa-rpi4b.tar.gz"],
+)
+
 imagefs = use_extension("@score_rules_imagefs//extensions:imagefs.bzl", "imagefs", dev_dependency = True)
 imagefs.toolchain(
     name = "score_qnx_x86_64_ifs_toolchain",
