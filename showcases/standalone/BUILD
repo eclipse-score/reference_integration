@@ -116,6 +116,10 @@ score_pkg_bundle(
         "@score_persistency//score/kvs/rust_kvs_tool:kvs_tool",
     ],
     config_data = ["//showcases/standalone:persistency.score.json"],
+    custom_layout = {
+        "//showcases/standalone/configs:kvs_0_default.json": "etc/kvs_0_default.json",
+        "//showcases/standalone/configs:kvs_0_default_hash": "etc/kvs_0_default.hash",
+    },
     package_dir = "standalone",
 )
 
