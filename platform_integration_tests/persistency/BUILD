@@ -14,7 +14,10 @@ load("@score_itf//:defs.bzl", "py_itf_test")
 
 py_itf_test(
     name = "persistency",
-    srcs = ["test_persistency_showcase.py"],
+    srcs = [
+        "test_persistency_kvs_tool.py",
+        "test_persistency_showcase.py",
+    ],
     args = select(
         {
             "//platform_integration_tests:config_linux_x86_64": [

@@ -11,6 +11,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 load("@rules_pkg//pkg:mappings.bzl", "pkg_filegroup")
+load("@rules_python//python:defs.bzl", "py_library")
 load("//bazel_common:bundlers.bzl", "score_pkg_bundle")
 
 score_pkg_bundle(
@@ -39,6 +40,7 @@ score_pkg_bundle(
         "//showcases/diagnostics:diagnostics_pkg_files",
         "//showcases/diagnostics:diagnostics_databases",
         "//showcases/standalone:lifecycle_run_target_recovery_pkg_files",
+        "//showcases/combined/lifecycle_persistency:lifecycle_persistency_pkg_files",
     ],
     package_dir = "showcases",
 )
@@ -52,6 +54,7 @@ pkg_filegroup(
         "//showcases/combined/lifecycle_comm:lifecycle_comm_pkg_files",
         "//showcases/combined/lifecycle_kyron:lifecycle_kyron_pkg_files",
         "//showcases/combined/lifecycle_kyron_comm:lifecycle_kyron_comm_pkg_files",
+        "//showcases/combined/lifecycle_persistency:lifecycle_persistency_pkg_files",
         "//showcases/combined/lifecycle_time:lifecycle_time_pkg_files",
         "//showcases/combined/lifecycle_time_comm:lifecycle_time_comm_pkg_files",
         "//showcases/diagnostics:diagnostics_databases",
@@ -72,4 +75,12 @@ pkg_filegroup(
     ],
     prefix = "showcases",
     visibility = ["//visibility:public"],
+)
+
+# Host test helper: runs a showcase shell script with fakes for the target binaries.
+py_library(
+    name = "script_test_support",
+    testonly = True,
+    srcs = ["script_test_support.py"],
+    visibility = ["//showcases:__subpackages__"],
 )
