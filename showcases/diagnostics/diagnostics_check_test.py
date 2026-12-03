@@ -14,23 +14,20 @@
 import re
 import shutil
 import subprocess
-import sys
-import tempfile
-import unittest
 from pathlib import Path
 
-CHECK = Path(sys.argv[1]).resolve()
-del sys.argv[1]
+import pytest
+
+CHECK = Path(__file__).with_name("check.sh")
 
 # The tools the check uses besides the fakes below.
 TOOLS = ["cat", "grep", "printf", "seq", "sleep"]
 
 
-class DiagnosticsCheckTest(unittest.TestCase):
-    def setUp(self):
-        self.temp = tempfile.TemporaryDirectory()
-        self.addCleanup(self.temp.cleanup)
-        root = self.root = Path(self.temp.name)
+class TestDiagnosticsCheck:
+    @pytest.fixture(autouse=True)
+    def setup(self, tmp_path):
+        root = self.root = tmp_path
         bin_dir = root / "bin"
         bin_dir.mkdir()
         for tool in TOOLS:
@@ -134,7 +131,3 @@ class DiagnosticsCheckTest(unittest.TestCase):
     def test_check_does_not_define_a_function_named_stop(self):
         # QNX ksh predefines the alias stop='kill -STOP', which breaks a function of that name.
         assert not re.search(r"^\s*stop\s*\(\)", CHECK.read_text(), re.MULTILINE)
-
-
-if __name__ == "__main__":
-    unittest.main()

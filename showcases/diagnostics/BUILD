@@ -12,14 +12,14 @@
 # *******************************************************************************
 
 load("@rules_pkg//pkg:mappings.bzl", "pkg_filegroup")
-load("@rules_python//python:defs.bzl", "py_test")
+load("@score_tooling//python_basics:defs.bzl", "score_py_pytest")
 load("//bazel_common:bundlers.bzl", "score_pkg_bundle")
 
-py_test(
+score_py_pytest(
     name = "diagnostics_check_test",
     srcs = ["diagnostics_check_test.py"],
-    args = ["$(location :check.sh)"],
     data = [":check.sh"],
+    pytest_config = "//:pyproject.toml",
 )
 
 # Showcase for the OpenSOVD gateway and the classic diagnostic adapter (CDA) that the platform
