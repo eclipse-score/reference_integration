@@ -1,0 +1,77 @@
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+# SPDX-License-Identifier: Apache-2.0
+
+Backport of upstream rules_rust behaviour to the S-CORE 0.68.2-score fork:
+crate_universe trusts the lockfile shipped by a non-root crate universe and
+skips its digest check. Upstream made this change in bazelbuild/rules_rust
+commit 2f690546 (bazelbuild/rules_rust#4109, "Add `link_deps` crate_universe
+annotation", which also carries the non-root lockfile handling), released in
+rules_rust 0.71.1.
+
+This is a PARTIAL backport. It takes over only "trust the shipped lockfile of
+a non-root crate universe". It deliberately does NOT take over upstream's
+hard failure for non-root crate universes without a lockfile; those keep
+repinning as before, so existing dependencies without a lockfile still work.
+
+Why: the lockfile digest covers the cargo-bazel, rustc and cargo versions and
+the manifest labels, which differ between the producer and the consumer and
+between root and non-root manifest labels. A dependency that ships a lockfile
+for rules_rust >= 0.71.1 consumers, such as mbedtls-rs, therefore fails the
+digest check on 0.68.x and cannot be used.
+
+Drop this patch once S-CORE's rules_rust fork contains the change or S-CORE
+moves to rules_rust >= 0.71.1.
+
+diff --git a/crate_universe/extensions.bzl b/crate_universe/extensions.bzl
+index 55db56a0..17314975 100644
+--- a/crate_universe/extensions.bzl
++++ b/crate_universe/extensions.bzl
+@@ -560,6 +560,7 @@ def _generate_hub_and_spokes(
+         lockfile,
+         skip_cargo_lockfile_overwrite,
+         strip_internal_dependencies_from_cargo_lockfile,
++        is_root,
+         cargo_lockfile = None,
+         manifests = {},
+         packages = {}):
+@@ -624,15 +625,23 @@ def _generate_hub_and_spokes(
+     # TODO: Repins should never be allowed if the lockfile is not within
+     # https://github.com/bazelbuild/rules_rust/issues/1738
+ 
+-    # Determine whether or not to repin dependencies
+-    repin = not lockfile or determine_repin(
+-        repository_ctx = module_ctx,
+-        repository_name = cfg.name,
+-        cargo_bazel_fn = cargo_bazel_fn,
+-        lockfile_path = lockfile,
+-        config = config_file,
+-        splicing_manifest = splicing_manifest,
+-    )
++    # Determine whether or not to repin dependencies. A lockfile shipped by a
++    # non-root module is trusted as-is (backport of rules_rust 0.71.1
++    # behaviour): its digest covers the cargo-bazel, cargo and rustc versions
++    # and the canonical manifest labels, which legitimately differ between the
++    # producer and the consumer. Non-root modules without a lockfile still
++    # repin, so existing consumers keep working.
++    if lockfile and not is_root:
++        repin = False
++    else:
++        repin = not lockfile or determine_repin(
++            repository_ctx = module_ctx,
++            repository_name = cfg.name,
++            cargo_bazel_fn = cargo_bazel_fn,
++            lockfile_path = lockfile,
++            config = config_file,
++            splicing_manifest = splicing_manifest,
++        )
+ 
+     # The workspace root when one is explicitly provided.
+     nonhermetic_root_bazel_workspace_dir = module_ctx.path(Label("@@//:MODULE.bazel")).dirname
+@@ -1177,6 +1186,7 @@ def _crate_impl(module_ctx):
+                 packages = packages,
+                 skip_cargo_lockfile_overwrite = cfg.skip_cargo_lockfile_overwrite,
+                 strip_internal_dependencies_from_cargo_lockfile = cfg.strip_internal_dependencies_from_cargo_lockfile,
++                is_root = mod.is_root,
+             )
+ 
+     metadata_kwargs = {}

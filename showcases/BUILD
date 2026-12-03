@@ -35,6 +35,8 @@ score_pkg_bundle(
         "//showcases/combined/kyron_logging:kyron_logging_showcase_pkg_files",
         "//showcases/combined/lifecycle_time_comm:lifecycle_time_comm_pkg_files",
         "//showcases/combined/lifecycle_kyron_comm:lifecycle_kyron_comm_pkg_files",
+        "//showcases/diagnostics:diagnostics_pkg_files",
+        "//showcases/diagnostics:diagnostics_databases",
     ],
     package_dir = "showcases",
 )
@@ -50,6 +52,8 @@ pkg_filegroup(
         "//showcases/combined/lifecycle_kyron_comm:lifecycle_kyron_comm_pkg_files",
         "//showcases/combined/lifecycle_time:lifecycle_time_pkg_files",
         "//showcases/combined/lifecycle_time_comm:lifecycle_time_comm_pkg_files",
+        "//showcases/diagnostics:diagnostics_databases",
+        "//showcases/diagnostics:diagnostics_pkg_files",
         "//showcases/platform_run:platform_run_pkg_files",
         "//showcases/simple_lifecycle:simple_lifecycle_pkg_files",
         "//showcases/standalone:baselibs_pkg_files",
