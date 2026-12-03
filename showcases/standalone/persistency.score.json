@@ -10,5 +10,61 @@
                 "dir": "/data"
             }
         ]
+    },
+    {
+        "name": "Persistency KVS Store and Load",
+        "description": "Stores keys of different types, reloads them from disk in new KVS processes, lists them and removes one",
+        "apps": [
+            {
+                "path": "/bin/sh",
+                "args": [
+                    "-c",
+                    "set -e; D=/data/kvs_showcase/store_load; rm -rf $D; mkdir -p $D; K=\"/showcases/bin/kvs_tool -d $D\"; $K -o setkey -k speed -p 42; $K -o setkey -k mode -p eco; $K -o setkey -k enabled -p true; $K -o listkeys; $K -o getkey -k speed; $K -o getkey -k mode; $K -o removekey -k mode; $K -o listkeys; echo 'Persistency store and load: PASSED'"
+                ],
+                "env": {}
+            }
+        ]
+    },
+    {
+        "name": "Persistency KVS Snapshots",
+        "description": "Every store keeps the previous state as a snapshot (at most 3); restores an older snapshot and reads the restored value",
+        "apps": [
+            {
+                "path": "/bin/sh",
+                "args": [
+                    "-c",
+                    "set -e; D=/data/kvs_showcase/snapshots; rm -rf $D; mkdir -p $D; K=\"/showcases/bin/kvs_tool -d $D\"; for n in 1 2 3 4; do $K -o setkey -k counter -p $n; done; $K -o snapshotmaxcount; $K -o snapshotcount; $K -o snapshotrestore -s 2; $K -o getkey -k counter; echo 'Persistency snapshots: PASSED'"
+                ],
+                "env": {}
+            }
+        ]
+    },
+    {
+        "name": "Persistency KVS Default Values",
+        "description": "Loads default values from a provisioned defaults file, overrides one, then resets the KVS so the default applies again",
+        "apps": [
+            {
+                "path": "/bin/sh",
+                "args": [
+                    "-c",
+                    "set -e; D=/data/kvs_showcase/defaults; rm -rf $D; mkdir -p $D; cp /showcases/data/persistency/etc/kvs_0_default.json /showcases/data/persistency/etc/kvs_0_default.hash $D/; K=\"/showcases/bin/kvs_tool -d $D\"; $K -o getkey -k volume; $K -o setkey -k volume -p 7; $K -o getkey -k volume; $K -o reset; $K -o getkey -k volume; $K -o getkey -k language; echo 'Persistency default values: PASSED'"
+                ],
+                "env": {}
+            }
+        ]
+    },
+    {
+        "name": "Persistency KVS Integrity Check",
+        "description": "Modifies a stored KVS file behind the KVS's back; the hash check rejects it when the KVS is opened again",
+        "apps": [
+            {
+                "path": "/bin/sh",
+                "args": [
+                    "-c",
+                    "set -e; D=/data/kvs_showcase/integrity; rm -rf $D; mkdir -p $D; K=\"/showcases/bin/kvs_tool -d $D\"; $K -o setkey -k speed -p 42; $K -o getkvsfilename -s 0; $K -o gethashfilename -s 0; printf ' ' >> $D/kvs_0_0.json; if $K -o getkey -k speed; then echo 'Persistency integrity check: FAILED (modified KVS file was loaded)'; exit 1; fi; echo 'Persistency integrity check: PASSED (modified KVS file rejected)'"
+                ],
+                "env": {}
+            }
+        ]
     }
 ]
