@@ -454,7 +454,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../containers_rust/index.html">containers_rust</a></li>
 <li class="toctree-l4 current active"><a class="reference internal" href="../index.html">filesystem</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../flatbuffers/index.html">FlatBuffers-Library</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../hash/index.html">hash</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../hash/index.html">Hash</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../json/index.html">JSON-Library</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../language/index.html">language</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../memory/index.html">Memory</a></li>
@@ -465,7 +465,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../shared_layout/index.html">Cross-Language Shared-Layout Data Types</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../static_reflection_with_serialization/index.html">static_reflection_with_serialization</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../string_manipulation/index.html">String Manipulation</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../utils/index.html">utils</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../utils/index.html">Utils</a></li>
 </ul>
 </details></li>
 
@@ -476,6 +476,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../../score_lifecycle/index.html">Lifecycle Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../score_logging/index.html">Logging</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../score_time/index.html">time_daemon Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../score_crypto/index.html">Crypto Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../score_config_management/index.html">Config Management</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../score_platform/index.html">S-CORE Platform Documentation</a></li>
 </ul>
 </details></li>
@@ -598,7 +600,7 @@ html[data-theme="dark"] .score-testcase-result--disabled {
 </style>
 <section id="requirements">
 <h1>Requirements<a class="headerlink" href="#requirements" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-8b7a7edd">
+<div class="need_container docutils container" id="SNCB-4c3ca3be">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__filesystem_lib_requirements">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -618,6 +620,7 @@ html[data-theme="dark"] .score-testcase-result--disabled {
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">requirements</span><span class="needs_spacer">, </span><span class="needs_data">filesystem_library</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="reference internal" href="../../../../../../process_methods_tools/score_process_description/process_areas/requirements_engineering/requirements_workproducts.html#wp__requirements_comp" title="doc__filesystem_lib_requirements">wp__requirements_comp</a></span></span></div>
@@ -644,7 +647,7 @@ html[data-theme="dark"] .score-testcase-result--disabled {
 </div>
 <section id="functional-requirements">
 <h2>Functional Requirements<a class="headerlink" href="#functional-requirements" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-53c9a032">
+<div class="need_container docutils container" id="SNCB-6348ae9d">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__filesystem__api_abstraction">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -664,8 +667,9 @@ html[data-theme="dark"] .score-testcase-result--disabled {
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span><span class="needs_spacer">, </span><span class="needs_data">filesystem</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
-<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/filesystem/details/standard_filesystem_test.cpp#L835">FilesystemCopyFile__SourceReplacedByFifoAfterStatusCheckIsRejectedWithoutBlocking<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/filesystem/details/standard_filesystem_test.cpp#L859">FilesystemCopyFile__DestinationReplacedByFifoAfterStatusCheckIsRejectedWithoutBlocking<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/filesystem/details/standard_filesystem_test.cpp#L835">FilesystemCopyFile__SourceReplacedByFifoAfterStatusCheckIsRejectedWithoutBlocking<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/filesystem/details/standard_filesystem_test.cpp#L859">FilesystemCopyFile__DestinationReplacedByFifoAfterStatusCheckIsRejectedWithoutBlocking<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/requirements/index.html#feat_req__baselibs__filesystem_library" title="comp_req__filesystem__api_abstraction">feat_req__baselibs__filesystem_library</a></span></span></div>
@@ -692,7 +696,7 @@ html[data-theme="dark"] .score-testcase-result--disabled {
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-aced1078">
+<div class="need_container docutils container" id="SNCB-6bf0c7d0">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__filesystem__path_utilities">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -712,6 +716,7 @@ html[data-theme="dark"] .score-testcase-result--disabled {
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span><span class="needs_spacer">, </span><span class="needs_data">filesystem</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
@@ -739,7 +744,7 @@ html[data-theme="dark"] .score-testcase-result--disabled {
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-52f7aafd">
+<div class="need_container docutils container" id="SNCB-3b439055">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__filesystem__directory_iterators">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -759,6 +764,7 @@ html[data-theme="dark"] .score-testcase-result--disabled {
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span><span class="needs_spacer">, </span><span class="needs_data">filesystem</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
@@ -786,7 +792,7 @@ html[data-theme="dark"] .score-testcase-result--disabled {
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-4417d705">
+<div class="need_container docutils container" id="SNCB-479c3860">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__filesystem__file_io">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -806,8 +812,9 @@ html[data-theme="dark"] .score-testcase-result--disabled {
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span><span class="needs_spacer">, </span><span class="needs_data">filesystem</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
-<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/filesystem/filestream/file_factory_test.cpp#L244">FileFactoryFailedAtomicUpdateTest__CloseKeepsTargetUnchanged<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/filesystem/filestream/file_factory_test.cpp#L266">FileFactoryFailedAtomicUpdateTest__DestructionKeepsTargetUnchanged<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/filesystem/filestream/file_buf_test.cpp#L116">FileBufTest__DiscardClosesFile<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/filesystem/filestream/file_buf_test.cpp#L129">AtomicFileBufTest__DiscardRemovesTemporaryFileWithoutRename<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/filesystem/filestream/file_buf_test.cpp#L147">AtomicFileBufTest__DiscardReportsCloseFailure<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/filesystem/filestream/file_buf_test.cpp#L165">AtomicFileBufTest__DiscardOnClosedFileDoesNothing<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/filesystem/filestream/file_factory_test.cpp#L244">FileFactoryFailedAtomicUpdateTest__CloseKeepsTargetUnchanged<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/filesystem/filestream/file_factory_test.cpp#L266">FileFactoryFailedAtomicUpdateTest__DestructionKeepsTargetUnchanged<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/filesystem/filestream/file_buf_test.cpp#L116">FileBufTest__DiscardClosesFile<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/filesystem/filestream/file_buf_test.cpp#L129">AtomicFileBufTest__DiscardRemovesTemporaryFileWithoutRename<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/filesystem/filestream/file_buf_test.cpp#L147">AtomicFileBufTest__DiscardReportsCloseFailure<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/filesystem/filestream/file_buf_test.cpp#L165">AtomicFileBufTest__DiscardOnClosedFileDoesNothing<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/requirements/index.html#feat_req__baselibs__filesystem_library" title="comp_req__filesystem__file_io">feat_req__baselibs__filesystem_library</a></span></span></div>
@@ -834,7 +841,7 @@ html[data-theme="dark"] .score-testcase-result--disabled {
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-0d2657b0">
+<div class="need_container docutils container" id="SNCB-630e3309">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__filesystem__regular_file_open">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -854,8 +861,9 @@ html[data-theme="dark"] .score-testcase-result--disabled {
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span><span class="needs_spacer">, </span><span class="needs_data">filesystem</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
-<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/filesystem/filestream/file_factory_test.cpp#L493">FileFactoryTest__OpenRegularFileReadsRegularFile<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/filesystem/filestream/file_factory_test.cpp#L509">FileFactoryTest__OpenRegularFileCreatesAndWritesRegularFile<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/filesystem/filestream/file_factory_test.cpp#L529">FileFactoryTest__OpenRegularFileRejectsFifoForReadingWithoutBlocking<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/filesystem/filestream/file_factory_test.cpp#L546">FileFactoryTest__OpenRegularFileRejectsFifoForWritingWithoutBlocking<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/filesystem/filestream/file_factory_test.cpp#L563">FileFactoryTest__OpenRegularFileRejectsDirectory<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/filesystem/filestream/file_factory_test.cpp#L576">FileFactoryTest__OpenRegularFileFailsForMissingFile<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/filesystem/filestream/file_factory_test.cpp#L589">FileFactoryTestWithStatMock__OpenRegularFileClosesFileWhenStatusIsUnavailable<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/filesystem/filestream/file_factory_test.cpp#L629">OpenRegularFileWithFcntlMock__RestoresBlockingIo<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/filesystem/filestream/file_factory_test.cpp#L646">OpenRegularFileWithFcntlMock__FailsWhenStatusFlagsCannotBeRead<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/filesystem/filestream/file_factory_test.cpp#L661">OpenRegularFileWithFcntlMock__FailsWhenBlockingIoCannotBeRestored<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/filesystem/filestream/file_factory_test_extra.cpp#L124">FileFactoryTestExtra__OpenRegularFileClosesFileWhenCreateFileStreamFails<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/filesystem/filestream/file_factory_test.cpp#L493">FileFactoryTest__OpenRegularFileReadsRegularFile<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/filesystem/filestream/file_factory_test.cpp#L509">FileFactoryTest__OpenRegularFileCreatesAndWritesRegularFile<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/filesystem/filestream/file_factory_test.cpp#L529">FileFactoryTest__OpenRegularFileRejectsFifoForReadingWithoutBlocking<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/filesystem/filestream/file_factory_test.cpp#L546">FileFactoryTest__OpenRegularFileRejectsFifoForWritingWithoutBlocking<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/filesystem/filestream/file_factory_test.cpp#L563">FileFactoryTest__OpenRegularFileRejectsDirectory<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/filesystem/filestream/file_factory_test.cpp#L576">FileFactoryTest__OpenRegularFileFailsForMissingFile<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/filesystem/filestream/file_factory_test.cpp#L589">FileFactoryTestWithStatMock__OpenRegularFileClosesFileWhenStatusIsUnavailable<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/filesystem/filestream/file_factory_test.cpp#L629">OpenRegularFileWithFcntlMock__RestoresBlockingIo<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/filesystem/filestream/file_factory_test.cpp#L646">OpenRegularFileWithFcntlMock__FailsWhenStatusFlagsCannotBeRead<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/filesystem/filestream/file_factory_test.cpp#L661">OpenRegularFileWithFcntlMock__FailsWhenBlockingIoCannotBeRestored<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/filesystem/filestream/file_factory_test_extra.cpp#L124">FileFactoryTestExtra__OpenRegularFileClosesFileWhenCreateFileStreamFails<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/requirements/index.html#feat_req__baselibs__filesystem_library" title="comp_req__filesystem__regular_file_open">feat_req__baselibs__filesystem_library</a></span></span></div>
@@ -882,7 +890,7 @@ a regular file.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-f595fbcd">
+<div class="need_container docutils container" id="SNCB-6662307d">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__filesystem__full_testability">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -902,6 +910,7 @@ a regular file.</p></td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span><span class="needs_spacer">, </span><span class="needs_data">filesystem</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Non-Functional</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
@@ -931,7 +940,7 @@ a regular file.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-b6d16148">
+<div class="need_container docutils container" id="SNCB-45fd84f4">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__filesystem__file_utils">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -951,6 +960,7 @@ a regular file.</p></td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span><span class="needs_spacer">, </span><span class="needs_data">filesystem</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
@@ -978,7 +988,7 @@ a regular file.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-da3d837a">
+<div class="need_container docutils container" id="SNCB-c30d0735">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__filesystem__mock_fake">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -998,8 +1008,9 @@ a regular file.</p></td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span><span class="needs_spacer">, </span><span class="needs_data">filesystem</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Non-Functional</span></span></div>
-<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/filesystem/filestream/file_factory_fake_test.cpp#L55">FileFactoryFakeTest__AtomicUpdateOfFailedStreamKeepsContent<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/filesystem/filestream/file_factory_fake_test.cpp#L77">FileFactoryFakeTest__AtomicUpdateKeepsContentOfStreamFailingAfterClose<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/filesystem/filestream/file_factory_fake_test.cpp#L99">FileFactoryFakeTest__OpenRegularFileReadsStringStream<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.19/score/filesystem/filestream/file_factory_fake_test.cpp#L118">FileFactoryFakeTest__OpenRegularFileFailsToOpenStringStream<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/filesystem/filestream/file_factory_fake_test.cpp#L55">FileFactoryFakeTest__AtomicUpdateOfFailedStreamKeepsContent<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/filesystem/filestream/file_factory_fake_test.cpp#L77">FileFactoryFakeTest__AtomicUpdateKeepsContentOfStreamFailingAfterClose<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/filesystem/filestream/file_factory_fake_test.cpp#L99">FileFactoryFakeTest__OpenRegularFileReadsStringStream<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.21/score/filesystem/filestream/file_factory_fake_test.cpp#L118">FileFactoryFakeTest__OpenRegularFileFailsToOpenStringStream<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/baselibs/requirements/index.html#feat_req__baselibs__filesystem_library" title="comp_req__filesystem__mock_fake">feat_req__baselibs__filesystem_library</a></span></span></div>
@@ -1029,7 +1040,7 @@ a regular file.</p></td>
 </section>
 <section id="assumptions-of-use-aou">
 <h2>Assumptions of Use (AoU)<a class="headerlink" href="#assumptions-of-use-aou" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-e7615748">
+<div class="need_container docutils container" id="SNCB-8d1d4fb3">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_aou_req table" id="aou_req__filesystem__low_level_use_only">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1049,6 +1060,7 @@ a regular file.</p></td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span><span class="needs_spacer">, </span><span class="needs_data">filesystem</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
@@ -1073,7 +1085,7 @@ a regular file.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-35954714">
+<div class="need_container docutils container" id="SNCB-ac1b158b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_aou_req table" id="aou_req__filesystem__supported_path_formats">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1093,6 +1105,7 @@ a regular file.</p></td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span><span class="needs_spacer">, </span><span class="needs_data">filesystem</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
@@ -1117,7 +1130,7 @@ a regular file.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-1206033c">
+<div class="need_container docutils container" id="SNCB-c2309714">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_aou_req table" id="aou_req__filesystem__error_handling">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1137,6 +1150,7 @@ a regular file.</p></td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span><span class="needs_spacer">, </span><span class="needs_data">filesystem</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
@@ -1161,7 +1175,7 @@ a regular file.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-26f2902b">
+<div class="need_container docutils container" id="SNCB-9ff01b6e">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_aou_req table" id="aou_req__filesystem__path_validation">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1181,6 +1195,7 @@ a regular file.</p></td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span><span class="needs_spacer">, </span><span class="needs_data">filesystem</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
@@ -1207,7 +1222,7 @@ a regular file.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-868ff07f">
+<div class="need_container docutils container" id="SNCB-1521a28a">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_aou_req table" id="aou_req__filesystem__thread_safety">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1227,6 +1242,7 @@ a regular file.</p></td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span><span class="needs_spacer">, </span><span class="needs_data">filesystem</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Non-Functional</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
@@ -1252,7 +1268,7 @@ a regular file.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-511a2279">
+<div class="need_container docutils container" id="SNCB-579bcd72">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_aou_req table" id="aou_req__filesystem__performance">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1272,6 +1288,7 @@ a regular file.</p></td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span><span class="needs_spacer">, </span><span class="needs_data">filesystem</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Non-Functional</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>

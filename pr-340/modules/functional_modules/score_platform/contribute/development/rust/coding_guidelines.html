@@ -448,6 +448,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_lifecycle/index.html">Lifecycle Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_logging/index.html">Logging</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_time/index.html">time_daemon Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_crypto/index.html">Crypto Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_config_management/index.html">Config Management</a></li>
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="../../../index.html">S-CORE Platform Documentation</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../../../users_guide/index.html">User’s Guide</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../architecture/index.html">Platform Architecture</a></li>
@@ -560,7 +562,7 @@
                   
   <section id="writing-rust-code-incl-coding-guidelines">
 <h1>Writing Rust Code incl. Coding Guidelines<a class="headerlink" href="#writing-rust-code-incl-coding-guidelines" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-540c40e7">
+<div class="need_container docutils container" id="SNCB-c5012358">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__rust_coding_guidelines">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -579,7 +581,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="reference internal" href="../../../../../process_methods_tools/score_process_description/process_areas/implementation/implementation_workproducts.html#wp__sw_development_plan" title="doc__rust_coding_guidelines">wp__sw_development_plan</a></span></span></div>
 </span></div>
@@ -821,9 +824,9 @@ settings are maintained centrally in the
 <p>CodeQL is handled separately from this repository; see <em>Rust Tooling: CodeQL</em>
 above and <a class="reference internal" href="../../../platform_management_plan/software_verification.html"><span class="doc">Software Verification Plan</span></a>.</p>
 <ul class="simple">
-<li><p><a class="reference external" href="https://github.com/eclipse-score/score_rust_policies/blob/main/clippy/relaxed/Cargo.toml">Practical baseline (relaxed)</a> —
+<li><p><a class="reference external" href="https://github.com/eclipse-score/score_rust_policies/blob/main/clippy/relaxed/clippy.toml">Practical baseline (relaxed)</a> —
 suitable for general SCORE components.</p></li>
-<li><p><a class="reference external" href="https://github.com/eclipse-score/score_rust_policies/blob/main/clippy/strict/Cargo.toml">Strict / ASIL variant</a> —
+<li><p><a class="reference external" href="https://github.com/eclipse-score/score_rust_policies/blob/main/clippy/strict/clippy.toml">Strict / ASIL variant</a> —
 for safety-critical code requiring stricter enforcement.</p></li>
 </ul>
 <section id="rust-tooling-configuration-and-evidence">
@@ -831,6 +834,15 @@ for safety-critical code requiring stricter enforcement.</p></li>
 <p>The settings below are thematically aligned with the Safety-Critical Rust
 Coding Guidelines, especially their sections on errors, concurrency, unsafety,
 FFI, compilation, and compliance.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The lint set and release profile described in this section are the <strong>target state</strong> and are
+<strong>not yet enforced</strong>. The <code class="docutils literal notranslate"><span class="pre">strict</span></code> and <code class="docutils literal notranslate"><span class="pre">relaxed</span></code> Clippy configurations in <code class="docutils literal notranslate"><span class="pre">score_rust_policies</span></code>
+currently only define the minimum supported Rust version, so modules running Clippy via the
+<code class="docutils literal notranslate"><span class="pre">clippy_strict</span></code> aspect apply Clippy’s default lint groups only. <code class="docutils literal notranslate"><span class="pre">[lints]</span></code> and <code class="docutils literal notranslate"><span class="pre">[profile]</span></code>
+sections in a <code class="docutils literal notranslate"><span class="pre">Cargo.toml</span></code> are not applied to Bazel builds. The settings become mandatory once
+they are provided centrally in <code class="docutils literal notranslate"><span class="pre">score_rust_policies</span></code> (see <a class="reference internal" href="../../../platform_management_plan/software_development.html#doc__software_development_plan" title="doc__software_development_plan"><em class="xref need">Software Development Plan (doc__software_development_plan)</em></a>).</p>
+</div>
 <p>The concrete <code class="docutils literal notranslate"><span class="pre">rustc</span></code> and Clippy lints, their levels, and the release profile
 are project policy decisions maintained in <code class="docutils literal notranslate"><span class="pre">score_rust_policies</span></code>. The
 following external, authoritative sources document the semantics and effects of
@@ -844,7 +856,7 @@ different policy intent for the compiler and Clippy levels where documented.
 Commented-out, toolchain-dependent candidates are not active options and are
 therefore excluded.</p>
 <div class="pst-scrollable-table-container"><table class="table" id="id3">
-<caption><span class="caption-number">Table 156 </span><span class="caption-text">Guideline topics and complete configured tool checks</span><a class="headerlink" href="#id3" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 191 </span><span class="caption-text">Guideline topics and complete configured tool checks</span><a class="headerlink" href="#id3" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 17.1%" />
 <col style="width: 27.4%" />

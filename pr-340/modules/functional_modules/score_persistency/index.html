@@ -454,6 +454,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../score_lifecycle/index.html">Lifecycle Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../score_logging/index.html">Logging</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../score_time/index.html">time_daemon Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../score_crypto/index.html">Crypto Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../score_config_management/index.html">Config Management</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../score_platform/index.html">S-CORE Platform Documentation</a></li>
 </ul>
 </details></li>
@@ -608,7 +610,7 @@ It integrates best practices for build, test, CI/CD and documentation.</p>
 The integration of the module into a Bazel project is described in <code class="docutils literal notranslate"><span class="pre">examples/README.md</span></code>.</p>
 </section>
 <section id="quick-start-building-and-testing">
-<span id="quick-start-building-testing"></span><h2>Quick Start - Building and Testing<a class="headerlink" href="#quick-start-building-and-testing" title="Link to this heading">#</a></h2>
+<span id="persistency-quick-start-building-testing"></span><h2>Quick Start - Building and Testing<a class="headerlink" href="#quick-start-building-and-testing" title="Link to this heading">#</a></h2>
 <p>To build the module:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bazel<span class="w"> </span>build<span class="w"> </span>--config<span class="o">=</span>score-linux-x86_64<span class="w"> </span>--<span class="w"> </span>//score/...
 </pre></div>
@@ -616,7 +618,7 @@ The integration of the module into a Bazel project is described in <code class="
 <p>Building without an explicit <code class="docutils literal notranslate"><span class="pre">--config</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">score-linux-x86_64</span></code>, <code class="docutils literal notranslate"><span class="pre">score-qnx-x86_64</span></code>, <code class="docutils literal notranslate"><span class="pre">score-qnx-aarch64</span></code>) is not supported.
 The config <code class="docutils literal notranslate"><span class="pre">score-linux-aarch64</span></code> is supported too.
 Its tests need <code class="docutils literal notranslate"><span class="pre">qemu-user</span></code>.
-The QNX configs need QNX SDP credentials (<code class="docutils literal notranslate"><span class="pre">SCORE_QNX_USER</span></code>, <code class="docutils literal notranslate"><span class="pre">SCORE_QNX_PASSWORD</span></code>) and a QNX license.
+The QNX configs need GitHub package download access and a QNX license; see <a class="reference external" href="https://github.com/eclipse-score/persistency/blob/main/README.md#qnx-sdk-access">QNX SDK access</a> for setup.
 Run the QNX unit tests with <code class="docutils literal notranslate"><span class="pre">run-under-qnx-x86_64</span></code> or <code class="docutils literal notranslate"><span class="pre">run-under-qnx-aarch64</span></code>.
 These configs run the tests in a QEMU VM and need <code class="docutils literal notranslate"><span class="pre">qemu-system-x86_64</span></code> or <code class="docutils literal notranslate"><span class="pre">qemu-system-aarch64</span></code>.
 The x86_64 VM uses KVM when it is available.

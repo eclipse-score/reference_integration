@@ -459,6 +459,8 @@
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_logging/index.html">Logging</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_time/index.html">time_daemon Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_crypto/index.html">Crypto Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_config_management/index.html">Config Management</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_platform/index.html">S-CORE Platform Documentation</a></li>
 </ul>
 </details></li>
@@ -596,7 +598,11 @@ configuration) that signal completion by exiting cleanly.</p>
 </pre></div>
 </div>
 <p>The component is considered ready once the file specified in <code class="docutils literal notranslate"><span class="pre">file_path</span></code>
-reaches the desired state (<code class="docutils literal notranslate"><span class="pre">Exists</span></code> or <code class="docutils literal notranslate"><span class="pre">NotExisting</span></code>).</p>
+reaches the desired state (<code class="docutils literal notranslate"><span class="pre">Exists</span></code> or <code class="docutils literal notranslate"><span class="pre">NotExisting</span></code>).
+For a component whose process reports via the lifecycle API (application types
+<code class="docutils literal notranslate"><span class="pre">Reporting</span></code>, <code class="docutils literal notranslate"><span class="pre">Reporting_And_Supervised</span></code> and <code class="docutils literal notranslate"><span class="pre">State_Manager</span></code>), the process
+must first report <code class="docutils literal notranslate"><span class="pre">kRunning</span></code>; only then is the file state waited for.
+Both share the <code class="docutils literal notranslate"><span class="pre">ready_timeout_ms</span></code>.</p>
 <p>The Launch Manager polls for the existence or deletion of the file with the
 configured <code class="docutils literal notranslate"><span class="pre">polling_interval</span></code>.</p>
 </section>
