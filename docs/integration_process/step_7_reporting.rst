@@ -80,12 +80,11 @@ Where the results are exported
 Component coverage in the documentation
 ---------------------------------------
 
-``scripts/module_tests.py`` uses ``--config=llvm_cov`` and exports reports through
-``@score_coverage//:generate_coverage_html`` for the integrated Baselibs, Crypto,
-Persistency, Logging, Kyron, Lifecycle and Time versions. Communication and Config
-Management run their unit tests without coverage until a version using
-``coverage_tool`` is integrated; the
-activation points are commented in ``COVERAGE_MODULES`` in the script.
+For every module in ``COVERAGE_MODULES``, ``scripts/module_tests.py`` uses
+``--config=llvm_cov`` and exports the report through
+``@score_coverage//:generate_coverage_html``. The other modules run their unit
+tests without coverage until a version using ``coverage_tool`` is integrated;
+the script lists them as comments in ``COVERAGE_MODULES``, ready to be enabled.
 
 The export uses ``COVERAGE_THRESHOLD=0`` to collect evidence without adding a
 percentage gate. It contains plain LCOV at ``coverage/coverage_report.dat`` and
