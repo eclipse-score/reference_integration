@@ -19,8 +19,9 @@ Step 4 — Get built and tested on the target platforms
    :class: tip
 
    **Target-platform builds & tests** — Your module is actually **compiled and
-   tested by the pipelines** — built for and deployed to every target platform
-   (Linux, QNX, AutoSD, EBcLfSA), offered in the interactive CLI,
+   tested by the pipelines** — built for every target platform (Linux, QNX,
+   AutoSD, EBcLfSA), deployed as part of the platform into every image,
+   demonstrated by a showcase in the interactive CLI,
    and exercised by CI. This is the rung that turns a library into something
    that *runs* inside the integration images.
 
@@ -107,37 +108,112 @@ first run. The release archives for stock Linux distributions are installed and
 run as described in
 `deploy/README.md <https://github.com/eclipse-score/reference_integration/blob/main/deploy/README.md>`_.
 
-Two ways to get your module onto the images
--------------------------------------------
+Getting your module onto the images
+-----------------------------------
 
-There are two ways to make your binary part of the images. Both are done once
-and reach every image:
+The image content is split into three layers:
 
-* **As a showcase.** Bundle your binary into the aggregate ``//showcases``
-  package; it is deployed into every image and offered in the interactive CLI.
-  This is the route for applications that demonstrate or exercise a module.
-  See :ref:`add_showcase` below.
-* **As part of the platform.** Package the component under ``deploy/`` and add
-  it to ``//deploy:platform_bundle``, which every image consumes. This is the
-  route for components that must always be present, typically a daemon such as
-  the ``datarouter`` or the ``launch_manager``. See :ref:`add_directly` below.
+* **Image** (``images/<variant>``) — boot, kernel, drivers, rootfs skeleton.
+* **Platform** (``deploy/``) — the S-CORE modules as deployed. This is what a
+  conformance check treats as the system under test.
+* **Showcases** (``showcases/``) — applications that demonstrate and verify the
+  platform, removable without touching the two layers below.
+
+Your module's applications, daemons and their configuration always go into the
+**platform**: package them under ``deploy/<module>`` and add them to
+``//deploy:platform_bundle``, which every image consumes (see
+:ref:`add_directly`). This is done once and reaches every image.
+
+**Showcases** are only for showcase applications: small programs that
+demonstrate or exercise the deployed platform, are started from the
+interactive CLI and are what the platform integration tests of Step 6 run (see
+:ref:`add_showcase`). A showcase must never ship the component it exercises,
+otherwise it verifies the binary it brought along instead of the one the
+platform deployed. The lifecycle module is the illustrative case — the
+``launch_manager`` daemon is deployed from ``deploy/lifecycle``, while the
+applications it supervises stay in ``showcases/simple_lifecycle``.
+
+.. _add_directly:
+
+Deploy your module as part of the platform
+------------------------------------------
+
+**1. Package the component.** Declare destination path and permissions as a
+``pkg_files`` target in ``deploy/<module>/BUILD``. Because the binary is
+resolved per platform (not per architecture), one definition serves every
+image, and ``score_rules_imagefs`` generates the matching ``mkifs`` directives
+so nothing has to be added to ``system.build``:
+
+.. code-block:: python
+
+   # deploy/logging/BUILD
+   pkg_files(
+       name = "datarouter_bin",
+       srcs = ["@score_logging//score/datarouter"],
+       attributes = pkg_attributes(mode = "0755"),
+       prefix = "usr/bin/datarouter",
+       strip_prefix = strip_prefix.files_only(),
+   )
+
+**2. Register it in the platform bundle.** This is *not* per-image work: every
+image already consumes the aggregate — the QNX images as ``platform_bundle``,
+the container-based images and the release archives as ``platform_tar`` — so
+adding your target to it is enough.
+
+.. code-block:: python
+
+   # deploy/BUILD
+   pkg_filegroup(
+       name = "platform_bundle",
+       srcs = [
+           # ...
+           "//deploy/logging:datarouter_bin",
+       ],
+       visibility = ["//visibility:public"],
+   )
+
+   # images/qnx_x86_64/build/BUILD  (already present, shown for context)
+   qnx_ifs(
+       name = "init",
+       srcs = [
+           # ...
+           "//deploy:platform_bundle",
+       ],
+       build_file = "init.build",
+       extra_build_files = ["system.build"],
+   )
+
+Note that ``qnx_ifs`` rejects anything in ``srcs`` that does not provide a
+``rules_pkg`` provider, so a plain ``filegroup`` or a bare label will not work -
+wrap it in ``pkg_files``.
+
+**3. Document the deployed location.** Add your component and its path to the
+contract table in
+`deploy/README.md <https://github.com/eclipse-score/reference_integration/blob/main/deploy/README.md>`_;
+showcases may rely on exactly these locations and nothing else.
+`images/qnx_x86_64/build/BUILD <https://github.com/eclipse-score/reference_integration/blob/main/images/qnx_x86_64/build/BUILD>`_
+shows how an image consumes the bundle.
 
 .. _add_showcase:
 
-Add a runtime showcase
-----------------------
-A *showcase* is the vehicle that gets your module onto the platforms: you bundle
-a runnable binary, and the aggregate ``//showcases`` package is deployed into
-**every** image automatically. You do this once — there is no per-platform work.
+Add a showcase application
+--------------------------
+
+A *showcase* demonstrates or verifies the deployed platform at runtime: you
+bundle a small runnable program, and the aggregate ``//showcases`` package is
+deployed into **every** image automatically and offered in the interactive CLI.
+You do this once — there is no per-platform work. The showcase uses your
+module's platform components from their deployed locations; it does not bring
+its own copy.
 
 There are two patterns under `showcases/ <https://github.com/eclipse-score/reference_integration/tree/main/showcases>`_:
 
 * **Standalone** (`showcases/standalone <https://github.com/eclipse-score/reference_integration/tree/main/showcases/standalone>`_) — bundle
-  a binary that already exists in your module's repo.
-* **Composed** — a small binary defined *here* that combines several modules.
+  an example program that already exists in your module's repo.
+* **Composed** — a small program defined *here* that combines several modules.
 
-**1. Define the bundle.** Add a ``score_pkg_bundle`` target. To re-use a binary
-that lives in your module:
+**1. Define the bundle.** Add a ``score_pkg_bundle`` target. To re-use an
+example program that lives in your module:
 
 .. code-block:: python
 
@@ -189,81 +265,6 @@ the aggregate ``score_pkg_bundle`` in
 Once your bundle is part of ``//showcases``, it is reachable from
 ``//images/<platform>:image`` and is therefore **built by every platform CI
 job** automatically.
-
-.. _add_directly:
-
-Deploy a component as part of the platform
-------------------------------------------
-
-If your component is not a showcase — for example a background daemon that must
-always be present — it belongs to the *deployed platform* rather than to the
-demonstration layer. The image content is split into three layers:
-
-* **Image** (``images/<variant>``) — boot, kernel, drivers, rootfs skeleton.
-* **Platform** (``deploy/``) — the S-CORE modules as deployed. This is what a
-  conformance check treats as the system under test.
-* **Showcases** (``showcases/``) — applications that demonstrate and verify the
-  platform, removable without touching the two layers below.
-
-Keep the two apart: a showcase must never ship the component it exercises,
-otherwise it verifies the binary it brought along instead of the one the
-distribution deployed. The lifecycle module is the illustrative case — the
-``launch_manager`` daemon is deployed from ``deploy/lifecycle``, while the
-applications it supervises stay in ``showcases/simple_lifecycle``.
-
-**1. Package the component.** Declare destination path and permissions as a
-``pkg_files`` target in ``deploy/<module>/BUILD``. Because the binary is
-resolved per platform (not per architecture), one definition serves every
-image, and ``score_rules_imagefs`` generates the matching ``mkifs`` directives
-so nothing has to be added to ``system.build``:
-
-.. code-block:: python
-
-   # deploy/logging/BUILD
-   pkg_files(
-       name = "datarouter_bin",
-       srcs = ["@score_logging//score/datarouter"],
-       attributes = pkg_attributes(mode = "0755"),
-       prefix = "usr/bin/datarouter",
-       strip_prefix = strip_prefix.files_only(),
-   )
-
-**2. Register it in the platform bundle.** This is *not* per-image work: every
-image already consumes the aggregate — the QNX images as ``platform_bundle``,
-the container-based images and the release archives as ``platform_tar`` — so
-adding your target to it is enough.
-
-.. code-block:: python
-
-   # deploy/BUILD
-   pkg_filegroup(
-       name = "platform_bundle",
-       srcs = [
-           # ...
-           "//deploy/logging:datarouter_bin",
-       ],
-       visibility = ["//visibility:public"],
-   )
-
-   # images/qnx_x86_64/build/BUILD  (already present, shown for context)
-   qnx_ifs(
-       name = "init",
-       srcs = [
-           # ...
-           "//deploy:platform_bundle",
-       ],
-       build_file = "init.build",
-       extra_build_files = ["system.build"],
-   )
-
-Note that ``qnx_ifs`` rejects anything in ``srcs`` that does not provide a
-``rules_pkg`` provider, so a plain ``filegroup`` or a bare label will not work -
-wrap it in ``pkg_files``.
-
-See `deploy/README.md <https://github.com/eclipse-score/reference_integration/blob/main/deploy/README.md>`_
-for the contract between the platform and the showcase layer, and
-`images/qnx_x86_64/build/BUILD <https://github.com/eclipse-score/reference_integration/blob/main/images/qnx_x86_64/build/BUILD>`_
-for how an image consumes it.
 
 If your module simply cannot run on a given platform, mark the affected targets
 with ``target_compatible_with`` in your module, or keep the showcase out of that
