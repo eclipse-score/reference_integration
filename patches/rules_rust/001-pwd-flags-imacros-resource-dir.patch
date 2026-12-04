@@ -2,6 +2,9 @@ Make the -imacros and -resource-dir paths of cargo build scripts absolute, as up
 rules_rust does (_pwd_flags_imacros / _pwd_flags_resource_dir). toolchains_llvm passes both
 execroot-relative, so cc-rs build scripts fail under the unified clang coverage toolchain.
 
+Drop this patch once S-CORE moves to rules_rust >= 0.72.0, the first upstream release that
+contains _pwd_flags_imacros and _pwd_flags_resource_dir.
+
 --- a/cargo/private/cargo_build_script.bzl
 +++ b/cargo/private/cargo_build_script.bzl
 @@ -232,7 +232,31 @@
