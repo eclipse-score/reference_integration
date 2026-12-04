@@ -133,6 +133,22 @@ platform deployed. The lifecycle module is the illustrative case — the
 ``launch_manager`` daemon is deployed from ``deploy/lifecycle``, while the
 applications it supervises stay in ``showcases/simple_lifecycle``.
 
+.. note::
+
+   **Known deviations, to be aligned.** The repository does not follow this
+   split everywhere yet:
+
+   * ``//showcases/standalone:crypto`` ships the module's ``crypto_daemon`` and
+     ``cryptoki_cdylib`` as a build-only bundle without a ``*.score.json``, so
+     that they get built for QNX. They belong to ``deploy/crypto``.
+   * ``//deploy/diagnostics`` also ships ``sovd-client``, an example client that
+     only the diagnostics showcase uses. It belongs to ``showcases/diagnostics``.
+   * ``//showcases/standalone:persistency`` ships the module's ``kvs_tool``, a
+     tool rather than an example program. Whether it belongs to the platform is
+     still open.
+
+   Do not take these as a pattern for a new module.
+
 .. _add_directly:
 
 Deploy your module as part of the platform
