@@ -59,3 +59,14 @@ jobs:
         with:
           name: sbom-spdx
           path: bazel-bin/sbom.spdx.json
+      # Published once per release: consumers pin its sha256, and every rebuild
+      # changes it (creation timestamp), so a re-run must not replace it.
+      - name: Attach product SBOM to GitHub Release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v3.0.4
+        with:
+          files: bazel-bin/sbom.spdx.json
+          overwrite_files: false
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

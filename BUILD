@@ -70,9 +70,17 @@ sbom(
         "//showcases/cli:cli",
         "@score_communication//score/mw/com/doc/tutorial/rust/chapter_3:producer_app",
         "@score_communication//score/mw/com/doc/tutorial/rust/chapter_4:consumer_app",
+        "@score_config_management//score/config_management/config_daemon/code:config_daemon",
+        "@score_crypto//score/crypto/src/daemon:crypto_daemon",
+        "@score_crypto//score/cryptoki:cryptoki_cdylib",
+        "@score_diagnostics//score/examples/sovd-client:sovd_client_files",
+        # Not listed: @score_diagnostics//score/opensovd-cda:cda_files. score_sbom 0.1.2 fails on
+        # crates that both crate_index and score_diagnostics' cda_crates provide (e.g. foldhash@0.2.0).
+        "@score_diagnostics//score/opensovd-core:gateway_files",
         "@score_kyron//examples:main_macro",
         "@score_kyron//examples:safety_task",
         "@score_kyron//examples:select",
+        "@score_lifecycle//score/launch_manager",
         "@score_logging//score/test/component/dlt_generator_app:dlt_generator",
         "@score_logging//score/test/component/logging_app:logging_app",
         "@score_time//examples/time/high_res_steady_time",
