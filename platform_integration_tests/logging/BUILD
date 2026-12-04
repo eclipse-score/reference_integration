@@ -53,6 +53,8 @@ py_itf_test(
         # properties into `testlink` attributes on the referenced stakeholder
         # requirement needs.
         "@score_itf//score/itf/plugins:attribute_plugin",
+        # Needed to import DltRecord for parsing the kFile-written DLT binary.
+        "@score_itf//score/itf/plugins:dlt_plugin",
     ],
     tags = [
         "manual",

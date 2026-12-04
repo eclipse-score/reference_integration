@@ -17,7 +17,11 @@ integration tests. All such tests in this package are combined into a single
 suite by the ``pit`` target in this package's ``BUILD`` file.
 """
 
+import os
+from pathlib import Path
+
 from attribute_plugin import add_test_properties
+from score.itf.plugins.dlt.dlt_window import DltLogRecord
 from showcase_runner import run_showcases
 
 
@@ -28,25 +32,19 @@ from showcase_runner import run_showcases
 )
 def test_logging_file_showcase(target):
     """The kFile logging backend writes a valid DLT binary to the target filesystem."""
-    target.execute("mkdir -p /tmp/mw_log")
-    target.execute("rm -f /tmp/mw_log/EXA.dlt")
+    target.execute("rm -f /tmp/EXA.dlt")
     output = run_showcases(target, "Logging File Demo")
     assert "mw::log initialization error" not in output, (
         f"mw::log fell back to console logging — kFile config was not found:\n{output}"
     )
     assert "EXA DFLT" in output, f"logging_app APID/CTID not found — kFile config was not applied:\n{output}"
 
-    exit_code, _ = target.execute("test -f /tmp/mw_log/EXA.dlt")
-    assert exit_code == 0, "EXA.dlt not found — kFile backend did not write to /tmp/mw_log"
-
-    exit_code, size_out = target.execute("wc -c < /tmp/mw_log/EXA.dlt")
-    assert exit_code == 0
-    assert int(size_out.decode(errors="replace").strip()) > 0, "EXA.dlt is empty"
-
-    exit_code, magic_out = target.execute("dd if=/tmp/mw_log/EXA.dlt bs=1 count=4 2>/dev/null | od -A n -t x1")
-    assert exit_code == 0
-    magic = magic_out.decode(errors="replace").replace(" ", "").replace("\n", "").lower()
-    assert "444c5401" in magic, f"EXA.dlt does not start with DLT\\x01 magic — got: {magic}"
+    local_dlt = str(Path(os.environ["TEST_UNDECLARED_OUTPUTS_DIR"]) / "EXA.dlt")
+    target.download("/tmp/EXA.dlt", local_dlt)
+    record = DltLogRecord(local_dlt)
+    assert record.find(query={"apid": "EXA", "ctid": "DFLT"}, full_match=False), (
+        "EXA.dlt contains no EXA/DFLT messages — kFile backend did not write valid DLT data"
+    )
 
 
 @add_test_properties(
