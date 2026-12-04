@@ -37,6 +37,7 @@ Layer 3 may rely on the following, and on nothing else:
 | `launch_manager` | `/usr/bin/launch_manager` |
 | `datarouter` | `/usr/bin/datarouter/datarouter`, config in `/usr/bin/datarouter/etc` |
 | `config_daemon` | `/usr/bin/config_management/config_daemon`, config in `/usr/bin/config_management/etc` |
+| `crypto_daemon` | `/usr/bin/crypto/crypto_daemon`. Binary only: without `./etc/crypto_config.bin` (or `CRYPTO_CONFIG_FILE`) it starts with the OpenSSL software provider and no key slots, which is enough for hashing |
 | `platform_info_service` | `/usr/bin/platform_info/platform_info_service`, config in `/usr/bin/platform_info/etc`; offers the mw::com service `score/platform/info` whose `platform_info` field reports the S-CORE module versions from `known_good.json` (interface in `deploy/platform_info/platform_info.h`) |
 | `opensovd-gateway`, `opensovd-cda`, `sovd-client` | `/usr/bin/diagnostics/`. Binaries only, included in both Linux and QNX images through `//deploy:platform_bundle`. The CDA needs a configuration (`CDA_CONFIG_FILE`) and ECU databases, which the platform does not ship |
 
