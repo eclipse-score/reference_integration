@@ -571,12 +571,11 @@ so failed targets and the tables are visible directly on the workflow run.</p></
 </section>
 <section id="component-coverage-in-the-documentation">
 <h2><span class="section-number">7.3. </span>Component coverage in the documentation<a class="headerlink" href="#component-coverage-in-the-documentation" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">scripts/module_tests.py</span></code> uses <code class="docutils literal notranslate"><span class="pre">--config=llvm_cov</span></code> and exports reports through
-<code class="docutils literal notranslate"><span class="pre">&#64;score_coverage//:generate_coverage_html</span></code> for the integrated Baselibs, Crypto,
-Persistency, Logging, Kyron, Lifecycle and Time versions. Communication and Config
-Management run their unit tests without coverage until a version using
-<code class="docutils literal notranslate"><span class="pre">coverage_tool</span></code> is integrated; the
-activation points are commented in <code class="docutils literal notranslate"><span class="pre">COVERAGE_MODULES</span></code> in the script.</p>
+<p>For every module in <code class="docutils literal notranslate"><span class="pre">COVERAGE_MODULES</span></code>, <code class="docutils literal notranslate"><span class="pre">scripts/module_tests.py</span></code> uses
+<code class="docutils literal notranslate"><span class="pre">--config=llvm_cov</span></code> and exports the report through
+<code class="docutils literal notranslate"><span class="pre">&#64;score_coverage//:generate_coverage_html</span></code>. The other modules run their unit
+tests without coverage until a version using <code class="docutils literal notranslate"><span class="pre">coverage_tool</span></code> is integrated;
+the script lists them as comments in <code class="docutils literal notranslate"><span class="pre">COVERAGE_MODULES</span></code>, ready to be enabled.</p>
 <p>The export uses <code class="docutils literal notranslate"><span class="pre">COVERAGE_THRESHOLD=0</span></code> to collect evidence without adding a
 percentage gate. It contains plain LCOV at <code class="docutils literal notranslate"><span class="pre">coverage/coverage_report.dat</span></code> and
 the detailed HTML report. Source paths are translated to the reference
@@ -598,17 +597,41 @@ bazel<span class="w"> </span>run<span class="w"> </span>//:docs_shim
 </section>
 <section id="verification-status-reports">
 <h2><span class="section-number">7.4. </span>Verification &amp; status reports<a class="headerlink" href="#verification-status-reports" title="Link to this heading">#</a></h2>
-<p>The consolidated reports live under
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/tree/main/docs/verification_report">docs/verification_report</a>, the S-CORE v1.x target under
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/tree/main/docs/s_core_v_1/roadmap">docs/s_core_v_1/roadmap</a>
-and the release-wide progress overview next to the release notes under
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/tree/main/docs/s_core_v_1/releases">docs/s_core_v_1/releases</a>.
-Your module appears in the platform and module
-verification reports as soon as its documentation is part of the build. Once it
-is listed in the <code class="docutils literal notranslate"><span class="pre">target_sw</span></code> section of <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> it also gets a
-colour slot in the per-release progress charts of
-<code class="docutils literal notranslate"><span class="pre">docs/s_core_v_1/releases/progress_overview.rst</span></code> with the next refresh.
-The full catalogue of reports is under <a class="reference internal" href="reference.html#reports"><span class="std std-ref">Reports</span></a>.</p>
+<p>Besides the unit-test and coverage summaries, your module shows up in these
+reports:</p>
+<ul class="simple">
+<li><p><strong>Platform Verification Report</strong>
+(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/platform_verification_report.rst">docs/verification_report/platform_verification_report.rst</a>)
+— rendered by the docs-as-code <code class="docutils literal notranslate"><span class="pre">platform_verification_report</span></code> template from
+the needs of the documentation build. Your module’s requirements,
+architecture and inspections are included automatically once its
+documentation is mounted (Step 2).</p></li>
+<li><p><strong>Module Verification Reports</strong>
+(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/modules/index.rst">docs/verification_report/modules/index.rst</a>)
+— each module provides its own <code class="docutils literal notranslate"><span class="pre">module_verification_report</span></code> page in its
+documentation; the integration only links it. <strong>Add your module’s report to
+that index by hand</strong>, with the path under which its documentation is
+mounted, e.g.
+<code class="docutils literal notranslate"><span class="pre">/modules/functional_modules/score_my_module/verification_report/module_verification_report</span></code>.</p></li>
+<li><p><strong>Integration status dashboard</strong>
+(<a class="reference external" href="../status_dashboard.html">status_dashboard.html</a>) — generated by
+<code class="docutils literal notranslate"><span class="pre">test_and_docs.yml</span></code> from <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code>; every listed module appears
+automatically.</p></li>
+<li><p><strong>Release-wide progress overview</strong>
+(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/docs/s_core_v_1/releases/progress_overview.rst">docs/s_core_v_1/releases/progress_overview.rst</a>)
+— per-release trend charts. The module list is derived from the
+<code class="docutils literal notranslate"><span class="pre">target_sw</span></code> section of <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code>, but the charts are only
+updated when someone refreshes them with <code class="docutils literal notranslate"><span class="pre">scripts/progress_overview/</span></code>.</p></li>
+<li><p><strong>Release notes</strong>
+(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/tree/main/docs/s_core_v_1/releases">docs/s_core_v_1/releases</a>)
+— the module tables of the next release note are generated from
+<code class="docutils literal notranslate"><span class="pre">known_good.json</span></code>.</p></li>
+</ul>
+<p>The S-CORE v1.x target
+(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/docs/s_core_v_1/roadmap/roadmap.rst">docs/s_core_v_1/roadmap/roadmap.rst</a>)
+lists the modules in scope for S-CORE v1.x. It is maintained by hand and is not
+changed by integrating a module. The full catalogue of reports is under
+<a class="reference internal" href="reference.html#reports"><span class="std std-ref">Reports</span></a>.</p>
 </section>
 </section>
 

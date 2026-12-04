@@ -537,9 +537,11 @@ needed; <code class="docutils literal notranslate"><span class="pre">known_good_
 <code class="docutils literal notranslate"><span class="pre">metadata.test_notes</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p>4 · Platforms (build &amp; test)</p></td>
-<td><p>showcase (<code class="docutils literal notranslate"><span class="pre">score_pkg_bundle</span></code> + <code class="docutils literal notranslate"><span class="pre">*.score.json</span></code>, registered in
-<code class="docutils literal notranslate"><span class="pre">showcases/BUILD</span></code>) and/or platform component (<code class="docutils literal notranslate"><span class="pre">deploy/&lt;module&gt;</span></code>,
-registered in <code class="docutils literal notranslate"><span class="pre">//deploy:platform_bundle</span></code>); the image builds are green.</p></td>
+<td><p>module applications and daemons packaged under <code class="docutils literal notranslate"><span class="pre">deploy/&lt;module&gt;</span></code>,
+registered in <code class="docutils literal notranslate"><span class="pre">//deploy:platform_bundle</span></code> and listed in
+<code class="docutils literal notranslate"><span class="pre">deploy/README.md</span></code>; showcase applications only (<code class="docutils literal notranslate"><span class="pre">score_pkg_bundle</span></code>
++ <code class="docutils literal notranslate"><span class="pre">*.score.json</span></code>, registered in <code class="docutils literal notranslate"><span class="pre">showcases/BUILD</span></code>); the image
+builds are green.</p></td>
 </tr>
 <tr class="row-even"><td><p>5 · Component tests</p></td>
 <td><p><em>no own stage yet;</em> module component/integration suites declared in
@@ -551,8 +553,10 @@ registered in <code class="docutils literal notranslate"><span class="pre">//dep
 integration tests under <code class="docutils literal notranslate"><span class="pre">feature_integration_tests</span></code> where needed.</p></td>
 </tr>
 <tr class="row-even"><td><p>7 · Reporting</p></td>
-<td><p>module listed in the unit-test summary; added to <code class="docutils literal notranslate"><span class="pre">COVERAGE_MODULES</span></code>
-once its integrated version supports <code class="docutils literal notranslate"><span class="pre">coverage_tool</span></code>.</p></td>
+<td><p>module listed in the unit-test summary; its module verification report
+linked in <code class="docutils literal notranslate"><span class="pre">docs/verification_report/modules/index.rst</span></code>; added to
+<code class="docutils literal notranslate"><span class="pre">COVERAGE_MODULES</span></code> once its integrated version supports
+<code class="docutils literal notranslate"><span class="pre">coverage_tool</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p>8 · Code quality</p></td>
 <td><p>formatting, copyright and the CodeQL/MISRA C++ scan pass.</p></td>
