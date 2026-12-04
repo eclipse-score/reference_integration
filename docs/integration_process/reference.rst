@@ -152,9 +152,13 @@ The consolidated outputs published by the integration. They are built by
      - All integrated module docs merged into one Sphinx site.
      - `BUILD <https://github.com/eclipse-score/reference_integration/blob/main/BUILD>`_ ``docs(...)`` → ``bazel run //:docs``
    * - Platform verification report
-     - Per-release requirements/architecture verification, safety analyses and
-       per-test-case results.
+     - Requirements, architecture and inspection statistics of every feature in
+       the build, plus the unit-test and coverage summaries.
      - `docs/verification_report/platform_verification_report.rst <https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/platform_verification_report.rst>`_
+   * - Module verification reports
+     - Links to each module's own ``module_verification_report`` page
+       (maintained by hand).
+     - `docs/verification_report/modules/index.rst <https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/modules/index.rst>`_
    * - Unit test summary
      - Per-module unit-test execution table (generated at build time by
        ``module_tests.py report``).
