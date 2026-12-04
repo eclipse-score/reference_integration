@@ -22,11 +22,8 @@ _CLI = "/showcases/bin/cli"
 def run_showcases(target, *names: str) -> str:
     """Run the named showcases via the showcase entrypoint and return output.
 
-    The exit code and the per-example banner only prove the CLI spawned and
-    joined every app; they do NOT prove each app succeeded, because the CLI
-    discards the apps' exit codes (``// anyhow::bail!`` is commented out in
-    ``cli/main.rs``).  Callers must assert meaningful content in the returned
-    output to confirm that the platform feature under test actually worked.
+    The CLI propagates each app's exit code, so a non-zero app exit or a
+    signal kill fails this call.
     """
     selection = ",".join(names)
     exit_code, out = target.execute(f"{_CLI} --examples='{selection}' 2>&1")

@@ -57,6 +57,7 @@ test_suite(
         "//platform_integration_tests/kyron",
         "//platform_integration_tests/lifecycle",
         "//platform_integration_tests/logging",
+        "//platform_integration_tests/logging:logging_dlt",
         "//platform_integration_tests/logging:remote_logging",
         "//platform_integration_tests/persistency",
         "//platform_integration_tests/platform_info",
