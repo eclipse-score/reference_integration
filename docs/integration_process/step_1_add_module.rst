@@ -19,7 +19,7 @@ Step 1 — Adding module to reference integration
    :class: tip
 
    **Module in the graph** — Your module becomes a *known* part of the
-   integration, pinned at an exact commit, enters the **Bazel module graph** and
+   integration, pinned at an exact version or commit, enters the **Bazel module graph** and
    builds cleanly against every other module. This is the foundation every later
    step builds on — afterwards ``@score_my_module//...`` resolves and any other
    target can depend on your module.
@@ -28,7 +28,7 @@ Step 1 — Adding module to reference integration
 ----------------------------------------------
 
 ``known_good.json`` is the single source of truth for which modules — and at
-which commit — are part of the integration. Every other generated file is
+which version or commit — are part of the integration. Every other generated file is
 derived from it, so this is always the first change.
 
 Open `known_good.json <https://github.com/eclipse-score/reference_integration/blob/main/known_good.json>`_. It has two top-level groups
@@ -44,13 +44,12 @@ Add an entry for your module under ``modules.target_sw``:
 
    "score_my_module": {
        "repo": "https://github.com/eclipse-score/my_module.git",
-       "hash": "0000000000000000000000000000000000000000",
+       "version": "1.2.0",
        "metadata": {
-           "code_root_path": "//src/...",
-           "langs": ["rust"],
+           "langs": ["cpp", "rust"],
+           "test_args": ["--config=x86_64-linux", "//score/..."],
            "extra_test_config": [],
-           "exclude_test_targets": [],
-           "rust_coverage_config": "ferrocene-coverage"
+           "exclude_test_targets": []
        }
    }
 
@@ -60,44 +59,66 @@ Field reference
 ``repo`` (required)
    HTTPS clone URL of the module repository.
 
-``hash`` (required, mutually exclusive with ``version``)
-   Exact commit to pin. Use ``version`` instead if the module is published to a
-   Bazel registry (this emits a ``single_version_override`` rather than a
-   ``git_override``).
+``version`` (preferred, mutually exclusive with ``hash``)
+   Release of the module in the S-CORE Bazel registry. Emits a ``bazel_dep``
+   with a ``single_version_override``.
+
+``hash`` (mutually exclusive with ``version``)
+   Exact commit to pin, for a module that has no suitable release yet. Emits a
+   ``bazel_dep`` with a ``git_override``.
 
 ``bazel_patches`` (optional)
-   List of patch labels applied on top of the checked-out commit (see
+   List of patch labels applied on top of the pinned version or commit (see
    :ref:`patches`).
 
-``metadata.code_root_path`` (default ``//score/...``)
-   Bazel target pattern that points at the module's source root. Used to scope
-   test discovery and Rust coverage queries (e.g. ``//src/...``).
+``docs`` (optional)
+   How the module's documentation is mounted; see Step 2.
+
+``pin_version`` (optional, default ``false``)
+   When ``true``, the automatic "update to latest HEAD" script leaves this
+   module untouched.
 
 ``metadata.langs`` (default ``["cpp", "rust"]``)
-   Languages used by the module. ``rust`` enables a generated Rust coverage
-   report (see :ref:`reporting`).
+   Languages used by the module. ``rust`` adds the integration's Rust toolchain
+   configuration to the unit-test run of Step 3.
+
+``metadata.test_args``
+   The module's own unit-test arguments — configs, filters and target patterns,
+   as in the module's own CI (e.g. ``["--config=x86_64-linux", "//score/..."]``).
+   Step 3 runs exactly these in the module's workspace. Without them no unit
+   test runs.
 
 ``metadata.extra_test_config``
-   Extra ``--//flag=value`` build settings injected when building/testing this
-   module (feature flags, config selections, …).
+   Extra build settings, written without the leading ``--`` (e.g.
+   ``@score_my_module//flags:feature=False``), added to the unit-test run.
 
 ``metadata.exclude_test_targets``
    Test targets that must **not** run in the integration (flaky, environment
-   specific, or not meaningful out-of-tree). Supports wildcards such as
-   ``//score/json/examples:*``.
+   specific, or not meaningful out-of-tree), as module-relative labels. Supports
+   wildcards such as ``//score/json/examples:*``.
 
-``metadata.rust_coverage_config`` (default ``ferrocene-coverage``)
-   The Bazel coverage config to use for the generated Rust coverage report.
+``metadata.test_notes``
+   Why a target is excluded or a flag is added, keyed by that target or flag.
+   JSON has no comments, so the reason goes here. Documentation only.
 
-``pin_version`` (optional, default ``false``)
-   When ``true``, the automatic "update to latest HEAD" scripts will leave this
-   module's hash untouched.
+``metadata.integration_test_targets`` / ``metadata.integration_test_config``
+   The module's own integration or component test suites and the extra flags
+   (without ``--``) for running them from the integration; see Step 6.
+
+``metadata.dependable_element_docs``
+   Labels of the module's dependable element documentation targets. Step 3
+   builds them and the published documentation includes their HTML.
+
+``metadata.code_root_path`` and ``metadata.rust_coverage_config`` are still
+accepted but no longer used by the CI.
 
 .. note::
 
-   To bump an existing entry to the latest commit on a branch you can use
-   ``scripts/known_good/update_module_latest.py`` instead of editing the hash by
-   hand. The first integration, however, is added manually.
+   To bump existing entries you can use
+   ``scripts/known_good/update_module_latest_release.py --apply`` (latest
+   registry release) or ``scripts/known_good/update_module_latest.py`` (latest
+   commit of the tracked branch) instead of editing by hand. The first
+   integration, however, is added manually.
 
 
 1.2 Regenerate the Bazel module fragments
@@ -105,8 +126,7 @@ Field reference
 
    Your module now enters the **Bazel module graph**. From now on
    ``@score_my_module//...`` resolves and any other target — showcases, docs,
-   other modules — can depend on it. (If it declares ``rust``, its Rust coverage
-   target is generated here too.)
+   other modules — can depend on it.
 
 The Bazel files are **generated** from ``known_good.json`` — never edit them by
 hand. After editing the JSON, regenerate them:
@@ -118,12 +138,13 @@ hand. After editing the JSON, regenerate them:
 This (re)writes:
 
 * `bazel_common/score_modules_target_sw.MODULE.bazel <https://github.com/eclipse-score/reference_integration/blob/main/bazel_common/score_modules_target_sw.MODULE.bazel>`_
-  — a ``bazel_dep`` + ``git_override`` block for your module. This file is
-  pulled into the build via ``include(...)`` in
+  (and ``score_modules_tooling.MODULE.bazel`` for the ``tooling`` group) — a
+  ``bazel_dep`` plus ``single_version_override`` (``version``) or
+  ``git_override`` (``hash``) for your module, including its patches. These
+  files are pulled into the build via ``include(...)`` in
   `MODULE.bazel <https://github.com/eclipse-score/reference_integration/blob/main/MODULE.bazel>`_.
-* `rust_coverage/BUILD <https://github.com/eclipse-score/reference_integration/blob/main/rust_coverage/BUILD>`_ — a
-  ``rust_coverage_report`` target for every module that declares ``rust`` in its
-  ``langs`` (skipped for C++-only modules).
+* `bazel_common/docs_bundles.bzl <https://github.com/eclipse-score/reference_integration/blob/main/bazel_common/docs_bundles.bzl>`_
+  — the documentation mount of your module (see Step 2).
 
 Next, refresh the Bazel lockfile so it reflects the updated module graph:
 
@@ -150,10 +171,12 @@ will fail.
 --------------------------------
 
 If the module does not build cleanly out-of-tree (e.g. label visibility issues),
-add patch files under ``patches/<module>/`` and reference them from the
-``bazel_patches`` list of the module entry in ``known_good.json``. See
+add patch files under ``patches/<module>/`` (named ``NNN-<what-it-fixes>.patch``)
+and reference them from the ``bazel_patches`` list of the module entry in
+``known_good.json``. See
 `patches/communication <https://github.com/eclipse-score/reference_integration/tree/main/patches/communication>`_ for a worked example. The
-generator emits ``patches = [...]`` with ``patch_strip = 1`` automatically.
+generator emits ``patches = [...]`` with ``patch_strip = 1`` automatically. The
+patches also apply to the module's unit-test run in Step 3.
 
 .. note::
 
@@ -180,9 +203,8 @@ check that the generated metadata is in sync with ``known_good.json``:
    * - Known Good Matches Bazel
        (`known_good_correct.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/known_good_correct.yml>`_)
      - Re-runs ``update_module_from_known_good.py`` and fails if the generated
-       Bazel fragments differ from what you committed — i.e. ``known_good.json``
-       and the generated ``*.MODULE.bazel`` / ``rust_coverage/BUILD`` are out of
-       sync.
+       files differ from what you committed — i.e. ``known_good.json`` and the
+       generated ``*.MODULE.bazel`` / ``docs_bundles.bzl`` are out of sync.
      - re-run step 1.2 and commit the regenerated files
    * - Bzlmod Lockfile Check
        (`bzlmod-lock.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/bzlmod-lock.yml>`_)
