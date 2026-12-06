@@ -11,7 +11,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
-# Generated from known_good.json at 2026-12-06T09:07:59Z
+# Generated from known_good.json at 2026-12-06T14:26:48Z
 # Do not edit manually - use scripts/known_good/update_module_from_known_good.py --known known_good.json --output-dir-modules bazel_common
 
 bazel_dep(name = "score_baselibs")
@@ -29,12 +29,11 @@ single_version_override(
 bazel_dep(name = "score_communication")
 git_override(
     module_name = "score_communication",
-    commit = "de1bb31ff2010a95ab4f2bcc854e6cf1664d8f59",
+    commit = "f9eeaa68b9e7b4db9092d0690f097cb4c7caf7c0",
     patch_strip = 1,
     patches = [
         "//patches/communication:001-expose-comm-examples.patch",
         "//patches/communication:002-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch",
-        "//patches/communication:003-mw-com-component-in-dependable-element.patch",
     ],
     remote = "https://github.com/eclipse-score/communication.git",
 )
