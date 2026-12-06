@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Kyron Runtime Component Requirements &#8212; REF_INT  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/score.css?v=5737673c" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/score_needs.css?v=6a6a7ab0" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/score_design.css?v=f381fa98" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/custom.css?v=89f02737" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../../../../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../../../../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
+    <script src="../../../../../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
+    <script src="../../../../../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
+    <script src="../../../../../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
+    <script src="../../../../../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'modules/functional_modules/score_kyron/components/kyron_runtime/requirements/requirements';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://eclipse-score.github.io/reference_integration/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../search.html" />
+    <link rel="next" title="Kyron Runtime Requirements Inspection Checklist" href="chklst_req_inspection.html" />
+    <link rel="prev" title="Kyron Runtime Requirements" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+  
+    
+    <script src="../../../../../../_static/searchtools.js"></script>
+    <script src="../../../../../../_static/language_data.js"></script>
+    <script src="../../../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../../../_static/Eclipse-S-CORE-colour-horizontal.png" class="logo__image only-light" alt="Eclipse S-CORE documentation - Home"/>
+    <img src="../../../../../../_static/Eclipse-S-CORE-dark.png" class="logo__image only-dark pst-js-only" alt="Eclipse S-CORE documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../../../index.html">
+    Modules
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../verification_report/index.html">
+    Verification Reports
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../status_dashboard.html">
+    Integration Status
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../s_core_v_1/roadmap/roadmap.html">
+    S-CORE v1.x
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../s_core_v_1/releases/releases.html">
+    Releases
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../integration_process/integration_process.html">
+    Integration Process
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/eclipse-score" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../../../index.html">
+    Modules
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../verification_report/index.html">
+    Verification Reports
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../status_dashboard.html">
+    Integration Status
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../s_core_v_1/roadmap/roadmap.html">
+    S-CORE v1.x
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../s_core_v_1/releases/releases.html">
+    Releases
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../integration_process/integration_process.html">
+    Integration Process
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/eclipse-score" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../../../index.html">Functional Modules</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_baselibs/index.html">Base Libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_persistency/index.html">Persistency</a></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../../../index.html">Kyron</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../../module/index.html">Kyron Module</a></li>
+<li class="toctree-l3 current active has-children"><a class="reference internal" href="../../index.html">Components</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4 current active"><a class="reference internal" href="../index.html">Kyron Runtime</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../kyron_foundation/index.html">Kyron Foundation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../verification_report/module_verification_report.html">Kyron Module Verification Report</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_lifecycle/index.html">Lifecycle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_logging/index.html">Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_time/index.html">Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_crypto/index.html">Crypto Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_config_management/index.html">Config Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_diagnostics/index.html">Module Template Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_platform/index.html">S-CORE Platform Documentation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../process_methods_tools/index.html">Process, Methods, and Tools</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../../../index.html" class="nav-link">Modules</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../../../index.html" class="nav-link">Functional Modules</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Kyron</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Components</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Kyron Runtime</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Kyron Runtime Requirements</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Kyron Runtime Component Requirements</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  
+<style>
+.score-testcase-result {
+  font-weight: bold;
+}
+.score-testcase-result--passed {
+  color: #146c2e;
+}
+.score-testcase-result--failed {
+  color: #b42318;
+}
+.score-testcase-result--skipped {
+  color: #8a5300;
+}
+.score-testcase-result--disabled {
+  color: #5f6368;
+}
+html[data-theme="dark"] .score-testcase-result--passed {
+  color: #7ee787;
+}
+html[data-theme="dark"] .score-testcase-result--failed {
+  color: #ff7b72;
+}
+html[data-theme="dark"] .score-testcase-result--skipped {
+  color: #d29922;
+}
+html[data-theme="dark"] .score-testcase-result--disabled {
+  color: #c4cad2;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .score-testcase-result--passed {
+    color: #7ee787;
+  }
+  html:not([data-theme="light"]) .score-testcase-result--failed {
+    color: #ff7b72;
+  }
+  html:not([data-theme="light"]) .score-testcase-result--skipped {
+    color: #d29922;
+  }
+  html:not([data-theme="light"]) .score-testcase-result--disabled {
+    color: #c4cad2;
+  }
+}
+</style>
+<section id="kyron-runtime-component-requirements">
+<span id="kyron-runtime-requirements"></span><h1>Kyron Runtime Component Requirements<a class="headerlink" href="#kyron-runtime-component-requirements" title="Link to this heading">#</a></h1>
+<div class="need_container docutils container" id="SNCB-f2f64b14">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__kyron_runtime_requirements">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">Kyron Runtime Component Requirements</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">draft</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_kyron</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="reference internal" href="../../../../../process_methods_tools/score_process_description/process_areas/requirements_engineering/requirements_workproducts.html#wp__requirements_comp" title="doc__kyron_runtime_requirements">wp__requirements_comp</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#doc__kyron_runtime_requirements" title="doc__kyron_runtime_requirements">doc__kyron_runtime_requirements</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Generic Document</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The component requirements (<code class="docutils literal notranslate"><span class="pre">comp_req</span></code>) of this component are derived from the orchestration
+executor feature requirements of the S-CORE platform. They are added area by area. Each one
+carries <code class="docutils literal notranslate"><span class="pre">safety:</span> <span class="pre">QM</span></code> and is satisfied by <a class="reference internal" href="../architecture/component_architecture.html#comp__kyron_runtime" title="comp__kyron_runtime"><em class="xref need">Kyron Runtime (comp__kyron_runtime)</em></a>.</p>
+<section id="component-requirements">
+<h2>Component Requirements<a class="headerlink" href="#component-requirements" title="Link to this heading">#</a></h2>
+<section id="executor-core">
+<h3>Executor Core<a class="headerlink" href="#executor-core" title="Link to this heading">#</a></h3>
+<div class="need_container docutils container" id="SNCB-0b7ec9ee">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__kyron_runtime__async_task_exec">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">Cooperative Async Task Execution</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_kyron</span></span></div>
+<div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
+<div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/src/kyron/src/lib.rs#L80">src/kyron/src/lib.rs:80</a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/src/kyron/src/scheduler/workers/worker.rs#L219">src/kyron/src/scheduler/workers/worker.rs:219</a></span></span></div>
+<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L44">TestSpawn__test_task_execution<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L44">TestSpawnFromBoxed__test_task_execution<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L103">TestSpawnFromReusable__test_task_execution[for_value]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L103">TestSpawnFromReusable__test_task_execution[for_type]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L157">TestSpawnFromReusableWithOverflow__test_task_execution[for_value]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L157">TestSpawnFromReusableWithOverflow__test_task_execution[for_type]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L210">TestSpawnFromReusableWithReuse__test_task_execution[1]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L210">TestSpawnFromReusableWithReuse__test_task_execution[15]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L210">TestSpawnFromReusableWithReuse__test_task_execution[20]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L358">TestSpawnFromReusableOnDedicated__test_task_to_worker_assignment[for_value]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L358">TestSpawnFromReusableOnDedicated__test_task_to_worker_assignment[for_type]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L418">TestSpawnFromReusableOnDedicatedWithOverflow__test_task_execution[for_value]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L418">TestSpawnFromReusableOnDedicatedWithOverflow__test_task_execution[for_type]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L475">TestSpawnFromReusableOnDedicatedWithReuse__test_regular_task_execution[1]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L475">TestSpawnFromReusableOnDedicatedWithReuse__test_regular_task_execution[15]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L475">TestSpawnFromReusableOnDedicatedWithReuse__test_regular_task_execution[20]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_worker_basic.py#L33">TestRuntimeOneWorkerOneTask__test_if_task_executed<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_worker_basic.py#L33">TestRuntimeTwoWorkersOneTask__test_if_task_executed<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_worker_basic.py#L65">TestRuntimeOneWorkerManyTasks__test_if_all_tasks_executed<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_worker_basic.py#L65">TestRuntimeTwoWorkersEvenTasks__test_if_all_tasks_executed<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_worker_basic.py#L65">TestRuntimeTwoWorkersOddTasks__test_if_all_tasks_executed<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_worker_basic.py#L65">TestRuntimeThreeWorkersEvenTasks__test_if_all_tasks_executed<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_worker_basic.py#L65">TestRuntimeThreeWorkersOddTasks__test_if_all_tasks_executed<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_worker_basic.py#L132">TestRuntimeYieldingTasks__test_tasks_polled_until_complete<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_workers_with_blocking_tasks.py#L66">TestThreeBlockedWorkersWithOneUnblocked__test_if_non_blocking_tasks_executed_in_the_middle<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_workers_with_blocking_tasks.py#L81">TestThreeBlockedWorkersWithOneUnblocked__test_if_non_blocking_tasks_executed_on_the_same_thread<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_async_rt" title="comp_req__kyron_runtime__async_task_exec">feat_req__orchestration__exec_async_rt</a></span></span></div>
+<div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__kyron_runtime" title="comp_req__kyron_runtime__async_task_exec">comp__kyron_runtime</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../architecture/component_architecture.html#comp_arc_sta__kyron_runtime__static_view" title="comp_req__kyron_runtime__async_task_exec">comp_arc_sta__kyron_runtime__static_view</a>, <a class="reference internal" href="../architecture/component_architecture.html#real_arc_int__kyron_runtime__runtime_api" title="comp_req__kyron_runtime__async_task_exec">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>The runtime shall execute tasks provided as Rust futures (<code class="docutils literal notranslate"><span class="pre">async</span></code>/<code class="docutils literal notranslate"><span class="pre">await</span></code>) on its async
+worker threads, polling each task cooperatively until it completes.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#comp_req__kyron_runtime__async_task_exec" title="comp_req__kyron_runtime__async_task_exec">comp_req__kyron_runtime__async_task_exec</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Component Requirement</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-9cc0edf8">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__kyron_runtime__fixed_worker_pool">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">Fixed Async Worker Pool</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_kyron</span></span></div>
+<div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
+<div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/src/kyron/src/scheduler/execution_engine.rs#L269">src/kyron/src/scheduler/execution_engine.rs:269</a></span></span></div>
+<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L114">TestWorkers_Valid__test_valid[1]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L114">TestWorkers_Valid__test_valid[4]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L114">TestWorkers_Valid__test_valid[12]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L114">TestWorkers_Valid__test_valid[60]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L114">TestWorkers_Valid__test_valid[128]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L153">TestWorkers_Invalid__test_invalid[0]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L153">TestWorkers_Invalid__test_invalid[129]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L153">TestWorkers_Invalid__test_invalid[1000]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_fixed_pool" title="comp_req__kyron_runtime__fixed_worker_pool">feat_req__orchestration__exec_fixed_pool</a></span></span></div>
+<div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__kyron_runtime" title="comp_req__kyron_runtime__fixed_worker_pool">comp__kyron_runtime</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../architecture/component_architecture.html#comp_arc_sta__kyron_runtime__static_view" title="comp_req__kyron_runtime__fixed_worker_pool">comp_arc_sta__kyron_runtime__static_view</a>, <a class="reference internal" href="../architecture/component_architecture.html#real_arc_int__kyron_runtime__runtime_api" title="comp_req__kyron_runtime__fixed_worker_pool">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>An execution engine shall run its async tasks on a fixed number of async worker threads. The
+number is configured when the engine is built, in the range 1 to 128, and does not change
+while the engine runs. A configuration outside this range shall be rejected when the engine
+is built.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#comp_req__kyron_runtime__fixed_worker_pool" title="comp_req__kyron_runtime__fixed_worker_pool">comp_req__kyron_runtime__fixed_worker_pool</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Component Requirement</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-76204d5d">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__kyron_runtime__multi_engine">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">Multiple Isolated Execution Engines</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_kyron</span></span></div>
+<div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
+<div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/src/kyron/src/runtime/runtime_impl.rs#L50">src/kyron/src/runtime/runtime_impl.rs:50</a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/src/kyron/src/runtime/runtime_impl.rs#L136">src/kyron/src/runtime/runtime_impl.rs:136</a></span></span></div>
+<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_single_rt_multiple_exec_engine.py#L50">TestSingleRuntimeMultipleExecEngine__test_all_tasks_executed<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_single_rt_multiple_exec_engine.py#L64">TestSingleRuntimeMultipleExecEngine__test_tasks_assigned_to_exec_engine<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_pool_isolation" title="comp_req__kyron_runtime__multi_engine">feat_req__orchestration__exec_pool_isolation</a>, <a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_scale_instances" title="comp_req__kyron_runtime__multi_engine">feat_req__orchestration__exec_scale_instances</a></span></span></div>
+<div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__kyron_runtime" title="comp_req__kyron_runtime__multi_engine">comp__kyron_runtime</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../architecture/component_architecture.html#comp_arc_sta__kyron_runtime__static_view" title="comp_req__kyron_runtime__multi_engine">comp_arc_sta__kyron_runtime__static_view</a>, <a class="reference internal" href="../architecture/component_architecture.html#real_arc_int__kyron_runtime__runtime_api" title="comp_req__kyron_runtime__multi_engine">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>The runtime shall support multiple execution engines, each with its own async worker threads.
+A task shall run only on the worker threads of the execution engine it was spawned into.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#comp_req__kyron_runtime__multi_engine" title="comp_req__kyron_runtime__multi_engine">comp_req__kyron_runtime__multi_engine</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Component Requirement</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="blocking-work">
+<h3>Blocking Work<a class="headerlink" href="#blocking-work" title="Link to this heading">#</a></h3>
+<div class="need_container docutils container" id="SNCB-32947674">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__kyron_runtime__dedicated_worker">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">Dedicated Workers</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_kyron</span></span></div>
+<div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
+<div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/src/kyron/src/scheduler/execution_engine.rs#L372">src/kyron/src/scheduler/execution_engine.rs:372</a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/src/kyron/src/scheduler/workers/dedicated_worker.rs#L43">src/kyron/src/scheduler/workers/dedicated_worker.rs:43</a></span></span></div>
+<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_dedicated_worker.py#L55">TestOnlyDedicatedWorkers__test_valid[1]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_dedicated_worker.py#L55">TestOnlyDedicatedWorkers__test_valid[10]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_dedicated_worker.py#L137">TestReregisterDedicatedWorker__test_invalid<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_dedicated_worker.py#L179">TestBlockAllRegularWorkOnDedicated__test_valid[1]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_dedicated_worker.py#L179">TestBlockAllRegularWorkOnDedicated__test_valid[10]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_dedicated_worker.py#L179">TestBlockDedicatedWorkOnRegular__test_valid[1]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_dedicated_worker.py#L179">TestBlockDedicatedWorkOnRegular__test_valid[10]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L418">TestSpawnFromReusableOnDedicatedWithOverflow__test_task_execution[for_value]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L418">TestSpawnFromReusableOnDedicatedWithOverflow__test_task_execution[for_type]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L489">TestSpawnFromReusableOnDedicatedWithReuse__test_dedicated_task_execution[1]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L489">TestSpawnFromReusableOnDedicatedWithReuse__test_dedicated_task_execution[15]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L489">TestSpawnFromReusableOnDedicatedWithReuse__test_dedicated_task_execution[20]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_block_threads" title="comp_req__kyron_runtime__dedicated_worker">feat_req__orchestration__exec_block_threads</a></span></span></div>
+<div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__kyron_runtime" title="comp_req__kyron_runtime__dedicated_worker">comp__kyron_runtime</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../architecture/component_architecture.html#comp_arc_sta__kyron_runtime__static_view" title="comp_req__kyron_runtime__dedicated_worker">comp_arc_sta__kyron_runtime__static_view</a>, <a class="reference internal" href="../architecture/component_architecture.html#real_arc_int__kyron_runtime__runtime_api" title="comp_req__kyron_runtime__dedicated_worker">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>An execution engine shall support dedicated workers. Each dedicated worker runs on its own OS
+thread outside the async worker pool and is identified by a unique worker ID. A blocking call
+on a dedicated worker shall not block the async workers, and a blocking call on an async
+worker shall not block the dedicated workers. Registering the same worker ID twice shall be
+rejected when the engine is built.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#comp_req__kyron_runtime__dedicated_worker" title="comp_req__kyron_runtime__dedicated_worker">comp_req__kyron_runtime__dedicated_worker</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Component Requirement</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-996fc8dc">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__kyron_runtime__dedicated_locality">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">Dedicated Worker Task Locality</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_kyron</span></span></div>
+<div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
+<div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/src/kyron/src/scheduler/scheduler_mt.rs#L258">src/kyron/src/scheduler/scheduler_mt.rs:258</a></span></span></div>
+<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_dedicated_worker.py#L256">TestMultipleTasks__test_valid<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L258">TestSpawnOnDedicated__test_task_to_worker_assignment<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L258">TestSpawnFromBoxedOnDedicated__test_task_to_worker_assignment<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L358">TestSpawnFromReusableOnDedicated__test_task_to_worker_assignment[for_value]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L358">TestSpawnFromReusableOnDedicated__test_task_to_worker_assignment[for_type]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_block_threads" title="comp_req__kyron_runtime__dedicated_locality">feat_req__orchestration__exec_block_threads</a></span></span></div>
+<div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__kyron_runtime" title="comp_req__kyron_runtime__dedicated_locality">comp__kyron_runtime</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../architecture/component_architecture.html#comp_arc_sta__kyron_runtime__static_view" title="comp_req__kyron_runtime__dedicated_locality">comp_arc_sta__kyron_runtime__static_view</a>, <a class="reference internal" href="../architecture/component_architecture.html#real_arc_int__kyron_runtime__runtime_api" title="comp_req__kyron_runtime__dedicated_locality">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>A task spawned on a dedicated worker shall run only on the thread of that dedicated worker,
+including after it yields.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#comp_req__kyron_runtime__dedicated_locality" title="comp_req__kyron_runtime__dedicated_locality">comp_req__kyron_runtime__dedicated_locality</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Component Requirement</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-3159654b">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__kyron_runtime__dedicated_unknown_id">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">Spawn on Unregistered Dedicated Worker</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_kyron</span></span></div>
+<div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Interface</span></span></div>
+<div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/src/kyron/src/scheduler/context.rs#L282">src/kyron/src/scheduler/context.rs:282</a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/src/kyron/src/scheduler/context.rs#L321">src/kyron/src/scheduler/context.rs:321</a></span></span></div>
+<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_dedicated_worker.py#L100">TestSpawnToUnregisteredWorker__test_invalid<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_safety_worker.py#L670">TestSpawnOnDedicatedUnregisteredWorker__test_invalid<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_safety_worker.py#L670">TestSpawnFromBoxedOnDedicatedUnregisteredWorker__test_invalid<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_safety_worker.py#L670">TestSpawnFromReusableOnDedicatedUnregisteredWorker__test_invalid<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L308">TestSpawnFromBoxedOnDedicatedInvalidWorker__test_invalid_usage<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L541">TestSpawnFromReusableOnDedicatedInvalidWorker__test_invalid_usage<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_block_threads" title="comp_req__kyron_runtime__dedicated_unknown_id">feat_req__orchestration__exec_block_threads</a></span></span></div>
+<div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__kyron_runtime" title="comp_req__kyron_runtime__dedicated_unknown_id">comp__kyron_runtime</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../architecture/component_architecture.html#comp_arc_sta__kyron_runtime__static_view" title="comp_req__kyron_runtime__dedicated_unknown_id">comp_arc_sta__kyron_runtime__static_view</a>, <a class="reference internal" href="../architecture/component_architecture.html#real_arc_int__kyron_runtime__runtime_api" title="comp_req__kyron_runtime__dedicated_unknown_id">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Spawning a task on a dedicated worker ID that is not registered in the execution engine shall
+be reported as a non-recoverable error.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#comp_req__kyron_runtime__dedicated_unknown_id" title="comp_req__kyron_runtime__dedicated_unknown_id">comp_req__kyron_runtime__dedicated_unknown_id</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Component Requirement</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="worker-threads">
+<h3>Worker Threads<a class="headerlink" href="#worker-threads" title="Link to this heading">#</a></h3>
+<div class="need_container docutils container" id="SNCB-8312430c">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__kyron_runtime__worker_prio">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">Uniform Async Worker Priority</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_kyron</span></span></div>
+<div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
+<div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/src/kyron/src/scheduler/execution_engine.rs#L305">src/kyron/src/scheduler/execution_engine.rs:305</a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/src/kyron/src/scheduler/execution_engine.rs#L324">src/kyron/src/scheduler/execution_engine.rs:324</a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/src/kyron/src/scheduler/workers/mod.rs#L84">src/kyron/src/scheduler/workers/mod.rs:84</a></span></span></div>
+<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L236">TestThreadPriority__test_valid[0]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L236">TestThreadPriority__test_valid[128]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L236">TestThreadPriority__test_valid[255]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_os_prio" title="comp_req__kyron_runtime__worker_prio">feat_req__orchestration__exec_os_prio</a></span></span></div>
+<div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__kyron_runtime" title="comp_req__kyron_runtime__worker_prio">comp__kyron_runtime</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../architecture/component_architecture.html#comp_arc_sta__kyron_runtime__static_view" title="comp_req__kyron_runtime__worker_prio">comp_arc_sta__kyron_runtime__static_view</a>, <a class="reference internal" href="../architecture/component_architecture.html#real_arc_int__kyron_runtime__runtime_api" title="comp_req__kyron_runtime__worker_prio">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>All async workers of an execution engine shall run with the same OS thread priority and
+scheduler type, configured once per execution engine. If only one of the two is configured,
+both shall be inherited from the thread that starts the execution engine.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#comp_req__kyron_runtime__worker_prio" title="comp_req__kyron_runtime__worker_prio">comp_req__kyron_runtime__worker_prio</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Component Requirement</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-b467c1cd">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__kyron_runtime__worker_affinity">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">Async Worker Affinity</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_kyron</span></span></div>
+<div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
+<div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/src/kyron/src/scheduler/execution_engine.rs#L315">src/kyron/src/scheduler/execution_engine.rs:315</a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/src/kyron/src/scheduler/workers/mod.rs#L93">src/kyron/src/scheduler/workers/mod.rs:93</a></span></span></div>
+<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L332">TestThreadAffinity_Valid__test_valid[first]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L332">TestThreadAffinity_Valid__test_valid[mid]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L332">TestThreadAffinity_Valid__test_valid[last]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L332">TestThreadAffinity_Valid__test_valid[multiple]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L332">TestThreadAffinity_Valid__test_valid[all]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L370">TestThreadAffinity_OffByOne__test_invalid<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L399">TestThreadAffinity_LargeCoreId__test_invalid<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L425">TestThreadAffinity_AffinityMaskTooLarge__test_invalid<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_thread_aff" title="comp_req__kyron_runtime__worker_affinity">feat_req__orchestration__exec_thread_aff</a></span></span></div>
+<div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__kyron_runtime" title="comp_req__kyron_runtime__worker_affinity">comp__kyron_runtime</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../architecture/component_architecture.html#comp_arc_sta__kyron_runtime__static_view" title="comp_req__kyron_runtime__worker_affinity">comp_arc_sta__kyron_runtime__static_view</a>, <a class="reference internal" href="../architecture/component_architecture.html#real_arc_int__kyron_runtime__runtime_api" title="comp_req__kyron_runtime__worker_affinity">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>The CPU core affinity of the async workers shall be configurable per execution engine. A
+CPU core outside the range supported by the system shall be reported as a non-recoverable
+error.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#comp_req__kyron_runtime__worker_affinity" title="comp_req__kyron_runtime__worker_affinity">comp_req__kyron_runtime__worker_affinity</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Component Requirement</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="task-scheduling">
+<h3>Task Scheduling<a class="headerlink" href="#task-scheduling" title="Link to this heading">#</a></h3>
+<div class="need_container docutils container" id="SNCB-27568fab">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__kyron_runtime__no_task_prio">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">No Task Priorities</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_kyron</span></span></div>
+<div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Interface</span></span></div>
+<div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/src/kyron/src/lib.rs#L81">src/kyron/src/lib.rs:81</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_no_int_prios" title="comp_req__kyron_runtime__no_task_prio">feat_req__orchestration__exec_no_int_prios</a></span></span></div>
+<div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__kyron_runtime" title="comp_req__kyron_runtime__no_task_prio">comp__kyron_runtime</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../architecture/component_architecture.html#comp_arc_sta__kyron_runtime__static_view" title="comp_req__kyron_runtime__no_task_prio">comp_arc_sta__kyron_runtime__static_view</a>, <a class="reference internal" href="../architecture/component_architecture.html#real_arc_int__kyron_runtime__runtime_api" title="comp_req__kyron_runtime__no_task_prio">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>The operations that spawn a task on the async workers shall not take a task priority, and
+the scheduler shall not order the tasks of an execution engine by priority.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#comp_req__kyron_runtime__no_task_prio" title="comp_req__kyron_runtime__no_task_prio">comp_req__kyron_runtime__no_task_prio</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Component Requirement</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-b5102739">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__kyron_runtime__fifo_task_queue">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">FIFO Task Queues</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_kyron</span></span></div>
+<div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
+<div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/src/kyron/src/scheduler/workers/worker.rs#L277">src/kyron/src/scheduler/workers/worker.rs:277</a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/src/kyron-foundation/src/containers/spmc_queue.rs#L354">src/kyron-foundation/src/containers/spmc_queue.rs:354</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_fifo_fair_sched" title="comp_req__kyron_runtime__fifo_task_queue">feat_req__orchestration__exec_fifo_fair_sched</a></span></span></div>
+<div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__kyron_runtime" title="comp_req__kyron_runtime__fifo_task_queue">comp__kyron_runtime</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../architecture/component_architecture.html#comp_arc_sta__kyron_runtime__static_view" title="comp_req__kyron_runtime__fifo_task_queue">comp_arc_sta__kyron_runtime__static_view</a>, <a class="reference internal" href="../architecture/component_architecture.html#real_arc_int__kyron_runtime__runtime_api" title="comp_req__kyron_runtime__fifo_task_queue">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Each async worker shall take the tasks of its local task queue in FIFO order. It shall also
+take tasks from the global queue of its execution engine at regular intervals, so that a
+busy local queue does not starve the tasks in the global queue.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#comp_req__kyron_runtime__fifo_task_queue" title="comp_req__kyron_runtime__fifo_task_queue">comp_req__kyron_runtime__fifo_task_queue</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Component Requirement</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-175d7767">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__kyron_runtime__task_queue_size">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">Task Queue Size</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_kyron</span></span></div>
+<div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
+<div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/src/kyron/src/scheduler/execution_engine.rs#L286">src/kyron/src/scheduler/execution_engine.rs:286</a></span></span></div>
+<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[1]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[2]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[3]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[4]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[5]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[6]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[7]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[8]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[9]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[10]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[11]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[12]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[13]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[14]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[15]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[16]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[17]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[18]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[19]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[20]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[21]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[22]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[23]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[24]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[25]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[26]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[27]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[28]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[29]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[30]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[31]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L76">TestTaskQueueSize_Invalid__test_invalid[0]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L76">TestTaskQueueSize_Invalid__test_invalid[1]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L76">TestTaskQueueSize_Invalid__test_invalid[10]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L76">TestTaskQueueSize_Invalid__test_invalid[321]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L76">TestTaskQueueSize_Invalid__test_invalid[1234]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L76">TestTaskQueueSize_Invalid__test_invalid[65535]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L76">TestTaskQueueSize_Invalid__test_invalid[4294967295]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_fifo_fair_sched" title="comp_req__kyron_runtime__task_queue_size">feat_req__orchestration__exec_fifo_fair_sched</a></span></span></div>
+<div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__kyron_runtime" title="comp_req__kyron_runtime__task_queue_size">comp__kyron_runtime</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../architecture/component_architecture.html#comp_arc_sta__kyron_runtime__static_view" title="comp_req__kyron_runtime__task_queue_size">comp_arc_sta__kyron_runtime__static_view</a>, <a class="reference internal" href="../architecture/component_architecture.html#real_arc_int__kyron_runtime__runtime_api" title="comp_req__kyron_runtime__task_queue_size">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>The size of the local task queue of the async workers shall be configurable per execution
+engine. A size that is smaller than 2 or not a power of two shall be rejected as a non-recoverable
+error when the execution engine is configured.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#comp_req__kyron_runtime__task_queue_size" title="comp_req__kyron_runtime__task_queue_size">comp_req__kyron_runtime__task_queue_size</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Component Requirement</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-ef5ff7f0">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__kyron_runtime__task_queue_overflow">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">Task Queue Overflow</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_kyron</span></span></div>
+<div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
+<div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/src/kyron/src/scheduler/scheduler_mt.rs#L78">src/kyron/src/scheduler/scheduler_mt.rs:78</a></span></span></div>
+<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_worker_queue_overflow.py#L47">TestQueueOverflow__test_queue_overflow[test_params0]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_worker_queue_overflow.py#L47">TestQueueOverflow__test_queue_overflow[test_params1]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_fifo_fair_sched" title="comp_req__kyron_runtime__task_queue_overflow">feat_req__orchestration__exec_fifo_fair_sched</a></span></span></div>
+<div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__kyron_runtime" title="comp_req__kyron_runtime__task_queue_overflow">comp__kyron_runtime</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../architecture/component_architecture.html#comp_arc_sta__kyron_runtime__static_view" title="comp_req__kyron_runtime__task_queue_overflow">comp_arc_sta__kyron_runtime__static_view</a>, <a class="reference internal" href="../architecture/component_architecture.html#real_arc_int__kyron_runtime__runtime_api" title="comp_req__kyron_runtime__task_queue_overflow">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>When the local task queue of an async worker is full, tasks shall move to the global queue
+of the execution engine. When the global queue is also full, spawning a task shall be
+reported as a non-recoverable error.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#comp_req__kyron_runtime__task_queue_overflow" title="comp_req__kyron_runtime__task_queue_overflow">comp_req__kyron_runtime__task_queue_overflow</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Component Requirement</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="cooperative-yielding">
+<h3>Cooperative Yielding<a class="headerlink" href="#cooperative-yielding" title="Link to this heading">#</a></h3>
+<div class="need_container docutils container" id="SNCB-0efb2daf">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__kyron_runtime__yield_now">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">Yield Operation</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_kyron</span></span></div>
+<div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Interface</span></span></div>
+<div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/src/kyron/src/futures/yield_now.rs#L19">src/kyron/src/futures/yield_now.rs:19</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_yielding" title="comp_req__kyron_runtime__yield_now">feat_req__orchestration__exec_yielding</a></span></span></div>
+<div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__kyron_runtime" title="comp_req__kyron_runtime__yield_now">comp__kyron_runtime</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../architecture/component_architecture.html#comp_arc_sta__kyron_runtime__static_view" title="comp_req__kyron_runtime__yield_now">comp_arc_sta__kyron_runtime__static_view</a>, <a class="reference internal" href="../architecture/component_architecture.html#real_arc_int__kyron_runtime__runtime_api" title="comp_req__kyron_runtime__yield_now">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>The runtime shall provide an operation with which a task gives control back to its worker,
+so that other queued tasks can run before the task continues.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#comp_req__kyron_runtime__yield_now" title="comp_req__kyron_runtime__yield_now">comp_req__kyron_runtime__yield_now</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Component Requirement</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-296e502f">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__kyron_runtime__yield_guideline">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">Yielding Guideline</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_kyron</span></span></div>
+<div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Non-Functional</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_yielding" title="comp_req__kyron_runtime__yield_guideline">feat_req__orchestration__exec_yielding</a></span></span></div>
+<div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__kyron_runtime" title="comp_req__kyron_runtime__yield_guideline">comp__kyron_runtime</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>The user manual shall describe how to divide long-running operations into cooperatively
+yielding segments, and when to use a dedicated worker instead.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#comp_req__kyron_runtime__yield_guideline" title="comp_req__kyron_runtime__yield_guideline">comp_req__kyron_runtime__yield_guideline</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Component Requirement</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="overview">
+<h3>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h3>
+<div class="needstable_wrapper docutils container" id="needtable-modules/functional_modules/score_kyron/components/kyron_runtime/requirements/requirements-0">
+<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-modules/functional_modules/score_kyron/components/kyron_runtime/requirements/requirements-0-table_node">
+<colgroup>
+<col style="width: 12.5%" />
+<col style="width: 37.5%" />
+<col style="width: 12.5%" />
+<col style="width: 12.5%" />
+<col style="width: 12.5%" />
+<col style="width: 12.5%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+<th class="head"><p>Title</p></th>
+<th class="head"><p>Safety</p></th>
+<th class="head"><p>Security</p></th>
+<th class="head"><p>Status</p></th>
+<th class="head"><p>Derived From</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="#comp_req__kyron_runtime__async_task_exec">comp_req__kyron_runtime__async_task_exec</a></p></td>
+<td class="needs_title"><p>Cooperative Async Task Execution</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_derived_from"><p><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_async_rt">feat_req__orchestration__exec_async_rt</a></p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="#comp_req__kyron_runtime__dedicated_locality">comp_req__kyron_runtime__dedicated_locality</a></p></td>
+<td class="needs_title"><p>Dedicated Worker Task Locality</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_derived_from"><p><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_block_threads">feat_req__orchestration__exec_block_threads</a></p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="#comp_req__kyron_runtime__dedicated_unknown_id">comp_req__kyron_runtime__dedicated_unknown_id</a></p></td>
+<td class="needs_title"><p>Spawn on Unregistered Dedicated Worker</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_derived_from"><p><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_block_threads">feat_req__orchestration__exec_block_threads</a></p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="#comp_req__kyron_runtime__dedicated_worker">comp_req__kyron_runtime__dedicated_worker</a></p></td>
+<td class="needs_title"><p>Dedicated Workers</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_derived_from"><p><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_block_threads">feat_req__orchestration__exec_block_threads</a></p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="#comp_req__kyron_runtime__fifo_task_queue">comp_req__kyron_runtime__fifo_task_queue</a></p></td>
+<td class="needs_title"><p>FIFO Task Queues</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_derived_from"><p><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_fifo_fair_sched">feat_req__orchestration__exec_fifo_fair_sched</a></p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="#comp_req__kyron_runtime__fixed_worker_pool">comp_req__kyron_runtime__fixed_worker_pool</a></p></td>
+<td class="needs_title"><p>Fixed Async Worker Pool</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_derived_from"><p><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_fixed_pool">feat_req__orchestration__exec_fixed_pool</a></p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="#comp_req__kyron_runtime__multi_engine">comp_req__kyron_runtime__multi_engine</a></p></td>
+<td class="needs_title"><p>Multiple Isolated Execution Engines</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_derived_from"><p><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_pool_isolation">feat_req__orchestration__exec_pool_isolation</a><em>; </em><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_scale_instances">feat_req__orchestration__exec_scale_instances</a></p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="#comp_req__kyron_runtime__no_task_prio">comp_req__kyron_runtime__no_task_prio</a></p></td>
+<td class="needs_title"><p>No Task Priorities</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_derived_from"><p><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_no_int_prios">feat_req__orchestration__exec_no_int_prios</a></p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="#comp_req__kyron_runtime__task_queue_overflow">comp_req__kyron_runtime__task_queue_overflow</a></p></td>
+<td class="needs_title"><p>Task Queue Overflow</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_derived_from"><p><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_fifo_fair_sched">feat_req__orchestration__exec_fifo_fair_sched</a></p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="#comp_req__kyron_runtime__task_queue_size">comp_req__kyron_runtime__task_queue_size</a></p></td>
+<td class="needs_title"><p>Task Queue Size</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_derived_from"><p><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_fifo_fair_sched">feat_req__orchestration__exec_fifo_fair_sched</a></p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="#comp_req__kyron_runtime__worker_affinity">comp_req__kyron_runtime__worker_affinity</a></p></td>
+<td class="needs_title"><p>Async Worker Affinity</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_derived_from"><p><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_thread_aff">feat_req__orchestration__exec_thread_aff</a></p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="#comp_req__kyron_runtime__worker_prio">comp_req__kyron_runtime__worker_prio</a></p></td>
+<td class="needs_title"><p>Uniform Async Worker Priority</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_derived_from"><p><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_os_prio">feat_req__orchestration__exec_os_prio</a></p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="#comp_req__kyron_runtime__yield_guideline">comp_req__kyron_runtime__yield_guideline</a></p></td>
+<td class="needs_title"><p>Yielding Guideline</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_derived_from"><p><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_yielding">feat_req__orchestration__exec_yielding</a></p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="#comp_req__kyron_runtime__yield_now">comp_req__kyron_runtime__yield_now</a></p></td>
+<td class="needs_title"><p>Yield Operation</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_derived_from"><p><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_yielding">feat_req__orchestration__exec_yielding</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="parent-feature-requirements">
+<h2>Parent Feature Requirements<a class="headerlink" href="#parent-feature-requirements" title="Link to this heading">#</a></h2>
+<div class="needstable_wrapper docutils container" id="needtable-modules/functional_modules/score_kyron/components/kyron_runtime/requirements/requirements-1">
+<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-modules/functional_modules/score_kyron/components/kyron_runtime/requirements/requirements-1-table_node">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 50.0%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+<th class="head"><p>Title</p></th>
+<th class="head"><p>Safety</p></th>
+<th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_async_rt">feat_req__orchestration__exec_async_rt</a></p></td>
+<td class="needs_title"><p>Async Cooperative Task Runtime</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_status"><p>valid</p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_block_threads">feat_req__orchestration__exec_block_threads</a></p></td>
+<td class="needs_title"><p>Dedicated Threads for Blocking Operations</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_status"><p>valid</p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_fifo_fair_sched">feat_req__orchestration__exec_fifo_fair_sched</a></p></td>
+<td class="needs_title"><p>FIFO or Fairness Scheduling</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_status"><p>valid</p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_fixed_pool">feat_req__orchestration__exec_fixed_pool</a></p></td>
+<td class="needs_title"><p>Fixed-Size Thread Pool</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_status"><p>valid</p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_no_int_prios">feat_req__orchestration__exec_no_int_prios</a></p></td>
+<td class="needs_title"><p>No Internal Priorities for Cooperative Tasks</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_status"><p>valid</p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_os_prio">feat_req__orchestration__exec_os_prio</a></p></td>
+<td class="needs_title"><p>Uniform OS Priority for Non-Safety Threads</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_status"><p>valid</p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_pool_isolation">feat_req__orchestration__exec_pool_isolation</a></p></td>
+<td class="needs_title"><p>Isolated Thread Pools</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_status"><p>valid</p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_scale_instances">feat_req__orchestration__exec_scale_instances</a></p></td>
+<td class="needs_title"><p>Scale via Additional Executors</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_status"><p>valid</p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_thread_aff">feat_req__orchestration__exec_thread_aff</a></p></td>
+<td class="needs_title"><p>Configurable Thread Affinity</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_status"><p>valid</p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="../../../../score_platform/features/orchestration/requirements/index.html#feat_req__orchestration__exec_yielding">feat_req__orchestration__exec_yielding</a></p></td>
+<td class="needs_title"><p>Yielding Guidelines for Long Operations</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_status"><p>valid</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Kyron Runtime Requirements</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="chklst_req_inspection.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Kyron Runtime Requirements Inspection Checklist</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#component-requirements">Component Requirements</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#executor-core">Executor Core</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#blocking-work">Blocking Work</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#worker-threads">Worker Threads</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#task-scheduling">Task Scheduling</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cooperative-yielding">Cooperative Yielding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parent-feature-requirements">Parent Feature Requirements</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

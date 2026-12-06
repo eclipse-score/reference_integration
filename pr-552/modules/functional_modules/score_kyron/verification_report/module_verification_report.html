@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Kyron Module Verification Report &#8212; REF_INT  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/score.css?v=5737673c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/score_needs.css?v=6a6a7ab0" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/score_design.css?v=f381fa98" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=89f02737" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
+    <script src="../../../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
+    <script src="../../../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
+    <script src="../../../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
+    <script src="../../../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'modules/functional_modules/score_kyron/verification_report/module_verification_report';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://eclipse-score.github.io/reference_integration/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Lifecycle" href="../../score_lifecycle/index.html" />
+    <link rel="prev" title="Kyron Foundation Implementation Inspection Checklist" href="../components/kyron_foundation/detailed_design/chklst_impl_inspection.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/Eclipse-S-CORE-colour-horizontal.png" class="logo__image only-light" alt="Eclipse S-CORE documentation - Home"/>
+    <img src="../../../../_static/Eclipse-S-CORE-dark.png" class="logo__image only-dark pst-js-only" alt="Eclipse S-CORE documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../index.html">
+    Modules
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../../verification_report/index.html">
+    Verification Reports
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../status_dashboard.html">
+    Integration Status
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../s_core_v_1/roadmap/roadmap.html">
+    S-CORE v1.x
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../s_core_v_1/releases/releases.html">
+    Releases
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../integration_process/integration_process.html">
+    Integration Process
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/eclipse-score" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../index.html">
+    Modules
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../../verification_report/index.html">
+    Verification Reports
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../status_dashboard.html">
+    Integration Status
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../s_core_v_1/roadmap/roadmap.html">
+    S-CORE v1.x
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../s_core_v_1/releases/releases.html">
+    Releases
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../integration_process/integration_process.html">
+    Integration Process
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/eclipse-score" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../verification_report/platform_verification_report.html">Platform Verification Report</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../../../verification_report/modules/index.html">Modules</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../score_baselibs/verification_report/module_verification_report.html">Baselibs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../score_crypto/docs/verification_report/module_verification_report.html">Crypto</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Kyron</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../score_lifecycle/verification_report/module_verification_report.html">Lifecycle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../score_logging/verification_report/module_verification_report.html">Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../score_persistency/verification_report/module_verification_report.html">Persistency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../score_time/verification_report/module_verification_report.html">Time</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Modules</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Functional Modules</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Kyron</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Kyron Module Verification Report</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  
+<style>
+.score-testcase-result {
+  font-weight: bold;
+}
+.score-testcase-result--passed {
+  color: #146c2e;
+}
+.score-testcase-result--failed {
+  color: #b42318;
+}
+.score-testcase-result--skipped {
+  color: #8a5300;
+}
+.score-testcase-result--disabled {
+  color: #5f6368;
+}
+html[data-theme="dark"] .score-testcase-result--passed {
+  color: #7ee787;
+}
+html[data-theme="dark"] .score-testcase-result--failed {
+  color: #ff7b72;
+}
+html[data-theme="dark"] .score-testcase-result--skipped {
+  color: #d29922;
+}
+html[data-theme="dark"] .score-testcase-result--disabled {
+  color: #c4cad2;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .score-testcase-result--passed {
+    color: #7ee787;
+  }
+  html:not([data-theme="light"]) .score-testcase-result--failed {
+    color: #ff7b72;
+  }
+  html:not([data-theme="light"]) .score-testcase-result--skipped {
+    color: #d29922;
+  }
+  html:not([data-theme="light"]) .score-testcase-result--disabled {
+    color: #c4cad2;
+  }
+}
+</style>
+<section id="kyron-module-verification-report">
+<span id="kyron-verification-report"></span><h1>Kyron Module Verification Report<a class="headerlink" href="#kyron-module-verification-report" title="Link to this heading">#</a></h1>
+<div class="need_container docutils container" id="SNCB-eaf7c5a3">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__kyron_verification_report">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">Kyron Module Verification Report</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">draft</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_kyron</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="reference internal" href="../../../process_methods_tools/score_process_description/process_areas/verification/verification_workproducts.html#wp__verification_module_ver_report" title="doc__kyron_verification_report">wp__verification_module_ver_report</a></span></span></div>
+<div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="../module/index.html#mod__kyron" title="doc__kyron_verification_report">mod__kyron</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Verification report of the Kyron module. The requirement and architecture
+traceability, the linked tests and the structural coverage below are generated from the
+documentation build. The sections after them describe the verification methods and where
+the results of each run and each release are kept.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#doc__kyron_verification_report" title="doc__kyron_verification_report">doc__kyron_verification_report</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Generic Document</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<style>
+.wp-doc-table td .needstable_wrapper,
+.wp-doc-table td .pst-scrollable-table-container {
+    margin: 0; padding: 0; overflow: visible;
+}
+.wp-doc-table td table.NEEDS_TABLE,
+.wp-doc-table td table.NEEDS_DATATABLES {
+    border: 0; margin: 0; box-shadow: none; background: transparent;
+    width: auto;
+}
+.wp-doc-table td table.NEEDS_TABLE thead,
+.wp-doc-table td table.NEEDS_DATATABLES thead { display: none; }
+.wp-doc-table td table.NEEDS_TABLE tbody tr,
+.wp-doc-table td table.NEEDS_DATATABLES tbody tr { background: transparent; }
+.wp-doc-table td table.NEEDS_TABLE tbody td,
+.wp-doc-table td table.NEEDS_DATATABLES tbody td {
+    border: 0; padding: 0; background: transparent;
+}
+.wp-doc-table td .dataTables_wrapper .dataTables_length,
+.wp-doc-table td .dataTables_wrapper .dataTables_filter,
+.wp-doc-table td .dataTables_wrapper .dataTables_info,
+.wp-doc-table td .dataTables_wrapper .dataTables_paginate { display: none; }
+
+/* All bars of a safety class are one figure, sized for one half of the
+   ASIL B | QM pair; the cap keeps single charts at the same scale. */
+img.score-report-bars {
+    display: block; width: 100%; max-width: 32em; height: auto;
+    margin: 0 0 0.6em 0;
+}
+
+p.rubric.safety-class-heading {
+    display: inline-block; margin: 0.9em 0 0.3em 0;
+    padding: 0.15em 0.9em; border-radius: 1em;
+    font-size: 0.95em; font-weight: 600; color: #ffffff;
+}
+p.rubric.safety-class-heading.safety-asil-b { background: #1f4e79; }
+p.rubric.safety-class-heading.safety-qm { background: #6c757d; }
+
+/* Stands in for the chart of a safety class without any Need. */
+.empty-chart {
+    padding: 0.2em 0.8em; margin-bottom: 0.5em;
+    border: 2px dashed #b0b0b0; border-radius: 6px;
+    color: #6c757d; font-style: italic;
+}
+
+/* One-line colour legend above every chart pair; hover explains a colour,
+   the details below explain all colours for keyboard users too. */
+.chart-legend {
+    display: flex; flex-wrap: wrap; gap: 0.3em 1.6em;
+    margin: 0.2em 0 0.2em 0; font-size: 0.85em;
+}
+.chart-legend-group {
+    display: inline-flex; flex-wrap: wrap; align-items: center;
+    gap: 0.2em 0.8em;
+}
+.chart-legend-group > span[title] { cursor: help; }
+.chart-legend-head { font-weight: 600; }
+.chart-legend-dot {
+    display: inline-block; width: 0.8em; height: 0.8em;
+    margin-right: 0.35em; border-radius: 50%; vertical-align: -0.05em;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+}
+.chart-legend-details { margin: 0 0 0.4em 0; font-size: 0.85em; }
+.chart-legend-details > summary { cursor: pointer; }
+.chart-legend-details > p { margin: 0.4em 0 0 1em; }
+</style><section id="components">
+<h2>Components<a class="headerlink" href="#components" title="Link to this heading">#</a></h2>
+<section id="component-overview">
+<h3>Component Overview<a class="headerlink" href="#component-overview" title="Link to this heading">#</a></h3>
+<div class="needstable_wrapper docutils container" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-0">
+<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-0-table_node">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Safety</p></th>
+<th class="head"><p>Security</p></th>
+<th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="../components/kyron_runtime/architecture/component_architecture.html#comp__kyron_runtime">comp__kyron_runtime</a></p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>YES</p></td>
+<td class="needs_status"><p>valid</p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="../components/kyron_foundation/architecture/component_architecture.html#comp__kyron_foundation">comp__kyron_foundation</a></p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>YES</p></td>
+<td class="needs_status"><p>valid</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="kyron-runtime">
+<span id="comp-kyron-runtime"></span><h3>Kyron Runtime<a class="headerlink" href="#kyron-runtime" title="Link to this heading">#</a></h3>
+<hr style="border-top: 2px solid #333333; margin: 0.5em 0 1.5em 0;"><section id="component-requirements">
+<h4>Component Requirements<a class="headerlink" href="#component-requirements" title="Link to this heading">#</a></h4>
+<section id="statistics">
+<h5>Statistics<a class="headerlink" href="#statistics" title="Link to this heading">#</a></h5>
+<div class="chart-legend"><span class="chart-legend-group"><span class="chart-legend-head">Status ASIL B</span><span title="agreed and formally inspected"><span class="chart-legend-dot" style="background: #37a12d;"></span>valid_inspected</span><span title="agreed, formal inspection still outstanding"><span class="chart-legend-dot" style="background: #f5c518;"></span>valid</span><span title="not agreed; metamodel checks are skipped"><span class="chart-legend-dot" style="background: #ca2828;"></span>invalid</span></span><span class="chart-legend-group"><span class="chart-legend-head">Status QM</span><span title="agreed; QM needs are not formally inspected, so this is their final state (valid_inspected counts here too)"><span class="chart-legend-dot" style="background: #37a12d;"></span>valid</span><span title="not agreed; metamodel checks are skipped"><span class="chart-legend-dot" style="background: #ca2828;"></span>invalid</span></span><span class="chart-legend-group"><span class="chart-legend-head">Test coverage</span><span title="at least one test fully verifies the need"><span class="chart-legend-dot" style="background: #37a12d;"></span>fully</span><span title="only partially verifying tests"><span class="chart-legend-dot" style="background: #f0a500;"></span>partially</span><span title="no verifying test at all"><span class="chart-legend-dot" style="background: #ca2828;"></span>not covered</span></span></div><details class="chart-legend-details"><summary>What the colours mean</summary><p><span class="chart-legend-head">Status ASIL B</span><br><span class="chart-legend-dot" style="background: #37a12d;"></span><code>valid_inspected</code> — agreed and formally inspected<br><span class="chart-legend-dot" style="background: #f5c518;"></span><code>valid</code> — agreed, formal inspection still outstanding<br><span class="chart-legend-dot" style="background: #ca2828;"></span><code>invalid</code> — not agreed; metamodel checks are skipped</p><p><span class="chart-legend-head">Status QM</span><br><span class="chart-legend-dot" style="background: #37a12d;"></span><code>valid</code> — agreed; QM needs are not formally inspected, so this is their final state (valid_inspected counts here too)<br><span class="chart-legend-dot" style="background: #ca2828;"></span><code>invalid</code> — not agreed; metamodel checks are skipped</p><p><span class="chart-legend-head">Test coverage</span><br><span class="chart-legend-dot" style="background: #37a12d;"></span><code>fully</code> — at least one test fully verifies the need<br><span class="chart-legend-dot" style="background: #f0a500;"></span><code>partially</code> — only partially verifying tests<br><span class="chart-legend-dot" style="background: #ca2828;"></span><code>not covered</code> — no verifying test at all</p></details><div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-4 sd-g-xs-4 sd-g-sm-4 sd-g-md-4 sd-g-lg-4 safety-pair docutils">
+<div class="sd-col sd-d-flex-column docutils">
+<p class="safety-class-heading safety-asil-b rubric">ASIL B — Requirements</p>
+<div class="empty-chart">no ASIL B requirements</div></div>
+<div class="sd-col sd-d-flex-column docutils">
+<p class="safety-class-heading safety-qm rubric">QM — Requirements</p>
+<img alt="Kyron Runtime Requirements (QM) — Status: valid 14, invalid 0; Test Coverage: fully covered 0, partially covered 10, not covered 4" class="score-report-bars" src="../../../../_images/score_report_bars_360e31ff1b.svg" />
+</div>
+</div>
+</div>
+</section>
+<section id="traceability">
+<h5>Traceability<a class="headerlink" href="#traceability" title="Link to this heading">#</a></h5>
+<p>The following table lists all requirements of this component together with their
+verification status and the tests that (fully or partially) verify them:</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 sd-fade-in">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Show requirements table</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="needstable_wrapper docutils container" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-1">
+<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-1-table_node">
+<colgroup>
+<col style="width: 13.0%" />
+<col style="width: 22.0%" />
+<col style="width: 8.0%" />
+<col style="width: 10.0%" />
+<col style="width: 47.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+<th class="head"><p>Title</p></th>
+<th class="head"><p>Safety</p></th>
+<th class="head"><p>Status</p></th>
+<th class="head"><p>Testlink</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="../components/kyron_runtime/requirements/requirements.html#comp_req__kyron_runtime__yield_guideline">comp_req__kyron_runtime__yield_guideline</a></p></td>
+<td class="needs_title"><p>Yielding Guideline</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_testlink"><p></p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="../components/kyron_runtime/requirements/requirements.html#comp_req__kyron_runtime__yield_now">comp_req__kyron_runtime__yield_now</a></p></td>
+<td class="needs_title"><p>Yield Operation</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_testlink"><p></p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="../components/kyron_runtime/requirements/requirements.html#comp_req__kyron_runtime__async_task_exec">comp_req__kyron_runtime__async_task_exec</a></p></td>
+<td class="needs_title"><p>Cooperative Async Task Execution</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_testlink"><p><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L44">TestSpawn__test_task_execution<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L44">TestSpawnFromBoxed__test_task_execution<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L103">TestSpawnFromReusable__test_task_execution[for_value]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L103">TestSpawnFromReusable__test_task_execution[for_type]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L157">TestSpawnFromReusableWithOverflow__test_task_execution[for_value]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L157">TestSpawnFromReusableWithOverflow__test_task_execution[for_type]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L210">TestSpawnFromReusableWithReuse__test_task_execution[1]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L210">TestSpawnFromReusableWithReuse__test_task_execution[15]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L210">TestSpawnFromReusableWithReuse__test_task_execution[20]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L358">TestSpawnFromReusableOnDedicated__test_task_to_worker_assignment[for_value]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L358">TestSpawnFromReusableOnDedicated__test_task_to_worker_assignment[for_type]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L418">TestSpawnFromReusableOnDedicatedWithOverflow__test_task_execution[for_value]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L418">TestSpawnFromReusableOnDedicatedWithOverflow__test_task_execution[for_type]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L475">TestSpawnFromReusableOnDedicatedWithReuse__test_regular_task_execution[1]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L475">TestSpawnFromReusableOnDedicatedWithReuse__test_regular_task_execution[15]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L475">TestSpawnFromReusableOnDedicatedWithReuse__test_regular_task_execution[20]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_worker_basic.py#L33">TestRuntimeOneWorkerOneTask__test_if_task_executed<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_worker_basic.py#L33">TestRuntimeTwoWorkersOneTask__test_if_task_executed<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_worker_basic.py#L65">TestRuntimeOneWorkerManyTasks__test_if_all_tasks_executed<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_worker_basic.py#L65">TestRuntimeTwoWorkersEvenTasks__test_if_all_tasks_executed<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_worker_basic.py#L65">TestRuntimeTwoWorkersOddTasks__test_if_all_tasks_executed<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_worker_basic.py#L65">TestRuntimeThreeWorkersEvenTasks__test_if_all_tasks_executed<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_worker_basic.py#L65">TestRuntimeThreeWorkersOddTasks__test_if_all_tasks_executed<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_worker_basic.py#L132">TestRuntimeYieldingTasks__test_tasks_polled_until_complete<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_workers_with_blocking_tasks.py#L66">TestThreeBlockedWorkersWithOneUnblocked__test_if_non_blocking_tasks_executed_in_the_middle<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_workers_with_blocking_tasks.py#L81">TestThreeBlockedWorkersWithOneUnblocked__test_if_non_blocking_tasks_executed_on_the_same_thread<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="../components/kyron_runtime/requirements/requirements.html#comp_req__kyron_runtime__no_task_prio">comp_req__kyron_runtime__no_task_prio</a></p></td>
+<td class="needs_title"><p>No Task Priorities</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_testlink"><p></p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="../components/kyron_runtime/requirements/requirements.html#comp_req__kyron_runtime__multi_engine">comp_req__kyron_runtime__multi_engine</a></p></td>
+<td class="needs_title"><p>Multiple Isolated Execution Engines</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_testlink"><p><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_single_rt_multiple_exec_engine.py#L50">TestSingleRuntimeMultipleExecEngine__test_all_tasks_executed<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_single_rt_multiple_exec_engine.py#L64">TestSingleRuntimeMultipleExecEngine__test_tasks_assigned_to_exec_engine<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="../components/kyron_runtime/requirements/requirements.html#comp_req__kyron_runtime__dedicated_unknown_id">comp_req__kyron_runtime__dedicated_unknown_id</a></p></td>
+<td class="needs_title"><p>Spawn on Unregistered Dedicated Worker</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_testlink"><p><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_dedicated_worker.py#L100">TestSpawnToUnregisteredWorker__test_invalid<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_safety_worker.py#L670">TestSpawnOnDedicatedUnregisteredWorker__test_invalid<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_safety_worker.py#L670">TestSpawnFromBoxedOnDedicatedUnregisteredWorker__test_invalid<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_safety_worker.py#L670">TestSpawnFromReusableOnDedicatedUnregisteredWorker__test_invalid<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L308">TestSpawnFromBoxedOnDedicatedInvalidWorker__test_invalid_usage<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L541">TestSpawnFromReusableOnDedicatedInvalidWorker__test_invalid_usage<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="../components/kyron_runtime/requirements/requirements.html#comp_req__kyron_runtime__fixed_worker_pool">comp_req__kyron_runtime__fixed_worker_pool</a></p></td>
+<td class="needs_title"><p>Fixed Async Worker Pool</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_testlink"><p><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L114">TestWorkers_Valid__test_valid[1]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L114">TestWorkers_Valid__test_valid[4]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L114">TestWorkers_Valid__test_valid[12]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L114">TestWorkers_Valid__test_valid[60]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L114">TestWorkers_Valid__test_valid[128]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L153">TestWorkers_Invalid__test_invalid[0]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L153">TestWorkers_Invalid__test_invalid[129]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L153">TestWorkers_Invalid__test_invalid[1000]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="../components/kyron_runtime/requirements/requirements.html#comp_req__kyron_runtime__task_queue_size">comp_req__kyron_runtime__task_queue_size</a></p></td>
+<td class="needs_title"><p>Task Queue Size</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_testlink"><p><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[1]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[2]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[3]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[4]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[5]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[6]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[7]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[8]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[9]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[10]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[11]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[12]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[13]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[14]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[15]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[16]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[17]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[18]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[19]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[20]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[21]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[22]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[23]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[24]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[25]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[26]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[27]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[28]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[29]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[30]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L55">TestTaskQueueSize_Valid__test_valid[31]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L76">TestTaskQueueSize_Invalid__test_invalid[0]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L76">TestTaskQueueSize_Invalid__test_invalid[1]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L76">TestTaskQueueSize_Invalid__test_invalid[10]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L76">TestTaskQueueSize_Invalid__test_invalid[321]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L76">TestTaskQueueSize_Invalid__test_invalid[1234]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L76">TestTaskQueueSize_Invalid__test_invalid[65535]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L76">TestTaskQueueSize_Invalid__test_invalid[4294967295]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="../components/kyron_runtime/requirements/requirements.html#comp_req__kyron_runtime__worker_prio">comp_req__kyron_runtime__worker_prio</a></p></td>
+<td class="needs_title"><p>Uniform Async Worker Priority</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_testlink"><p><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L236">TestThreadPriority__test_valid[0]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L236">TestThreadPriority__test_valid[128]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L236">TestThreadPriority__test_valid[255]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="../components/kyron_runtime/requirements/requirements.html#comp_req__kyron_runtime__worker_affinity">comp_req__kyron_runtime__worker_affinity</a></p></td>
+<td class="needs_title"><p>Async Worker Affinity</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_testlink"><p><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L332">TestThreadAffinity_Valid__test_valid[first]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L332">TestThreadAffinity_Valid__test_valid[mid]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L332">TestThreadAffinity_Valid__test_valid[last]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L332">TestThreadAffinity_Valid__test_valid[multiple]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L332">TestThreadAffinity_Valid__test_valid[all]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L370">TestThreadAffinity_OffByOne__test_invalid<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L399">TestThreadAffinity_LargeCoreId__test_invalid<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/execution_engine/test_builder_params.py#L425">TestThreadAffinity_AffinityMaskTooLarge__test_invalid<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="../components/kyron_runtime/requirements/requirements.html#comp_req__kyron_runtime__dedicated_worker">comp_req__kyron_runtime__dedicated_worker</a></p></td>
+<td class="needs_title"><p>Dedicated Workers</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_testlink"><p><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_dedicated_worker.py#L55">TestOnlyDedicatedWorkers__test_valid[1]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_dedicated_worker.py#L55">TestOnlyDedicatedWorkers__test_valid[10]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_dedicated_worker.py#L137">TestReregisterDedicatedWorker__test_invalid<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_dedicated_worker.py#L179">TestBlockAllRegularWorkOnDedicated__test_valid[1]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_dedicated_worker.py#L179">TestBlockAllRegularWorkOnDedicated__test_valid[10]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_dedicated_worker.py#L179">TestBlockDedicatedWorkOnRegular__test_valid[1]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_dedicated_worker.py#L179">TestBlockDedicatedWorkOnRegular__test_valid[10]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L418">TestSpawnFromReusableOnDedicatedWithOverflow__test_task_execution[for_value]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L418">TestSpawnFromReusableOnDedicatedWithOverflow__test_task_execution[for_type]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L489">TestSpawnFromReusableOnDedicatedWithReuse__test_dedicated_task_execution[1]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L489">TestSpawnFromReusableOnDedicatedWithReuse__test_dedicated_task_execution[15]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L489">TestSpawnFromReusableOnDedicatedWithReuse__test_dedicated_task_execution[20]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="../components/kyron_runtime/requirements/requirements.html#comp_req__kyron_runtime__task_queue_overflow">comp_req__kyron_runtime__task_queue_overflow</a></p></td>
+<td class="needs_title"><p>Task Queue Overflow</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_testlink"><p><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_worker_queue_overflow.py#L47">TestQueueOverflow__test_queue_overflow[test_params0]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_worker_queue_overflow.py#L47">TestQueueOverflow__test_queue_overflow[test_params1]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="../components/kyron_runtime/requirements/requirements.html#comp_req__kyron_runtime__dedicated_locality">comp_req__kyron_runtime__dedicated_locality</a></p></td>
+<td class="needs_title"><p>Dedicated Worker Task Locality</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_testlink"><p><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_dedicated_worker.py#L256">TestMultipleTasks__test_valid<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L258">TestSpawnOnDedicated__test_task_to_worker_assignment<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L258">TestSpawnFromBoxedOnDedicated__test_task_to_worker_assignment<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L358">TestSpawnFromReusableOnDedicated__test_task_to_worker_assignment[for_value]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/0.2.1/../score_kyron+/tests/test_cases/tests/runtime/worker/test_spawn_methods.py#L358">TestSpawnFromReusableOnDedicated__test_task_to_worker_assignment[for_type]<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="../components/kyron_runtime/requirements/requirements.html#comp_req__kyron_runtime__fifo_task_queue">comp_req__kyron_runtime__fifo_task_queue</a></p></td>
+<td class="needs_title"><p>FIFO Task Queues</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_testlink"><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</details></section>
+</section>
+<section id="component-architecture">
+<h4>Component Architecture<a class="headerlink" href="#component-architecture" title="Link to this heading">#</a></h4>
+<section id="id1">
+<h5>Statistics<a class="headerlink" href="#id1" title="Link to this heading">#</a></h5>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-4 sd-g-xs-4 sd-g-sm-4 sd-g-md-4 sd-g-lg-4 safety-pair docutils">
+<div class="sd-col sd-d-flex-column docutils">
+<p class="safety-class-heading safety-asil-b rubric">ASIL B — Architecture Elements</p>
+<div class="empty-chart">no ASIL B architecture elements</div></div>
+<div class="sd-col sd-d-flex-column docutils">
+<p class="safety-class-heading safety-qm rubric">QM — Architecture Elements</p>
+<img alt="Kyron Runtime Architecture Elements (QM) — Status: valid 1, invalid 0; Test Coverage: fully covered 0, partially covered 0, not covered 1" class="score-report-bars" src="../../../../_images/score_report_bars_964bab55bb.svg" />
+</div>
+</div>
+</div>
+</section>
+<section id="id2">
+<h5>Traceability<a class="headerlink" href="#id2" title="Link to this heading">#</a></h5>
+<p>The following table lists the architectural elements of this component
+together with their inspection status. Elements that have been formally
+inspected carry the <code class="docutils literal notranslate"><span class="pre">valid_inspected</span></code> status; elements with another
+status have not yet been inspected.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 sd-fade-in">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Show architectural elements table</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="needstable_wrapper docutils container" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-2">
+<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-2-table_node">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 30.0%" />
+<col style="width: 10.0%" />
+<col style="width: 15.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+<th class="head"><p>Title</p></th>
+<th class="head"><p>Safety</p></th>
+<th class="head"><p>Status</p></th>
+<th class="head"><p>Tags</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="../components/kyron_runtime/architecture/component_architecture.html#comp_arc_sta__kyron_runtime__static_view">comp_arc_sta__kyron_runtime__static_view</a></p></td>
+<td class="needs_title"><p>Kyron Runtime Static View</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_tags"><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</details></section>
+</section>
+<section id="test-coverage">
+<h4>Test Coverage<a class="headerlink" href="#test-coverage" title="Link to this heading">#</a></h4>
+<div class="score-coverage-report docutils container">
+<p>Coverage measurements available for 52/66 selected source files. Green: covered; red: not covered. Percentages describe the available measurements.</p>
+<img alt="Kyron Runtime Coverage — Line Coverage: covered 73%, not covered 27%; Branch Coverage: covered 63%, not covered 37%" class="score-report-bars" src="../../../../_images/score_coverage_bars_4e2c53d83e.svg" />
+</div>
+</section>
+<section id="verification-safety-analysis-documents">
+<h4>Verification &amp; Safety Analysis Documents<a class="headerlink" href="#verification-safety-analysis-documents" title="Link to this heading">#</a></h4>
+<p>Presence of the standard verification and safety analysis work products for
+this component. A dash (<code class="docutils literal notranslate"><span class="pre">—</span></code>) means the corresponding document is missing.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 sd-fade-in">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Show work products table</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="pst-scrollable-table-container"><table class="wp-doc-table table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Work Product</p></th>
+<th class="head"><p>Kind</p></th>
+<th class="head"><p>Realized by</p></th>
+<th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../../../process_methods_tools/score_process_description/process_areas/requirements_engineering/requirements_workproducts.html#wp__requirements_inspect" title="wp__requirements_inspect"><em class="xref need">Requirements Inspection (wp__requirements_inspect)</em></a></p></td>
+<td><p>Requirements Inspection</p></td>
+<td><div class="needstable_wrapper docutils container" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-3">
+<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-3-table_node">
+<colgroup>
+<col style="width: 100.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="../components/kyron_runtime/requirements/chklst_req_inspection.html#doc__kyron_runtime_req_inspection">doc__kyron_runtime_req_inspection</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</td>
+<td><div class="needstable_wrapper docutils container" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-4">
+<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-4-table_node">
+<colgroup>
+<col style="width: 100.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="need row-even"><td class="needs_status"><p>draft</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../../process_methods_tools/score_process_description/process_areas/architecture_design/architecture_workproducts.html#wp__sw_arch_verification" title="wp__sw_arch_verification"><em class="xref need">Architecture Verification (wp__sw_arch_verification)</em></a></p></td>
+<td><p>Architecture Inspection</p></td>
+<td><div class="needstable_wrapper docutils container" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-5">
+<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-5-table_node">
+<colgroup>
+<col style="width: 100.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="../components/kyron_runtime/architecture/chklst_arc_inspection.html#doc__kyron_runtime_arc_inspection">doc__kyron_runtime_arc_inspection</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</td>
+<td><div class="needstable_wrapper docutils container" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-6">
+<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-6-table_node">
+<colgroup>
+<col style="width: 100.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="need row-even"><td class="needs_status"><p>draft</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../../process_methods_tools/score_process_description/process_areas/implementation/implementation_workproducts.html#wp__sw_implementation_inspection" title="wp__sw_implementation_inspection"><em class="xref need">Implementation Inspection (wp__sw_implementation_inspection)</em></a></p></td>
+<td><p>Implementation Inspection</p></td>
+<td><div class="needstable_wrapper docutils container" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-7">
+<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-7-table_node">
+<colgroup>
+<col style="width: 100.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="../components/kyron_runtime/detailed_design/chklst_impl_inspection.html#doc__kyron_runtime_impl_inspection">doc__kyron_runtime_impl_inspection</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</td>
+<td><div class="needstable_wrapper docutils container" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-8">
+<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-8-table_node">
+<colgroup>
+<col style="width: 100.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="need row-even"><td class="needs_status"><p>draft</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../../process_methods_tools/score_process_description/process_areas/safety_analysis/safety_analysis_workproducts.html#wp__sw_component_dfa" title="wp__sw_component_dfa"><em class="xref need">Component DFA (wp__sw_component_dfa)</em></a></p></td>
+<td><p>DFA</p></td>
+<td><p class="needs_filter_warning" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-9">No needs passed the filters</p>
+</td>
+<td><p class="needs_filter_warning" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-10">No needs passed the filters</p>
+</td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../../process_methods_tools/score_process_description/process_areas/safety_analysis/safety_analysis_workproducts.html#wp__sw_component_fmea" title="wp__sw_component_fmea"><em class="xref need">Component FMEA (wp__sw_component_fmea)</em></a></p></td>
+<td><p>FMEA</p></td>
+<td><p class="needs_filter_warning" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-11">No needs passed the filters</p>
+</td>
+<td><p class="needs_filter_warning" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-12">No needs passed the filters</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</details></section>
+</section>
+<section id="kyron-foundation">
+<span id="comp-kyron-foundation"></span><h3>Kyron Foundation<a class="headerlink" href="#kyron-foundation" title="Link to this heading">#</a></h3>
+<hr style="border-top: 2px solid #333333; margin: 0.5em 0 1.5em 0;"><section id="id3">
+<h4>Component Requirements<a class="headerlink" href="#id3" title="Link to this heading">#</a></h4>
+<section id="id4">
+<h5>Statistics<a class="headerlink" href="#id4" title="Link to this heading">#</a></h5>
+<div class="chart-legend"><span class="chart-legend-group"><span class="chart-legend-head">Status ASIL B</span><span title="agreed and formally inspected"><span class="chart-legend-dot" style="background: #37a12d;"></span>valid_inspected</span><span title="agreed, formal inspection still outstanding"><span class="chart-legend-dot" style="background: #f5c518;"></span>valid</span><span title="not agreed; metamodel checks are skipped"><span class="chart-legend-dot" style="background: #ca2828;"></span>invalid</span></span><span class="chart-legend-group"><span class="chart-legend-head">Status QM</span><span title="agreed; QM needs are not formally inspected, so this is their final state (valid_inspected counts here too)"><span class="chart-legend-dot" style="background: #37a12d;"></span>valid</span><span title="not agreed; metamodel checks are skipped"><span class="chart-legend-dot" style="background: #ca2828;"></span>invalid</span></span><span class="chart-legend-group"><span class="chart-legend-head">Test coverage</span><span title="at least one test fully verifies the need"><span class="chart-legend-dot" style="background: #37a12d;"></span>fully</span><span title="only partially verifying tests"><span class="chart-legend-dot" style="background: #f0a500;"></span>partially</span><span title="no verifying test at all"><span class="chart-legend-dot" style="background: #ca2828;"></span>not covered</span></span></div><details class="chart-legend-details"><summary>What the colours mean</summary><p><span class="chart-legend-head">Status ASIL B</span><br><span class="chart-legend-dot" style="background: #37a12d;"></span><code>valid_inspected</code> — agreed and formally inspected<br><span class="chart-legend-dot" style="background: #f5c518;"></span><code>valid</code> — agreed, formal inspection still outstanding<br><span class="chart-legend-dot" style="background: #ca2828;"></span><code>invalid</code> — not agreed; metamodel checks are skipped</p><p><span class="chart-legend-head">Status QM</span><br><span class="chart-legend-dot" style="background: #37a12d;"></span><code>valid</code> — agreed; QM needs are not formally inspected, so this is their final state (valid_inspected counts here too)<br><span class="chart-legend-dot" style="background: #ca2828;"></span><code>invalid</code> — not agreed; metamodel checks are skipped</p><p><span class="chart-legend-head">Test coverage</span><br><span class="chart-legend-dot" style="background: #37a12d;"></span><code>fully</code> — at least one test fully verifies the need<br><span class="chart-legend-dot" style="background: #f0a500;"></span><code>partially</code> — only partially verifying tests<br><span class="chart-legend-dot" style="background: #ca2828;"></span><code>not covered</code> — no verifying test at all</p></details><div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-4 sd-g-xs-4 sd-g-sm-4 sd-g-md-4 sd-g-lg-4 safety-pair docutils">
+<div class="sd-col sd-d-flex-column docutils">
+<p class="safety-class-heading safety-asil-b rubric">ASIL B — Requirements</p>
+<div class="empty-chart">no ASIL B requirements</div></div>
+<div class="sd-col sd-d-flex-column docutils">
+<p class="safety-class-heading safety-qm rubric">QM — Requirements</p>
+<div class="empty-chart">no QM requirements</div></div>
+</div>
+</div>
+</section>
+<section id="id5">
+<h5>Traceability<a class="headerlink" href="#id5" title="Link to this heading">#</a></h5>
+<p>The following table lists all requirements of this component together with their
+verification status and the tests that (fully or partially) verify them:</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 sd-fade-in">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Show requirements table</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="needs_filter_warning" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-13">No needs passed the filters</p>
+</div>
+</details></section>
+</section>
+<section id="id6">
+<h4>Component Architecture<a class="headerlink" href="#id6" title="Link to this heading">#</a></h4>
+<section id="id7">
+<h5>Statistics<a class="headerlink" href="#id7" title="Link to this heading">#</a></h5>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-4 sd-g-xs-4 sd-g-sm-4 sd-g-md-4 sd-g-lg-4 safety-pair docutils">
+<div class="sd-col sd-d-flex-column docutils">
+<p class="safety-class-heading safety-asil-b rubric">ASIL B — Architecture Elements</p>
+<div class="empty-chart">no ASIL B architecture elements</div></div>
+<div class="sd-col sd-d-flex-column docutils">
+<p class="safety-class-heading safety-qm rubric">QM — Architecture Elements</p>
+<div class="empty-chart">no QM architecture elements</div></div>
+</div>
+</div>
+</section>
+<section id="id8">
+<h5>Traceability<a class="headerlink" href="#id8" title="Link to this heading">#</a></h5>
+<p>The following table lists the architectural elements of this component
+together with their inspection status. Elements that have been formally
+inspected carry the <code class="docutils literal notranslate"><span class="pre">valid_inspected</span></code> status; elements with another
+status have not yet been inspected.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 sd-fade-in">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Show architectural elements table</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="needs_filter_warning" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-14">No needs passed the filters</p>
+</div>
+</details></section>
+</section>
+<section id="id9">
+<h4>Test Coverage<a class="headerlink" href="#id9" title="Link to this heading">#</a></h4>
+<div class="score-coverage-report docutils container">
+<p>Coverage measurements available for 14/21 selected source files. Green: covered; red: not covered. Percentages describe the available measurements.</p>
+<img alt="Kyron Foundation Coverage — Line Coverage: covered 96%, not covered 4%; Branch Coverage: covered 91%, not covered 9%" class="score-report-bars" src="../../../../_images/score_coverage_bars_e48fd29b0b.svg" />
+</div>
+</section>
+<section id="id10">
+<h4>Verification &amp; Safety Analysis Documents<a class="headerlink" href="#id10" title="Link to this heading">#</a></h4>
+<p>Presence of the standard verification and safety analysis work products for
+this component. A dash (<code class="docutils literal notranslate"><span class="pre">—</span></code>) means the corresponding document is missing.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 sd-fade-in">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Show work products table</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="pst-scrollable-table-container"><table class="wp-doc-table table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Work Product</p></th>
+<th class="head"><p>Kind</p></th>
+<th class="head"><p>Realized by</p></th>
+<th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../../../process_methods_tools/score_process_description/process_areas/requirements_engineering/requirements_workproducts.html#wp__requirements_inspect" title="wp__requirements_inspect"><em class="xref need">Requirements Inspection (wp__requirements_inspect)</em></a></p></td>
+<td><p>Requirements Inspection</p></td>
+<td><div class="needstable_wrapper docutils container" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-15">
+<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-15-table_node">
+<colgroup>
+<col style="width: 100.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="../components/kyron_foundation/requirements/chklst_req_inspection.html#doc__kyron_foundation_req_inspection">doc__kyron_foundation_req_inspection</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</td>
+<td><div class="needstable_wrapper docutils container" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-16">
+<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-16-table_node">
+<colgroup>
+<col style="width: 100.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="need row-even"><td class="needs_status"><p>draft</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../../process_methods_tools/score_process_description/process_areas/architecture_design/architecture_workproducts.html#wp__sw_arch_verification" title="wp__sw_arch_verification"><em class="xref need">Architecture Verification (wp__sw_arch_verification)</em></a></p></td>
+<td><p>Architecture Inspection</p></td>
+<td><div class="needstable_wrapper docutils container" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-17">
+<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-17-table_node">
+<colgroup>
+<col style="width: 100.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="../components/kyron_foundation/architecture/chklst_arc_inspection.html#doc__kyron_foundation_arc_inspection">doc__kyron_foundation_arc_inspection</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</td>
+<td><div class="needstable_wrapper docutils container" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-18">
+<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-18-table_node">
+<colgroup>
+<col style="width: 100.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="need row-even"><td class="needs_status"><p>draft</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../../process_methods_tools/score_process_description/process_areas/implementation/implementation_workproducts.html#wp__sw_implementation_inspection" title="wp__sw_implementation_inspection"><em class="xref need">Implementation Inspection (wp__sw_implementation_inspection)</em></a></p></td>
+<td><p>Implementation Inspection</p></td>
+<td><div class="needstable_wrapper docutils container" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-19">
+<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-19-table_node">
+<colgroup>
+<col style="width: 100.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="../components/kyron_foundation/detailed_design/chklst_impl_inspection.html#doc__kyron_foundation_impl_inspection">doc__kyron_foundation_impl_inspection</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</td>
+<td><div class="needstable_wrapper docutils container" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-20">
+<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-20-table_node">
+<colgroup>
+<col style="width: 100.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="need row-even"><td class="needs_status"><p>draft</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../../process_methods_tools/score_process_description/process_areas/safety_analysis/safety_analysis_workproducts.html#wp__sw_component_dfa" title="wp__sw_component_dfa"><em class="xref need">Component DFA (wp__sw_component_dfa)</em></a></p></td>
+<td><p>DFA</p></td>
+<td><p class="needs_filter_warning" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-21">No needs passed the filters</p>
+</td>
+<td><p class="needs_filter_warning" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-22">No needs passed the filters</p>
+</td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../../process_methods_tools/score_process_description/process_areas/safety_analysis/safety_analysis_workproducts.html#wp__sw_component_fmea" title="wp__sw_component_fmea"><em class="xref need">Component FMEA (wp__sw_component_fmea)</em></a></p></td>
+<td><p>FMEA</p></td>
+<td><p class="needs_filter_warning" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-23">No needs passed the filters</p>
+</td>
+<td><p class="needs_filter_warning" id="needtable-modules/functional_modules/score_kyron/verification_report/module_verification_report-24">No needs passed the filters</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</details></section>
+</section>
+</section>
+<section id="verification-methods">
+<h2>Verification Methods<a class="headerlink" href="#verification-methods" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 30.0%" />
+<col style="width: 30.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Tool</p></th>
+<th class="head"><p>CI workflow</p></th>
+<th class="head"><p>Result handling</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Build for all supported targets</p></td>
+<td><p>Bazel: Linux x86_64 (Ferrocene), QNX 8 x86_64 and aarch64</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">build.yml</span></code>, <code class="docutils literal notranslate"><span class="pre">build_qnx8.yml</span></code></p></td>
+<td><p>must pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>Unit tests</p></td>
+<td><p>Rust <code class="docutils literal notranslate"><span class="pre">#[test]</span></code> (Bazel <code class="docutils literal notranslate"><span class="pre">//:unit_tests</span></code>, Cargo); on QNX 8 x86_64 and aarch64 the same
+tests in a QEMU microVM (<code class="docutils literal notranslate"><span class="pre">rust_test_qnx</span></code>, <code class="docutils literal notranslate"><span class="pre">score_qnx_unit_tests</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests.yml</span></code>, <code class="docutils literal notranslate"><span class="pre">cargo_required.yml</span></code>, <code class="docutils literal notranslate"><span class="pre">build_qnx8.yml</span></code></p></td>
+<td><p>must pass</p></td>
+</tr>
+<tr class="row-even"><td><p>Component integration tests</p></td>
+<td><p>pytest scenarios in <code class="docutils literal notranslate"><span class="pre">tests/test_cases</span></code>, driving Rust test scenarios</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">component_integration_tests_bazel.yml</span></code></p></td>
+<td><p>must pass; results are linked to the requirements in this report</p></td>
+</tr>
+<tr class="row-odd"><td><p>Concurrency and undefined-behaviour checks</p></td>
+<td><p>Loom (atomics), Miri</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cargo_required.yml</span></code></p></td>
+<td><p>must pass; skipped on draft pull requests. Miri skips four multi-threaded queue tests,
+which are listed in its report</p></td>
+</tr>
+<tr class="row-even"><td><p>Structural coverage</p></td>
+<td><p>LLVM source-based coverage (<code class="docutils literal notranslate"><span class="pre">&#64;score_coverage</span></code>), lines and branches</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rust_coverage.yml</span></code> (gate), <code class="docutils literal notranslate"><span class="pre">coverage_report.yml</span></code> (archive for documentation and
+release)</p></td>
+<td><p>line coverage gate of 72 %, with justifications in
+<code class="docutils literal notranslate"><span class="pre">tools/coverage/coverage_justifications.yaml</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Static code analysis</p></td>
+<td><p>clippy (<code class="docutils literal notranslate"><span class="pre">-D</span> <span class="pre">warnings</span></code>), rustfmt</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lint_fmt_clippy.yml</span></code> (gate), <code class="docutils literal notranslate"><span class="pre">static_analysis_report.yml</span></code> (report)</p></td>
+<td><p>must pass</p></td>
+</tr>
+<tr class="row-even"><td><p>Complexity analysis</p></td>
+<td><p>lizard, with the limits below</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">static_analysis_report.yml</span></code></p></td>
+<td><p>reported, not gated</p></td>
+</tr>
+<tr class="row-odd"><td><p>Vulnerability scan</p></td>
+<td><p>cargo-audit (RustSec) on <code class="docutils literal notranslate"><span class="pre">Cargo.lock</span></code>; osv-scanner on the product SBOM</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vulnerability_scan.yml</span></code></p></td>
+<td><p>fails on a known vulnerability</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="complexity-analysis">
+<h2>Complexity Analysis<a class="headerlink" href="#complexity-analysis" title="Link to this heading">#</a></h2>
+<p>The complexity analysis follows <a class="reference internal" href="../../../process_methods_tools/score_process_description/process_areas/implementation/guidance/implementation_process_reqs.html#gd_req__impl_complexity_analysis" title="gd_req__impl_complexity_analysis"><em class="xref need">Design Complexity Analysis (gd_req__impl_complexity_analysis)</em></a>. Exceedances of the
+following limits are reported for both safety levels:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 15.0%" />
+<col style="width: 15.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Measure</p></th>
+<th class="head"><p>ASIL B</p></th>
+<th class="head"><p>QM</p></th>
+<th class="head"><p>Measured by</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Lines of code per function</p></td>
+<td><p>100</p></td>
+<td><p>200</p></td>
+<td><p>lizard</p></td>
+</tr>
+<tr class="row-odd"><td><p>Lines of code per file</p></td>
+<td><p>2000</p></td>
+<td><p>4000</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tools/complexity/complexity_report.py</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Cyclomatic complexity per function</p></td>
+<td><p>10</p></td>
+<td><p>20</p></td>
+<td><p>lizard</p></td>
+</tr>
+<tr class="row-odd"><td><p>Number of parameters per function</p></td>
+<td><p>5</p></td>
+<td><p>7</p></td>
+<td><p>lizard</p></td>
+</tr>
+<tr class="row-even"><td><p>Number of public interfaces per component</p></td>
+<td><p>3</p></td>
+<td><p>10</p></td>
+<td><p>not measured yet</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The analysis covers <code class="docutils literal notranslate"><span class="pre">src/kyron</span></code>, <code class="docutils literal notranslate"><span class="pre">src/kyron-foundation</span></code> and <code class="docutils literal notranslate"><span class="pre">src/kyron-macros</span></code>. It
+includes the unit tests that are part of these source files.</p>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Pull requests and main:</strong> each workflow writes its results to the summary of its CI run
+and uploads them as a workflow artifact.</p></li>
+<li><p><strong>Releases:</strong> <code class="docutils literal notranslate"><span class="pre">release.yml</span></code> verifies the head of the release branch (<code class="docutils literal notranslate"><span class="pre">main</span></code> by
+default) to be released. The QNX 8
+build and unit tests, the Cargo tests, Miri, Loom, the component integration tests, the
+documentation build, the static analysis and the vulnerability scan must pass. Only then does it create
+the tag and a draft release with the evidence as assets: the coverage archive (including
+the unit test results), the component integration test results, the Miri report, the static
+analysis report (clippy and complexity), the vulnerability scan results, the product SBOM
+(SPDX 2.3 and CycloneDX 1.6, <code class="docutils literal notranslate"><span class="pre">//:sbom_product</span></code>), the documentation and SHA256 checksums.
+A maintainer reviews and publishes the draft.</p></li>
+</ul>
+</section>
+<section id="known-limitations">
+<h2>Known Limitations<a class="headerlink" href="#known-limitations" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The Rust unit tests are not linked to requirements. Requirement-based verification is done
+by the component integration tests.</p></li>
+<li><p>The number of public interfaces per component is not measured yet.</p></li>
+<li><p>Ignored vulnerability advisories are listed with their justification in
+<code class="docutils literal notranslate"><span class="pre">.cargo/audit.toml</span></code> (cargo-audit) and <code class="docutils literal notranslate"><span class="pre">osv-scanner.toml</span></code> (SBOM scan). The SBOM scan
+ignores expire, so the scan fails again unless the justification is renewed.</p></li>
+<li><p>The iceoryx2 crates are built from the <code class="docutils literal notranslate"><span class="pre">score_crates</span></code> git source. Their package URLs in
+the SBOM point to crates.io, so the SBOM scan cannot match advisories for them.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../components/kyron_foundation/detailed_design/chklst_impl_inspection.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Kyron Foundation Implementation Inspection Checklist</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../../score_lifecycle/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Lifecycle</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#components">Components</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#component-overview">Component Overview</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kyron-runtime">Kyron Runtime</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#component-requirements">Component Requirements</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#statistics">Statistics</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#traceability">Traceability</a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#component-architecture">Component Architecture</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Statistics</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Traceability</a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#test-coverage">Test Coverage</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#verification-safety-analysis-documents">Verification &amp; Safety Analysis Documents</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kyron-foundation">Kyron Foundation</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Component Requirements</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Statistics</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Traceability</a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Component Architecture</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Statistics</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Traceability</a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Test Coverage</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">Verification &amp; Safety Analysis Documents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verification-methods">Verification Methods</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#complexity-analysis">Complexity Analysis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#results">Results</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#known-limitations">Known Limitations</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
