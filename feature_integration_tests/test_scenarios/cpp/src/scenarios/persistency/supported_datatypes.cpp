@@ -22,7 +22,7 @@
 #include <unordered_map>
 #include <vector>
 
-using namespace score::mw::per::kvs;
+using namespace score::kvs;
 using kvs_build_helpers::create_kvs;
 
 namespace {
@@ -55,17 +55,17 @@ public:
             }
         };
 
-        check(kvs.set_value("i32_key", KvsValue(static_cast<int32_t>(-321))), "i32_key");
-        check(kvs.set_value("u32_key", KvsValue(static_cast<uint32_t>(1234))), "u32_key");
-        check(kvs.set_value("i64_key", KvsValue(static_cast<int64_t>(-123456789))), "i64_key");
-        check(kvs.set_value("u64_key", KvsValue(static_cast<uint64_t>(123456789))), "u64_key");
-        check(kvs.set_value("f64_key", KvsValue(-5432.1)), "f64_key");
-        check(kvs.set_value("bool_key", KvsValue(true)), "bool_key");
-        check(kvs.set_value("str_key", KvsValue("example")), "str_key");
-        check(kvs.set_value("arr_key", KvsValue(arr)), "arr_key");
-        check(kvs.set_value("obj_key", KvsValue(nested_obj)), "obj_key");
+        check(kvs.SetValue("i32_key", KvsValue(static_cast<int32_t>(-321))), "i32_key");
+        check(kvs.SetValue("u32_key", KvsValue(static_cast<uint32_t>(1234))), "u32_key");
+        check(kvs.SetValue("i64_key", KvsValue(static_cast<int64_t>(-123456789))), "i64_key");
+        check(kvs.SetValue("u64_key", KvsValue(static_cast<uint64_t>(123456789))), "u64_key");
+        check(kvs.SetValue("f64_key", KvsValue(-5432.1)), "f64_key");
+        check(kvs.SetValue("bool_key", KvsValue(true)), "bool_key");
+        check(kvs.SetValue("str_key", KvsValue("example")), "str_key");
+        check(kvs.SetValue("arr_key", KvsValue(arr)), "arr_key");
+        check(kvs.SetValue("obj_key", KvsValue(nested_obj)), "obj_key");
 
-        if (!kvs.flush()) {
+        if (!kvs.Flush()) {
             throw std::runtime_error("Failed to flush");
         }
         KvsInstance::normalize_snapshot_file_to_rust_envelope(params);
@@ -92,13 +92,13 @@ public:
             }
         };
 
-        check(kvs.set_value("ascii_i32", KvsValue(static_cast<int32_t>(-321))), "ascii_i32");
-        check(kvs.set_value("punct_f64 #%", KvsValue(3.14)), "punct_f64 #%");
-        check(kvs.set_value("punct_bool ~^", KvsValue(true)), "punct_bool ~^");
-        check(kvs.set_value("ascii_str", KvsValue("hello")), "ascii_str");
-        check(kvs.set_value("ascii_null", KvsValue(nullptr)), "ascii_null");
+        check(kvs.SetValue("ascii_i32", KvsValue(static_cast<int32_t>(-321))), "ascii_i32");
+        check(kvs.SetValue("punct_f64 #%", KvsValue(3.14)), "punct_f64 #%");
+        check(kvs.SetValue("punct_bool ~^", KvsValue(true)), "punct_bool ~^");
+        check(kvs.SetValue("ascii_str", KvsValue("hello")), "ascii_str");
+        check(kvs.SetValue("ascii_null", KvsValue(nullptr)), "ascii_null");
 
-        if (!kvs.flush()) {
+        if (!kvs.Flush()) {
             throw std::runtime_error("Failed to flush");
         }
 
