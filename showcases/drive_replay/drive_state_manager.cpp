@@ -37,6 +37,7 @@ namespace
 {
 
 using namespace std::chrono_literals;
+using score::mw::lifecycle::ActivationType;
 using score::mw::lifecycle::RunTargetActivationSource;
 using score::mw::lifecycle::RunTargetName;
 
@@ -152,8 +153,8 @@ int main(int argc, const char* argv[])
             recover_at.reset();
             logger.LogWarn() << "requesting Run Target '" + std::string{kNominalRunTarget} +
                                     "' to restore the collision warning";
-            // force: without it the launch manager rejects the request ("queued activation is not yet implemented").
-            const auto requested = client->activate_run_target(RunTargetName{"Drive"}, true);
+            // Forced: cancels a recovery still in progress instead of queuing behind it.
+            const auto requested = client->activate_run_target(RunTargetName{"Drive"}, ActivationType::Forced);
             if (!requested.has_value())
             {
                 logger.LogError() << "Run Target request rejected, retrying";
