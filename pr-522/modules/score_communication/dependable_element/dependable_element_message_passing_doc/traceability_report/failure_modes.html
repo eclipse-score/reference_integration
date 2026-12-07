@@ -364,7 +364,6 @@
 <li class="toctree-l2"><a class="reference internal" href="component_requirements.html">Component Requirements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="root_cause_assessments.html">Root Cause Assessments</a></li>
 <li class="toctree-l2"><a class="reference internal" href="architecture.html">Architecture</a></li>
-<li class="toctree-l2"><a class="reference internal" href="root_causes.html">Root Causes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="unit_test.html">Unit Test</a></li>
 </ul>
 </details></li>
@@ -433,22 +432,13 @@
                   
   <section id="failure-modes">
 <h1>Failure Modes<a class="headerlink" href="#failure-modes" title="Link to this heading">#</a></h1>
-<p><strong>Coverage:</strong> 0.0% (0 of 8 items OK)</p>
-<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-cb6ddd1e01ee5546398fc5ebe7b25fcf93291d3e" open="open">
-<summary class="sd-summary-title sd-card-header sd-bg-warning">
-<span class="sd-summary-text">[PARTIAL] TRLC Failuremode MessagePassing.IpcChannelUnavailable</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p><strong>Coverage:</strong> 59.1% (39 of 66 items OK)</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-7e3f68504768241537d7dd4788117986d6d213d4" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.ReplyCallbackNotInvokedForReplyOnMessage</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <blockquote class="pull-quote">
-<div><p class="sd-card-text">The IPC channel between client and server cannot be established or maintained</p>
+<div><p class="sd-card-text">A reply is received for a message that has been sent via SentWithCallback, but the related ReplyCallback is not invoked.</p>
 </div></blockquote>
-<hr><p class="sd-card-text"><strong>Traces to:</strong></p>
-<ul class="simple">
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-ac5fd87d6234bb7daebc13fba6b02359e8f5362c"><span class="std std-ref">message_passing_fta.BE_ServerQueueConfig</span></a></p></li>
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-b3d92bef776e453e80a72d88df2f85bc0444d2ea"><span class="std std-ref">message_passing_fta.BE_UnintendedDisconnect</span></a></p></li>
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-0611e923e99eb9ff389737a95e2b62ef90d22039"><span class="std std-ref">message_passing_fta.ClientRetryPolicy</span></a></p></li>
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-d3b24bf3a696968d6e977ab5a4ae630952bff20e"><span class="std std-ref">message_passing_fta.ServerHealthCheck</span></a></p></li>
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-61ff37a27e09a1756828da9297273073909a9086"><span class="std std-ref">message_passing_fta.StartupArgumentValidation</span></a></p></li>
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-9bd275c64c3b8e46f1fab0b7e2ce881496633153"><span class="std std-ref">message_passing_fta.UniqueServerNamePolicy</span></a></p></li>
-</ul>
 <hr><p class="sd-card-text"><strong>Derived from:</strong></p>
 <div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
 <div class="sd-card-body docutils">
@@ -457,21 +447,14 @@
 </ul>
 </div>
 </div>
-<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L21">score/message_passing/dependability/safety_analysis/failure_modes.trlc:21:22</a></p>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L370">score/message_passing/dependability/safety_analysis/failure_modes.trlc:370:27</a></p>
 </div>
-</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-de01c4a3fd82d4556192a3e7b4e03f2366194bf8" open="open">
-<summary class="sd-summary-title sd-card-header sd-bg-warning">
-<span class="sd-summary-text">[PARTIAL] TRLC Failuremode MessagePassing.MessageNotDeliveredCorrectly</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-94b0013c576a4f43f464b3dbcaf4057fc871bb0f" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.ReplyCallbackInvokedForUnrelatedReply</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <blockquote class="pull-quote">
-<div><p class="sd-card-text">A message sent via the IPC channel is not, only partially with corrupted content delivered.</p>
+<div><p class="sd-card-text">A ReplyCallback is invoked although the reply is for a message that has not been sent with a ReplyCallback or with a different ReplyCallback.</p>
 </div></blockquote>
-<hr><p class="sd-card-text"><strong>Traces to:</strong></p>
-<ul class="simple">
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-890346f9d505f84f6f8553e262dfd0ed9a9e11d9"><span class="std std-ref">message_passing_fta.BE_MessageTooBig</span></a></p></li>
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-72d1c711c7327193f907f794e2834d0de4372382"><span class="std std-ref">message_passing_fta.BE_SendQueueExhausted</span></a></p></li>
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-7cb17993156eebc7758d90bf2e8cb0ee39fff7d7"><span class="std std-ref">message_passing_fta.OsIpcFaultHandling</span></a></p></li>
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-aaf0e358f91785adaf5c4e16e3bb8c686cd29ee2"><span class="std std-ref">message_passing_fta.SendBufferArgumentValidation</span></a></p></li>
-</ul>
 <hr><p class="sd-card-text"><strong>Derived from:</strong></p>
 <div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
 <div class="sd-card-body docutils">
@@ -480,21 +463,14 @@
 </ul>
 </div>
 </div>
-<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L33">score/message_passing/dependability/safety_analysis/failure_modes.trlc:33:22</a></p>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L379">score/message_passing/dependability/safety_analysis/failure_modes.trlc:379:27</a></p>
 </div>
-</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-9597dca612fd81b0459d1eff4dd03745a13bbd34" open="open">
-<summary class="sd-summary-title sd-card-header sd-bg-warning">
-<span class="sd-summary-text">[PARTIAL] TRLC Failuremode MessagePassing.NotificationNotDelivered</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-a5a4237dbc09bf91ea7a5c0c1eb9e2344a305deb" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.ReplyCallbackReceivesWrongMessageContent</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <blockquote class="pull-quote">
-<div><p class="sd-card-text">A server-initiated notification is not, only partially, delayed, with corrupted content or when not intended delivered.</p>
+<div><p class="sd-card-text">The ReplyCallback receives message content that does not match the message that was sent by the server.</p>
 </div></blockquote>
-<hr><p class="sd-card-text"><strong>Traces to:</strong></p>
-<ul class="simple">
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-3ecb2c5d15f506cd5974fd3d278d7b24c8f05c2a"><span class="std std-ref">message_passing_fta.BE_NotifyCallbackMissing</span></a></p></li>
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-827904407188c844f53f13f19b2162ebd552b509"><span class="std std-ref">message_passing_fta.BE_NotifyQueueExhausted</span></a></p></li>
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-5b19873810ecb37fa4cb6fedc524f2536a18ef0f"><span class="std std-ref">message_passing_fta.BE_NotifyTooBig</span></a></p></li>
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-41c114329aa0db0de8507f33d08de158d73935c2"><span class="std std-ref">message_passing_fta.BE_NotifyTransportFault</span></a></p></li>
-</ul>
 <hr><p class="sd-card-text"><strong>Derived from:</strong></p>
 <div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
 <div class="sd-card-body docutils">
@@ -503,20 +479,14 @@
 </ul>
 </div>
 </div>
-<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L45">score/message_passing/dependability/safety_analysis/failure_modes.trlc:45:22</a></p>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L388">score/message_passing/dependability/safety_analysis/failure_modes.trlc:388:27</a></p>
 </div>
-</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-3d9c5a12ded556ec18472c4c8ad06beaa4946d08" open="open">
-<summary class="sd-summary-title sd-card-header sd-bg-warning">
-<span class="sd-summary-text">[PARTIAL] TRLC Failuremode MessagePassing.ServerMessageHandlingFailure</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-4fc9621162779f1e1decbc1d7d70fbf21d053561" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.ErrorIsNotForwardedToReplyCallback</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <blockquote class="pull-quote">
-<div><p class="sd-card-text">Server-side message or connection handler fails to process a received message or to produce a required reply.</p>
+<div><p class="sd-card-text">The message_passing framework does not report an error that occurred while receiving the reply to the callback.</p>
 </div></blockquote>
-<hr><p class="sd-card-text"><strong>Traces to:</strong></p>
-<ul class="simple">
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-095de9eb511df91702c2524ac2ff12931ba85b14"><span class="std std-ref">message_passing_fta.BE_HandlerErrorUnpropagated</span></a></p></li>
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-f02f700b6b1603ea5798e976332ae7cdb3725148"><span class="std std-ref">message_passing_fta.BE_HandlerNoReply</span></a></p></li>
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-72c8fb89bf6013f9430004ea85e9bf4ba107698a"><span class="std std-ref">message_passing_fta.BE_HandlerNotRegistered</span></a></p></li>
-</ul>
 <hr><p class="sd-card-text"><strong>Derived from:</strong></p>
 <div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
 <div class="sd-card-body docutils">
@@ -525,19 +495,14 @@
 </ul>
 </div>
 </div>
-<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L57">score/message_passing/dependability/safety_analysis/failure_modes.trlc:57:22</a></p>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L397">score/message_passing/dependability/safety_analysis/failure_modes.trlc:397:27</a></p>
 </div>
-</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-f926890ad269978d3be0b4ed9697403a23bb7ad6" open="open">
-<summary class="sd-summary-title sd-card-header sd-bg-warning">
-<span class="sd-summary-text">[PARTIAL] TRLC Failuremode MessagePassing.MessageTimingViolated</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-0e15b083210671e0fa7cc5d1d01c68edb17215dc" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.ReplyCallbackIsInvokedOutOfSequence</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <blockquote class="pull-quote">
-<div><p class="sd-card-text">A message or reply is delivered outside of the specified timing bounds required by the application.</p>
+<div><p class="sd-card-text">The ReplyCallback is invoked in a way that violates the guaranteed sequencing.</p>
 </div></blockquote>
-<hr><p class="sd-card-text"><strong>Traces to:</strong></p>
-<ul class="simple">
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-cdf0a4ac8cda1f8a39625a83dcc94468a2d0d8eb"><span class="std std-ref">message_passing_fta.BE_SyncConnectDeadlock</span></a></p></li>
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-2f7c51efb4b4cb552dd6bca7b130985f879f9628"><span class="std std-ref">message_passing_fta.TimingSupervision</span></a></p></li>
-</ul>
 <hr><p class="sd-card-text"><strong>Derived from:</strong></p>
 <div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
 <div class="sd-card-body docutils">
@@ -546,20 +511,14 @@
 </ul>
 </div>
 </div>
-<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L65">score/message_passing/dependability/safety_analysis/failure_modes.trlc:65:22</a></p>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L406">score/message_passing/dependability/safety_analysis/failure_modes.trlc:406:27</a></p>
 </div>
-</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-0d995153218ccca40ace645d69b98be9acf958db" open="open">
-<summary class="sd-summary-title sd-card-header sd-bg-warning">
-<span class="sd-summary-text">[PARTIAL] TRLC Failuremode MessagePassing.IpcApiMisuseOrLifecycleViolation</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-1bb1c8a3180e45807a8ef9573bf15f197d1ee310" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.CallbackHasNotBeenRegistered</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <blockquote class="pull-quote">
-<div><p class="sd-card-text">An IPC operation is invoked at the wrong lifecycle stage or outside its valid call context.</p>
+<div><p class="sd-card-text">The provided callback has not been registered and later calls on it will not be reported to the user application.</p>
 </div></blockquote>
-<hr><p class="sd-card-text"><strong>Traces to:</strong></p>
-<ul class="simple">
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-907492534d1c8dcec551d4c71835d44456e4f2b5"><span class="std std-ref">message_passing_fta.BE_RequestDisconnectMisuse</span></a></p></li>
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-c6b6e6b0c66e7fc63e50a7c010063a5ff9fece8d"><span class="std std-ref">message_passing_fta.CallFlowConformance</span></a></p></li>
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-a96d3508e3babec0d486889bced3595718e4b997"><span class="std std-ref">message_passing_fta.LifecycleOrderEnforcement</span></a></p></li>
-</ul>
 <hr><p class="sd-card-text"><strong>Derived from:</strong></p>
 <div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
 <div class="sd-card-body docutils">
@@ -568,21 +527,14 @@
 </ul>
 </div>
 </div>
-<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L77">score/message_passing/dependability/safety_analysis/failure_modes.trlc:77:22</a></p>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L426">score/message_passing/dependability/safety_analysis/failure_modes.trlc:426:26</a></p>
 </div>
-</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-7829a9dc46fa849742fce40539969be56a91391b" open="open">
-<summary class="sd-summary-title sd-card-header sd-bg-warning">
-<span class="sd-summary-text">[PARTIAL] TRLC Failuremode MessagePassing.ConnectionContextDataWrong</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-2f936705ce304274cab8c417875d8cfcc31abd73" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.StateCallbackNotInvokedForStateChange</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <blockquote class="pull-quote">
-<div><p class="sd-card-text">Identity or cached context data associated with a server connection is absent, incomplete, or incorrect.</p>
+<div><p class="sd-card-text">The registered StateCallback is not being invoked although a state change occurred for the related IClientConnection.</p>
 </div></blockquote>
-<hr><p class="sd-card-text"><strong>Traces to:</strong></p>
-<ul class="simple">
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-09c1b4bc3530f0709cb5c4d1a171384adfa85d37"><span class="std std-ref">message_passing_fta.ClientIdentityIntegrityCheck</span></a></p></li>
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-f44f5e81f5f4c49c1de66f785bafec2990c1c67a"><span class="std std-ref">message_passing_fta.ClientIdentityValidation</span></a></p></li>
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-965fafa83324775e47a74decdf70848010dc510b"><span class="std std-ref">message_passing_fta.ConnectCallbackReturnValueValidation</span></a></p></li>
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-5314f44ff328003388379d36ec02d05803e9fee2"><span class="std std-ref">message_passing_fta.ConnectCallbackValidation</span></a></p></li>
-</ul>
 <hr><p class="sd-card-text"><strong>Derived from:</strong></p>
 <div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
 <div class="sd-card-body docutils">
@@ -591,18 +543,14 @@
 </ul>
 </div>
 </div>
-<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L89">score/message_passing/dependability/safety_analysis/failure_modes.trlc:89:22</a></p>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L445">score/message_passing/dependability/safety_analysis/failure_modes.trlc:445:26</a></p>
 </div>
-</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-673d880a3d99bd7219539898df5ccdd016660114" open="open">
-<summary class="sd-summary-title sd-card-header sd-bg-warning">
-<span class="sd-summary-text">[PARTIAL] TRLC Failuremode MessagePassing.StateMachineError</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-cab0c9fb0dfb618b6199d5cbfe73f615a62838ef" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.StateCallbackReceivesWrongStateOrStopReason</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <blockquote class="pull-quote">
-<div><p class="sd-card-text">GetState or GetStopReason returns an incorrect lifecycle state that does not match the actual connection state.</p>
+<div><p class="sd-card-text">The StateCallback is invoked with a wrong state that does not match the actual state of the connection.</p>
 </div></blockquote>
-<hr><p class="sd-card-text"><strong>Traces to:</strong></p>
-<ul class="simple">
-<li><p class="sd-card-text"><a class="reference internal" href="root_causes.html#lobster-item-82fadfea4303663b5b439dec990faa0b9252ca98"><span class="std std-ref">message_passing_fta.StateMachineVerification</span></a></p></li>
-</ul>
 <hr><p class="sd-card-text"><strong>Derived from:</strong></p>
 <div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
 <div class="sd-card-body docutils">
@@ -611,7 +559,801 @@
 </ul>
 </div>
 </div>
-<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L101">score/message_passing/dependability/safety_analysis/failure_modes.trlc:101:22</a></p>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L454">score/message_passing/dependability/safety_analysis/failure_modes.trlc:454:27</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-c3c505978c802563f948adea1ea37f96e78b22ee" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.ConnectionStateUpdateIsNotTriggerToSetToReady</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">Start was called and the connection could be established but the update that will set the connection state to ‘kReady’ at one point was not triggered. Future operations will imply that the connection is not ready and can be used.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing up reference</p></li>
+</ul>
+</div>
+</div>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L463">score/message_passing/dependability/safety_analysis/failure_modes.trlc:463:27</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-21aff6b66f9a8203e4f3bfbfd66e1829f76edcd3" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.ConnectionErrorDoesNotTriggerStateUpdateToStopped</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">During the call of Start a connection error occurred but the trigger to update the connection state to ‘kStopped’ is not invoked.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing up reference</p></li>
+</ul>
+</div>
+</div>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L472">score/message_passing/dependability/safety_analysis/failure_modes.trlc:472:27</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-a5d789635e0fc54fba8d6c8ed2c5a083946fe1e3" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.SuccessfulRestartDoesNotTriggerStateUpdateToReady</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">After a successful call of Restart the connection state update that will set the state to ‘kReady’ at one point has not been triggered and future operations will imply that the connection is not ready and can be used.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing up reference</p></li>
+</ul>
+</div>
+</div>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L481">score/message_passing/dependability/safety_analysis/failure_modes.trlc:481:27</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-606b4b92e876461686ece6f85515b07d445a66ba" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.ConnectionErrorDuringRestartDoesNotTriggerStateUpdateToStopped</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">During the call of Start a connection error occurred but the connection state update that will set the state to ‘kStopped’ at one point is not triggered and the user does not know about the connection issue.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing up reference</p></li>
+</ul>
+</div>
+</div>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L490">score/message_passing/dependability/safety_analysis/failure_modes.trlc:490:27</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-576e92a640a9884ebd5d80138e566f436b251819" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.SuccessfulStopDoesNotTriggerStateUpdateToStopped</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">After a successful call of Stop the connection state update that will set the state to ‘kStopped’ at one point is not triggered and will imply that the connection is still ready and can be used.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing up reference</p></li>
+</ul>
+</div>
+</div>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L499">score/message_passing/dependability/safety_analysis/failure_modes.trlc:499:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-64b1d6e40d6baa1350ca61ddb5fe5f5a8ab21ba9" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.StateCallbackIsInvokedOutOfSequence</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">The StateCallback is invoked in a way that violates the guaranteed sequencing.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing up reference</p></li>
+</ul>
+</div>
+</div>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L508">score/message_passing/dependability/safety_analysis/failure_modes.trlc:508:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-07c5a146f14910c6ec26432d8e69ac21b8c3930c" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.NotifyCallbackNotInvokedForNotificationEvent</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">The registered NotifyCallback is not being invoked although a notification is received for the related IClientConnection.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing up reference</p></li>
+</ul>
+</div>
+</div>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L526">score/message_passing/dependability/safety_analysis/failure_modes.trlc:526:27</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-c77cd0a79a28a18949ac4b90b43ed7cbb720419f" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.NotifyCallbackReceivesWrongMessageContent</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">The NotifyCallback receives message content that does not match the notify message that was sent by the server.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing up reference</p></li>
+</ul>
+</div>
+</div>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L535">score/message_passing/dependability/safety_analysis/failure_modes.trlc:535:27</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-5a6b1248f921dc7317ea64539dc0ec830ab63f4b" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.NotifyCallbackIsInvokedOutOfSequence</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">The NotifyCallback is invoked in a way that violates the guaranteed sequencing.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing up reference</p></li>
+</ul>
+</div>
+</div>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L544">score/message_passing/dependability/safety_analysis/failure_modes.trlc:544:28</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-a1edf9c481531ab30d1c321919000115f29b1245" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.UserDataReturnValueIsNotRegistered</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">The user’s ConnectCallback implementation is returning a UserData instance, but the return value is not registered by the message_passing framework.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing up reference</p></li>
+</ul>
+</div>
+</div>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L757">score/message_passing/dependability/safety_analysis/failure_modes.trlc:757:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-7efae20243d97ff05c2d7e0ddb8e33ffa8e2fc83" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.UserErrorIsNotHandled</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">The user’s ConnectCallback implementation is returning an error, but the error is not handled by the message_passing framework.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing up reference</p></li>
+</ul>
+</div>
+</div>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L766">score/message_passing/dependability/safety_analysis/failure_modes.trlc:766:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-3e37568c1a938a64ddc4be63b838ed5af62b2671" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.ConnectCallbackIsNotInvoked</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">A connection event occurs for an IServer, but the related ConnectCallback is not invoked.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing up reference</p></li>
+</ul>
+</div>
+</div>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L775">score/message_passing/dependability/safety_analysis/failure_modes.trlc:775:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-a073af4866da857fc0318fbdbb269d34ccdbb892" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.ConnectCallbackIsInvokedOutOfSequence</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">The ConnectCallback is invoked in a way that violates the guaranteed sequencing.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing up reference</p></li>
+</ul>
+</div>
+</div>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L784">score/message_passing/dependability/safety_analysis/failure_modes.trlc:784:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-4fcff4b00ae4691f54f8c2ba0c6ba8cf2f372ca1" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.DisconnectCallbackIsNotInvoked</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">A disconnect event occurs for an IServerConnection and no IConnectionHandler is registered for this connection, but the related DisconnectCallback is not invoked.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing up reference</p></li>
+</ul>
+</div>
+</div>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L801">score/message_passing/dependability/safety_analysis/failure_modes.trlc:801:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-1bcdb06c5b81401aeeff6dad00e526463e3301e6" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.DisconnectCallbackInvokedAlthoughConnectionHandlerRegistered</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">A disconnect event occurs for an IServerConnection and although an IConnectionHandler has been registered for this connection, the DisconnectCallback is invoked.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing up reference</p></li>
+</ul>
+</div>
+</div>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L810">score/message_passing/dependability/safety_analysis/failure_modes.trlc:810:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-75672d848e6b757b2c5f4e3d2888cc5a944f8d30" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.DisconnectCallbackIsInvokedOutOfSequence</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">The DisconnectCallback is invoked in a way that violates the guaranteed sequencing.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing up reference</p></li>
+</ul>
+</div>
+</div>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L819">score/message_passing/dependability/safety_analysis/failure_modes.trlc:819:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-58d18d8f7d2d8d385e014308136333d41270f379" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.MessageCallbackIsNotInvoked</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">A message is received on an IServerConnection and no IConnectionHandler is registered for this connection, but the related MessageCallback is not invoked.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing up reference</p></li>
+</ul>
+</div>
+</div>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L836">score/message_passing/dependability/safety_analysis/failure_modes.trlc:836:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-34297e850f186fa42b9464d79ad6aaf58800a2e6" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.MessageCallbackInvokedAlthoughConnectionHandlerRegistered</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">A message is received on an IServerConnection and although an IConnectionHandler has been registered for this connection, the DisconnectCallback is invoked.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing up reference</p></li>
+</ul>
+</div>
+</div>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L845">score/message_passing/dependability/safety_analysis/failure_modes.trlc:845:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-e59ecf0e4aee4745a279a7d5306b1656e9cf1878" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-text-white">
+<span class="sd-summary-text">[MISSING] TRLC Failuremode MessagePassing.MessageCallbackIsInvokedOutOfSequence</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">The MessageCallback is invoked in a way that violates the guaranteed sequencing.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing up reference</p></li>
+</ul>
+</div>
+</div>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L854">score/message_passing/dependability/safety_analysis/failure_modes.trlc:854:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-b5544516b0244bbb37402fc35fab377130616c2a">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.CreateReturnsNullAlthoughSuccessful</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">Create returns a null pointer although the operation was successful and a valid IClientConnection/IServer instance should have been returned.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-bd5bbf5fac3a3d60421e82cff1a6e7c82a626945"><span class="std std-ref">message_passing_api.score_message_passing_IServerFactory_Create</span></a></p></li>
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-afe176ef5fb7f205154b7956f81f30ff447f9d54"><span class="std std-ref">message_passing_api.score_message_passing_IClientFactory_Create</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L24">score/message_passing/dependability/safety_analysis/failure_modes.trlc:24:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-8e86cbf42564f0393a9dfb7fa9b692a4f7ce1922">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.SendAllocatesHeapMemory</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">An operation is allocating new heap memory although all memory should be pre-allocated.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-42343393a07a8d451dc7bcd0c4e3f8e4f4dbb37a"><span class="std std-ref">message_passing_api.score_message_passing_IServerConnection_Notify</span></a></p></li>
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-0800b9a06563ad1fea80e48d37980063c62ef3f8"><span class="std std-ref">message_passing_api.score_message_passing_IServerConnection_Reply</span></a></p></li>
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-2a48c54e69b22cdea207732237dbac5bff911218"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_SendWithCallback</span></a></p></li>
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-5c27c1bb4cf6b8b6fcee078db932db1e34977c52"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_SendWaitReply</span></a></p></li>
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-f8fea5773e051d3b6016daa9f4ac5e1c042224c4"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_Send</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L44">score/message_passing/dependability/safety_analysis/failure_modes.trlc:44:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-d488b63e523ae5c7ed93c76af0cfc9ba24111b2b">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.FactoryConstructorIgnoresMemoryResource</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">The Factory is constructed with a memory resource, but this memory resource is not used when constructing the factory’s used Engine.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-bd5bbf5fac3a3d60421e82cff1a6e7c82a626945"><span class="std std-ref">message_passing_api.score_message_passing_IServerFactory_Create</span></a></p></li>
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-afe176ef5fb7f205154b7956f81f30ff447f9d54"><span class="std std-ref">message_passing_api.score_message_passing_IClientFactory_Create</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L60">score/message_passing/dependability/safety_analysis/failure_modes.trlc:60:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-ecbcaa527b5e70056dc2e0c5683b904bbd5e192a">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.GetEngineDoesNotReturnRelatedEngine</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">The Factory does not return the Engine that the factory was constructed with.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-a98429ee84c875e11277a41a6154b38a9281092d"><span class="std std-ref">message_passing_api.score_message_passing_ServerFactory_GetEngine</span></a></p></li>
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-6341890a07ded4817f59d9a74e4c4b4fed48f2c0"><span class="std std-ref">message_passing_api.score_message_passing_ClientFactory_GetEngine</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L76">score/message_passing/dependability/safety_analysis/failure_modes.trlc:76:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-94c798cda7f69e8b9dd28dee2c4c55c142f531f3">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.EngineDoesNotUseProvidedMemoryResource</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">The Engine is getting constructed with a memory resource that is not the one that has been provided in the constructor.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-94f10e4ab45f7e782cb7a4a6f81945a6f050585a"><span class="std std-ref">message_passing_api.score_message_passing_Engine_Engine</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L92">score/message_passing/dependability/safety_analysis/failure_modes.trlc:92:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-f39158f1c4ee472eebef501881c19a3c18ead1ad">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.ConnectionDoesNotShareProvidedEngineResources</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">A client connection or server created from a Factory that ignores its caller-provided Engine ends up backed by a different, unshared Engine instance. The connection/server silently consumes its own additional background thread and memory resource instead of the ones the caller explicitly shared across its Factories, and any serialization the caller relied upon from that sharing is lost.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-a10488bdbde229d5799c2dcc4b63289f7b542d94"><span class="std std-ref">message_passing_api.score_message_passing_IServer_StopListening</span></a></p></li>
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-bd76b573c3026af3f6dcc4c22976b702f346c0b6"><span class="std std-ref">message_passing_api.score_message_passing_IServer_StartListening</span></a></p></li>
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-2a48c54e69b22cdea207732237dbac5bff911218"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_SendWithCallback</span></a></p></li>
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-5c27c1bb4cf6b8b6fcee078db932db1e34977c52"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_SendWaitReply</span></a></p></li>
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-f8fea5773e051d3b6016daa9f4ac5e1c042224c4"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_Send</span></a></p></li>
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-63dcb0fd938aa38fcafc265435341b3404268995"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_Stop</span></a></p></li>
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-2276b5f4be7f1f946de511e7d2a6b29137e3519f"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_Restart</span></a></p></li>
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-db9eafc35082b8c9453202c75e8e34ebd5e40592"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_Start</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L109">score/message_passing/dependability/safety_analysis/failure_modes.trlc:109:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-8a221438a7da182eb66a3440e767f63a9625de44">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.FirstConnectAttemptUsesWrongExecutionContext</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">The first connection attempt is performed on the calling thread although ClientConfig::sync_first_connect is not configured, or the engine’s background thread is used although sync_first_connect is configured.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-2276b5f4be7f1f946de511e7d2a6b29137e3519f"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_Restart</span></a></p></li>
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-db9eafc35082b8c9453202c75e8e34ebd5e40592"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_Start</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L127">score/message_passing/dependability/safety_analysis/failure_modes.trlc:127:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-f1f09acd09558e0188088d6ba166f0a4d48c34aa">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.RestartDoesNotRestartConnectionAlthoughStopped</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">Restart is called on a connection that is in the state ‘kStopped’ but the connection is not restarted and state is not changed to ‘kReady’.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-2276b5f4be7f1f946de511e7d2a6b29137e3519f"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_Restart</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L146">score/message_passing/dependability/safety_analysis/failure_modes.trlc:146:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-1c52c3792d2bfc7dfbb9b8784a67320dd112d14c">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.RestartChangesConnectionStateAlthoughNotStopped</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">Restart is called on a connection that is not in the state ‘kStopped’ but the connection will be restarted anyways.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-2276b5f4be7f1f946de511e7d2a6b29137e3519f"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_Restart</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L155">score/message_passing/dependability/safety_analysis/failure_modes.trlc:155:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-be91bb0c1c8e5df6952c11f37f1078542e3022c0">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.GetStateReturnsWrongConnectionState</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">GetState returns a wrong connection state that the connection never has been in.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-84877f67d463a73843add93efcab07a1160e4779"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_GetState</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L171">score/message_passing/dependability/safety_analysis/failure_modes.trlc:171:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-270a464757d8b3402ad6a64cb3d76fec3a10b333">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.GetStopReasonReturnsWrongStopReason</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">GetStopReason returns a wrong stop reason that does not match the actual stop reason.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-62e7de790d25b09c529ac436f899be66947c1f3d"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_GetStopReason</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L186">score/message_passing/dependability/safety_analysis/failure_modes.trlc:186:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-6acc11422efccaf90c7211599a832727bb585856">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.BufferIsAccessedAfterCallFinished</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">The operation is accessing the message buffer after the call has finished and therefore the buffer can not be reused by the client application.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-2a48c54e69b22cdea207732237dbac5bff911218"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_SendWithCallback</span></a></p></li>
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-5c27c1bb4cf6b8b6fcee078db932db1e34977c52"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_SendWaitReply</span></a></p></li>
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-f8fea5773e051d3b6016daa9f4ac5e1c042224c4"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_Send</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L201">score/message_passing/dependability/safety_analysis/failure_modes.trlc:201:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-09bb8e63d9dc833a9005de48447b4068b13bd0fa">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.ReturnsFailureAlthoughSendWasSuccessful</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">Although the Send call was successful an error is returned.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-f8fea5773e051d3b6016daa9f4ac5e1c042224c4"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_Send</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L222">score/message_passing/dependability/safety_analysis/failure_modes.trlc:222:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-f1638c7dcf93b97188b1a3fc3dad9114d8a6404d">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.ReturnsNoFailureAlthoughSendFailed</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">The send call failed, but the expected error code is not reported.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-f8fea5773e051d3b6016daa9f4ac5e1c042224c4"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_Send</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L231">score/message_passing/dependability/safety_analysis/failure_modes.trlc:231:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-b4f029b736db23bef225ea51e711ad2f4b8d11c7">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.SendCallBlocksAndDoesNotReturnDirectly</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">The call of Send does not return directly but blocks longer than expected.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-f8fea5773e051d3b6016daa9f4ac5e1c042224c4"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_Send</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L240">score/message_passing/dependability/safety_analysis/failure_modes.trlc:240:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-218e48eff1a872c6e2528f4b881a9e380369621c">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.SendDoesNotDeferForPendingReplyWhenFullyOrderedConfigured</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">Although ClientConfig::fully_ordered is configured, a Send call is transmitted immediately while a SendWaitReply/SendWithCallback reply is still pending on the same connection.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-f8fea5773e051d3b6016daa9f4ac5e1c042224c4"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_Send</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L249">score/message_passing/dependability/safety_analysis/failure_modes.trlc:249:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-305070fb0e48e000aa8608c534777c00259f4183">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.SendQueueCapacityDoesNotMatchConfiguration</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">The send queue does not provide as many slots as actually configured and expected and therefore calls are rejected.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-2a48c54e69b22cdea207732237dbac5bff911218"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_SendWithCallback</span></a></p></li>
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-5c27c1bb4cf6b8b6fcee078db932db1e34977c52"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_SendWaitReply</span></a></p></li>
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-f8fea5773e051d3b6016daa9f4ac5e1c042224c4"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_Send</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L258">score/message_passing/dependability/safety_analysis/failure_modes.trlc:258:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-ed959c42a48fe5edd66ee09ec07041d570123256">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.SendWaitReplyDoesNotReturnAlthoughReplyWasSent</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">The call of SendWaitReply does not return and hangs indefinitely although the server has sent the reply.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-5c27c1bb4cf6b8b6fcee078db932db1e34977c52"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_SendWaitReply</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L278">score/message_passing/dependability/safety_analysis/failure_modes.trlc:278:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-e25967dddeadf5e0bebc384a33d10875ee2741c5">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.SendWaitReplyReceivesWrongServerData</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">The call of SendWaitReply will return the wrong server data as a response, i.e. different from what the server actually sent.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-5c27c1bb4cf6b8b6fcee078db932db1e34977c52"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_SendWaitReply</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L287">score/message_passing/dependability/safety_analysis/failure_modes.trlc:287:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-de3aa28d46e0b895273bcbd29e034270a0b25cbc">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.SendWaitReplyReturnsErrorAlthoughSuccessful</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">SendWaitReply returns an error although the operation was successful.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-5c27c1bb4cf6b8b6fcee078db932db1e34977c52"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_SendWaitReply</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L296">score/message_passing/dependability/safety_analysis/failure_modes.trlc:296:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-620bf971a308a1255a97f299d72960afbef6821f">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.ReturnsNoFailureAlthoughFailed</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">SendWaitReply does not report an error although the operation failed.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-5c27c1bb4cf6b8b6fcee078db932db1e34977c52"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_SendWaitReply</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L305">score/message_passing/dependability/safety_analysis/failure_modes.trlc:305:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-8fc85f01afc33600e6592763f2b195f6d10a979e">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.SendWithCallbackFinishesSuccessfullyButErrorIsReturned</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">SendWithCallback returns an error although the operation was successful.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-2a48c54e69b22cdea207732237dbac5bff911218"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_SendWithCallback</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L324">score/message_passing/dependability/safety_analysis/failure_modes.trlc:324:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-82f80dce16fe0d648675aa83d51d2d696858beeb">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.SendWithCallbackFinishesSuccessfullyButCallbackIsNotCalled</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">The callback provided with SendWithCallback is not called although the call was successful.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-2a48c54e69b22cdea207732237dbac5bff911218"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_SendWithCallback</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L333">score/message_passing/dependability/safety_analysis/failure_modes.trlc:333:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-37e1e1296e13f1f4cf7437d39b6f7d68b9279fb5">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.SendWithCallbackFailsButNoErrorIsReturned</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">SendWithCallback fails during the call (i.e. error occurs directly during the call and not on callback level) but returns no error code.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-2a48c54e69b22cdea207732237dbac5bff911218"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_SendWithCallback</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L342">score/message_passing/dependability/safety_analysis/failure_modes.trlc:342:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-bbb8eeea1ec3b0a6dbabec90b4982d0538da9125">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.SendWithCallbackBlocksAndDoesNotReturnDirectly</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">The call of SendWithCallback does not return directly but blocks longer than expected.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-2a48c54e69b22cdea207732237dbac5bff911218"><span class="std std-ref">message_passing_api.score_message_passing_IClientConnection_SendWithCallback</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L351">score/message_passing/dependability/safety_analysis/failure_modes.trlc:351:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-465780f732770b6a08d43446da6cc6fd348b89d6">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.StartListeningFailedButNoErrorReturned</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">StartListening fails but the intended error is not returned.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-bd76b573c3026af3f6dcc4c22976b702f346c0b6"><span class="std std-ref">message_passing_api.score_message_passing_IServer_StartListening</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L561">score/message_passing/dependability/safety_analysis/failure_modes.trlc:561:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-46229af5adb38c69c0b7699a0a5c7714fc1e8700">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.StartListeningSuccessfulButErrorReturned</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">StartListening succeeds but an error is returned.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-bd76b573c3026af3f6dcc4c22976b702f346c0b6"><span class="std std-ref">message_passing_api.score_message_passing_IServer_StartListening</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L570">score/message_passing/dependability/safety_analysis/failure_modes.trlc:570:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-45bb3cb7a98e01ee49bd066454b2b8a1a0ca8c68">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.CallbacksAreStillCalled</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">After StopListening has been called, the previously registered callbacks are still accessed by the IServer or invoked for any future connection events.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-a10488bdbde229d5799c2dcc4b63289f7b542d94"><span class="std std-ref">message_passing_api.score_message_passing_IServer_StopListening</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L586">score/message_passing/dependability/safety_analysis/failure_modes.trlc:586:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-34b6085583841bcc7171408beb368e713df55df9">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.GetClientIdentityReturnsWrongClientIdentity</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">GetClientIdentity returns a wrong client identity that does not match the actual client identity.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-33b78a37fce0034fc06f21dd302c4fde834e8b6c"><span class="std std-ref">message_passing_api.score_message_passing_IServerConnection_GetClientIdentity</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L602">score/message_passing/dependability/safety_analysis/failure_modes.trlc:602:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-f4af29044b8bde19653abaee76ff68576707d495">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.GetUserDataReturnsWrongUserData</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">GetUserData returns wrong user data that does not match the actual user data for this connection.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-dd6d6c73bc6643091f77b5728ed463d8c4077e65"><span class="std std-ref">message_passing_api.score_message_passing_IServerConnection_GetUserData</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L618">score/message_passing/dependability/safety_analysis/failure_modes.trlc:618:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-91e5fdc6147cb2dced66970e126bc3b047f4bdd4">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.ReplyReturnsErrorAlthoughSuccessful</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">Reply returns an error although the reply operation finished successfully.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-0800b9a06563ad1fea80e48d37980063c62ef3f8"><span class="std std-ref">message_passing_api.score_message_passing_IServerConnection_Reply</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L636">score/message_passing/dependability/safety_analysis/failure_modes.trlc:636:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-e51d6a3bade1a3c7d88c9198ad3d47d3e755c71f">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.ReplyDoesNotReturnErrorForFailure</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">Reply does not return an error although the reply operation failed.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-0800b9a06563ad1fea80e48d37980063c62ef3f8"><span class="std std-ref">message_passing_api.score_message_passing_IServerConnection_Reply</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L645">score/message_passing/dependability/safety_analysis/failure_modes.trlc:645:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-085a96cb841c67b307c4d2950c1763b877e9f853">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.ReplyBufferIsAccessedAfterCallFinished</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">Reply is accessing the message buffer after the call has finished and therefore the buffer can not be reused by the server application.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-0800b9a06563ad1fea80e48d37980063c62ef3f8"><span class="std std-ref">message_passing_api.score_message_passing_IServerConnection_Reply</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L654">score/message_passing/dependability/safety_analysis/failure_modes.trlc:654:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-bee116dcff76e64ac3e138aa7684007349a687c2">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.NotifyReturnsErrorAlthoughSuccessful</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">Notify returns an error although the notify operation finished successfully.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-42343393a07a8d451dc7bcd0c4e3f8e4f4dbb37a"><span class="std std-ref">message_passing_api.score_message_passing_IServerConnection_Notify</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L672">score/message_passing/dependability/safety_analysis/failure_modes.trlc:672:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-34ffdb95c28a01e3ab08fa122c01d5a7288f71a4">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.NotifyDoesNotReturnErrorForFailure</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">Notify does not return an error although the notify operation failed.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-42343393a07a8d451dc7bcd0c4e3f8e4f4dbb37a"><span class="std std-ref">message_passing_api.score_message_passing_IServerConnection_Notify</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L681">score/message_passing/dependability/safety_analysis/failure_modes.trlc:681:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-31a89bfd7d833f6878093948df9f7a93368f9ee1">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.NotifyBufferIsAccessedAfterCallFinished</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">Notify is accessing the message buffer after the call has finished and therefore the buffer can not be reused by the server application.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-42343393a07a8d451dc7bcd0c4e3f8e4f4dbb37a"><span class="std std-ref">message_passing_api.score_message_passing_IServerConnection_Notify</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L690">score/message_passing/dependability/safety_analysis/failure_modes.trlc:690:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-e2a95064ea1e7023c0fc65aafff02f95edd9eeef">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.IsCalledForWrongConnection</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">A method is called for a different IServerConnection than it was actually registered for.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-b44bc24200eb3ac6d4eaf84ec59e4eeedcf89183"><span class="std std-ref">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSentWithReply</span></a></p></li>
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-116df5491108a3a5c2b50fc1093176569415be2a"><span class="std std-ref">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSent</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L706">score/message_passing/dependability/safety_analysis/failure_modes.trlc:706:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-52cac0d5a32d0a497b23a0593447f93ab0a486f2">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.UsersErrorReturnValueNotHandledByFramework</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">The user’s implementations of OnMessageSent/OnMessageSentWithReply or the MessageCallback return an error, which is not handled by the message_passing framework.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-b44bc24200eb3ac6d4eaf84ec59e4eeedcf89183"><span class="std std-ref">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSentWithReply</span></a></p></li>
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-116df5491108a3a5c2b50fc1093176569415be2a"><span class="std std-ref">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSent</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L722">score/message_passing/dependability/safety_analysis/failure_modes.trlc:722:26</a></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="lobster-item-a123ff91977e945d0f397d52fc54a8b5948d2c84">
+<summary class="sd-summary-title sd-card-header sd-bg-success sd-text-white">
+<span class="sd-summary-text">[OK] TRLC Failuremode MessagePassing.ReceivesWrongMessageContent</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text">OnMessageSent/OnMessageSentWithReply receives a different message content than actually sent by the client.</p>
+</div></blockquote>
+<hr><p class="sd-card-text"><strong>Derived from:</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-b44bc24200eb3ac6d4eaf84ec59e4eeedcf89183"><span class="std std-ref">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSentWithReply</span></a></p></li>
+<li><p class="sd-card-text"><a class="reference internal" href="public_api.html#lobster-item-116df5491108a3a5c2b50fc1093176569415be2a"><span class="std std-ref">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSent</span></a></p></li>
+</ul>
+<hr><p class="sd-card-text"><strong>Source:</strong> <a class="reference external" href="../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L739">score/message_passing/dependability/safety_analysis/failure_modes.trlc:739:26</a></p>
 </div>
 </details></section>
 
