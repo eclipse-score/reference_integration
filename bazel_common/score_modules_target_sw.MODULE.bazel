@@ -65,15 +65,16 @@ git_override(
 )
 
 bazel_dep(name = "score_lifecycle")
-single_version_override(
+git_override(
     module_name = "score_lifecycle",
+    commit = "4fb6dc432022d0f8ba81fb590d79420c24b82da8",
     patch_strip = 1,
     patches = [
         "//patches/lifecycle:002-undev-integration-test-deps.patch",
         "//patches/lifecycle:003-dev-only-codeql-pip-hub.patch",
-        "//patches/lifecycle:005-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch",
+        "//patches/lifecycle:006-qnx-sdp-8.0.5.patch",
     ],
-    version = "0.11.0",
+    remote = "https://github.com/eclipse-score/lifecycle.git",
 )
 
 bazel_dep(name = "score_logging")
