@@ -75,6 +75,18 @@ score_pkg_bundle(
 # (//deploy/config_management). This showcase only contributes the manifest
 # that drives the deployed daemon and the console logging config it runs with.
 score_pkg_bundle(
+    name = "logging_file",
+    bins = [],
+    config_data = [
+        "//showcases/standalone:logging_file.score.json",
+    ],
+    custom_layout = {
+        "//showcases/standalone/configs:logging_app_file.json": "logging_app/etc/logging.json",
+    },
+    package_dir = "standalone",
+)
+
+score_pkg_bundle(
     name = "config_management",
     bins = [],
     config_data = [
