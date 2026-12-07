@@ -99,18 +99,18 @@ inline std::string format_double_python(double v) {
  * @param mode Optional KvsDefaults value to convert.
  * @return Converted flag or nullopt.
  */
-inline std::optional<score::mw::per::kvs::OpenNeedDefaults> to_need_flag(const std::optional<KvsDefaults>& mode) {
+inline std::optional<score::kvs::KvsDefaults> to_need_flag(const std::optional<KvsDefaults>& mode) {
     if (!mode.has_value()) {
         return std::nullopt;
     }
     switch (*mode) {
         case KvsDefaults::Required:
-            return score::mw::per::kvs::OpenNeedDefaults::Required;
+            return score::kvs::KvsDefaults::kRequired;
         case KvsDefaults::Optional:
-            return score::mw::per::kvs::OpenNeedDefaults::Optional;
+            return score::kvs::KvsDefaults::kOptional;
         case KvsDefaults::Ignored:
         default:
-            return score::mw::per::kvs::OpenNeedDefaults::Ignored;
+            return score::kvs::KvsDefaults::kIgnored;
     }
 }
 
@@ -122,18 +122,18 @@ inline std::optional<score::mw::per::kvs::OpenNeedDefaults> to_need_flag(const s
  * @param mode Optional KvsLoad value to convert.
  * @return Converted flag or nullopt.
  */
-inline std::optional<score::mw::per::kvs::OpenNeedKvs> to_need_flag(const std::optional<KvsLoad>& mode) {
+inline std::optional<score::kvs::KvsLoad> to_need_flag(const std::optional<KvsLoad>& mode) {
     if (!mode.has_value()) {
         return std::nullopt;
     }
     switch (*mode) {
         case KvsLoad::Required:
-            return score::mw::per::kvs::OpenNeedKvs::Required;
+            return score::kvs::KvsLoad::kRequired;
         case KvsLoad::Optional:
-            return score::mw::per::kvs::OpenNeedKvs::Optional;
+            return score::kvs::KvsLoad::kOptional;
         case KvsLoad::Ignored:
         default:
-            return score::mw::per::kvs::OpenNeedKvs::Ignored;
+            return score::kvs::KvsLoad::kIgnored;
     }
 }
 
@@ -147,9 +147,9 @@ inline std::optional<score::mw::per::kvs::OpenNeedKvs> to_need_flag(const std::o
  * @return Shared pointer to the opened Kvs instance.
  * @throws std::runtime_error if the build fails.
  */
-inline std::shared_ptr<score::mw::per::kvs::Kvs> create_kvs(const KvsParameters& params) {
-    score::mw::per::kvs::KvsBuilder builder{
-        score::mw::per::kvs::InstanceId{params.instance_id.value}};
+inline std::shared_ptr<score::kvs::Kvs> create_kvs(const KvsParameters& params) {
+    score::kvs::KvsBuilder builder{
+        score::kvs::InstanceId{params.instance_id.value}};
 
     if (const auto defaults = to_need_flag(params.defaults)) {
         builder.Defaults(*defaults);

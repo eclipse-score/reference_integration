@@ -1,0 +1,17 @@
+score_logging 0.2.10 adds comp__log (Log Frontend, owned by score_baselibs) to mod__logging. Mounted next to
+score_baselibs, both module verification reports then define the label comp-log-frontend (duplicate label).
+Keep comp__log in the module view, drop it from the module's components.
+
+diff --git a/docs/module/index.rst b/docs/module/index.rst
+index 4823825..e617f65 100644
+--- a/docs/module/index.rst
++++ b/docs/module/index.rst
+@@ -22,7 +22,7 @@ Module
+    :version: 1
+    :safety: ASIL_B
+    :security: YES
+-   :includes: comp__datarouter, comp__mw_log_backend, comp__log
++   :includes: comp__datarouter, comp__mw_log_backend
+ 
+    The logging module provides a standardized logging framework for C++ and Rust projects using Bazel build system. It includes components for log routing allowing for flexible log management and integration with various logging backends. The module is designed to be extensible and configurable to meet the needs of different applications and environments.
+ 
