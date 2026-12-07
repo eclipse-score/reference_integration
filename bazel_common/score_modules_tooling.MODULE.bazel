@@ -61,9 +61,10 @@ single_version_override(
 )
 
 bazel_dep(name = "score_platform")
-single_version_override(
+git_override(
     module_name = "score_platform",
-    version = "0.7.8",
+    commit = "d890236ab6104a5669e819b7331e47b3fdf04806",
+    remote = "https://github.com/eclipse-score/score.git",
 )
 
 bazel_dep(name = "score_rules_imagefs")
