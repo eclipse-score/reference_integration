@@ -28,8 +28,9 @@ on:
     types: [created]
 # Do not flood CI with unneeded previous runs in PR
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
-  cancel-in-progress: ${{ github.ref_name != 'main' && !startsWith(github.ref_name, 'release/') }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  # pull_request_target runs with github.ref = the base branch (main), so a ref_name check never cancels PR runs.
+  cancel-in-progress: ${{ github.event_name == 'pull_request_target' }}
 env:
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 jobs:
