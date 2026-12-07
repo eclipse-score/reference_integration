@@ -289,6 +289,7 @@ Platform-specific target images bundling S-CORE artifacts and showcases:
 - **`qnx_x86_64/`**: QNX x86_64 QEMU image
 - **`qnx_aarch64/`**: QNX 8.0 aarch64 image — QEMU or Raspberry Pi 4/5 (see [Build and deploy showcases on Raspberry Pi](#build-and-deploy-showcases-on-raspberry-pi-qnx-aarch64))
 - **`ebclfsa_aarch64/`**: Elektrobit corbos Linux for Safety Applications (aarch64) (see [images/ebclfsa_aarch64/README.md](images/ebclfsa_aarch64/README.md))
+- **`ebclfsa_rpi4b/`**: Elektrobit corbos Linux for Safety Applications, Raspberry Pi 4B (see [images/ebclfsa_rpi4b/README.md](images/ebclfsa_rpi4b/README.md))
 - **`autosd/`**: Red Hat AutoSD x86_64
 
 ### `runners/`
