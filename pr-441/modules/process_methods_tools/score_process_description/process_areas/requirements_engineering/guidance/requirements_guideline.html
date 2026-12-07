@@ -559,7 +559,7 @@
                   
   <section id="guideline">
 <h1>Guideline<a class="headerlink" href="#guideline" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-ab0695c4">
+<div class="need_container docutils container" id="SNCB-1266ba3a">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_gd_guidl table" id="gd_guidl__req_engineering">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -611,7 +611,7 @@
 <h3>Templates<a class="headerlink" href="#templates" title="Link to this heading">#</a></h3>
 <p><em>Need</em> templates displaying the correct syntax and attribute definition are provided for each requirement type. For VScode, code snippets are included in the workspace settings which will provide in-place the definition of requirements including all mandatory attributes:</p>
 <div class="pst-scrollable-table-container"><table class="table" id="id4">
-<caption><span class="caption-number">Table 354 </span><span class="caption-text">Overview</span><a class="headerlink" href="#id4" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 365 </span><span class="caption-text">Overview</span><a class="headerlink" href="#id4" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 37.4%" />
 <col style="width: 37.4%" />
@@ -734,10 +734,13 @@
 <tr class="need row-odd"><td class="needs_title"><p>Requirements linkage security</p></td>
 <td class="needs_id"><p><a class="reference internal" href="requirements_process_reqs.html#gd_req__req_linkage_security">gd_req__req_linkage_security</a></p></td>
 </tr>
-<tr class="need row-even"><td class="needs_title"><p>Requirement check: suspicious</p></td>
+<tr class="need row-even"><td class="needs_title"><p>Requirements linkage status</p></td>
+<td class="needs_id"><p><a class="reference internal" href="requirements_process_reqs.html#gd_req__req_linkage_status">gd_req__req_linkage_status</a></p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_title"><p>Requirement check: suspicious</p></td>
 <td class="needs_id"><p><a class="reference internal" href="requirements_process_reqs.html#gd_req__req_suspicious">gd_req__req_suspicious</a></p></td>
 </tr>
-<tr class="need row-odd"><td class="needs_title"><p>Requirements validity</p></td>
+<tr class="need row-even"><td class="needs_title"><p>Requirements validity</p></td>
 <td class="needs_id"><p><a class="reference internal" href="requirements_process_reqs.html#gd_req__req_validity">gd_req__req_validity</a></p></td>
 </tr>
 </tbody>
@@ -750,7 +753,7 @@
 <span id="workflow-requirements"></span><h2>Workflow for Creating a Requirement<a class="headerlink" href="#workflow-for-creating-a-requirement" title="Link to this heading">#</a></h2>
 <p>This section describes in detail which steps need to be performed to create a requirement based on <a class="reference internal" href="../requirements_getstrt.html#requirements-workflow-fig"><span class="std std-ref">Requirements Workflow</span></a></p>
 <div class="pst-scrollable-table-container"><table class="table" id="id5">
-<caption><span class="caption-number">Table 355 </span><span class="caption-text">Workflow for creating a requirement</span><a class="headerlink" href="#id5" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 366 </span><span class="caption-text">Workflow for creating a requirement</span><a class="headerlink" href="#id5" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 10.0%" />
 <col style="width: 60.0%" />
@@ -907,13 +910,17 @@ It is not recommended to use validity attribute for the component requirements,
 as these are expected to be developed based on feature requirements in sync and during
 small implementation cycles.</p>
 <p>If an existing requirement needs to be reworked for the new function it will be split in two.
-The requirement with the old specification will be valid_until the milestone before the
-new function is planned and the requirement with the new specification is valid_from the planned milestone.</p>
+The requirement with the old specification will be valid_until the milestone in which the
+new function is planned (valid_until excludes this milestone) and the requirement with the new
+specification is valid_from the same milestone (valid_from includes it). So exactly one of both
+requirements is valid in each milestone. The old requirement keeps status valid, as it is still in
+force for the earlier releases. Once its valid_until milestone is reached, it may be deleted from the
+main branch (see <a class="reference internal" href="requirements_process_reqs.html#gd_req__req_release_scope" title="gd_req__req_release_scope"><em class="xref need">Requirement release scope (gd_req__req_release_scope)</em></a>).</p>
 </section>
 </section>
 <section id="tailoring">
 <h2>Tailoring<a class="headerlink" href="#tailoring" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-39905cbe">
+<div class="need_container docutils container" id="SNCB-cafd34e4">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_gd_guidl table" id="gd_guidl__req_tailored">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
