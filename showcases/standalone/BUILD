@@ -160,7 +160,8 @@ launch_manager_config(
 
 # The launch manager, the lifecycle control client and the supervised apps are
 # built from @score_lifecycle. The signal helper is not packaged here: it is
-# shipped once by //showcases/simple_lifecycle at /showcases/bin/lifecycle_signal.sh,
+# shipped once by //showcases/simple_lifecycle at /showcases/bin/lifecycle_signal.sh
+# (as is rust_health_monitor_supervised_app),
 # and packaging it twice makes mkifs fail on duplicate entries. The logging
 # configuration is taken directly from //showcases/simple_lifecycle.
 score_pkg_bundle(
