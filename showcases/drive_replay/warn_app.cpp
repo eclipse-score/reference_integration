@@ -22,10 +22,13 @@
 #include "score/mw/com/runtime.h"
 #include "score/mw/log/logger.h"
 #include "score/string_manipulation/arguments/arguments.h"
-#include <score/mw/health/common.h>
-#include <score/mw/health/health_monitor.h>
+#include <score/health_monitor/health_monitor.h>
+#include <score/health_monitor/health_monitor_builder.h>
+#include <score/health_monitor/heartbeat_monitor.h>
+#include <score/health_monitor/heartbeat_monitor_builder.h>
+#include <score/health_monitor/tag.h>
+#include <score/health_monitor/time_range.h>
 #include <score/mw/lifecycle/report_running.h>
-#include <score/mw/log/rust/stdout_logger_init.h>
 
 #include <algorithm>
 #include <array>
@@ -189,18 +192,14 @@ int main(int argc, const char* argv[])
     }
     logger.LogInfo() << "connected to " + std::string{kDriveDataInstance} + " via mw::com, subscribed to frames";
 
-    score::mw::log::rust::StdoutLoggerBuilder{}
-        .Context("HMON")
-        .LogLevel(score::mw::log::rust::LogLevel::Warn)
-        .SetAsDefaultLogger();
-    const score::mw::health::MonitorTag monitor_tag{"fcw_cycle"};
+    const score::health_monitor::MonitorTag monitor_tag{"fcw_cycle"};
     // Heartbeat range minimum must exceed half the internal cycle; the supervisor cycle must be a multiple of it.
     // Allow time for KVS flushes and scheduling delays without treating them as a hang.
     auto health_monitor_result =
-        score::mw::health::HealthMonitorBuilder()
+        score::health_monitor::HealthMonitorBuilder{}
             .AddHeartbeatMonitor(monitor_tag,
-                                 score::mw::health::heartbeat::HeartbeatMonitorBuilder(
-                                     score::mw::health::TimeRange(10ms, 2000ms)))
+                                 score::health_monitor::HeartbeatMonitorBuilder{
+                                     score::health_monitor::TimeRange{10ms, 2000ms}})
             .WithInternalProcessingCycle(kMonitorCycle)
             .WithSupervisorApiCycle(kCycle)
             .Build();
@@ -209,15 +208,19 @@ int main(int argc, const char* argv[])
         logger.LogError() << "cannot build health monitor";
         return 2;
     }
-    auto health_monitor = std::move(*health_monitor_result);
-    auto heartbeat_result = health_monitor.GetHeartbeatMonitor(monitor_tag);
+    const auto health_monitor = std::move(health_monitor_result).value();
+    auto heartbeat_result = health_monitor->GetHeartbeatMonitor(monitor_tag);
     if (!heartbeat_result.has_value())
     {
         logger.LogError() << "cannot get heartbeat monitor";
         return 3;
     }
-    auto heartbeat = std::move(*heartbeat_result);
-    health_monitor.Start();
+    const auto heartbeat = std::move(heartbeat_result).value();
+    if (!health_monitor->Start().has_value())
+    {
+        logger.LogError() << "cannot start health monitor";
+        return 4;
+    }
     score::mw::lifecycle::report_running();
     logger.LogInfo() << "supervised by health monitor: heartbeat every 50 ms, tolerance 2000 ms";
 
@@ -236,7 +239,7 @@ int main(int argc, const char* argv[])
             next_cycle = now;
         }
         std::this_thread::sleep_until(std::max(next_cycle, last_heartbeat + kMinHeartbeatGap));
-        heartbeat.Heartbeat();
+        heartbeat->Heartbeat();
         last_heartbeat = std::chrono::steady_clock::now();
 
         std::optional<DriveFrame> frame{};
