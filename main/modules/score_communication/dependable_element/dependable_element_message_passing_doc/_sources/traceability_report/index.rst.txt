@@ -2,7 +2,7 @@
 L.O.B.S.T.E.R. Traceability Report
 ##################################
 
-| Generated: 2026-12-07 07:48 UTC
+| Generated: 2026-12-07 14:08 UTC
 | LOBSTER Version: 1.0.4-dev
 
 .. rubric:: Tracing Policy
@@ -14,6 +14,7 @@ L.O.B.S.T.E.R. Traceability Report
       node [shape=box, style=filled, fontname="Helvetica", margin="0.3,0.1"];
       edge [arrowhead=open];
    
+      "Assumed System Requirements" [fillcolor="#2196F3", fontcolor="white"];
       "Feature Requirements" [fillcolor="#2196F3", fontcolor="white"];
       "Public API" [fillcolor="#2196F3", fontcolor="white"];
       "Failure Modes" [fillcolor="#2196F3", fontcolor="white"];
@@ -21,8 +22,10 @@ L.O.B.S.T.E.R. Traceability Report
       "Unit Test" [fillcolor="#FF9800", fontcolor="white"];
       "Architecture" [fillcolor="#4CAF50", fontcolor="white"];
       "Root Cause Assessments" [fillcolor="#2196F3", fontcolor="white"];
+      "Feature Requirements" -> "Assumed System Requirements";
       "Failure Modes" -> "Public API";
       "Component Requirements" -> "Feature Requirements";
+      "Component Requirements" -> "Assumed System Requirements";
       "Unit Test" -> "Component Requirements";
       "Architecture" -> "Component Requirements";
    }
@@ -37,10 +40,14 @@ L.O.B.S.T.E.R. Traceability Report
      - Coverage
      - OK Items
      - Total Items
+   * - :doc:`Assumed System Requirements <assumed_system_requirements>`
+     - 77.8%
+     - 7
+     - 9
    * - :doc:`Feature Requirements <feature_requirements>`
-     - 60.9%
+     - 100.0%
      - 14
-     - 23
+     - 14
    * - :doc:`Public API <public_api>`
      - 67.7%
      - 21
@@ -113,15 +120,8 @@ L.O.B.S.T.E.R. Traceability Report
 * [MISSING — no upward trace] :ref:`ClientConnectionTest:ConnectedReceivesNotifyInCallback <lobster-item-c0e960232e2c9a8e4e81f498983467fe5a62ad01>`
 * [MISSING — no upward trace] :ref:`ClientConnectionTest:ConnectedContinuesIfReceivesPingWithoutCallback <lobster-item-5d99d82392ba66006df167ae735d19c798721545>`
 * [MISSING — no upward trace] :ref:`ClientConnectionTest:ConnectedReceivesPingInCallback <lobster-item-8d07602a1d8199edf2eb6dc3309be01f828b28fb>`
-* [MISSING — no trace to: Component Requirements] :ref:`MessagePassing.ClientServerCommunicationModel <lobster-item-4168c01c2f55f9e1924d83d27db4bf27310ac057>`
-* [MISSING — no trace to: Component Requirements] :ref:`MessagePassing.PointToPointConnectionTopology <lobster-item-58b0efdffca67f54b6acc641108ae795b0737e2e>`
-* [MISSING — no trace to: Component Requirements] :ref:`MessagePassing.RequestReplyInteractionCapability <lobster-item-beb2b3817c0702230cbbbd19e9d30c2d6e291169>`
-* [MISSING — no trace to: Component Requirements] :ref:`MessagePassing.OneWayMessageDeliveryCapability <lobster-item-821bbf715ab3fe6dda53edb6b1673360d1177f11>`
-* [MISSING — no trace to: Component Requirements] :ref:`MessagePassing.RuntimeFailureDetectability <lobster-item-d396d14610ac1aacb08af3ce07d13f91f308bfdb>`
-* [MISSING — no trace to: Component Requirements] :ref:`MessagePassing.IntegrationMisconfigurationDetectability <lobster-item-2910c6875f1ba6a91c5fb1850570d0d618021940>`
-* [MISSING — no trace to: Component Requirements] :ref:`MessagePassing.PlatformAbstraction <lobster-item-6eeb63a428f9cb07e4c250588edd8b13f33cfdd2>`
-* [MISSING — no trace to: Component Requirements] :ref:`MessagePassing.QnxAsilBQualifiedImplementation <lobster-item-4eb24e3c7697c56c8f11d0ab8d6bede5be54ff49>`
-* [MISSING — no trace to: Component Requirements] :ref:`MessagePassing.PeerIdentityInformationForAccessControl <lobster-item-03ace2dfd61f0574cf3aa5ed5062b07a141953d6>`
+* [MISSING — no trace to: Component Requirements or Feature Requirements] :ref:`MessagePassing.RuntimeFailureDetectability <lobster-item-d396d14610ac1aacb08af3ce07d13f91f308bfdb>`
+* [MISSING — no trace to: Component Requirements or Feature Requirements] :ref:`MessagePassing.IntegrationMisconfigurationDetectability <lobster-item-2910c6875f1ba6a91c5fb1850570d0d618021940>`
 * [PARTIAL — no trace to: Unit Test] :ref:`MessagePassing.SafetyCertifiedTransportMechanismUnderQNX <lobster-item-c8b44191e832598cf3c4a9b4ec123d0c51a5830c>`
 * [PARTIAL — no trace to: Unit Test] :ref:`MessagePassing.TransportMechanismOnLinux <lobster-item-3ed3932e1617891c204fa9604d572b35dc411f5f>`
 * [PARTIAL — no trace to: Unit Test] :ref:`MessagePassing.OSProvidedClientIdentityPerConnection <lobster-item-28516872c9d516cc7e25ea0de3381a6dfb8e78e3>`
@@ -224,6 +224,7 @@ L.O.B.S.T.E.R. Traceability Report
    :hidden:
 
    Overview <self>
+   assumed_system_requirements
    feature_requirements
    public_api
    failure_modes

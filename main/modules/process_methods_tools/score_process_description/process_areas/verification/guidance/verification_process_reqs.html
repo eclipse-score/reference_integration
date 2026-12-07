@@ -555,7 +555,7 @@
                   
   <section id="process-requirements">
 <span id="verification-process-reqs"></span><h1>Process Requirements<a class="headerlink" href="#process-requirements" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-1a6a9a39">
+<div class="need_container docutils container" id="SNCB-4d4b8962">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_gd_req table" id="gd_req__verification_link_tests">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -576,9 +576,9 @@
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">prio_1_automation</span><span class="needs_spacer">, </span><span class="needs_data">verification</span><span class="needs_spacer">, </span><span class="needs_data">verification</span></span></span></div>
 <div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_process_description</span></span></div>
-<div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>3</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">contained by: <span class="contains"><span><a class="reference internal" href="../verification_workflows.html#wf__verification_comp_int_test" title="gd_req__verification_link_tests">wf__verification_comp_int_test</a>, <a class="reference internal" href="../verification_workflows.html#wf__verification_feat_int_test" title="gd_req__verification_link_tests">wf__verification_feat_int_test</a>, <a class="reference internal" href="../verification_workflows.html#wf__verification_platform_int_test" title="gd_req__verification_link_tests">wf__verification_platform_int_test</a>, <a class="reference internal" href="../verification_workflows.html#wf__verification_unit_test" title="gd_req__verification_link_tests">wf__verification_unit_test</a></span></span></div>
+<div class="line"><span><div class="line">contained by: <span class="contains"><span><a class="reference internal" href="../verification_workflows.html#wf__verification_comp_int_test" title="gd_req__verification_link_tests">wf__verification_comp_int_test</a>, <a class="reference internal" href="../verification_workflows.html#wf__verification_feat_int_test" title="gd_req__verification_link_tests">wf__verification_feat_int_test</a>, <a class="reference internal" href="../verification_workflows.html#wf__verification_platform_int_test" title="gd_req__verification_link_tests">wf__verification_platform_int_test</a>, <a class="reference internal" href="../verification_workflows.html#wf__verification_req_test_coverage" title="gd_req__verification_link_tests">wf__verification_req_test_coverage</a>, <a class="reference internal" href="../verification_workflows.html#wf__verification_unit_test" title="gd_req__verification_link_tests">wf__verification_unit_test</a></span></span></div>
 <div class="line">complies: <span class="complies"><span><a class="reference internal" href="../../../standards/iso26262/iso26262.html#std_req__iso26262__support_6432" title="gd_req__verification_link_tests">std_req__iso26262__support_6432</a></span></span></div>
 <div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="../verification_workflows.html#wf__verification_comp_int_test" title="gd_req__verification_link_tests">wf__verification_comp_int_test</a>, <a class="reference internal" href="../verification_workflows.html#wf__verification_feat_int_test" title="gd_req__verification_link_tests">wf__verification_feat_int_test</a>, <a class="reference internal" href="../verification_workflows.html#wf__verification_platform_int_test" title="gd_req__verification_link_tests">wf__verification_platform_int_test</a>, <a class="reference internal" href="../verification_workflows.html#wf__verification_unit_test" title="gd_req__verification_link_tests">wf__verification_unit_test</a></span></span></div>
 </span></div>
@@ -593,6 +593,7 @@ comma-separated values from the applicable levels below:</p>
 <dt>Verifies</dt><dd><ul>
 <li><p>PartiallyVerifies</p></li>
 <li><p>FullyVerifies</p></li>
+<li><p>RequiredForFullyVerifying (optional, only in combination with FullyVerifies)</p></li>
 </ul>
 </dd>
 </dl>
@@ -622,6 +623,17 @@ comma-separated values from the applicable levels below:</p>
 </dl>
 </li>
 </ul>
+<p><em>PartiallyVerifies</em> expresses that the test covers some part of the linked requirement.
+Both <em>PartiallyVerifies</em> and <em>FullyVerifies</em> may link a test to multiple requirements.
+<em>FullyVerifies</em> identifies the requirements whose complete coverage is declared by this test.
+If <em>RequiredForFullyVerifying</em> is absent, this test alone fully covers each linked requirement.
+If <em>RequiredForFullyVerifying</em> is present, this test is the <em>anchor test</em>, and the anchor test together
+with all tests identified in <em>RequiredForFullyVerifying</em> collectively fully cover each linked requirement.
+The anchor test shall list the unique identifiers (see <a class="reference internal" href="verification_specification.html#gd_guidl__verification_specification" title="gd_guidl__verification_specification"><em class="xref need">Test Specification Guideline (gd_guidl__verification_specification)</em></a>)
+of all additionally required tests. Each listed test shall link to every requirement listed in the anchor test’s
+<em>FullyVerifies</em>, via <em>PartiallyVerifies</em> or <em>FullyVerifies</em>. The anchor test is only the owner of this declaration.
+Neither <em>FullyVerifies</em> nor <em>RequiredForFullyVerifying</em> imply any execution result.</p>
+<p>The aggregated verdict is derived on build as defined in <a class="reference internal" href="#gd_req__verification_fully_verified" title="gd_req__verification_fully_verified"><em class="xref need">Fully Verified Requirement ... (gd_req__verification_fully_verified)</em></a>.</p>
 <p>More information can be found in the <a class="reference internal" href="verification_guideline.html#gd_guidl__verification_guide" title="gd_guidl__verification_guide"><em class="xref need">Verification Guideline (gd_guidl__verification_guide)</em></a>, <a class="reference internal" href="../verification_concept.html#doc_concept__verification_process" title="doc_concept__verification_process"><em class="xref need">Verification Concept (doc_concept__verification_process)</em></a>,
 and <a class="reference internal" href="verification_specification.html#gd_guidl__verification_specification" title="gd_guidl__verification_specification"><em class="xref need">Test Specification Guideline (gd_guidl__verification_specification)</em></a> .</p>
 </td>
@@ -640,7 +652,7 @@ and <a class="reference internal" href="verification_specification.html#gd_guidl
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-f132c2b7">
+<div class="need_container docutils container" id="SNCB-b0c451b3">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_gd_req table" id="gd_req__verification_link_tests_cpp">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -691,7 +703,7 @@ attributes which are specific for each test case need to be specified within the
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-4959717c">
+<div class="need_container docutils container" id="SNCB-4fe422b7">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_gd_req table" id="gd_req__verification_link_tests_python">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -712,7 +724,7 @@ attributes which are specific for each test case need to be specified within the
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">prio_1_automation</span><span class="needs_spacer">, </span><span class="needs_data">verification</span><span class="needs_spacer">, </span><span class="needs_data">verification</span></span></span></div>
 <div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_process_description</span></span></div>
-<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">contained by: <span class="contains"><span><a class="reference internal" href="../verification_workflows.html#wf__verification_comp_int_test" title="gd_req__verification_link_tests_python">wf__verification_comp_int_test</a>, <a class="reference internal" href="../verification_workflows.html#wf__verification_feat_int_test" title="gd_req__verification_link_tests_python">wf__verification_feat_int_test</a>, <a class="reference internal" href="../verification_workflows.html#wf__verification_platform_int_test" title="gd_req__verification_link_tests_python">wf__verification_platform_int_test</a>, <a class="reference internal" href="../verification_workflows.html#wf__verification_unit_test" title="gd_req__verification_link_tests_python">wf__verification_unit_test</a></span></span></div>
 <div class="line">complies: <span class="complies"><span><a class="reference internal" href="../../../standards/aspice_40/swe/swe.4.html#std_req__aspice_40__SWE-4-BP4" title="gd_req__verification_link_tests_python">std_req__aspice_40__SWE-4-BP4</a>, <a class="reference internal" href="../../../standards/aspice_40/swe/swe.5.html#std_req__aspice_40__SWE-5-BP6" title="gd_req__verification_link_tests_python">std_req__aspice_40__SWE-5-BP6</a>, <a class="reference internal" href="../../../standards/aspice_40/swe/swe.6.html#std_req__aspice_40__SWE-6-BP4" title="gd_req__verification_link_tests_python">std_req__aspice_40__SWE-6-BP4</a>, <a class="reference internal" href="../../../standards/iso26262/iso26262.html#std_req__iso26262__support_6432" title="gd_req__verification_link_tests_python">std_req__iso26262__support_6432</a></span></span></div>
@@ -727,6 +739,7 @@ For this the ‘add_test_properties’ decorator has been provided.
 You need to add it to the test and fill out:</p>
 <ul class="simple">
 <li><p>partially_verifies OR fully_verifies</p></li>
+<li><p>required_for_fully_verifying (optional, only on an anchor test together with fully_verifies)</p></li>
 <li><p>test_type</p></li>
 <li><p>derivation_technique</p></li>
 </ul>
@@ -749,7 +762,7 @@ Further more, this decorator will also check if your test has a <cite>docstring<
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-b4e61768">
+<div class="need_container docutils container" id="SNCB-6a9403ed">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_gd_req table" id="gd_req__verification_link_tests_rust">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -798,7 +811,7 @@ Further more, this decorator will also check if your test has a <cite>docstring<
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-8774ffde">
+<div class="need_container docutils container" id="SNCB-f18955ba">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_gd_req table" id="gd_req__verification_methods_multiple">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -844,7 +857,7 @@ Further more, this decorator will also check if your test has a <cite>docstring<
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-35d6331a">
+<div class="need_container docutils container" id="SNCB-f6e8b7bd">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_gd_req table" id="gd_req__verification_independence">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -891,7 +904,7 @@ Further more, this decorator will also check if your test has a <cite>docstring<
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-a1cee247">
+<div class="need_container docutils container" id="SNCB-4d5d1ccd">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_gd_req table" id="gd_req__verification_reporting">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -941,7 +954,7 @@ The execution results of test cases are marked with a clear pass/fail result.</p
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-6dc62ad2">
+<div class="need_container docutils container" id="SNCB-f52cea05">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_gd_req table" id="gd_req__verification_report_archiving">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -987,7 +1000,7 @@ The reports are generated according to <a class="reference internal" href="#gd_r
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-52898937">
+<div class="need_container docutils container" id="SNCB-c3442883">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_gd_req table" id="gd_req__verification_checks">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1008,7 +1021,7 @@ The reports are generated according to <a class="reference internal" href="#gd_r
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">prio_1_automation</span><span class="needs_spacer">, </span><span class="needs_data">verification</span><span class="needs_spacer">, </span><span class="needs_data">verification</span></span></span></div>
 <div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_process_description</span></span></div>
-<div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>3</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="../verification_workflows.html#wf__verification_comp_int_test" title="gd_req__verification_checks">wf__verification_comp_int_test</a>, <a class="reference internal" href="../verification_workflows.html#wf__verification_feat_int_test" title="gd_req__verification_checks">wf__verification_feat_int_test</a>, <a class="reference internal" href="../verification_workflows.html#wf__verification_platform_int_test" title="gd_req__verification_checks">wf__verification_platform_int_test</a>, <a class="reference internal" href="../verification_workflows.html#wf__verification_unit_test" title="gd_req__verification_checks">wf__verification_unit_test</a></span></span></div>
 <div class="line">satisfied by: <span class="satisfies"><span><a class="reference internal" href="../../../../score_docs_as_code/internals/requirements/requirements.html#tool_req__docs_test_metadata_link_levels" title="gd_req__verification_checks">tool_req__docs_test_metadata_link_levels</a>, <a class="reference internal" href="../../../../score_docs_as_code/internals/requirements/requirements.html#tool_req__docs_test_metadata_mandatory_1" title="gd_req__verification_checks">tool_req__docs_test_metadata_mandatory_1</a>, <a class="reference internal" href="../../../../score_docs_as_code/internals/requirements/requirements.html#tool_req__docs_test_metadata_mandatory_2" title="gd_req__verification_checks">tool_req__docs_test_metadata_mandatory_2</a></span></span></div>
@@ -1021,7 +1034,13 @@ The reports are generated according to <a class="reference internal" href="#gd_r
 <ul class="simple">
 <li><p>TestType and DerivationTechnique shall be set</p></li>
 <li><p>Description shall not be empty</p></li>
+<li><p><em>RequiredForFullyVerifying</em> shall only be used together with <em>FullyVerifies</em></p></li>
+<li><p>Every test ID listed in <em>RequiredForFullyVerifying</em> shall identify an existing test</p></li>
+<li><p>Every listed test shall link to each requirement in the anchor test’s <em>FullyVerifies</em>, via
+<em>PartiallyVerifies</em> or <em>FullyVerifies</em></p></li>
 </ul>
+<p>The tool automation shall report violations of these <em>RequiredForFullyVerifying</em> checks, identifying the field
+and, where applicable, the missing test ID or requirement link.</p>
 <p>The test level is determined by the test’s location as configured for the tooling (e.g. per repository and folder),
 so that tests of one level can reside in different repositories (e.g. feature repository or reference integration).
 Verifies links shall use only the allowed types for that level. The following folder structure is the default:</p>
@@ -1055,7 +1074,66 @@ At least one link is required; requirements and architecture links are equally a
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-64a2ed49">
+<div class="need_container docutils container" id="SNCB-f6cd1881">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_gd_req table" id="gd_req__verification_link_status">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">Verification Link Status Check</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span></span></div>
+<div class="line"><span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">prio_2_automation</span><span class="needs_spacer">, </span><span class="needs_data">verification</span><span class="needs_spacer">, </span><span class="needs_data">verification</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_process_description</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">complies: <span class="complies"><span><a class="reference internal" href="../../../standards/iso26262/iso26262.html#std_req__iso26262__support_6432" title="gd_req__verification_link_status">std_req__iso26262__support_6432</a></span></span></div>
+<div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="../verification_workflows.html#wf__verification_comp_int_test" title="gd_req__verification_link_status">wf__verification_comp_int_test</a>, <a class="reference internal" href="../verification_workflows.html#wf__verification_feat_int_test" title="gd_req__verification_link_status">wf__verification_feat_int_test</a>, <a class="reference internal" href="../verification_workflows.html#wf__verification_platform_int_test" title="gd_req__verification_link_status">wf__verification_platform_int_test</a>, <a class="reference internal" href="../verification_workflows.html#wf__verification_unit_test" title="gd_req__verification_link_status">wf__verification_unit_test</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>It shall be checked that every test with PartiallyVerifies or FullyVerifies links to at least one
+valid requirement or architectural element (status == valid). This applies to all tests,
+independent of whether they are executed or skipped.</p>
+<p>A finding of this check shall fail the documentation build. Additional links to invalid
+requirements or architectural elements shall be reported as a warning.</p>
+<p>Note: A test which only verifies invalid requirements or architectural elements provides no
+verification evidence and is either obsolete or has to be linked to the successor.
+If a requirement is withdrawn (status invalid), the test links to it are removed or redirected in
+the same pull request (see <a class="reference internal" href="../../requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_invalidation" title="gd_req__req_invalidation"><em class="xref need">Requirement invalidation (gd_req__req_invalidation)</em></a>). If a requirement is only replaced
+from a release onwards (valid_until), it stays valid and the test links stay, as the test is still
+evidence for the earlier releases. They are removed together with the requirement when it is
+deleted from the main branch (see <a class="reference internal" href="../../requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_release_scope" title="gd_req__req_release_scope"><em class="xref need">Requirement release scope (gd_req__req_release_scope)</em></a>). Skipped tests do not count
+towards coverage (see <a class="reference internal" href="verification_guideline.html#gd_guidl__verification_guide" title="gd_guidl__verification_guide"><em class="xref need">Verification Guideline (gd_guidl__verification_guide)</em></a>).</p>
+</td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#gd_req__verification_link_status" title="gd_req__verification_link_status">gd_req__verification_link_status</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Process Requirements</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-f53daeea">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_gd_req table" id="gd_req__verification_checks_extended">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1105,7 +1183,75 @@ At least one link is required; requirements and architecture links are equally a
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-df673627">
+<div class="need_container docutils container" id="SNCB-65b80f82">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_gd_req table" id="gd_req__verification_fully_verified">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">Fully Verified Requirement Verdict</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span></span></div>
+<div class="line"><span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">prio_1_automation</span><span class="needs_spacer">, </span><span class="needs_data">verification</span><span class="needs_spacer">, </span><span class="needs_data">verification</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_process_description</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">contained by: <span class="contains"><span><a class="reference internal" href="../verification_workflows.html#wf__verification_req_test_coverage" title="gd_req__verification_fully_verified">wf__verification_req_test_coverage</a></span></span></div>
+<div class="line">complies: <span class="complies"><span><a class="reference internal" href="../../../standards/aspice_40/iic/iic-13.html#std_req__aspice_40__iic-13-51" title="gd_req__verification_fully_verified">std_req__aspice_40__iic-13-51</a>, <a class="reference internal" href="../../../standards/iso26262/iso26262.html#std_req__iso26262__software_1044" title="gd_req__verification_fully_verified">std_req__iso26262__software_1044</a>, <a class="reference internal" href="../../../standards/iso26262/iso26262.html#std_req__iso26262__support_6433" title="gd_req__verification_fully_verified">std_req__iso26262__support_6433</a></span></span></div>
+<div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="../verification_workflows.html#wf__verification_req_test_coverage" title="gd_req__verification_fully_verified">wf__verification_req_test_coverage</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>At every build, the tool automation shall derive whether each requirement is fully verified, including
+those with no <em>FullyVerifies</em> link (to detect also potential removal of linked test cases).
+It shall also derive the verdict for every other element linked via <em>FullyVerifies</em>.
+Each <em>FullyVerifies</em> link represents a full coverage claim for the linked element.
+Its test set consists of the declaring test and any tests listed in <em>RequiredForFullyVerifying</em>.</p>
+<p>An element is fully verified only if it has at least one full coverage claim and every claim meets the following conditions:</p>
+<ul class="simple">
+<li><p>the anchor test and all tests listed in its <em>RequiredForFullyVerifying</em> exist</p></li>
+<li><p>AND the claim passes the <em>RequiredForFullyVerifying</em> checks in <a class="reference internal" href="#gd_req__verification_checks" title="gd_req__verification_checks"><em class="xref need">Verification Documentation ... (gd_req__verification_checks)</em></a></p></li>
+<li><p>AND the anchor is valid for the current version of the element, i.e. neither the declaring test
+nor a required test is suspicious (see <a class="reference internal" href="../../requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_suspicious" title="gd_req__req_suspicious"><em class="xref need">Requirement check: suspicious (gd_req__req_suspicious)</em></a>)</p></li>
+<li><p>AND the declaring test and every required test have the execution result <em>passed</em>.</p></li>
+</ul>
+<p>The derived verdict shall be used to set the requirement attribute defined in
+<a class="reference internal" href="../../requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_attr_test_covered" title="gd_req__req_attr_test_covered"><em class="xref need">Requirement attribute: comp... (gd_req__req_attr_test_covered)</em></a> to <em>YES</em> if the requirement is fully verified and to <em>NO</em> otherwise.
+Without a FullyVerifies declaration, it shall be set to <em>NO</em>, including after the final declaration is removed.
+No manual update of the attribute shall be required. An invalid declaration shall not result in
+<em>testcovered=YES</em> for any requirement declared by it.
+A failed, skipped or not executed test in any declared set results in <em>testcovered=NO</em>, even if another
+declared set passes. The declarations still record the intended complete test sets (skipped and not executed
+tests are additionally handled according to <a class="reference internal" href="verification_guideline.html#gd_guidl__verification_guide" title="gd_guidl__verification_guide"><em class="xref need">Verification Guideline (gd_guidl__verification_guide)</em></a>).</p>
+</td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#gd_req__verification_fully_verified" title="gd_req__verification_fully_verified">gd_req__verification_fully_verified</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Process Requirements</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-10a0da7f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_gd_req table" id="gd_req__verification_external_aou">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1153,7 +1299,7 @@ At least one link is required; requirements and architecture links are equally a
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-8138066f">
+<div class="need_container docutils container" id="SNCB-c3543b3a">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_gd_req table" id="gd_req__verification_sca_classification">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1207,7 +1353,7 @@ At least one link is required; requirements and architecture links are equally a
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-c3c31bb6">
+<div class="need_container docutils container" id="SNCB-9ab1dd0a">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_gd_req table" id="gd_req__verification_ci_reference_execution">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">

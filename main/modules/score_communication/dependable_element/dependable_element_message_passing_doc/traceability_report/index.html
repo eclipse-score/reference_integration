@@ -63,7 +63,7 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Feature Requirements" href="feature_requirements.html" />
+    <link rel="next" title="Assumed System Requirements" href="assumed_system_requirements.html" />
     <link rel="prev" title="Traceability" href="../traceability.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -358,6 +358,7 @@
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">L.O.B.S.T.E.R. Traceability Report</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assumed_system_requirements.html">Assumed System Requirements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="feature_requirements.html">Feature Requirements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="public_api.html">Public API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="failure_modes.html">Failure Modes</a></li>
@@ -430,16 +431,17 @@
   <section id="l-o-b-s-t-e-r-traceability-report">
 <h1>L.O.B.S.T.E.R. Traceability Report<a class="headerlink" href="#l-o-b-s-t-e-r-traceability-report" title="Link to this heading">#</a></h1>
 <div class="line-block">
-<div class="line">Generated: 2026-12-07 07:48 UTC</div>
+<div class="line">Generated: 2026-12-07 14:08 UTC</div>
 <div class="line">LOBSTER Version: 1.0.4-dev</div>
 </div>
 <p class="rubric">Tracing Policy</p>
-<div class="graphviz"><object data="../_images/graphviz-2b8bca269b55ff2368653d8e0095b5bbd1847c0e.svg" type="image/svg+xml" class="graphviz">
+<div class="graphviz"><object data="../_images/graphviz-65aec07559d83b8d5e05b7d18b4ea08312985143.svg" type="image/svg+xml" class="graphviz">
 <p class="warning">digraph tracing_policy {
    rankdir=TB;
    node [shape=box, style=filled, fontname=&quot;Helvetica&quot;, margin=&quot;0.3,0.1&quot;];
    edge [arrowhead=open];
 
+   &quot;Assumed System Requirements&quot; [fillcolor=&quot;#2196F3&quot;, fontcolor=&quot;white&quot;];
    &quot;Feature Requirements&quot; [fillcolor=&quot;#2196F3&quot;, fontcolor=&quot;white&quot;];
    &quot;Public API&quot; [fillcolor=&quot;#2196F3&quot;, fontcolor=&quot;white&quot;];
    &quot;Failure Modes&quot; [fillcolor=&quot;#2196F3&quot;, fontcolor=&quot;white&quot;];
@@ -447,8 +449,10 @@
    &quot;Unit Test&quot; [fillcolor=&quot;#FF9800&quot;, fontcolor=&quot;white&quot;];
    &quot;Architecture&quot; [fillcolor=&quot;#4CAF50&quot;, fontcolor=&quot;white&quot;];
    &quot;Root Cause Assessments&quot; [fillcolor=&quot;#2196F3&quot;, fontcolor=&quot;white&quot;];
+   &quot;Feature Requirements&quot; -&gt; &quot;Assumed System Requirements&quot;;
    &quot;Failure Modes&quot; -&gt; &quot;Public API&quot;;
    &quot;Component Requirements&quot; -&gt; &quot;Feature Requirements&quot;;
+   &quot;Component Requirements&quot; -&gt; &quot;Assumed System Requirements&quot;;
    &quot;Unit Test&quot; -&gt; &quot;Component Requirements&quot;;
    &quot;Architecture&quot; -&gt; &quot;Component Requirements&quot;;
 }</p></object></div>
@@ -468,37 +472,42 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="feature_requirements.html"><span class="doc">Feature Requirements</span></a></p></td>
-<td><p>60.9%</p></td>
-<td><p>14</p></td>
-<td><p>23</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="assumed_system_requirements.html"><span class="doc">Assumed System Requirements</span></a></p></td>
+<td><p>77.8%</p></td>
+<td><p>7</p></td>
+<td><p>9</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="public_api.html"><span class="doc">Public API</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="feature_requirements.html"><span class="doc">Feature Requirements</span></a></p></td>
+<td><p>100.0%</p></td>
+<td><p>14</p></td>
+<td><p>14</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="public_api.html"><span class="doc">Public API</span></a></p></td>
 <td><p>67.7%</p></td>
 <td><p>21</p></td>
 <td><p>31</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="failure_modes.html"><span class="doc">Failure Modes</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="failure_modes.html"><span class="doc">Failure Modes</span></a></p></td>
 <td><p>59.1%</p></td>
 <td><p>39</p></td>
 <td><p>66</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="component_requirements.html"><span class="doc">Component Requirements</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="component_requirements.html"><span class="doc">Component Requirements</span></a></p></td>
 <td><p>0.0%</p></td>
 <td><p>0</p></td>
 <td><p>44</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="unit_test.html"><span class="doc">Unit Test</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="unit_test.html"><span class="doc">Unit Test</span></a></p></td>
 <td><p>38.7%</p></td>
 <td><p>29</p></td>
 <td><p>75</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="architecture.html"><span class="doc">Architecture</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="architecture.html"><span class="doc">Architecture</span></a></p></td>
 <td><p>100.0%</p></td>
 <td><p>1</p></td>
 <td><p>1</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="root_cause_assessments.html"><span class="doc">Root Cause Assessments</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="root_cause_assessments.html"><span class="doc">Root Cause Assessments</span></a></p></td>
 <td><p>0.0%</p></td>
 <td><p>0</p></td>
 <td><p>0</p></td>
@@ -553,15 +562,8 @@
 <li><p>[MISSING — no upward trace] <a class="reference internal" href="unit_test.html#lobster-item-c0e960232e2c9a8e4e81f498983467fe5a62ad01"><span class="std std-ref">ClientConnectionTest:ConnectedReceivesNotifyInCallback</span></a></p></li>
 <li><p>[MISSING — no upward trace] <a class="reference internal" href="unit_test.html#lobster-item-5d99d82392ba66006df167ae735d19c798721545"><span class="std std-ref">ClientConnectionTest:ConnectedContinuesIfReceivesPingWithoutCallback</span></a></p></li>
 <li><p>[MISSING — no upward trace] <a class="reference internal" href="unit_test.html#lobster-item-8d07602a1d8199edf2eb6dc3309be01f828b28fb"><span class="std std-ref">ClientConnectionTest:ConnectedReceivesPingInCallback</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-4168c01c2f55f9e1924d83d27db4bf27310ac057"><span class="std std-ref">MessagePassing.ClientServerCommunicationModel</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-58b0efdffca67f54b6acc641108ae795b0737e2e"><span class="std std-ref">MessagePassing.PointToPointConnectionTopology</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-beb2b3817c0702230cbbbd19e9d30c2d6e291169"><span class="std std-ref">MessagePassing.RequestReplyInteractionCapability</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-821bbf715ab3fe6dda53edb6b1673360d1177f11"><span class="std std-ref">MessagePassing.OneWayMessageDeliveryCapability</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-d396d14610ac1aacb08af3ce07d13f91f308bfdb"><span class="std std-ref">MessagePassing.RuntimeFailureDetectability</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-2910c6875f1ba6a91c5fb1850570d0d618021940"><span class="std std-ref">MessagePassing.IntegrationMisconfigurationDetectability</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-6eeb63a428f9cb07e4c250588edd8b13f33cfdd2"><span class="std std-ref">MessagePassing.PlatformAbstraction</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-4eb24e3c7697c56c8f11d0ab8d6bede5be54ff49"><span class="std std-ref">MessagePassing.QnxAsilBQualifiedImplementation</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-03ace2dfd61f0574cf3aa5ed5062b07a141953d6"><span class="std std-ref">MessagePassing.PeerIdentityInformationForAccessControl</span></a></p></li>
+<li><p>[MISSING — no trace to: Component Requirements or Feature Requirements] <a class="reference internal" href="assumed_system_requirements.html#lobster-item-d396d14610ac1aacb08af3ce07d13f91f308bfdb"><span class="std std-ref">MessagePassing.RuntimeFailureDetectability</span></a></p></li>
+<li><p>[MISSING — no trace to: Component Requirements or Feature Requirements] <a class="reference internal" href="assumed_system_requirements.html#lobster-item-2910c6875f1ba6a91c5fb1850570d0d618021940"><span class="std std-ref">MessagePassing.IntegrationMisconfigurationDetectability</span></a></p></li>
 <li><p>[PARTIAL — no trace to: Unit Test] <a class="reference internal" href="component_requirements.html#lobster-item-c8b44191e832598cf3c4a9b4ec123d0c51a5830c"><span class="std std-ref">MessagePassing.SafetyCertifiedTransportMechanismUnderQNX</span></a></p></li>
 <li><p>[PARTIAL — no trace to: Unit Test] <a class="reference internal" href="component_requirements.html#lobster-item-3ed3932e1617891c204fa9604d572b35dc411f5f"><span class="std std-ref">MessagePassing.TransportMechanismOnLinux</span></a></p></li>
 <li><p>[PARTIAL — no trace to: Unit Test] <a class="reference internal" href="component_requirements.html#lobster-item-28516872c9d516cc7e25ea0de3381a6dfb8e78e3"><span class="std std-ref">MessagePassing.OSProvidedClientIdentityPerConnection</span></a></p></li>
@@ -686,11 +688,11 @@
       </div>
     </a>
     <a class="right-next"
-       href="feature_requirements.html"
+       href="assumed_system_requirements.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Feature Requirements</p>
+        <p class="prev-next-title">Assumed System Requirements</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
