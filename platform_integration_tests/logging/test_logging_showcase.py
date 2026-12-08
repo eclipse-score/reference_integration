@@ -26,7 +26,7 @@ from showcase_runner import run_showcases
 
 
 @add_test_properties(
-    partially_verifies=["stkh_req__dev_experience__logging_support"],
+    partially_verifies=["stkh_req__logging__support"],
     test_type="interface-test",
     derivation_technique="requirements-analysis",
 )
@@ -48,7 +48,7 @@ def test_logging_file_showcase(target):
 
 
 @add_test_properties(
-    partially_verifies=["stkh_req__dev_experience__logging_support"],
+    partially_verifies=["stkh_req__logging__support"],
     test_type="interface-test",
     derivation_technique="requirements-analysis",
 )

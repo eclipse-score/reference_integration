@@ -93,8 +93,8 @@ def analyze_dlt(record) -> list[str]:
 
 @add_test_properties(
     partially_verifies=[
-        "stkh_req__execution_model__processes",
-        "stkh_req__dev_experience__logging_support",
+        "stkh_req__execution__process_lifecycle",
+        "stkh_req__logging__support",
     ],
     test_type="interface-test",
     derivation_technique="requirements-analysis",

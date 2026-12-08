@@ -29,7 +29,7 @@ def _unexpected_termination(component: str) -> re.Pattern:
 
 
 @add_test_properties(
-    partially_verifies=["stkh_req__dependability__health_management"],
+    partially_verifies=["stkh_req__safety__health_management"],
     test_type="interface-test",
     derivation_technique="requirements-analysis",
 )

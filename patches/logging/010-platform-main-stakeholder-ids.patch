@@ -1,0 +1,29 @@
+score_platform main (eclipse-score/score#3525) renamed the stakeholder requirements; link the new IDs.
+Remove once the module links them upstream.
+
+diff --git a/docs/module/manuals/safety_manual.rst b/docs/module/manuals/safety_manual.rst
+index cd9fce3..ff47c5a 100644
+--- a/docs/module/manuals/safety_manual.rst
++++ b/docs/module/manuals/safety_manual.rst
+@@ -35,15 +35,15 @@ Assumed Platform Safety Requirements
+ 
+ For the Logging feature the following safety related stakeholder requirements are assumed to define the top level functionality (purpose) of LOgging. I.e. from these all the feature and component requirements implemented are derived.
+ 
+-- :need:`stkh_req__functional_req__safe_comput`
++- :need:`stkh_req__execution__safe`
+ 
+ Additionally the following stakeholder requirements need to be fulfilled only in QM quality:
+ 
+-- :need:`stkh_req__dev_experience__logging_support`
+-- :need:`stkh_req__dev_experience__boot_logging`
+-- :need:`stkh_req__dependability__security_features`
+-- :need:`stkh_req__dev_experience__prog_languages`
+-- :need:`stkh_req__overall_goals__enable_cooperation`
++- :need:`stkh_req__logging__support`
++- :need:`stkh_req__logging__persistent`
++- :need:`stkh_req__security__cal_2_support`
++- :need:`stkh_req__dev__programming_languages`
++- :need:`stkh_req__compatibility__standard_interface`
+ 
+ This means that you can rely on the logging feature not to interfere with the safe execution of the using application,
+ but not on the output of the logging feature.
