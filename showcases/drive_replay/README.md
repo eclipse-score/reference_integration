@@ -7,9 +7,9 @@ thresholds from the config daemon, drops frames that are too old and chains ever
 warning into a SHA-256 evidence chain computed by the crypto daemon. Every step is
 visible in the DLT log.
 
-https://github.com/user-attachments/assets/7df67adf-c0b0-4d43-af41-b17c786aed3c
+https://github.com/user-attachments/assets/6fb6878a-7f44-4a40-bd25-017838007632
 
-*Video (53 s): how the S-CORE modules work together, recorded from a real run.*
+*Video (77 s): how the S-CORE modules work together, recorded from a real run.*
 
 ## Architecture
 
@@ -67,6 +67,29 @@ optional visualization feed.
 | ⑨ | apps → bridge (optional, off by default) | none, plain UDP ([viz_link.h](viz_link.h)) | JSON over UDP | `drive` (positions, speeds, gap), `warn` (TTC, level, counters), `system` (Run Target, degraded) |
 | ⑩ | `config_daemon` → `warn_app` | score_config_management, `ConfigProvider` (client) and config daemon with the demo JSON plugin ([configs/demo_parameters.json](configs/demo_parameters.json)) | shared memory (LoLa), method `get_parameter_set` | parameter set `fcw`: `warning_ttc_ms` 3000, `critical_ttc_ms` 2000, read at every start of `warn_app`; without the daemon `warn_app` logs a warning and uses built-in values |
 | ⑪ | `warn_app` ↔ `crypto_daemon` | score_crypto, `CreateCryptoStack()` → `IHashContext` (SHA-256) | message passing + shared memory | for every new warning: new head = SHA-256(previous head \| warning record with UTC time, TTC and gap); the head is persisted (⑥), so a restarted `warn_app` continues the chain |
+
+## S-CORE modules and the APIs used
+
+Which functionality of which S-CORE module the demo uses, through which API, and where. The
+daemons (`launch_manager`, `datarouter`, `config_daemon`, `crypto_daemon`) are deployed by the
+platform ([deploy/README.md](../../deploy/README.md)); the demo only provides their
+configuration.
+
+| Module | Functionality used | API (header, function) | Used in | Bazel target |
+|---|---|---|---|---|
+| score_communication | publish / subscribe of the drive frames between processes | `score/mw/com/types.h`: `AsSkeleton` / `AsProxy`, `Event<DriveFrame>`; skeleton `OfferService()`, `frame_.Send()`; proxy `FindService()`, `Create()`, `frame_.Subscribe()`, `frame_.GetNewSamples()`; `score/mw/com/runtime.h`: `runtime::InitializeRuntime()` | `replay_app`, `warn_app` ([drive_data.h](drive_data.h)) | `@score_communication//score/mw/com` |
+| | transport for the services of the launch manager and the config daemon | LoLa shared memory, configured in [configs/mw_com_config.json](configs/mw_com_config.json) | all apps | |
+| score_lifecycle | start, stop and Run Targets of all processes, fallback on failures | launch manager configuration [configs/launch_manager_config.json](configs/launch_manager_config.json) (`launch_manager_config` rule) | launch manager | `@score_lifecycle//:defs.bzl` |
+| | "process is up" | `score/mw/lifecycle/report_running.h`: `report_running()` | `replay_app`, `warn_app`, `drive_state_manager` | `@score_lifecycle//score/launch_manager:lifecycle_cc` |
+| | heartbeat supervision of the FCW cycle | `score/health_monitor/*.h`: `HealthMonitorBuilder` with `AddHeartbeatMonitor(MonitorTag, HeartbeatMonitorBuilder{TimeRange})`, `Build()`, `Start()`, `GetHeartbeatMonitor()`, `Heartbeat()` | `warn_app` | `@score_lifecycle//score/health_monitor:health_monitoring_cc` |
+| | State Manager: watch and request Run Targets | `score/mw/lifecycle/ilm_control.hpp`: `ILmControl::Create()`, `register_run_target_activation_callback()`, `activate_run_target(RunTargetName, ActivationType::Forced)` | `drive_state_manager` | `@score_lifecycle//score/launch_manager:control_cc` |
+| score_logging | logging with app and context id, streamed as DLT | `score/mw/log/logger.h`: `CreateLogger()`, `LogInfo()` / `LogWarn()` / `LogError()` / `LogDebug()`; configuration `configs/logging*.json` (`MW_LOG_CONFIG_FILE`) | all apps; `datarouter` | `@score_logging//score/mw/log` |
+| score_persistency | counters and evidence chain head that survive restarts | `score/kvs/kvs_builder.h`: `KvsBuilder(...).Defaults().KvsLoad().WorkingDir().Build()`; `Kvs::GetValue()`, `SetValue()`, `Flush()`; `KvsValue` (`int64_t`, `std::string`) | `warn_app` | `@score_persistency//score/kvs` |
+| score_time | monotonic time stamp of every frame, frame age | `score/time/steady_time/src/steady_clock.h`: `SteadyClock::GetInstance().Now().TimePointNs()` | `replay_app`, `warn_app` | `@score_time//score/time/steady_time` |
+| | wall-clock time of a warning (UTC) | `score/time/system_time/src/system_clock.h`: `SystemClock::GetInstance().Now().TimePointNs()` | `warn_app` | `@score_time//score/time/system_time` |
+| score_config_management | warning thresholds from a parameter set instead of compiled-in constants | client: `config_provider_builder_impl.h`: `ConfigProviderBuilderImpl<Port>` with `WithBufferSizeReportPath()`, `WithConnectionTimeout()`, `WithRequiredParameterSets()`, `Build()`; `ConfigProvider::GetParameterSet()`; `ParameterSet::GetParameterAs<std::int32_t>()`. Daemon: `config_daemon` with the demo JSON plugin, reads [configs/demo_parameters.json](configs/demo_parameters.json); buffer sizes in [configs/buffer_size_report.json](configs/buffer_size_report.json) | `warn_app`; `config_daemon` | `@score_config_management//score/config_management/config_provider:config_provider_builder_impl` |
+| score_crypto | SHA-256 of every warning record, computed by the crypto daemon | `score/crypto/crypto_stack_factory.hpp`: `CreateCryptoStack(CryptoStackConfig)`; `ICryptoStack::CreateCryptoContext()`; `ICryptoContext::CreateHashContext()` with `HashContextConfig::SetAlgorithm("SHA256")`; `IHashContext::SingleShot()` | `warn_app`; `crypto_daemon` (no configuration: OpenSSL provider, no key slots) | `@score_crypto//score/crypto:crypto_stack`, `…/config:context_configs`, `…/contexts:crypto_contexts` |
+| score_baselibs | command line handover to mw::com | `score/string_manipulation/arguments/arguments.h`: `GetArguments()` | all apps | `@score_baselibs//score/string_manipulation/arguments` |
 
 Not used yet: the vehicle time of score_time (`VehicleClock`) needs the time daemon and a gPTP
 time master, which the images do not provide. The evidence chain is a plain hash chain, not a MAC:
