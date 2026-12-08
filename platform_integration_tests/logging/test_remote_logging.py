@@ -93,7 +93,7 @@ def datarouter_running(target):
 
 
 @add_test_properties(
-    partially_verifies=["stkh_req__dev_experience__logging_support"],
+    partially_verifies=["stkh_req__logging__support"],
     test_type="interface-test",
     derivation_technique="requirements-analysis",
 )
@@ -126,7 +126,7 @@ def test_remote_logging(datarouter_running, dlt_config):
 
 
 @add_test_properties(
-    partially_verifies=["stkh_req__dev_experience__logging_support"],
+    partially_verifies=["stkh_req__logging__support"],
     test_type="interface-test",
     derivation_technique="requirements-analysis",
 )
