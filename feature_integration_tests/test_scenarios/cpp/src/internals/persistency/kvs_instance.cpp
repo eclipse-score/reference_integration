@@ -154,39 +154,39 @@ std::optional<std::string> snapshot_path(const KvsParameters& params) {
     return dir + "/kvs_" + std::to_string(params.instance_id.value) + "_0.json";
 }
 
-std::optional<score::mw::per::kvs::OpenNeedDefaults> to_need_flag(const std::optional<KvsDefaults>& mode) {
+std::optional<score::kvs::KvsDefaults> to_need_flag(const std::optional<KvsDefaults>& mode) {
     if (!mode.has_value()) {
         return std::nullopt;
     }
     switch (*mode) {
         case KvsDefaults::Required:
-            return score::mw::per::kvs::OpenNeedDefaults::Required;
+            return score::kvs::KvsDefaults::kRequired;
         case KvsDefaults::Optional:
-            return score::mw::per::kvs::OpenNeedDefaults::Optional;
+            return score::kvs::KvsDefaults::kOptional;
         case KvsDefaults::Ignored:
         default:
-            return score::mw::per::kvs::OpenNeedDefaults::Ignored;
+            return score::kvs::KvsDefaults::kIgnored;
     }
 }
 
-std::optional<score::mw::per::kvs::OpenNeedKvs> to_need_flag(const std::optional<KvsLoad>& mode) {
+std::optional<score::kvs::KvsLoad> to_need_flag(const std::optional<KvsLoad>& mode) {
     if (!mode.has_value()) {
         return std::nullopt;
     }
     switch (*mode) {
         case KvsLoad::Required:
-            return score::mw::per::kvs::OpenNeedKvs::Required;
+            return score::kvs::KvsLoad::kRequired;
         case KvsLoad::Optional:
-            return score::mw::per::kvs::OpenNeedKvs::Optional;
+            return score::kvs::KvsLoad::kOptional;
         case KvsLoad::Ignored:
         default:
-            return score::mw::per::kvs::OpenNeedKvs::Ignored;
+            return score::kvs::KvsLoad::kIgnored;
     }
 }
 
 }  // namespace
 
-KvsInstance::KvsInstance(const KvsParameters& params, std::shared_ptr<score::mw::per::kvs::Kvs> kvs)
+KvsInstance::KvsInstance(const KvsParameters& params, std::shared_ptr<score::kvs::Kvs> kvs)
     : params_(params), kvs_(std::move(kvs)) {}
 
 KvsInstance::~KvsInstance() {
@@ -196,10 +196,8 @@ KvsInstance::~KvsInstance() {
 }
 
 std::optional<std::shared_ptr<KvsInstance>> KvsInstance::create(const KvsParameters& params) {
-    using namespace score::mw::per::kvs;
-
     try {
-        KvsBuilder builder{score::mw::per::kvs::InstanceId{params.instance_id.value}};
+        score::kvs::KvsBuilder builder{score::kvs::InstanceId{params.instance_id.value}};
 
         if (params.snapshot_max_count.has_value()) {
             builder.SnapshotMaxCount(static_cast<std::size_t>(*params.snapshot_max_count));
@@ -293,28 +291,28 @@ bool KvsInstance::normalize_snapshot_file_to_rust_envelope(const KvsParameters& 
 }
 
 bool KvsInstance::set_value(const std::string& key, double value) {
-    auto result = kvs_->set_value(key, score::mw::per::kvs::KvsValue{value});
+    auto result = kvs_->SetValue(key, score::kvs::KvsValue{value});
     return static_cast<bool>(result);
 }
 
 std::optional<double> KvsInstance::get_value(const std::string& key) {
-    auto result = kvs_->get_value(key);
+    auto result = kvs_->GetValue(key);
     if (!result) {
         return std::nullopt;
     }
 
     const auto& stored = result.value();
-    const auto& variant = stored.getValue();
-    switch (stored.getType()) {
-        case score::mw::per::kvs::KvsValue::Type::f64:
+    const auto& variant = stored.GetValue();
+    switch (stored.GetType()) {
+        case score::kvs::KvsValue::Type::kF64:
             return std::get<double>(variant);
-        case score::mw::per::kvs::KvsValue::Type::i32:
+        case score::kvs::KvsValue::Type::kI32:
             return static_cast<double>(std::get<int32_t>(variant));
-        case score::mw::per::kvs::KvsValue::Type::u32:
+        case score::kvs::KvsValue::Type::kU32:
             return static_cast<double>(std::get<uint32_t>(variant));
-        case score::mw::per::kvs::KvsValue::Type::i64:
+        case score::kvs::KvsValue::Type::kI64:
             return static_cast<double>(std::get<int64_t>(variant));
-        case score::mw::per::kvs::KvsValue::Type::u64:
+        case score::kvs::KvsValue::Type::kU64:
             return static_cast<double>(std::get<uint64_t>(variant));
         default:
             return std::nullopt;
@@ -322,38 +320,38 @@ std::optional<double> KvsInstance::get_value(const std::string& key) {
 }
 
 std::optional<double> KvsInstance::get_value_f64(const std::string& key) {
-    auto result = kvs_->get_value(key);
+    auto result = kvs_->GetValue(key);
     if (!result) {
         return std::nullopt;
     }
 
     const auto& stored = result.value();
-    if (stored.getType() != score::mw::per::kvs::KvsValue::Type::f64) {
+    if (stored.GetType() != score::kvs::KvsValue::Type::kF64) {
         return std::nullopt;
     }
-    return std::get<double>(stored.getValue());
+    return std::get<double>(stored.GetValue());
 }
 
 std::optional<double> KvsInstance::get_default_value_f64(const std::string& key) {
-    auto result = kvs_->get_default_value(key);
+    auto result = kvs_->GetDefaultValue(key);
     if (!result) {
         return std::nullopt;
     }
 
     const auto& stored = result.value();
-    if (stored.getType() != score::mw::per::kvs::KvsValue::Type::f64) {
+    if (stored.GetType() != score::kvs::KvsValue::Type::kF64) {
         return std::nullopt;
     }
-    return std::get<double>(stored.getValue());
+    return std::get<double>(stored.GetValue());
 }
 
 bool KvsInstance::remove_key(const std::string& key) {
-    auto result = kvs_->remove_key(key);
+    auto result = kvs_->RemoveKey(key);
     return static_cast<bool>(result);
 }
 
 bool KvsInstance::reset() {
-    auto result = kvs_->reset();
+    auto result = kvs_->Reset();
     return static_cast<bool>(result);
 }
 
@@ -363,6 +361,6 @@ bool KvsInstance::reset_key(const std::string& key) {
 }
 
 bool KvsInstance::flush() {
-    auto result = kvs_->flush();
+    auto result = kvs_->Flush();
     return static_cast<bool>(result);
 }

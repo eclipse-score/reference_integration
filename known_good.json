@@ -6,9 +6,6 @@
                 "bazel_patches": [
                     "//patches/baselibs:001-restore-trace-library-mock-visibility.patch",
                     "//patches/baselibs:002-restore-qnx8-poll-workaround.patch",
-                    "//patches/baselibs:003-export-aou-requirements.patch",
-                    "//patches/baselibs:004-platform-log-and-trace-feature-ids.patch",
-                    "//patches/baselibs:005-relative-verification-report-links.patch",
                     "//patches/baselibs:004-expose-integration-examples.patch"
                 ],
                 "metadata": {
@@ -38,12 +35,12 @@
                         "//..."
                     ]
                 },
-                "version": "0.2.21"
+                "version": "0.2.22"
             },
             "score_communication": {
                 "repo": "https://github.com/eclipse-score/communication.git",
                 "docs": false,
-                "hash": "5fb9ce19b40dd745232ebbf379f766f0b9d4ed20",
+                "hash": "f9eeaa68b9e7b4db9092d0690f097cb4c7caf7c0",
                 "bazel_patches": [
                     "//patches/communication:001-expose-comm-examples.patch",
                     "//patches/communication:002-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch"
@@ -86,8 +83,7 @@
                 "repo": "https://github.com/eclipse-score/persistency.git",
                 "bazel_patches": [
                     "//patches/persistency:003-undev-deps-for-root-module.patch",
-                    "//patches/persistency:005-undev-integration-test-deps.patch",
-                    "//patches/persistency:006-module-specific-quick-start-label.patch"
+                    "//patches/persistency:005-undev-integration-test-deps.patch"
                 ],
                 "metadata": {
                     "code_root_path": "//score/kvs/...",
@@ -101,7 +97,7 @@
                     ],
                     "rust_coverage_config": "ferrocene-coverage-per",
                     "integration_test_targets": [
-                        "//score/kvs/tests/test_cases:cit"
+                        "//:cit_tests"
                     ],
                     "integration_test_config": [
                         "flaky_test_attempts=3"
@@ -111,11 +107,11 @@
                         "//:unit_tests"
                     ]
                 },
-                "version": "0.6.0"
+                "version": "1.0.0"
             },
             "score_kyron": {
                 "repo": "https://github.com/eclipse-score/kyron.git",
-                "hash": "2f78c4d3494c6e1626b7323ec87e08ab777c7008",
+                "version": "0.2.1",
                 "bazel_patches": [
                     "//patches/kyron:001-undev-integration-test-deps.patch"
                 ],
@@ -143,7 +139,7 @@
                 "bazel_patches": [
                     "//patches/lifecycle:002-undev-integration-test-deps.patch",
                     "//patches/lifecycle:003-dev-only-codeql-pip-hub.patch",
-                    "//patches/lifecycle:005-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch"
+                    "//patches/lifecycle:006-qnx-sdp-8.0.5.patch"
                 ],
                 "metadata": {
                     "code_root_path": "//score/...",
@@ -171,14 +167,14 @@
                         "//..."
                     ]
                 },
-                "version": "0.11.0"
+                "version": "0.12.0"
             },
             "score_logging": {
                 "repo": "https://github.com/eclipse-score/logging.git",
                 "bazel_patches": [
                     "//patches/logging:002-undev-component-test-deps.patch",
                     "//patches/logging:006-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch",
-                    "//patches/logging:008-platform-log-and-trace-feature-ids.patch"
+                    "//patches/logging:009-single-owner-of-log-frontend.patch"
                 ],
                 "metadata": {
                     "code_root_path": "//score/mw/log/...",
@@ -212,11 +208,11 @@
                         "-//score/test/component/..."
                     ]
                 },
-                "hash": "a0a162e630eaca176d607529b1159400983ffea5"
+                "version": "0.2.10"
             },
             "score_time": {
                 "repo": "https://github.com/eclipse-score/time.git",
-                "version": "0.4.0",
+                "version": "0.5.0",
                 "bazel_patches": [
                     "//patches/time:007-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch",
                     "//patches/time:003-undev-rules-imagefs.patch"
@@ -267,7 +263,7 @@
             },
             "score_config_management": {
                 "repo": "https://github.com/eclipse-score/config_management.git",
-                "hash": "efeac15ace9565df08701fc84c60f281fc9b0d3c",
+                "version": "0.3.7",
                 "bazel_patches": [
                     "//patches/config_management:001-expose-mw-com-config.patch",
                     "//patches/config_management:004-qnx-sdp-8.0.5.patch"
@@ -299,6 +295,25 @@
                         "//tests/cpp:cpp_test_main"
                     ]
                 }
+            },
+            "score_diagnostics": {
+                "repo": "https://github.com/eclipse-score/diagnostics.git",
+                "version": "0.4.0",
+                "metadata": {
+                    "code_root_path": "//score/...",
+                    "langs": [
+                        "cpp",
+                        "rust"
+                    ],
+                    "exclude_test_targets": [],
+                    "test_args": [
+                        "--config=_score_diag_common_build_settings",
+                        "--",
+                        "//examples/...",
+                        "//tests/...",
+                        "//score/..."
+                    ]
+                }
             }
         },
         "tooling": {
@@ -310,11 +325,11 @@
             "score_openssl": {
                 "repo": "https://github.com/eclipse-score/openssl.git",
                 "docs": false,
-                "version": "0.2.2"
+                "version": "0.2.3"
             },
             "score_itf": {
                 "repo": "https://github.com/eclipse-score/itf.git",
-                "hash": "1e6ebdce189e0cfd83c86cd908cf40ce08d8242d",
+                "version": "1.0.0",
                 "bazel_patches": [
                     "//patches/itf:001-legacy-execute-timeout.patch"
                 ],
@@ -322,7 +337,7 @@
             },
             "score_devcontainer": {
                 "repo": "https://github.com/eclipse-score/devcontainer.git",
-                "version": "1.14.0",
+                "version": "1.15.0",
                 "docs": false,
                 "pin_version": true
             },
@@ -334,7 +349,7 @@
             "score_tooling": {
                 "repo": "https://github.com/eclipse-score/tooling.git",
                 "docs": false,
-                "version": "3.1.0"
+                "version": "3.2.1"
             },
             "score_os_images": {
                 "repo": "https://github.com/eclipse-score/os_images.git",
@@ -343,13 +358,10 @@
             },
             "score_platform": {
                 "repo": "https://github.com/eclipse-score/score.git",
-                "bazel_patches": [
-                    "//patches/platform:003-relative-doc-links-in-project-at-a-glance.patch"
-                ],
                 "docs": {
                     "mount_at": "modules/functional_modules/score_platform"
                 },
-                "hash": "73ae55e45715ad4dc41666c6e585e6c790724418"
+                "version": "0.7.8"
             },
             "score_rules_imagefs": {
                 "repo": "https://github.com/eclipse-score/rules_imagefs.git",
@@ -368,11 +380,11 @@
             },
             "score_docs_as_code": {
                 "repo": "https://github.com/eclipse-score/docs-as-code.git",
-                "hash": "81523418bf85479d8e784b4317db2d0ea464e38a"
+                "hash": "cfb1d78663518e26cdea1b1c6a058ee75b0fca58"
             },
             "score_process_description": {
                 "repo": "https://github.com/eclipse-score/process_description.git",
-                "version": "2.2.5"
+                "version": "2.3.0"
             },
             "score_bazel_cpp_toolchains": {
                 "repo": "https://github.com/eclipse-score/bazel_cpp_toolchains.git",
@@ -400,8 +412,11 @@
             "score_kyron",
             "score_lifecycle",
             "score_logging",
-            "score_time"
+            "score_time",
+            "score_crypto",
+            "score_config_management",
+            "score_diagnostics"
         ]
     },
-    "timestamp": "2026-11-29T09:18:59Z"
+    "timestamp": "2026-12-06T14:26:48Z"
 }

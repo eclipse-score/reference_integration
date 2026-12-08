@@ -152,8 +152,12 @@ are listed in the PR body (sections 5.5-5.7).
   files). Remove a dropped patch from `bazel_patches` and delete the file.
 - **Verify** with `bazel mod deps --lockfile_mode=update` and
   `bazel query --keep_going` on the used packages (`@module//...`); for docs
-  changes `bazel run //:docs` (the `docs-check` job). Patches of
-  `git_override` modules do not change `MODULE.bazel.lock`.
+  changes `bazel run //:docs` (the `docs-check` job). Refresh
+  `MODULE.bazel.lock` after every `bazel_patches` change, also for
+  `git_override` modules: the `sbom_metadata` extension of `score_sbom` reads
+  their patch lists from `bazel_common/*.MODULE.bazel`. Check with
+  `bazel mod deps --lockfile_mode=error` (as the module tests and the
+  `bzlmod-lock` job do).
 - **Docs of mounted modules:** absolute `:doc:` links (`/path`) resolve
   against the reference_integration docs root, not the module's mount point
   (`modules/functional_modules/<module>`); patch them to relative links.
