@@ -61,7 +61,7 @@ python3 scripts/release_note/generate_release_note.py --release vX.Y.0 --origin 
 | Reference Integration scope | Links only: version, source, release notes, Platform Verification Report | Release tag |
 | Integrated Software Modules | Table (3.4), `score_platform` first | `known_good.json` group `target_sw` + `score_platform` |
 | Associated Infrastructure Modules | Table (3.4) | `known_good.json` group `tooling` |
-| Images | Table (3.5) | `IMAGES`, `IMAGE_DOWNLOADS` |
+| Images | Table (3.5) | `PLATFORMS` |
 | Known Issues, Upgrade Instructions, Contact | Fixed text | Generator |
 
 - Chapter headings carry an icon from `ICONS` (add one for a new chapter);
@@ -98,14 +98,30 @@ Draft is the default; use `--final` only when the user says the note is final.
 
 ### 3.5 Images table
 
-| Column | Rule |
-|---|---|
-| Name, Description | From `IMAGES`; listed only if `images/<dir>` exists at the release ref |
-| How-to | First how-to candidate that exists at the release ref, else `---` |
-| Download | Images in `IMAGE_DOWNLOADS` only: `.../releases/download/<release>/<asset>`. The generator checks that the release workflow still uploads the asset, else warning and `---`. |
+One row per target platform from `PLATFORMS`; a platform is listed only if its
+`requires` path exists at the release ref.
 
-- Image added or renamed in `images/` → update `IMAGES`. Asset added, dropped
-  or renamed by the workflow → update `IMAGE_DOWNLOADS`.
+| Column | Content |
+|---|---|
+| Platform | Operating system and architecture; "(Experimental)" for experimental platforms |
+| Artifacts | Release assets: `.../releases/download/<release>/<asset>`, one per line. Platforms without assets (QNX, built with the licensed QNX SDP): link to the build how-to. |
+| Comment | What the artifacts contain and how to use them, with how-to links |
+
+| Platform | Artifacts | Uploaded by |
+|---|---|---|
+| Linux x86_64, Linux aarch64 | `score-platform-linux-<arch>.tar.gz`, `score-showcases-linux-<arch>.tar.gz` | "Linux - Release Archives on Stock Distributions" (`build_and_test_linux_target.yml`) |
+| QNX 8.0 x86_64, QNX 8.0 aarch64 | Build how-to (the x86_64 steps follow the aarch64 ones) | --- |
+| Red Hat AutoSD x86_64 (Experimental) | qcow2 image, platform and showcases archives | `build_and_test_autosd.yml` |
+| EB corbos Linux aarch64 (Experimental) | Platform and showcases archives | `build_and_test_ebclfsa.yml` |
+
+- The workflows upload the assets when the release is created, so the links
+  point to the release tag. The generator checks that the workflow at the
+  release ref still uploads each asset, else warning and no link.
+- Final note (`--final`): the generator also checks that the published
+  release has each asset; a missing asset gives a warning and no link. If the
+  release is not published yet, it warns that the links are not verified;
+  regenerate the final note once the release workflows are done.
+- Platform, asset or how-to added, dropped or renamed → update `PLATFORMS`.
 - Images of upstream projects are not S-CORE images; do not list them.
 
 ### 3.6 Architecture diagram
@@ -131,8 +147,8 @@ Rendered by every note run and embedded in the Overview with `.. figure::`.
   page; a click opens the full size. Never set `:height:`.
 - **Colours** follow the S-CORE docs theme; change them only in
   `architecture_diagram.py`.
-- **Deterministic:** the same inputs (both `known_good.json`, `images/`,
-  `needs.json`, date, state) give a byte-identical SVG. Check: generate twice
+- **Deterministic:** the same inputs (both `known_good.json`, the `PLATFORMS`
+  paths, `needs.json`, date, state) give a byte-identical SVG. Check: generate twice
   to a scratch path and `cmp`.
 
 ### 3.7 Module maturity (DR-003)
@@ -314,7 +330,7 @@ Put all candidate lists together and work through them in this order:
 - [ ] Every software module has a maturity badge.
 - [ ] The note is the last entry of the `toctree` in `releases.rst` (explicit
       list; a glob would sort `v0_10` before `v0_5`).
-- [ ] The Download column links every image of `IMAGE_DOWNLOADS`; scope links
+- [ ] The Artifacts column links every asset of `PLATFORMS`; scope links
       point to the release tag.
 - [ ] Every item has a PR, issue, commit or release-note link.
 - [ ] Every new module of the `--changes` table, every removed mechanism of

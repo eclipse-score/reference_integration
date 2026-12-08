@@ -42,15 +42,6 @@ HEADER_FAINT = "#a996bf"
 FONT = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
 MONO = "'JetBrains Mono', Menlo, Consolas, monospace"
 
-# images/<dir> -> (operating system, architecture)
-IMAGE_LABELS = {
-    "linux_x86_64": ("Linux", "x86_64"),
-    "qnx_x86_64": ("QNX 8.0", "x86_64"),
-    "qnx_aarch64": ("QNX 8.0", "aarch64"),
-    "autosd": ("Red Hat AutoSD", "x86_64"),
-    "ebclfsa_aarch64": ("EB corbos Linux", "aarch64"),
-}
-
 # Module maturity (DR-003-Strat, eclipse-score/score), assessed by assess_maturity().
 MATURITY_COLORS = {"Release": "#1e7b34", "Experimental": "#b25e00", "Preview": "#6b7a90"}
 
@@ -314,11 +305,7 @@ def render(
     sw = [e for e in groups["target_sw"] if e.key != grn.PLATFORM_MODULE]
     infra = [e for e in groups["target_sw"] if e.key == grn.PLATFORM_MODULE] + groups["tooling"]
 
-    images = [
-        (IMAGE_LABELS.get(directory, (name, directory)), "(Experimental)" in name)
-        for name, directory, _, _ in grn.IMAGES
-        if grn._exists(ref, f"images/{directory}")
-    ]
+    images = [((p.os, p.arch), p.experimental) for p in grn.PLATFORMS if grn._exists(ref, p.requires)]
     new_count = sum(history(e)[0] for e in sw + infra)
 
     parts: list[str] = []

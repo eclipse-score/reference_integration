@@ -16,7 +16,7 @@ follow it.
 - Follow the principles of the skill (1): the script writes, you only fill in
   the two `AI-FILL` chapters; always from scratch; evidence only; net change.
 - Pass `--final` only when the user explicitly asks for the final note.
-- Change the scripts (e.g. `IMAGES`, maturity rule, diagram size) only after
+- Change the scripts (e.g. `PLATFORMS`, maturity rule, diagram size) only after
   the user agrees.
 - DO NOT commit or push.
 
