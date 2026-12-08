@@ -99,7 +99,7 @@ def test_lifecycle_showcase(target):
 
 
 @add_test_properties(
-    partially_verifies=["stkh_req__execution_model__processes"],
+    partially_verifies=["stkh_req__execution__process_lifecycle"],
     test_type="interface-test",
     derivation_technique="requirements-analysis",
 )
@@ -113,7 +113,7 @@ def test_lifecycle_run_target_switching_showcase(target):
 
 @add_test_properties(
     partially_verifies=[
-        "stkh_req__execution_model__processes",
+        "stkh_req__execution__process_lifecycle",
         "stkh_req__dependability__availability",
     ],
     test_type="interface-test",
