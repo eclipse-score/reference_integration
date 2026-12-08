@@ -66,5 +66,19 @@
                 "env": {}
             }
         ]
+    },
+    {
+        "name": "Persistency KVS Multiple Apps",
+        "description": "Two processes write separate KVS instances (0 and 1) in the same directory at the same time; each instance reloads only its own value",
+        "apps": [
+            {
+                "path": "/bin/sh",
+                "args": [
+                    "-c",
+                    "set -e; D=/data/kvs_showcase/multi_app; rm -rf $D; mkdir -p $D; C=/showcases/bin/kvs_counter; $C $D 0 5 100 & A=$!; $C $D 1 3 150 & B=$!; wait $A; wait $B; ls $D; $C $D 0 1 0; $C $D 1 1 0; echo 'Persistency multiple apps: PASSED'"
+                ],
+                "env": {}
+            }
+        ]
     }
 ]

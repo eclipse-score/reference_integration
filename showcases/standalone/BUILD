@@ -113,6 +113,7 @@ score_pkg_bundle(
 score_pkg_bundle(
     name = "persistency",
     bins = [
+        "//showcases/standalone/apps:kvs_counter",
         "@score_persistency//score/kvs/rust_kvs_tool:kvs_tool",
     ],
     config_data = ["//showcases/standalone:persistency.score.json"],

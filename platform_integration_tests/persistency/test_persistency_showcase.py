@@ -138,3 +138,37 @@ def test_persistency_integrity_check_showcase(target):
 
     exit_code, out = target.execute(f"/showcases/bin/kvs_tool -d {_SHOWCASE_DIR}/integrity -o getkey -k speed")
     assert exit_code != 0, f"kvs_tool opened the modified KVS file:\n{out.decode(errors='replace')}"
+
+
+@add_test_properties(
+    partially_verifies=["feat_req__persistency__multiple_kvs", "feat_req__persistency__multiple_app"],
+    test_type="interface-test",
+    derivation_technique="requirements-analysis",
+)
+def test_persistency_multiple_apps_showcase(target):
+    """Two concurrent processes write instances 0 and 1; each relaunch reloads only its own counter."""
+    output = run_showcases(target, "Persistency KVS Multiple Apps")
+    assert "Persistency multiple apps: PASSED" in output, output
+    assert "[kvs_counter instance=0] loaded counter=5" in output, output
+    assert "[kvs_counter instance=1] loaded counter=3" in output, output
+    assert _read_kvs(target, f"{_SHOWCASE_DIR}/multi_app/kvs_0_0.json")["counter"] == {"t": "i32", "v": 6}
+    assert _read_kvs(target, f"{_SHOWCASE_DIR}/multi_app/kvs_1_0.json")["counter"] == {"t": "i32", "v": 4}
+
+
+@add_test_properties(
+    partially_verifies=[
+        "feat_req__persistency__recovery_from_reset",
+        "feat_req__persistency__reset_resistant",
+        "feat_req__persistency__cpp_rust",
+    ],
+    test_type="interface-test",
+    derivation_technique="requirements-analysis",
+)
+def test_lifecycle_persistency_recovery_showcase(target):
+    """The relaunched C++ writer reloads the counter stored before SIGKILL; Rust kvs_tool reads the same file."""
+    output = run_showcases(target, "Lifecycle-managed Persistency Recovery")
+    assert "Lifecycle persistency recovery: PASSED" in output, output
+    loaded = [int(line.rsplit("=", 1)[1]) for line in output.splitlines() if "loaded counter=" in line]
+    assert len(loaded) >= 2 and loaded[0] == 0 and loaded[-1] > 0, f"Relaunch did not reload state:\n{output}"
+    stored = _read_kvs(target, "/data/kvs_showcase/lifecycle/kvs_0_0.json")["counter"]
+    assert stored == {"t": "i32", "v": loaded[-1] + 3}, stored
