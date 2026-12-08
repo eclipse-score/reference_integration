@@ -23,7 +23,7 @@ from showcase_runner import run_showcases
 
 @add_test_properties(
     partially_verifies=[
-        "stkh_req__execution_model__processes",
+        "stkh_req__execution__process_lifecycle",
     ],
     test_type="interface-test",
     derivation_technique="requirements-analysis",
@@ -41,7 +41,7 @@ def test_lifecycle_comm_showcase(target):
 
 @add_test_properties(
     partially_verifies=[
-        "stkh_req__execution_model__processes",
+        "stkh_req__execution__process_lifecycle",
     ],
     test_type="interface-test",
     derivation_technique="requirements-analysis",
@@ -60,7 +60,7 @@ def test_lifecycle_kyron_showcase(target):
 @add_test_properties(
     partially_verifies=[
         "stkh_req__time__vehicle_time_api",
-        "stkh_req__execution_model__processes",
+        "stkh_req__execution__process_lifecycle",
     ],
     test_type="interface-test",
     derivation_technique="requirements-analysis",
@@ -78,7 +78,7 @@ def test_lifecycle_time_showcase(target):
 
 @add_test_properties(
     partially_verifies=[
-        "stkh_req__execution_model__processes",
+        "stkh_req__execution__process_lifecycle",
     ],
     test_type="interface-test",
     derivation_technique="requirements-analysis",
@@ -95,7 +95,7 @@ def test_kyron_logging_showcase(target):
 @add_test_properties(
     partially_verifies=[
         "stkh_req__time__vehicle_time_api",
-        "stkh_req__execution_model__processes",
+        "stkh_req__execution__process_lifecycle",
     ],
     test_type="interface-test",
     derivation_technique="requirements-analysis",
@@ -115,7 +115,7 @@ def test_lifecycle_time_comm_showcase(target):
 
 @add_test_properties(
     partially_verifies=[
-        "stkh_req__execution_model__processes",
+        "stkh_req__execution__process_lifecycle",
     ],
     test_type="interface-test",
     derivation_technique="requirements-analysis",

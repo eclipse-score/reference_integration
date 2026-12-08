@@ -22,7 +22,7 @@ from showcase_runner import run_showcases
 
 
 @add_test_properties(
-    partially_verifies=["stkh_req__execution_model__processes"],
+    partially_verifies=["stkh_req__execution__process_lifecycle"],
     test_type="interface-test",
     derivation_technique="requirements-analysis",
 )
