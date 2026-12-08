@@ -245,7 +245,8 @@ the GitHub API), `GITHUB_TOKEN` set and never printed.
 | reference_integration | Merged PRs and closed issues, origin tag → checked-out release branch (not `main`) |
 | Commits without PR | Direct commits on the release branch with changed files; commits that only touch `docs/s_core_v_1/releases/` are skipped |
 | Removed or renamed files | Per directory, without `docs/` and `patches/` |
-| Per changed module, per release in the range | 1. headed sections (breaking, deprecations, removals, public API, migrations, features); 2. *Candidate lines* (matching list items elsewhere in the text); 3. *Release scope*: every PR of "What's Changed", marked `review` or `skip? (<reason>)`; impact hints for breaking parts |
+| Per changed module | Compare link of the whole range (origin pin → pin) |
+| Per changed module, per release in the range | 1. headed sections (breaking, deprecations, removals, public API, migrations, features); 2. *Candidate lines* (matching list items elsewhere in the text); 3. *Release scope*: every PR of "What's Changed", marked `review` or `skip? (<reason>)`; impact hints for breaking parts. Revert and restore PRs are always `review` and marked `(revert/restore, check the net effect)`. A `review` PR whose files a PR of a later release of the range changes again gets *same files changed again* (the follow-up PRs) and a *net diff* command (8.3, step 2); repo-wide files (root `MODULE.bazel`, `BUILD`, `.bazelrc`, `.github/`, docs) do not count. |
 
 ### 7.3 Release range
 
@@ -258,7 +259,8 @@ the GitHub API), `GITHUB_TOKEN` set and never printed.
   release is still found when the origin was tagged on a side commit.
 - Tags without a GitHub release are not listed.
 - Read **all** releases in the range: a breaking change of an intermediate
-  release is still breaking for an integrator coming from the origin.
+  release is still breaking for an integrator coming from the origin, unless
+  a later release of the range takes it back (8.3, step 2).
 
 ## 8. Narrative (AI-FILL)
 
@@ -292,9 +294,9 @@ Steps of one pass:
 |---|---|
 | 1. Scope | The "What's Changed" list is the scope. Without it ("scope cannot be determined"): use only the headed sections and candidate lines and say so in the report; do not reconstruct the scope from `git log` or a compare view. |
 | 2. Read | Read every `review` PR: title, body, author (`GET /repos/<owner>/<repo>/pulls/<n>`). If that is not precise enough, read the diff (`Accept: application/vnd.github.diff` or `git show`). Commits without PR: read them with `git show`. |
-| 3. Skip | CI/workflow-only, dependency bumps (`eclipse-score-bot`, `renovate`, `dependabot`), Bazel visibility-only, requirements/doc-only, repo-sync or agent-tooling PRs, pure pin bumps (covered by the tables). Confirm the collector's `skip?` marks; they are title-based. |
-| 4. Notable | Breaking API or behaviour changes, deprecations, new public features or libraries, removed or renamed mechanisms of reference_integration. Bug fixes are not notable for this note. |
-| 5. Record | For each notable item one line: module, release, link (PR, commit or release note), proposed class (breaking or feature), impact-hint verdict (8.3). Every single statement of the headed sections "Breaking", "Upgrade instructions", "Removed" and "Deprecated" is its own candidate line; do not combine them. |
+| 3. Skip | CI/workflow-only, dependency bumps (`eclipse-score-bot`, `renovate`, `dependabot`), Bazel visibility-only, requirements/doc-only, repo-sync or agent-tooling PRs, pure pin bumps (covered by the tables). Confirm the collector's `skip?` marks; they are title-based. Never skip a PR that reverts, restores or re-adds something. |
+| 4. Notable | Breaking API or behaviour changes, deprecations, new public features or libraries, removed or renamed mechanisms of reference_integration. Bug fixes are not notable for this note, except when they undo or change a breaking change or feature of an earlier release in the range: record them as class `revert` with the PR they undo. |
+| 5. Record | For each notable item one line: module, release, link (PR, commit or release note), proposed class (breaking, feature or revert), impact-hint verdict (8.3), and the follow-up PRs if the collector lists *same files changed again*. Every single statement of the headed sections "Breaking", "Upgrade instructions", "Removed" and "Deprecated" is its own candidate line; do not combine them. |
 
 Result of each pass: a candidate list. No platform filter and no wording yet.
 
@@ -307,11 +309,26 @@ Put the candidate lists of all passes together, then decide per item:
    - a deprecation in one release and the removal in a later one, or a
      follow-up of an announcement in the previous platform release note →
      one item;
-   - a change reverted in a later release of the range → drop both.
-2. **Filter**: keep only platform-level items (8.1); add the module set
+   - a chain of changes to the same API, flag, target or files across the
+     releases of a module → one item that states the end result (e.g. renamed
+     A → B, later B → C: one item "A → C").
+2. **Check the net effect**: the note describes what differs between the
+   origin pin and the pin, not the history in between. For every module
+   candidate with follow-up PRs (*same files changed again*) or a `revert`
+   candidate, read the net diff the collector prints, in a blobless clone of
+   the module (`git clone --filter=blob:none <repo>`). Without a clean revert
+   only the net diff shows whether a later PR took the change back.
+   - Unchanged at the pin compared to the origin pin → drop the item; report
+     it as "net zero" with the PRs that took it back.
+   - Changed, but differently than first released (e.g. a compatibility shim,
+     a restored default) → describe the end state only.
+   - Net diff does not settle it (behaviour lives in other files) → keep a
+     breaking item and name it in the report as "net effect unclear"; never
+     drop a breaking candidate on a guess.
+3. **Filter**: keep only platform-level items (8.1); add the module set
    changes from the `--changes` table.
-3. **Classify** with the table below.
-4. **Account for every candidate**: each candidate line ends either in the
+4. **Classify** with the table below.
+5. **Account for every candidate**: each candidate line ends either in the
    note or in the omitted list of the report, with the reason. Merging (1)
    keeps the content of all merged candidates; no candidate is dropped
    silently.
@@ -358,6 +375,7 @@ Put the candidate lists of all passes together, then decide per item:
 | Long release scopes | Reading every `review` PR is still required; report how many PRs per module you read. |
 | Origin tagged on a side commit | "What's Changed" may contain PRs already in the origin; drop PRs the origin release note already lists. |
 | Hash pins | Release notes cover only up to the latest tag on the commit; later changes are not covered. |
+| Changes taken back without a revert | *Same files changed again* matches by file only. A later PR that undoes a behaviour in other files (e.g. a default in a separate configuration) is not linked; only the release texts or the PR descriptions show it. Unclear cases go to the report (8.3, step 2). |
 | Impact hints | Search `known_good.json`, `.bazelrc`, `bazel_common`, `patches`, `images`, `showcases` and the integration tests; they do not understand code. |
 
 ## 9. Validation and report
@@ -376,14 +394,14 @@ Checks:
 - [ ] Every new module of the `--changes` table and every removed mechanism of
       reference_integration is in the note or in the report.
 - [ ] Every breaking candidate of 8.2 is in the note or in the omitted list
-      of the report (8.3, step 4).
+      of the report (8.3, step 5).
 - [ ] No generator warnings on stderr.
 - [ ] Scope links point to the release tag.
 - [ ] Optional (heavy, CI runs it): `bazel run --lockfile_mode=error //:docs_shim -- --github_user=eclipse-score --github_repo=reference_integration`.
 
 Report:
 
-- Omitted candidates, each with module, release, link and reason (8.3, step 4).
+- Omitted candidates, each with module, release, link and reason (8.3, step 5).
 - Items that disappeared or changed compared to the previous version of the
   note (6).
 - Modules without releases in the range, and modules without module-level

@@ -239,8 +239,13 @@ SKIP_HINTS = [
     (re.compile(r"^(ci|build\(ci\)|chore\(ci\))\b|\bworkflows?\b|github actions?|\bci:", re.I), "CI/workflow"),
     (re.compile(r"^docs?\b|^docs?\(|documentation|requirements?\b|readme|traceability", re.I), "docs/requirements"),
     (re.compile(r"visibility", re.I), "Bazel visibility"),
-    (re.compile(r"^revert", re.I), "revert, check the net effect"),
 ]
+REVERT_TITLE = re.compile(r"^revert|\brestore|\bre-?add|\bre-?introduc|\bbring back|\bundo\b", re.I)
+# Files most PRs touch; an overlap there does not hint at a later change of the same behaviour.
+OVERLAP_IGNORED = re.compile(
+    r"^\.(github|vscode)/|(^|/)docs/|\.(md|rst)$|(^|/)(MODULE\.bazel\.lock|Cargo\.lock|CHANGELOG[^/]*)$"
+    r"|^(MODULE\.bazel|BUILD(\.bazel)?|\.bazelrc|\.clang-tidy)$"
+)
 IMPACT_PATHS = [
     "known_good.json",
     ".bazelrc",
@@ -279,18 +284,78 @@ def candidate_lines(body: str, sections: list[tuple[str, str]]) -> list[str]:
 def skip_hint(title: str, author: str) -> str | None:
     if any(b in author.lower() for b in BOT_AUTHORS) or NOISE_TITLE.search(title):
         return "dependency bump"
+    if re.match(r"revert", title, re.I):
+        return None  # may undo a breaking change or a feature of an earlier release in the range
     return next((reason for pattern, reason in SKIP_HINTS if pattern.search(title)), None)
 
 
-def release_scope(body: str) -> list[str]:
+@dataclass
+class ScopePR:
+    tag: str
+    title: str
+    author: str
+    url: str
+    skip: str | None
+    files: frozenset[str] = frozenset()
+
+    @property
+    def number(self) -> str:
+        return "#" + self.url.rsplit("/", 1)[-1]
+
+
+def pr_files(url: str) -> frozenset[str]:
+    """Changed files of a PR (old and new path of renames), without the files in OVERLAP_IGNORED."""
+    owner, repo, _, number = url.removeprefix("https://github.com/").split("/")[:4]
+    try:
+        files = paged(f"/repos/{owner}/{repo}/pulls/{number}/files")
+    except urllib.error.HTTPError:
+        return frozenset()
+    paths = {f["filename"] for f in files} | {f["previous_filename"] for f in files if f.get("previous_filename")}
+    return frozenset(p for p in paths if not OVERLAP_IGNORED.search(p))
+
+
+def release_scope(body: str, tag: str) -> list[ScopePR]:
     """Every PR of the release's "What's Changed" list, PRs to review first, then those with a skip hint."""
-    review, skip = [], []
-    for title, author, url in dict.fromkeys(SCOPE_PR.findall(body)):
-        reason = skip_hint(title, author)
-        (skip if reason else review).append(
-            f"- skip? ({reason}) {title} ({url})" if reason else f"- review: {title} (@{author}, {url})"
-        )
-    return review + skip
+    prs = [ScopePR(tag, t, a, u, skip_hint(t, a)) for t, a, u in dict.fromkeys(SCOPE_PR.findall(body))]
+    for pr in prs:
+        if pr.skip != "dependency bump":
+            pr.files = pr_files(pr.url)
+    return [p for p in prs if not p.skip] + [p for p in prs if p.skip]
+
+
+def scope_lines(prs: list[ScopePR], later: dict[str, list[ScopePR]], old_ref: str, new_ref: str) -> list[str]:
+    """Scope PRs; a review PR whose files are changed again in the range gets the follow-ups and the net diff."""
+    lines = []
+    for pr in prs:
+        if pr.skip:
+            lines.append(f"- skip? ({pr.skip}) {pr.title} ({pr.url})")
+            continue
+        mark = " (revert/restore, check the net effect)" if REVERT_TITLE.search(pr.title) else ""
+        lines.append(f"- review{mark}: {pr.title} (@{pr.author}, {pr.url})")
+        if follow_ups := later.get(pr.url):
+            shared = sorted(set().union(*(pr.files & q.files for q in follow_ups)))
+            lines.append(
+                "    - same files changed again in a later release: "
+                + ", ".join(f"{q.number} ({q.tag})" for q in follow_ups[:10])
+                + (f" (+{len(follow_ups) - 10} more)" if len(follow_ups) > 10 else "")
+            )
+            shown = " ".join(shared[:10]) + (" ..." if len(shared) > 10 else "")
+            lines.append(f"    - net diff: `git diff {old_ref}..{new_ref} -- {shown}`")
+    return lines
+
+
+def follow_ups(scopes: list[list[ScopePR]]) -> dict[str, list[ScopePR]]:
+    """Review PR url -> PRs of a later release of the range that change one of its files.
+
+    Later releases only: the release text of the same release already shows the net effect of that release.
+    """
+    result: dict[str, list[ScopePR]] = {}
+    for i, scope in enumerate(scopes):
+        for pr in (p for p in scope if not p.skip and p.files):
+            hits = [q for s in scopes[i + 1 :] for q in s if q.files & pr.files]
+            if hits:
+                result[pr.url] = hits
+    return result
 
 
 def impact_hints(text: str, module_key: str) -> list[str]:
@@ -322,16 +387,23 @@ def impact_hints(text: str, module_key: str) -> list[str]:
 def render_release_notes(name: str, slug: str, old: grn.Entry, new: grn.Entry) -> str:
     """Release notes of every module release since the origin pin (same range as the module tables)."""
     tags = grn.releases_between(old, new)
-    out = [f"## {name}: {old.version_label} -> {new.version_label} ({slug}), module release notes", ""]
+    out = [
+        f"## {name}: {old.version_label} -> {new.version_label} ({slug}), module release notes",
+        "",
+        f"Net diff of the range: {new.repo_url}/compare/{old.ref}...{new.ref}",
+        "",
+    ]
     if not tags:
         out += ["No releases in this range.", ""]
-    for tag in tags:
-        release = api(f"/repos/{slug}/releases/tags/{tag}")
+    releases = [api(f"/repos/{slug}/releases/tags/{tag}") for tag in tags]
+    scopes = [release_scope(r.get("body") or "", tag) for tag, r in zip(tags, releases)]
+    later = follow_ups(scopes)
+    for tag, release, scope_prs in zip(tags, releases, scopes):
         out += [f"### {tag} ({(release.get('published_at') or '')[:10]}, {release['html_url']})", ""]
         body = release.get("body") or ""
         sections = release_sections(body)
         candidates = candidate_lines(body, sections)
-        scope = release_scope(body)
+        scope = scope_lines(scope_prs, later, old.ref, new.ref)
         if not sections and not candidates and not scope:
             out += ["No breaking/new-feature items and no PR list found in the release text.", ""]
         for heading, text in sections:
@@ -342,8 +414,8 @@ def render_release_notes(name: str, slug: str, old: grn.Entry, new: grn.Entry) -
             out += ["#### Candidate lines (outside the sections above)", *candidates, ""]
             out += [f"- impact hint: {hint}" for hint in impact_hints("\n".join(candidates), new.key)] + [""]
         if scope:
-            reviewed = sum(line.startswith("- review") for line in scope)
-            out += [f'#### Release scope: {len(scope)} PRs of "What\'s Changed", {reviewed} to review', *scope, ""]
+            reviewed = sum(not pr.skip for pr in scope_prs)
+            out += [f'#### Release scope: {len(scope_prs)} PRs of "What\'s Changed", {reviewed} to review', *scope, ""]
         else:
             out += ["#### Release scope: no PR list in the release text, scope cannot be determined", ""]
     return "\n".join(out)

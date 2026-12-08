@@ -22,6 +22,9 @@ Read it first and follow it exactly.
   GitHub release notes (all via `collect_changes.py`).
 - List only platform-level new features and breaking changes (skill, 8.1);
   module internals stay in the module release notes, which the note links.
+- Describe the net change between the origin pin and the pin of a module, not
+  its history: a change taken back later in the range (by a revert or any
+  other PR) is not in the note (skill, 8.3 step 2).
 - DO NOT edit generated parts (status banner, Overview, headings and icons,
   tables, Images, Known Issues, Upgrade Instructions, architecture diagram
   SVG); only replace the `AI-FILL` markers. The diagram is regenerated from
@@ -73,7 +76,9 @@ Read it first and follow it exactly.
    documented" in the diagram, the DR-003 maturity per module (generator line
    `maturity (DR-003): ...`, declared in `mod` or derived) with the borderline
    cases (skill, 5.5),
-   the omitted candidates with reason (skill, 8.3 step 4), and anything you
+   the omitted candidates with reason (skill, 8.3 step 5), the candidates
+   dropped as net zero or kept as "net effect unclear" (skill, 8.3 step 2),
+   and anything you
    could not verify.
 
 The skill has the exact commands (4 "Generator", 7 "Evidence"), the narrative
