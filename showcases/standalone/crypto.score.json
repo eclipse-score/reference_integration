@@ -1,0 +1,21 @@
+{
+    "name": "Crypto Hashing Demo",
+    "description": "Starts the crypto daemon with a minimal config and runs the hashing example to verify SHA-256 streaming and single-shot digests end-to-end. Prints OK lines on success.",
+    "apps": [
+        {
+            "path": "/showcases/bin/crypto_daemon",
+            "args": [],
+            "env": {
+                "CRYPTO_CONFIG_FILE": "/showcases/data/crypto/crypto_daemon_minimal.bin"
+            }
+        },
+        {
+            "path": "/bin/sh",
+            "args": [
+                "/showcases/bin/crypto_check.sh"
+            ],
+            "env": {},
+            "delay": 3
+        }
+    ]
+}

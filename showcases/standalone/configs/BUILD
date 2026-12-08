@@ -10,6 +10,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
+load("@score_baselibs//score/flatbuffers/bazel:tools.bzl", "serialize_buffer")
 
 exports_files([
     "logging_app.json",
@@ -19,3 +20,11 @@ exports_files([
     "platform_info_consumer.json",
     "lifecycle_run_target_recovery_lm_config.json",
 ])
+
+serialize_buffer(
+    name = "crypto_daemon_minimal_bin",
+    data = "crypto_daemon_minimal.json",
+    output = "crypto_daemon_minimal.bin",
+    schema = "@score_crypto//score/crypto/src/daemon/config:crypto_config_fbs_schema",
+    visibility = ["//showcases/standalone:__pkg__"],
+)
