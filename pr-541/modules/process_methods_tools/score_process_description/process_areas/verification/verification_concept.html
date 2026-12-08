@@ -36,13 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../../../../../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/modern.css?v=c1bc121d" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/custom.css?v=89f02737" />
   
   <!-- So that users can add custom icons -->
@@ -59,8 +58,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../../../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../../../../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../../../../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../../../../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../../../../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'modules/process_methods_tools/score_process_description/process_areas/verification/verification_concept';</script>
     <script>
@@ -556,7 +553,7 @@
                   
   <section id="concept-description">
 <h1>Concept Description<a class="headerlink" href="#concept-description" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-f465e752">
+<div class="need_container docutils container" id="SNCB-456e009f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_doc_concept table" id="doc_concept__verification_process">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -769,17 +766,33 @@ Requirements always include Assumptions Of Use.</p>
 </figcaption>
 </figure>
 <p>The <a class="reference internal" href="#requirement-verification-workflow"><span class="std std-ref">Requirements Workflow</span></a> above displays the whole workflow including the traceability concept for the
-requirements where requirements shall be linked to test cases on the respective level. However also a statement
-concerning the completeness of the test suite shall be generated. This means that also a linkage document shall be
-generated including:</p>
+requirements where requirements shall be linked to test cases on the respective level. However, also a statement
+concerning the completeness of the test suite shall be generated. This statement is not maintained in a separate
+requirement-level source, but is declared in the test sources:</p>
 <ul class="simple">
-<li><p>the hash and UID of the requirement which was evaluated for test coverage</p></li>
-<li><p>the UIDs of the test cases which are required to fully cover the requirement.</p></li>
+<li><p>If a single test case alone fully covers a requirement, it links the requirement via <em>FullyVerifies</em>.</p></li>
+<li><p>If several test cases are needed, each of them links the requirement via <em>PartiallyVerifies</em>. One of these test
+cases is additionally selected as anchor test: it links the requirement via <em>FullyVerifies</em> and lists the unique
+identifiers of all other required test cases in <em>RequiredForFullyVerifying</em>. The semantics are: the anchor test
+plus all test cases listed in <em>RequiredForFullyVerifying</em> form the complete test set for the referenced
+requirement, i.e. their combined coverage is sufficient.</p></li>
 </ul>
-<p>So if the content of the requirement is altered also the hash will change making it necessary to
-revisit the linkage of all test cases to the requirement again.</p>
-<p>If the status of the linked test case and the linkage document is valid the attribute <em>testcovered</em> shall be set to <em>YES</em> during the SW Build.
-Further information can also be depicted from the <a class="reference internal" href="../requirements_engineering/index.html#requirements-engineering"><span class="std std-ref">Requirements Engineering</span></a> process.</p>
+<p>The anchor test is only the owner of this declaration. It is not necessarily the test case covering the most
+behavior, and its <em>FullyVerifies</em> link does not imply any execution result - the results are always taken from the
+test execution of each individual test case. The completeness statement itself (“is the union of the linked test
+cases sufficient?”) remains a review decision taken in <a class="reference internal" href="verification_workflows.html#wf__verification_req_test_coverage" title="wf__verification_req_test_coverage"><em class="xref need">Set Requirement Test Coverage (wf__verification_req_test_coverage)</em></a>, but its evidence
+is kept next to the test links that justify it and is version controlled together with the tests.</p>
+<p>The verdict whether a requirement is fully verified is recalculated on every build from all <em>FullyVerifies</em>
+declarations and the current test results (see <a class="reference internal" href="guidance/verification_process_reqs.html#gd_req__verification_fully_verified" title="gd_req__verification_fully_verified"><em class="xref need">Fully Verified Requirement ... (gd_req__verification_fully_verified)</em></a>). The attribute
+<em>testcovered</em> is set to <em>YES</em> only if at least one test set is declared, every declared test set is valid and every
+test in each set passed. This includes declarations by a single test without <em>RequiredForFullyVerifying</em>.
+Without a <em>FullyVerifies</em> declaration, it is set to <em>NO</em>. So if the content of the requirement is altered,
+also its version will change, making the linked test cases suspicious and thus making it necessary to revisit the anchor declaration
+(see <a class="reference internal" href="../requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_suspicious" title="gd_req__req_suspicious"><em class="xref need">Requirement check: suspicious (gd_req__req_suspicious)</em></a>).
+Nobody has to remember to update a requirement status after a test is added, removed, changed or rerun.</p>
+<p>Note: the “Anchor Test Declaration” shown in the <a class="reference internal" href="#requirement-verification-workflow"><span class="std std-ref">Requirements Workflow</span></a> figure is part of the
+test metadata of the anchor test. It is not a separately maintained document.</p>
+<p>Further information can also be depicted from the <a class="reference internal" href="../requirements_engineering/index.html#requirements-engineering"><span class="std std-ref">Requirements Engineering</span></a> process.</p>
 </section>
 </section>
 <section id="software-component-qualification">

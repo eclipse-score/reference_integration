@@ -36,13 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/modern.css?v=c1bc121d" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/custom.css?v=89f02737" />
   
   <!-- So that users can add custom icons -->
@@ -59,8 +58,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../../../../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../../../../../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../../../../../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../../../../../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../../../../../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'modules/functional_modules/score_lifecycle/components/launch_manager/product_documentation/known_limitations';</script>
     <script>
@@ -443,9 +440,9 @@
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../../../../index.html">Functional Modules</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_baselibs/index.html">Base Libraries</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../score_persistency/index.html">Persistency Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_persistency/index.html">Persistency</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_kyron/index.html">Kyron</a></li>
-<li class="toctree-l2 current active has-children"><a class="reference internal" href="../../../index.html">Lifecycle Documentation</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../../../index.html">Lifecycle</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../../../features/index.html">Features</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../module/index.html">Lifecycle Module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../verification_report/module_verification_report.html">Verification Report</a></li>
@@ -458,9 +455,10 @@
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_logging/index.html">Logging</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../score_time/index.html">time_daemon Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_time/index.html">Time</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_crypto/index.html">Crypto Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_config_management/index.html">Config Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_diagnostics/index.html">Module Template Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_platform/index.html">S-CORE Platform Documentation</a></li>
 </ul>
 </details></li>
@@ -512,7 +510,7 @@
     <li class="breadcrumb-item"><a href="../../../../index.html" class="nav-link">Functional Modules</a></li>
     
     
-    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Lifecycle Documentation</a></li>
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Lifecycle</a></li>
     
     
     <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Components</a></li>
@@ -547,19 +545,28 @@
 <section id="component">
 <h3>Component<a class="headerlink" href="#component" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p>The <code class="docutils literal notranslate"><span class="pre">activation_retry_delay_ms</span></code> is currently not evaluated by the Launch Manager.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">recovery_action</span></code> only supports <code class="docutils literal notranslate"><span class="pre">switch_run_target</span></code> with the
-<code class="docutils literal notranslate"><span class="pre">run_target</span></code> set to <code class="docutils literal notranslate"><span class="pre">fallback_run_target</span></code>.</p></li>
 <li><p>The case where a process does not terminate in response to SIGKILL is not yet correctly handled. See <a class="github reference external" href="https://github.com/eclipse-score/lifecycle/issues/1079">eclipse-score/lifecycle#1079</a></p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">recovery_action</span></code> <code class="docutils literal notranslate"><span class="pre">switch_run_target</span></code> only supports the <code class="docutils literal notranslate"><span class="pre">run_target</span></code>
+set to <code class="docutils literal notranslate"><span class="pre">fallback_run_target</span></code>.</p></li>
+<li><p>There is no limit on the number of <code class="docutils literal notranslate"><span class="pre">restart</span></code> recovery actions over time. Each
+unexpected termination outside of a Run Target activation triggers a new recovery with
+the full <code class="docutils literal notranslate"><span class="pre">activation_attempts</span></code> budget, so a component that reliably reaches
+the Ready State and then terminates is restarted indefinitely.</p></li>
 </ul>
 </section>
 <section id="run-target">
 <h3>Run Target<a class="headerlink" href="#run-target" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p>The parameter <code class="docutils literal notranslate"><span class="pre">run_targets/&lt;RunTarget&gt;/transition_timeout_ms</span></code> is currently not
-supported and is ignored.</p></li>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">recovery_action</span></code> only supports <code class="docutils literal notranslate"><span class="pre">switch_run_target</span></code> with the
 <code class="docutils literal notranslate"><span class="pre">run_target</span></code> set to <code class="docutils literal notranslate"><span class="pre">fallback_run_target</span></code>.</p></li>
+</ul>
+</section>
+<section id="watchdog">
+<span id="lm-known-limitations-watchdog"></span><h3>Watchdog<a class="headerlink" href="#watchdog" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>The default watchdog implementation is a placeholder that does not service any watchdog. A proper default implementation will be provided later.</p></li>
+<li><p>Not all required health checks are implemented. A serviced watchdog merely means that the main loop of the Launch Manager works.</p></li>
+<li><p>The minimum watchdog servicing interval is not yet configurable, but hardcoded in <cite>score/launch_manager/src/daemon/src/common/constants.hpp</cite> with constant <cite>kMainLoopCycleTimeMs</cite>.</p></li>
 </ul>
 </section>
 </section>
@@ -615,6 +622,7 @@ supported and is ignored.</p></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration">Configuration</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#component">Component</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#run-target">Run Target</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#watchdog">Watchdog</a></li>
 </ul>
 </li>
 </ul>

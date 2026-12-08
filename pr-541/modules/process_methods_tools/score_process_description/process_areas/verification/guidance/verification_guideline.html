@@ -36,13 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/modern.css?v=c1bc121d" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/custom.css?v=89f02737" />
   
   <!-- So that users can add custom icons -->
@@ -59,8 +58,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../../../../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../../../../../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../../../../../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../../../../../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../../../../../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'modules/process_methods_tools/score_process_description/process_areas/verification/guidance/verification_guideline';</script>
     <script>
@@ -559,7 +556,7 @@
                   
   <section id="guideline">
 <h1>Guideline<a class="headerlink" href="#guideline" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-64a4e2e7">
+<div class="need_container docutils container" id="SNCB-f0613271">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_gd_guidl table" id="gd_guidl__verification_guide">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -651,19 +648,27 @@ should be followed . This includes general information and templates for the all
 <ol class="arabic simple">
 <li><p>Implement test case</p></li>
 <li><p>Link test case to requirements and specify metatags</p></li>
-<li><p>Confirm requirement test coverage by creating linkage document</p></li>
-<li><p>Set requirement attribute [testcovered=YES] during software build</p></li>
+<li><p>Confirm requirement test coverage by declaring the complete test set on an anchor test
+(metatag <cite>RequiredForFullyVerifying</cite>, see <a class="reference internal" href="verification_process_reqs.html#gd_req__verification_link_tests" title="gd_req__verification_link_tests"><em class="xref need">Linking Requirements to Tests (gd_req__verification_link_tests)</em></a>)</p></li>
+<li><p>Requirement attribute [testcovered=YES] is derived automatically during software build
+(see <a class="reference internal" href="verification_process_reqs.html#gd_req__verification_fully_verified" title="gd_req__verification_fully_verified"><em class="xref need">Fully Verified Requirement ... (gd_req__verification_fully_verified)</em></a>)</p></li>
 </ol>
 <p>More information on the concept of requirements verification can be found in <a class="reference internal" href="../verification_concept.html#requirement-verification-workflow"><span class="std std-ref">Requirements Workflow</span></a></p>
 <p>A more detailed description of how to link code to requirements is available here: <a class="reference internal" href="verification_process_reqs.html#gd_req__verification_link_tests" title="gd_req__verification_link_tests"><em class="xref need">Linking Requirements to Tests (gd_req__verification_link_tests)</em></a></p>
 <p>Traceability matrix and consistency checks will be automatically established with tool support.</p>
 <p>Two properties exists; one to show partial and one to show full coverage of a requirement.
+If a single test case alone fully covers a requirement, it uses “full coverage” (FullyVerifies) directly.
 For multiple test cases having a “partial coverage” a review has to be conducted to confirm
-that a requirement is fully covered. The pull request description should indicate which requirements
-are fully covered by the PR commits and which test cases are needed to fully cover the test case.
-This is important, as multiple PRs may be needed to fully verify a single requirement.
-This information is later on used to set the requirement attribute to <cite>yes</cite> as mentioned by <a class="reference internal" href="../../requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_attr_test_covered" title="gd_req__req_attr_test_covered"><em class="xref need">Requirement attribute: comp... (gd_req__req_attr_test_covered)</em></a>
-which shows that the set of partially covering test cases in sum fully satisfy the requirement.</p>
+that a requirement is fully covered. The result of this review is documented in the test sources.
+For this operation, one representative test case is selected as <em>anchor test</em>. It links the requirement via FullyVerifies
+and lists the unique identifiers of all additionally required test cases in RequiredForFullyVerifying (see <a class="reference internal" href="verification_process_reqs.html#gd_req__verification_link_tests" title="gd_req__verification_link_tests"><em class="xref need">Linking Requirements to Tests (gd_req__verification_link_tests)</em></a>).
+The anchor test case description should clearly describe how the linked element is fully covered by the referenced tests.
+It should provide enough context to understand the relationship between the anchor test and the required tests.</p>
+<p>From all <em>FullyVerifies</em> declarations and the current test results the requirement attribute mentioned by
+<a class="reference internal" href="../../requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_attr_test_covered" title="gd_req__req_attr_test_covered"><em class="xref need">Requirement attribute: comp... (gd_req__req_attr_test_covered)</em></a> is recalculated (see <a class="reference internal" href="verification_process_reqs.html#gd_req__verification_fully_verified" title="gd_req__verification_fully_verified"><em class="xref need">Fully Verified Requirement ... (gd_req__verification_fully_verified)</em></a>).
+It is set to <cite>yes</cite> if at least one test set is declared, all declared sets are valid, and all their tests pass.
+Otherwise, it is set to <cite>no</cite>. A test without <em>RequiredForFullyVerifying</em> forms a test set on its own.
+No manual update of the requirement attribute is needed.</p>
 </section>
 <section id="test-case-execution">
 <h2>Test case execution<a class="headerlink" href="#test-case-execution" title="Link to this heading">#</a></h2>
@@ -734,7 +739,7 @@ create test cases using the same.</p>
 </section>
 <section id="tailoring">
 <h1>Tailoring<a class="headerlink" href="#tailoring" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-e691be47">
+<div class="need_container docutils container" id="SNCB-cd3ebb49">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_gd_guidl table" id="gd_guidl__verification_req_tailored">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
