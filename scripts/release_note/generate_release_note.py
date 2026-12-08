@@ -220,6 +220,8 @@ class Entry:
     pin: str  # version or hash as written in known_good.json
     verification_doc: str | None = None  # absolute Sphinx doc path of the module verification report
     at_tag: str | None = None  # tag on the pinned commit of a hash pin; only bounds the release range
+    # Dependable element docs that reference_integration publishes itself (known_good.json metadata).
+    published_elements: tuple[str, ...] = ()
 
     @property
     def source_url(self) -> str:
@@ -323,17 +325,20 @@ def resolve(key: str, module: dict, cache: dict[str, dict[str, str]]) -> Entry:
     name = DISPLAY_NAMES.get(key) or key.removeprefix("score_").replace("_", " ").title()
 
     version = module.get("version")
+    published = tuple(module.get("metadata", {}).get("dependable_element_docs", ()))
     if version:
         tag = next((c for c in (f"v{version}", version) if c in tags), None)
         if tag is None:
             print(f"warning: {key}: no tag for version {version} in {repo}", file=sys.stderr)
             tag = f"v{version}"
-        return Entry(key, name, repo_url, tag, tag, version)
+        return Entry(key, name, repo_url, tag, tag, version, published_elements=published)
 
     commit = module["hash"]
     matches = sorted((t for t, c in tags.items() if c == commit), key=_version_key)
     # A hash pin is not a registry release, even if a tag points at the commit.
-    return Entry(key, name, repo_url, None, commit, commit, at_tag=matches[-1] if matches else None)
+    return Entry(
+        key, name, repo_url, None, commit, commit, at_tag=matches[-1] if matches else None, published_elements=published
+    )
 
 
 def module_docname(docname: str, key: str) -> bool:

@@ -161,7 +161,7 @@ derived:
 
 | Level | Derived when |
 |---|---|
-| Preview | No verification report: no `mod_ver_report` need in `modules/<key>/` and no dependable elements |
+| Preview | No verification report: no `mod_ver_report` need in `modules/<key>/` and no dependable elements (neither in the module's versioned docs nor published by `reference_integration` via `dependable_element_docs` in `known_good.json`) |
 | Experimental | A verification report exists and shows gaps (untested or uninspected requirements, missing safety analyses or checklists) |
 | Release | Every component requirement is fully verified (`fully_verifies_back`) and inspected (`valid_inspected`; QM: `valid`) |
 

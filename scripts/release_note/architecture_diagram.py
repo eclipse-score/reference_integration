@@ -190,7 +190,11 @@ def assess_maturity(needs: dict[str, dict], entries: list[grn.Entry]) -> dict[st
             result[e.key] = declared[e.key]
             continue
         own = [n for n in needs.values() if grn.module_docname(n.get("docname") or "", e.key)]
-        has_report = any(n["type"] == "mod_ver_report" for n in own) or bool(grn.dependable_elements(e))
+        has_report = (
+            any(n["type"] == "mod_ver_report" for n in own)
+            or bool(grn.dependable_elements(e))
+            or bool(e.published_elements)
+        )
         reqs = [n for n in own if n["type"] == "comp_req"]
         complete = bool(reqs) and all(n.get("fully_verifies_back") and _inspected(n) for n in reqs)
         result[e.key] = "Preview" if not has_report else "Release" if complete else "Experimental"
