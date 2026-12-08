@@ -4,111 +4,41 @@ description: "How-to reference for creating the S-CORE platform release note (do
 argument-hint: "release tag, e.g. v0.10.0 (and optionally origin tag)"
 ---
 
-# Platform Release Note — rules
+# Platform Release Note
 
 The [release-note agent](../../agents/release-note.agent.md) runs the procedure;
 this skill holds the rules. Template basis: `wp__platform_sw_release_note`
 (`process_description/process/folder_templates/platform/docs/release/release_note.rst`).
+Numbers in parentheses refer to sections of this skill.
 
-## 1. Basics
+## 1. Principles
 
-### 1.1 Files
+| Principle | Rule |
+|---|---|
+| Script writes, AI fills in | The generator writes the whole note except *New Features* and *Breaking Changes* (the two `.. AI-FILL:` markers). Never edit generated parts (tables, versions, links, diagram, fixed text) by hand; if they need other content, change the generator in a separate commit and regenerate. |
+| Always from scratch | Every run regenerates the whole note and the diagram, also if they exist (pin bump, new commits, draft → final). Nothing of the previous version is kept; compare with it (`git diff`) and report what disappeared or changed. |
+| Evidence only | Every narrative statement traces back to a PR, issue, commit or module release note. No invented features, dates or versions. |
+| Net change | The note describes what differs between the origin release and this release, not the history in between (5.3). |
+| Release branch is the source | Run both scripts on the checked-out, pushed release candidate branch. Do not pass `--known-good-ref`, `--needs` or `--date` unless the user asks. |
+| Warnings are findings | A generator warning on stderr means a broken link or missing data: fix it or report it, never silence it. |
+
+## 2. Files
 
 | File | Role |
 |---|---|
-| `scripts/release_note/generate_release_note.py` | Generator: skeleton, tables, `--changes` table |
-| `scripts/release_note/architecture_diagram.py` | Diagram SVG and DR-003 maturity (called by the generator) |
+| `scripts/release_note/generate_release_note.py` | Generator: note, tables, `--changes` table |
+| `scripts/release_note/architecture_diagram.py` | Diagram and DR-003 maturity (called by the generator) |
 | `scripts/release_note/collect_changes.py` | Evidence for the narrative |
 | `docs/s_core_v_1/releases/release_note_score_v<major>_<minor>.rst` | The note |
-| `docs/s_core_v_1/releases/_assets/architecture_v<major>_<minor>.svg` | The diagram (generated) |
-| `docs/s_core_v_1/releases/releases.rst` | Release-note `toctree` (explicit list, release order) |
+| `docs/s_core_v_1/releases/_assets/architecture_v<major>_<minor>.svg` | The diagram |
+| `docs/s_core_v_1/releases/releases.rst` | Release-note `toctree` (explicit list in release order) |
 
-### 1.2 Who writes what
+## 3. Generated content
 
-- **Script:** everything except the two narrative chapters.
-- **AI:** only *New Features* and *Breaking Changes* (the two `.. AI-FILL:` markers).
-- **Never** edit generated parts or write module versions or links by hand.
-  If generated content must change, change the generator (`IMAGES`,
-  `IMAGE_DOWNLOADS`, `ICONS`, fixed text in `render`) in a separate commit and
-  regenerate.
-
-## 2. Document structure
-
-Numbers in parentheses refer to sections of this skill.
-
-| Section | Content | Source |
-|---|---|---|
-| Status banner (below the title) | DRAFT or FINAL (3) | `--final` |
-| Header | `document` directive, platform name, release tag, origin tag, release date | CLI args, milestone (4.2) |
-| Overview | fixed intro sentence, architecture diagram (5), DR-003 sentence | release and origin tag |
-| Disclaimer | fixed text | script |
-| Changes to the Platform | *New Features*, *Breaking Changes* (platform-level only, 8) | **AI** |
-| Reference Integration scope | version, source/tag, release notes, Platform Verification Report (links only) | release tag |
-| Integrated Software Modules | table, `score_platform` first (2.2) | `known_good.json` group `target_sw` + `score_platform` |
-| Associated Infrastructure Modules | table (2.2) | `known_good.json` group `tooling` |
-| Images | table (2.3) | `IMAGES`, `IMAGE_DOWNLOADS`, release ref |
-| Known Issues, Upgrade Instructions, Contact | fixed text | script |
-
-### 2.1 Headings
-
-- Every chapter heading has an icon from `ICONS`; add a new chapter's icon
-  there (the script lengthens the underline for the double-width emoji).
-- The title and the `~~~` item subsections have no icon.
-- The scope section holds links only. Changes of reference_integration and of the
-  images go into *Changes to the Platform*.
-
-### 2.2 Module tables
-
-| Column | Content |
-|---|---|
-| Name | Link to the repository at the pinned tag or commit |
-| Version | `v<x.y.z>`; hash pin: `<sha7> (unreleased)` (4.2) |
-| Release notes | One link per module release in the release range (7.3), oldest first; module unchanged since the origin: its current release |
-| Module verification report (Integrated Software Modules only) | `:doc:` link from `docs/verification_report/modules/index.rst`; for modules in `MODULE_DOCS`: one link per dependable element |
-
-- Empty cell: `---`.
-- `MODULE_DOCS` modules publish their evidence as dependable elements
-  (L.O.B.S.T.E.R. reports) in their own versioned docs. Links come from the
-  `searchindex.js` of those docs at the pinned tag (pages titled "Dependable
-  element: <name>"); `DEPENDABLE_ELEMENT_LABELS` sets label and order.
-- Unreleased pin or missing module docs: warning and `---`.
-
-### 2.3 Images table
-
-| Column | Rule |
-|---|---|
-| Name, Description | From `IMAGES`; an image is listed only if `images/<dir>` exists at the release ref |
-| How-to | First how-to candidate that exists at the release ref, else `---` |
-| Download | Only images in `IMAGE_DOWNLOADS`: `.../releases/download/<release>/<asset>`, else `---` |
-
-- The download link points to the release tag because the assets are uploaded
-  when the release is published. The generator checks that the workflow at
-  the release ref still uploads the asset; if not: warning and `---`.
-- Image added or renamed in `images/` → update `IMAGES`.
-- Workflow starts or stops uploading an image, or renames the asset → update
-  `IMAGE_DOWNLOADS`.
-- Images of upstream projects are not S-CORE images; do not list them.
-
-## 3. Draft and final
-
-The note is finalised before the tag exists, so the state is set explicitly.
-
-| | Draft (default) | Final (`--final`) |
-|---|---|---|
-| When | Release in progress | Only when the user says the note is final |
-| Title | Suffix "(DRAFT)" | No suffix |
-| Banner | `.. warning::` | `.. note::` with link to the release tag |
-| `:status:` | `draft` | `valid` |
-| Diagram | DRAFT badge, "planned <date>" | FINAL badge, "released <date>" |
-
-- Draft → final: generate the note from scratch with `--final` (6).
-
-## 4. Generator
-
-### 4.1 Commands
+### 3.1 Commands
 
 ```bash
-# Skeleton (tables, diagram, AI-FILL markers)
+# Note with tables, diagram and AI-FILL markers; add --final only for the final note (3.3)
 python3 scripts/release_note/generate_release_note.py --release vX.Y.0 --origin vX.W.0 \
     --output docs/s_core_v_1/releases/release_note_score_vX_Y.rst
 
@@ -116,114 +46,138 @@ python3 scripts/release_note/generate_release_note.py --release vX.Y.0 --origin 
 python3 scripts/release_note/generate_release_note.py --release vX.Y.0 --origin vX.W.0 --changes
 ```
 
-### 4.2 Rules
+- `known_good.json` is read from the release tag if it exists, else from the checkout.
+- The note run builds `needs.json` with Bazel (3.6); the first run takes minutes.
 
-| Topic | Rule |
+### 3.2 Note structure
+
+| Section | Content | Source |
+|---|---|---|
+| Status banner | DRAFT or FINAL (3.3) | `--final` |
+| Header | `document` directive, platform name, release tag, origin tag, release date | Arguments; the date is the due date of milestone `v<major>.<minor>` in [eclipse-score/score](https://github.com/eclipse-score/score/milestones) (`TBD` and a warning if missing) |
+| Overview | Intro sentence, architecture diagram (3.6), link to DR-003 | Generator |
+| Disclaimer | Fixed text | Generator |
+| Changes to the Platform | *New Features*, *Breaking Changes* (5) | **AI** |
+| Reference Integration scope | Links only: version, source, release notes, Platform Verification Report | Release tag |
+| Integrated Software Modules | Table (3.4), `score_platform` first | `known_good.json` group `target_sw` + `score_platform` |
+| Associated Infrastructure Modules | Table (3.4) | `known_good.json` group `tooling` |
+| Images | Table (3.5) | `PLATFORMS` |
+| Known Issues, Upgrade Instructions, Contact | Fixed text | Generator |
+
+- Chapter headings carry an icon from `ICONS` (add one for a new chapter);
+  the title and the `~~~` items do not.
+- An unknown `known_good.json` group aborts the run; extend `SECTIONS`.
+
+### 3.3 Draft and final
+
+The note is finished before the tag exists, so the state is set explicitly.
+Draft is the default; use `--final` only when the user says the note is final.
+
+| | Draft | Final |
+|---|---|---|
+| Title | Suffix "(DRAFT)" | No suffix |
+| Banner | `.. warning::` | `.. note::` with link to the release tag |
+| `:status:` | `draft` | `valid` |
+| Diagram | DRAFT badge, "planned <date>" | FINAL badge, "released <date>" |
+
+### 3.4 Module tables
+
+| Column | Content |
 |---|---|
-| `known_good.json` source | Release tag if it exists, else the checked-out release branch (working tree). Do not pass `--known-good-ref`. |
-| `version` pin | Resolved with `git ls-remote --tags` to `v<ver>` or `<ver>`; shown as that release. |
-| `hash` pin | Always `<sha7> (unreleased)` with a commit link, also if a tag points at the commit; the diagram marks it as commit pin. A tag on the commit only bounds the release range (7.3). Report the module and propose a `version` pin. |
-| Release date | Due date of the milestone `v<major>.<minor>` in [eclipse-score/score](https://github.com/eclipse-score/score/milestones). Do not pass `--date` unless the user asks. Missing milestone or due date: `TBD` and a warning; report it, never guess. |
-| stderr warnings | Mean a broken link (e.g. `no tag for version ...`). Fix the pin or report it; never silence it. |
-| `"enabled": false` | Module is skipped. |
-| Unknown `known_good.json` group | Run aborts; extend `SECTIONS`. |
-| Narrative | Emitted as `.. AI-FILL: <instruction>` comments. |
+| Name | Link to the repository at the pinned tag or commit |
+| Version | `version` pin: its release tag (`v<ver>` or `<ver>`). `hash` pin: `<sha7> (unreleased)`, also if a tag points at the commit; report it and propose a `version` pin. |
+| Release notes | One link per module release of the release range (4.2), oldest first; unchanged module: its current release |
+| Module verification report (software modules only) | `:doc:` link from `docs/verification_report/modules/index.rst`; modules in `MODULE_DOCS`: one link per dependable element |
 
-## 5. Architecture diagram
+- Empty cell: `---`, with a warning if a link is missing.
+- `MODULE_DOCS` modules publish dependable elements (L.O.B.S.T.E.R. reports)
+  in their own versioned docs. The links come from their `searchindex.js` at
+  the pinned tag (pages titled "Dependable element: <name>");
+  `DEPENDABLE_ELEMENT_LABELS` sets label and order.
+- Modules with `"enabled": false` are skipped.
 
-### 5.1 Rules
+### 3.5 Images table
 
-- Every skeleton run renders it (`architecture_diagram.py`) and embeds it with
-  `.. figure::` in the Overview.
-- Generated file: never edit it by hand, never keep an old one.
-- Run on the checked-out release branch without `--known-good-ref`; with
-  another ref the components would still come from the checkout.
-- Colours follow the S-CORE docs theme (header `#2D1942`); change them only in
-  `architecture_diagram.py`.
-- Display size: the figure gets `:width:` `DIAGRAM_WIDTH` (50 % of the content
-  width), so the whole diagram fits on screen; a click opens it in full size.
-  Change the size only in `DIAGRAM_WIDTH`, keep it a percentage (scales with
-  the page) and never set `:height:` (distorts the diagram on narrow screens).
+One row per target platform from `PLATFORMS`; a platform is listed only if its
+`requires` path exists at the release ref.
 
-### 5.2 Content
+| Column | Content |
+|---|---|
+| Platform | Operating system and architecture; "(Experimental)" for experimental platforms |
+| Artifacts | Release assets: `.../releases/download/<release>/<asset>`, one per line. Platforms without assets (QNX, built with the licensed QNX SDP): link to the build how-to. |
+| Comment | What the artifacts contain and how to use them, with how-to links |
+
+| Platform | Artifacts | Uploaded by |
+|---|---|---|
+| Linux x86_64, Linux aarch64 | `score-platform-linux-<arch>.tar.gz`, `score-showcases-linux-<arch>.tar.gz` | "Linux - Release Archives on Stock Distributions" (`build_and_test_linux_target.yml`) |
+| QNX 8.0 x86_64, QNX 8.0 aarch64 | Build how-to (the x86_64 steps follow the aarch64 ones) | --- |
+| Red Hat AutoSD x86_64 (Experimental) | qcow2 image, platform and showcases archives | `build_and_test_autosd.yml` |
+| EB corbos Linux aarch64 (Experimental) | Platform and showcases archives | `build_and_test_ebclfsa.yml` |
+
+- The workflows upload the assets when the release is created, so the links
+  point to the release tag. The generator checks that the workflow at the
+  release ref still uploads each asset, else warning and no link.
+- Final note (`--final`): the generator also checks that the published
+  release has each asset; a missing asset gives a warning and no link. If the
+  release is not published yet, it warns that the links are not verified;
+  regenerate the final note once the release workflows are done.
+- Platform, asset or how-to added, dropped or renamed → update `PLATFORMS`.
+- Images of upstream projects are not S-CORE images; do not list them.
+
+### 3.6 Architecture diagram
+
+Rendered by every note run and embedded in the Overview with `.. figure::`.
 
 | Area | Content |
 |---|---|
-| Header | Release, DRAFT/FINAL badge, release date, origin, key figures (software modules, components, infrastructure modules, images) |
+| Header | Release, DRAFT/FINAL badge, release date, origin, key figures |
 | Left column | `score_platform` and group `tooling` |
-| Right | Software modules as tiles side by side: version, origin version ("was ..."), components as chips, maturity badge (5.5); below: target images (dashed = experimental) |
-| Colour bar | Green = released tag, orange = commit pin; NEW = not in the origin release |
-| Legend | Count of modules per maturity level |
-| Footer | Commit of the checkout (changes with every commit) |
+| Right | One tile per software module: version, origin version ("was ..."), components, maturity badge (3.7); below: target images (dashed = experimental) |
+| Colour bar | Green = release tag, orange = commit pin; NEW = not in the origin release |
+| Legend | Number of modules per maturity level |
+| Footer | Commit of the checkout |
 
-### 5.3 Components
+- **Components** come from `needs.json` of the checkout (`bazel build
+  //:needs_json_file`): every `comp` need in `modules/<module key>/` plus the
+  `includes` of the module's `mod` need. None found: the tile shows "no
+  components documented"; report it, do not add components by hand.
+- **Bazel build fails:** fix it; never use another `needs.json` (`--needs` is
+  only for reproducing an old diagram).
+- **Size:** `:width:` is `DIAGRAM_WIDTH`, a percentage so it scales with the
+  page; a click opens the full size. Never set `:height:`.
+- **Colours** follow the S-CORE docs theme; change them only in
+  `architecture_diagram.py`.
+- **Deterministic:** the same inputs (both `known_good.json`, the `PLATFORMS`
+  paths, `needs.json`, date, state) give a byte-identical SVG. Check: generate twice
+  to a scratch path and `cmp`.
 
-- Source: `needs.json` of the checkout. The generator runs
-  `bazel build //:needs_json_file` and reads `bazel-bin/needs.json` (cached;
-  the first run takes minutes).
-- Taken: every `comp` need in `modules/<module key>/`, plus the `includes` of
-  the module's `mod` need (a `mod` need outside the module docs is matched by
-  its title).
-- No components found: tile shows "no components documented"; report it, do
-  not add components by hand.
-- Bazel build fails: the generator stops. Fix the build; do not use another
-  `needs.json`.
-- `--needs <file>` skips the build; only for reproducing a diagram from a kept
-  `needs.json`.
+### 3.7 Module maturity (DR-003)
 
-### 5.4 Determinism
-
-- Inputs: `known_good.json` at the release ref and at the origin tag, `images/`
-  at the release ref, `needs.json` of the checkout, milestone date, state.
-- Same inputs give a byte-identical SVG (no randomness, no timestamp). Check:
-  generate twice to a scratch path and `cmp`.
-
-### 5.5 Module maturity (DR-003)
-
-Every software module gets exactly one level of
+Every software module gets one level of
 [DR-003-Strat](https://github.com/eclipse-score/score/blob/main/docs/design_decisions/strategy/DR-003-strat.md).
-`assess_maturity()` determines it on every run from `needs.json`:
+`assess_maturity()` takes the `maturity` option (`preview`, `experimental`,
+`release`) of the module's `mod` need. Only if it is missing, the level is
+derived:
 
-1. **Declared:** the `maturity` option (`preview`, `experimental`, `release`)
-   of the module's `mod` need (docs-as-code >= 8.2.0) wins.
-2. **Derived:** without that option, the level follows from the module's
-   current status and docs:
-
-| Level | Rule |
+| Level | Derived when |
 |---|---|
-| Preview | No verification report: neither a `mod_ver_report` need in `modules/<key>/` nor dependable elements (`MODULE_DOCS`). |
-| Experimental | A verification report exists and shows gaps (untested or uninspected requirements, missing safety analyses or checklists). |
-| Release | Report exists and every component requirement is fully verified (`fully_verifies_back`) and inspected (`valid_inspected`; QM: `valid`). |
+| Preview | No verification report: no `mod_ver_report` need in `modules/<key>/` and no dependable elements (neither in the module's versioned docs nor published by `reference_integration` via `dependable_element_docs` in `known_good.json`) |
+| Experimental | A verification report exists and shows gaps (untested or uninspected requirements, missing safety analyses or checklists) |
+| Release | Every component requirement is fully verified (`fully_verifies_back`) and inspected (`valid_inspected`; QM: `valid`) |
 
-- Never set a level by hand in the note or the generator. A module sets its
-  level in its own `mod` need; change the derivation rule in
-  `assess_maturity()` only after agreement, never the result.
-- The generator line `maturity (DR-003): ...` marks every level as `(mod)` or
-  `(derived)`.
+- Never set a level by hand. A module declares its level in its own `mod`
+  need; the derivation rule changes only after agreement.
+- The generator prints `maturity (DR-003): ...` with `(mod)` or `(derived)`
+  per module.
 - The local `needs.json` has no test results, so Release cannot be derived
-  locally. Before a final note, check the module verification reports of the
+  locally. Before a final note, check the module verification reports in the
   CI docs build of the release branch (`github-pages-<sha>` artifact of "Code
-  Quality & Documentation") and report modules that would meet Release and
-  borderline Experimental modules (e.g. report without FMEA/DFA).
-- The note links DR-003 below the figure (fixed text of the generator).
+  Quality & Documentation") and report modules that would reach Release and
+  borderline Experimental ones (e.g. report without FMEA/DFA).
 
-## 6. Always from scratch
+## 4. Evidence (`collect_changes.py`)
 
-Every run creates the whole note anew, also when it already exists (pin bumps,
-new commits on the release branch, draft → final).
-
-1. Write the skeleton directly to the note path; it replaces the existing note.
-   The SVG is replaced as well.
-2. Run `collect_changes.py` (7) and write both narrative chapters anew from the
-   evidence (8). Do not copy items from the previous version of the note.
-3. Lines added by hand anywhere in the note are lost: generated content goes
-   into the generator (1.2), narrative content must follow from the evidence.
-4. Before replacing, compare with the previous version (`git diff`) and name
-   items that disappeared or changed in the report.
-
-## 7. Evidence (`collect_changes.py`)
-
-### 7.1 Command and options
+### 4.1 Command
 
 ```bash
 python3 scripts/release_note/collect_changes.py --release vX.Y.0 --origin vX.W.0 --output changes.md
@@ -231,162 +185,170 @@ python3 scripts/release_note/collect_changes.py --release vX.Y.0 --origin vX.W.0
 
 | Option | Effect |
 |---|---|
-| `--module <key>` | Restrict the module sections (repeatable) |
-| `--include-infra` | Also cover the infrastructure modules |
-| `--module-prs` | Also list all merged PRs of a module (slow, deep dive only) |
+| `--module <key>` | Only these modules (repeatable) |
+| `--include-infra` | Also the infrastructure modules |
+| `--module-prs` | Also all merged PRs of a module (slow, deep dive only) |
 
-Prerequisites: release branch pushed (the collector compares commits through
-the GitHub API), `GITHUB_TOKEN` set and never printed.
+Needs the release branch pushed (commits are compared through the GitHub API)
+and `GITHUB_TOKEN` set (never print it).
 
-### 7.2 Output sections
+### 4.2 Release range
+
+The module releases between the origin pin and the pin. The module tables
+(3.4) use the same function, `releases_between()`.
+
+- A published GitHub release counts if the pin contains its tag and the origin
+  pin does not. Releases on maintenance branches are skipped; tags without a
+  GitHub release are ignored.
+- Read **all** releases of the range: a change of an intermediate release
+  matters for an integrator coming from the origin, unless a later release
+  takes it back (5.3).
+
+### 4.3 Output
 
 | Section | Content |
 |---|---|
-| reference_integration | Merged PRs and closed issues, origin tag → checked-out release branch (not `main`) |
-| Commits without PR | Direct commits on the release branch with changed files; commits that only touch `docs/s_core_v_1/releases/` are skipped |
+| reference_integration | Merged PRs and closed issues, origin tag → release branch |
+| Commits without PR | Direct commits on the release branch with their files (commits that only touch `docs/s_core_v_1/releases/` are left out) |
 | Removed or renamed files | Per directory, without `docs/` and `patches/` |
-| Per changed module, per release in the range | 1. headed sections (breaking, deprecations, removals, public API, migrations, features); 2. *Candidate lines* (matching list items elsewhere in the text); 3. *Release scope*: every PR of "What's Changed", marked `review` or `skip? (<reason>)`; impact hints for breaking parts |
+| Per changed module | Compare link origin pin → pin, then the parts below per release of the range |
 
-### 7.3 Release range
+| Part per module release | Content |
+|---|---|
+|  Headed sections | Breaking, deprecations, removals, public API, migrations, features; with impact hints |
+|  Candidate lines | Matching list items elsewhere in the release text |
+|  Release scope | Every PR of "What's Changed", marked `review` or `skip? (<reason>)`; reverts are always `review (revert/restore, check the net effect)` |
+|  Follow-ups | Under a `review` PR: *same files changed again in a later release* with those PRs and a *net diff* command. Repo-wide files (root `MODULE.bazel`, `BUILD`, `.bazelrc`, `.github/`, docs) do not count. |
 
-- `releases_between()` (generator) is shared by the tables and the collector;
-  both always name the same releases.
-- Candidates: published GitHub releases between the origin tag and the pinned
-  tag.
-- A release counts if the pinned commit contains its tag and the origin commit
-  does not (GitHub compare). Releases on maintenance branches are skipped; a
-  release is still found when the origin was tagged on a side commit.
-- Tags without a GitHub release are not listed.
-- Read **all** releases in the range: a breaking change of an intermediate
-  release is still breaking for an integrator coming from the origin.
+## 5. Narrative (AI-FILL)
 
-## 8. Narrative (AI-FILL)
+*Changes to the Platform* has two chapters, *New Features* and *Breaking
+Changes*, with **platform-level** changes only. Module internals stay in the
+module release notes, which the tables link.
 
-*Changes to the Platform* has exactly two chapters, *New Features* and
-*Breaking Changes*, with **platform-level** changes only. Module internals stay
-in the module release notes, which the tables link.
-
-### 8.1 What is platform-level
+### 5.1 What is platform-level
 
 1. **Module set:** new, removed or renamed modules; major version jumps
    (`--changes` table).
-2. **reference_integration:** images and platforms, Bazel/toolchain updates, build
-   and integration mechanisms, demos, documentation or process deliverables.
-3. **Cross-module changes:** the same change in several modules (identical PR
-   titles in several repos, or a module's release note, point to them).
-4. **Module breaking changes with impact on integrators or other modules**
-   (e.g. a removed flag that `known_good.json` still sets).
+2. **reference_integration:** images and platforms, Bazel and toolchain
+   updates, build and integration mechanisms, demos, documentation or process
+   deliverables.
+3. **Cross-module changes:** the same change in several modules.
+4. **Module breaking changes that affect integrators or other modules** (e.g.
+   a removed flag that `known_good.json` still sets).
 
-### 8.2 Classify each release separately
+### 5.2 Step 1: one pass per release
 
-Classify every module release in **its own pass**: one module, one release,
-nothing else in view. Do not mix PRs or release texts of other modules or
-releases into a pass; this keeps the context small and the decisions
+Classify each module release in its own pass: one module, one release,
+nothing else in view. This keeps the context small and the decisions
 independent. The evidence of reference_integration (PRs, commits without PR,
-removed files) is one more pass. Same method as the Baselibs release-notes
-skill (eclipse-score/baselibs `.agents/skills/release-notes-skill/SKILL.md`).
-
-Steps of one pass:
+removed files) is one more pass.
 
 | Step | Rule |
 |---|---|
-| 1. Scope | The "What's Changed" list is the scope. Without it ("scope cannot be determined"): use only the headed sections and candidate lines and say so in the report; do not reconstruct the scope from `git log` or a compare view. |
-| 2. Read | Read every `review` PR: title, body, author (`GET /repos/<owner>/<repo>/pulls/<n>`). If that is not precise enough, read the diff (`Accept: application/vnd.github.diff` or `git show`). Commits without PR: read them with `git show`. |
-| 3. Skip | CI/workflow-only, dependency bumps (`eclipse-score-bot`, `renovate`, `dependabot`), Bazel visibility-only, requirements/doc-only, repo-sync or agent-tooling PRs, pure pin bumps (covered by the tables). Confirm the collector's `skip?` marks; they are title-based. |
-| 4. Notable | Breaking API or behaviour changes, deprecations, new public features or libraries, removed or renamed mechanisms of reference_integration. Bug fixes are not notable for this note. |
-| 5. Record | For each notable item one line: module, release, link (PR, commit or release note), proposed class (breaking or feature), impact-hint verdict (8.3). Every single statement of the headed sections "Breaking", "Upgrade instructions", "Removed" and "Deprecated" is its own candidate line; do not combine them. |
+| Scope | The "What's Changed" list. Without it, use only the headed sections and candidate lines and say so in the report; do not rebuild the scope from `git log`. |
+| Read | Every `review` PR: title, description, author; the diff if that is not enough. Commits without PR: `git show`. |
+| Skip | CI/workflow, dependency bumps, Bazel visibility, requirements or docs only, repo sync, agent tooling, pin bumps. The `skip?` marks are title-based hints; confirm them. Never skip a revert or restore. |
+| Notable | Breaking API or behaviour changes, deprecations, new public features or libraries, removed or renamed mechanisms of reference_integration. Bug fixes are not notable, unless they undo a breaking change or feature of an earlier release of the range (class `revert`). |
+| Record | One candidate line per notable item: module, release, link, class (breaking, feature, revert), impact-hint verdict, follow-up PRs if listed. Each statement of the sections "Breaking", "Upgrade instructions", "Removed" and "Deprecated" is its own line. |
 
-Result of each pass: a candidate list. No platform filter and no wording yet.
+Result: one candidate list per pass, without platform filter and without
+wording.
 
-### 8.3 Merge and decide
+### 5.3 Step 2: merge and decide
 
-Put the candidate lists of all passes together, then decide per item:
+Put all candidate lists together and work through them in this order:
 
-1. **Merge** related candidates into one item:
-   - the same change in several modules → one cross-module item (8.1);
-   - a deprecation in one release and the removal in a later one, or a
-     follow-up of an announcement in the previous platform release note →
-     one item;
-   - a change reverted in a later release of the range → drop both.
-2. **Filter**: keep only platform-level items (8.1); add the module set
-   changes from the `--changes` table.
-3. **Classify** with the table below.
-4. **Account for every candidate**: each candidate line ends either in the
-   note or in the omitted list of the report, with the reason. Merging (1)
-   keeps the content of all merged candidates; no candidate is dropped
-   silently.
+1. **Merge** related candidates into one item: the same change in several
+   modules; a deprecation and its later removal; a follow-up of an
+   announcement in the previous platform release note; a chain of changes to
+   the same API, flag or target (renamed A → B, later B → C: one item
+   "A → C").
+2. **Check the net effect** of every candidate with follow-up PRs or of class
+   `revert`: read the net diff in a clone of the module
+   (`git clone --filter=blob:none <repo>`).
+   - Same as at the origin pin → drop it; report it as "net zero" with the
+     PRs that took it back.
+   - Different from what was first released (e.g. compatibility shim, restored
+     default) → describe the end state only.
+   - The diff does not settle it → keep a breaking item and report it as "net
+     effect unclear".
+3. **Filter:** keep platform-level items only (5.1).
+4. **Classify:**
 
-| Class | Criteria |
-|---|---|
-| Breaking — reference_integration | Removed or renamed script, target, configuration file or mechanism (see "Removed or renamed files"; read the PR that removed it), especially if an earlier note announced it. |
-| Breaking — module | Removed or renamed module, target, flag or public API, or changed behaviour that requires action. List it only if reference_integration uses it (impact hint) **or** applications use it directly; say which applies. |
-| New feature | New module, platform, image, integration capability or deliverable; or a module feature visible across the platform. |
-| Omit | Everything else. When unsure: omit and name it in the report. |
+   | Class | Criteria |
+   |---|---|
+   | Breaking — reference_integration | Removed or renamed script, target, configuration file or mechanism (read the PR that removed it) |
+   | Breaking — module | Removed or renamed module, target, flag or public API, or changed behaviour that requires action; only if reference_integration or applications use it (say which) |
+   | New feature | New module, platform, image, integration capability or deliverable; module feature visible across the platform |
+   | Omit | Everything else. When unsure: omit and report it. |
 
-- **Impact hints** are leads, not verdicts: valid only if the hit really uses
-  what was removed or changed; a hit that merely shares a name is a false
-  alarm.
+5. **Account for every candidate:** it ends in the note or in the report with
+   a reason; nothing is dropped silently.
+
+- **Impact hints** are leads: valid only if the hit really uses what changed;
+  a shared name alone is a false alarm.
 - **PR labels** (`breaking`, `feature`) are not used consistently; decide from
-  title, description and the module release note.
+  the description and the release note.
 
-### 8.4 Writing rules
+### 5.4 Writing rules
 
-- State only facts from the evidence; no invented features, dates or versions.
-  Read the PR description, not only the title.
 - One `~~~` subsection per item: short noun-phrase title, written for
   integrators, with RST links (`` `text <url>`__ ``) to the PR, issue, commit
   or module release note. Name new scripts, targets and settings.
 - Order: module set → integration and build → images and platforms → tests →
-  documentation. Breaking changes: reference_integration first, then one subsection
-  per module in table order.
+  documentation. Breaking changes: reference_integration first, then the
+  modules in table order.
 - Every breaking change ends with "Action required: ...".
-- Name the repository: write ``reference_integration``, never "this
-  repository" (the note is read outside the repository, too).
-- How reference_integration itself handles a change (patch, workaround, flag
-  it still sets, excluded tests) goes into a ``.. note::`` block in the item,
-  starting with "Important for integrators:". Use it only when this is
-  relevant for integrators; the change itself stays in the item text.
+- Write ``reference_integration``, never "this repository" (the note is read
+  outside the repository).
+- How reference_integration itself handles a change (patch, workaround,
+  excluded tests) goes into a ``.. note::`` starting with "Important for
+  integrators:", only if it matters for integrators.
 - Remove *Breaking Changes* only if there is none. No `AI-FILL` marker may
   remain.
-- Same inputs → same items: the wording may differ, the items may not.
+- Same inputs → same items; only the wording may differ.
 
-### 8.5 Known limits of the evidence
+### 5.5 Known limits
 
 | Limit | Consequence |
 |---|---|
-| Many modules have no "Breaking"/"New features" sections, only "What's Changed" | The PR list is the only module evidence. "No breaking/new-feature items and no PR list" means no evidence: say so in the report, do not guess. |
-| Long release scopes | Reading every `review` PR is still required; report how many PRs per module you read. |
-| Origin tagged on a side commit | "What's Changed" may contain PRs already in the origin; drop PRs the origin release note already lists. |
-| Hash pins | Release notes cover only up to the latest tag on the commit; later changes are not covered. |
-| Impact hints | Search `known_good.json`, `.bazelrc`, `bazel_common`, `patches`, `images`, `showcases` and the integration tests; they do not understand code. |
+| Release text without headed sections and without "What's Changed" | No module evidence; say so in the report, do not guess. |
+| Long release scopes | Still read every `review` PR; report the number per module. |
+| Origin tagged on a side commit | "What's Changed" may list PRs already in the origin; drop those the origin release note lists. |
+| Hash pins | Changes after the latest tag on the pinned commit are not covered. |
+| Change taken back in other files | Follow-ups match by file only; a behaviour restored elsewhere (e.g. a default in another configuration) is not linked. Report unclear cases. |
+| Impact hints | Text search in `known_good.json`, `.bazelrc`, `bazel_common`, `patches`, `images`, `showcases` and the integration tests; they do not understand code. |
 
-## 9. Validation and report
+## 6. Validation and report
 
-Checks:
+### 6.1 Checks
 
 - [ ] `grep -n "AI-FILL" <note>` is empty.
-- [ ] Overview has the `.. figure::` with `:width:` `DIAGRAM_WIDTH`; the SVG
-      was written by this run and is committed with the note.
-- [ ] Every software module has a maturity badge; the generator printed
-      `maturity (DR-003): ...`; the Overview links DR-003.
-- [ ] The note is the last entry of the release-note `toctree` in
-      `releases.rst` (explicit list; a glob would sort `v0_10` before `v0_5`).
-- [ ] The Download column links every image of `IMAGE_DOWNLOADS`.
-- [ ] Every `~~~` item and bullet has a PR, issue, commit or release-note link.
-- [ ] Every new module of the `--changes` table and every removed mechanism of
-      reference_integration is in the note or in the report.
-- [ ] Every breaking candidate of 8.2 is in the note or in the omitted list
-      of the report (8.3, step 4).
-- [ ] No generator warnings on stderr.
-- [ ] Scope links point to the release tag.
+- [ ] Every generator warning is fixed or reported.
+- [ ] The SVG was written by this run; the Overview figure uses `DIAGRAM_WIDTH`.
+- [ ] Every software module has a maturity badge.
+- [ ] The note is the last entry of the `toctree` in `releases.rst` (explicit
+      list; a glob would sort `v0_10` before `v0_5`).
+- [ ] The Artifacts column links every asset of `PLATFORMS`; scope links
+      point to the release tag.
+- [ ] Every item has a PR, issue, commit or release-note link.
+- [ ] Every new module of the `--changes` table, every removed mechanism of
+      reference_integration and every breaking candidate is in the note or in
+      the report.
 - [ ] Optional (heavy, CI runs it): `bazel run --lockfile_mode=error //:docs_shim -- --github_user=eclipse-score --github_repo=reference_integration`.
 
-Report:
+### 6.2 Report
 
-- Omitted candidates, each with module, release, link and reason (8.3, step 4).
+- Paths of note and diagram; state (draft or final).
+- Generator warnings.
+- Hash pins, each with a proposed `version` pin.
+- Modules shown with "no components documented".
+- Maturity per module (`mod` or derived) and borderline cases (3.7).
+- Omitted candidates with module, release, link and reason, including "net
+  zero" and "net effect unclear" (5.3).
 - Items that disappeared or changed compared to the previous version of the
-  note (6).
-- Modules without releases in the range, and modules without module-level
-  evidence.
-- `(unreleased)` rows (hash pins) with a proposed `version` pin.
-- PRs read per module.
+  note.
+- Modules without releases in the range or without module evidence; PRs read
+  per module.
+- Anything that could not be verified.
