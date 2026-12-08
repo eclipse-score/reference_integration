@@ -17,4 +17,5 @@ exports_files([
     "config_daemon_logging.json",
     "dlt_generator.json",
     "platform_info_consumer.json",
+    "lifecycle_run_target_recovery_lm_config.json",
 ])

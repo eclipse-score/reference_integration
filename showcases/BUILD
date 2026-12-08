@@ -38,6 +38,7 @@ score_pkg_bundle(
         "//showcases/combined/lifecycle_kyron_comm:lifecycle_kyron_comm_pkg_files",
         "//showcases/diagnostics:diagnostics_pkg_files",
         "//showcases/diagnostics:diagnostics_databases",
+        "//showcases/standalone:lifecycle_run_target_recovery_pkg_files",
     ],
     package_dir = "showcases",
 )
@@ -62,6 +63,7 @@ pkg_filegroup(
         "//showcases/standalone:config_management_pkg_files",
         "//showcases/standalone:crypto_pkg_files",
         "//showcases/standalone:kyron_pkg_files",
+        "//showcases/standalone:lifecycle_run_target_recovery_pkg_files",
         "//showcases/standalone:logging_file_pkg_files",
         "//showcases/standalone:logging_pkg_files",
         "//showcases/standalone:persistency_pkg_files",
