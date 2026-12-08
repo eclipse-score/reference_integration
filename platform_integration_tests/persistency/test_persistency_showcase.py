@@ -22,7 +22,7 @@ _EXPECTED_KEYS = {"i8", "u8", "i16", "u16", "f32", "number", "bool", "string", "
 
 
 @add_test_properties(
-    partially_verifies=["stkh_req__functional_req__data_persistency"],
+    partially_verifies=["stkh_req__storage__data_persistency"],
     test_type="interface-test",
     derivation_technique="requirements-analysis",
 )
