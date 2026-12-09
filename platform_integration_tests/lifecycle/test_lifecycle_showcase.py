@@ -131,9 +131,7 @@ def test_lifecycle_crash_recovery_showcase(target):
     assert signal_started < cpp_terminated.start(), (
         f"LM killed cpp_supervised_app before the SIGKILL injection script started:\n{output}"
     )
-    # Only a deadline miss before the detected kill could have caused the recovery; later
-    # misses (e.g. CPU stalls on a loaded runner during restart) do not change the cause.
-    assert "stopped too late" not in output[: cpp_terminated.start()], (
+    assert "stopped too late" not in output, (
         f"A supervised app missed its deadline, so the failure was not caused by SIGKILL:\n{output}"
     )
     # The second Running activation requires the launch manager to restart the app,
