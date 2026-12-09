@@ -88,8 +88,9 @@ Module set
 
 - New infrastructure modules: ``score_openssl``, ``score_os_images`` and
   ``score_rules_imagefs``.
-- First major releases: Persistency ``v1.0.0`` (see *Breaking Changes*), ITF
-  ``v1.0.0`` and Docs-as-code ``v9.2.0`` (from ``v8.6.0``).
+- First major releases: Kyron ``v1.0.0``, Persistency ``v1.0.0`` (see
+  *Breaking Changes*) and ITF ``v1.0.0``; Docs-as-code moves from ``v8.6.0`` to
+  version 9.
 
 Platform and showcases as separate deliverables
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -168,6 +169,11 @@ Showcases and platform integration tests
   under Launch Manager supervision with recovery; optional visualisation with
   Lichtblick
   (`#478 <https://github.com/eclipse-score/reference_integration/pull/478>`__).
+- Diagnostics Stack showcase: starts the classic diagnostic adapter with the
+  ECU databases of the showcases and the OpenSOVD gateway in front of it, and
+  checks with the OpenSOVD client that the gateway forwards to the adapter;
+  ``//platform_integration_tests/diagnostics`` runs it
+  (`#482 <https://github.com/eclipse-score/reference_integration/pull/482>`__).
 - New standalone showcases and platform integration tests for Baselibs,
   Lifecycle run-target switching and crash recovery, the Config Management
   daemon, and Logging via DLT and file
@@ -185,8 +191,9 @@ Platform scope
   Changes*
   (`score#3524 <https://github.com/eclipse-score/score/pull/3524>`__).
 - The v1.0 scope of Diagnostics follows the OpenSOVD MVP (SOVD gateway and
-  classic diagnostic adapter), and the Orchestration feature requirements are
-  part of v1.0
+  classic diagnostic adapter); 15 Diagnostics feature requirements, e.g. fault
+  management, moved to v2.0.0. The Orchestration feature requirements are part
+  of v1.0
   (`score#3497 <https://github.com/eclipse-score/score/pull/3497>`__,
   `score#3564 <https://github.com/eclipse-score/score/pull/3564>`__).
 
@@ -272,8 +279,8 @@ example ``stkh_req__functional_req__base_libraries`` became
 
 .. note::
 
-   Important for integrators: ``reference_integration`` pins the platform to
-   commit ``3119b40`` (after ``v0.7.8``) and relinks the Baselibs and Logging
+   Important for integrators: ``reference_integration`` uses platform
+   ``v0.7.9`` and relinks the Baselibs and Logging
    documentation with patches (``patches/baselibs/005-platform-main-stakeholder-ids.patch``,
    ``patches/logging/010-platform-main-stakeholder-ids.patch``) and its own
    platform integration tests
@@ -441,8 +448,8 @@ release.
      - Version
      - Release notes
      - Module verification report
-   * - `Platform <https://github.com/eclipse-score/score/tree/3119b404c6b53a0ab5b2702e141121d322327c5a>`__
-     - ``3119b40 (unreleased)``
+   * - `Platform <https://github.com/eclipse-score/score/tree/v0.7.9>`__
+     - ``v0.7.9``
      - `v0.7.5 <https://github.com/eclipse-score/score/releases/tag/v0.7.5>`__ · `v0.7.6 <https://github.com/eclipse-score/score/releases/tag/v0.7.6>`__ · `v0.7.7 <https://github.com/eclipse-score/score/releases/tag/v0.7.7>`__ · `v0.7.8 <https://github.com/eclipse-score/score/releases/tag/v0.7.8>`__ · `v0.7.9 <https://github.com/eclipse-score/score/releases/tag/v0.7.9>`__
      - ---
    * - `Baselibs <https://github.com/eclipse-score/baselibs/tree/v0.2.22>`__
@@ -457,9 +464,9 @@ release.
      - ``v1.0.0``
      - `v0.4.1 <https://github.com/eclipse-score/persistency/releases/tag/v0.4.1>`__ · `v0.5.0 <https://github.com/eclipse-score/persistency/releases/tag/v0.5.0>`__ · `v0.6.0 <https://github.com/eclipse-score/persistency/releases/tag/v0.6.0>`__ · `v1.0.0 <https://github.com/eclipse-score/persistency/releases/tag/v1.0.0>`__
      - :doc:`Verification report </modules/functional_modules/score_persistency/verification_report/module_verification_report>`
-   * - `Kyron <https://github.com/eclipse-score/kyron/tree/v0.2.1>`__
-     - ``v0.2.1``
-     - `v0.2.0 <https://github.com/eclipse-score/kyron/releases/tag/v0.2.0>`__ · `v0.2.1 <https://github.com/eclipse-score/kyron/releases/tag/v0.2.1>`__
+   * - `Kyron <https://github.com/eclipse-score/kyron/tree/v1.0.0>`__
+     - ``v1.0.0``
+     - `v0.2.0 <https://github.com/eclipse-score/kyron/releases/tag/v0.2.0>`__ · `v0.2.1 <https://github.com/eclipse-score/kyron/releases/tag/v0.2.1>`__ · `v1.0.0 <https://github.com/eclipse-score/kyron/releases/tag/v1.0.0>`__
      - :doc:`Verification report </modules/functional_modules/score_kyron/verification_report/module_verification_report>`
    * - `Lifecycle <https://github.com/eclipse-score/lifecycle/tree/v0.12.0>`__
      - ``v0.12.0``
@@ -469,9 +476,9 @@ release.
      - ``v0.2.10``
      - `v0.2.7 <https://github.com/eclipse-score/logging/releases/tag/v0.2.7>`__ · `v0.2.8 <https://github.com/eclipse-score/logging/releases/tag/v0.2.8>`__ · `v0.2.9 <https://github.com/eclipse-score/logging/releases/tag/v0.2.9>`__ · `v0.2.10 <https://github.com/eclipse-score/logging/releases/tag/v0.2.10>`__
      - :doc:`Verification report </modules/functional_modules/score_logging/verification_report/module_verification_report>`
-   * - `Time <https://github.com/eclipse-score/time/tree/v0.5.0>`__
-     - ``v0.5.0``
-     - `v0.3.2 <https://github.com/eclipse-score/time/releases/tag/v0.3.2>`__ · `v0.3.3 <https://github.com/eclipse-score/time/releases/tag/v0.3.3>`__ · `v0.4.0 <https://github.com/eclipse-score/time/releases/tag/v0.4.0>`__ · `v0.5.0 <https://github.com/eclipse-score/time/releases/tag/v0.5.0>`__
+   * - `Time <https://github.com/eclipse-score/time/tree/v0.5.1>`__
+     - ``v0.5.1``
+     - `v0.3.2 <https://github.com/eclipse-score/time/releases/tag/v0.3.2>`__ · `v0.3.3 <https://github.com/eclipse-score/time/releases/tag/v0.3.3>`__ · `v0.4.0 <https://github.com/eclipse-score/time/releases/tag/v0.4.0>`__ · `v0.5.0 <https://github.com/eclipse-score/time/releases/tag/v0.5.0>`__ · `v0.5.1 <https://github.com/eclipse-score/time/releases/tag/v0.5.1>`__
      - :doc:`Verification report </modules/functional_modules/score_time/verification_report/module_verification_report>`
    * - `Crypto <https://github.com/eclipse-score/crypto/tree/v0.1.0>`__
      - ``v0.1.0``
@@ -526,12 +533,12 @@ release.
    * - `Test Scenarios <https://github.com/eclipse-score/testing_tools/tree/v0.5.0>`__
      - ``v0.5.0``
      - `v0.5.0 <https://github.com/eclipse-score/testing_tools/releases/tag/v0.5.0>`__
-   * - `Docs-as-code <https://github.com/eclipse-score/docs-as-code/tree/v9.2.0>`__
-     - ``v9.2.0``
+   * - `Docs-as-code <https://github.com/eclipse-score/docs-as-code/tree/c00d9441436467c5c7bd47a9ad7786a3a8e1164a>`__
+     - ``c00d944 (unreleased)``
      - `v8.7.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v8.7.0>`__ · `v9.0.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v9.0.0>`__ · `v9.1.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v9.1.0>`__ · `v9.1.1 <https://github.com/eclipse-score/docs-as-code/releases/tag/v9.1.1>`__ · `v9.2.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v9.2.0>`__
-   * - `Process description <https://github.com/eclipse-score/process_description/tree/v2.3.0>`__
-     - ``v2.3.0``
-     - `v2.2.3 <https://github.com/eclipse-score/process_description/releases/tag/v2.2.3>`__ · `v2.2.4 <https://github.com/eclipse-score/process_description/releases/tag/v2.2.4>`__ · `v2.2.5 <https://github.com/eclipse-score/process_description/releases/tag/v2.2.5>`__ · `v2.3.0 <https://github.com/eclipse-score/process_description/releases/tag/v2.3.0>`__
+   * - `Process description <https://github.com/eclipse-score/process_description/tree/v2.3.1>`__
+     - ``v2.3.1``
+     - `v2.2.3 <https://github.com/eclipse-score/process_description/releases/tag/v2.2.3>`__ · `v2.2.4 <https://github.com/eclipse-score/process_description/releases/tag/v2.2.4>`__ · `v2.2.5 <https://github.com/eclipse-score/process_description/releases/tag/v2.2.5>`__ · `v2.3.0 <https://github.com/eclipse-score/process_description/releases/tag/v2.3.0>`__ · `v2.3.1 <https://github.com/eclipse-score/process_description/releases/tag/v2.3.1>`__
    * - `Bazel CPP Toolchain <https://github.com/eclipse-score/bazel_cpp_toolchains/tree/v1.1.0>`__
      - ``v1.1.0``
      - `v1.0.4 <https://github.com/eclipse-score/bazel_cpp_toolchains/releases/tag/v1.0.4>`__ · `v1.0.5 <https://github.com/eclipse-score/bazel_cpp_toolchains/releases/tag/v1.0.5>`__ · `v1.0.5-rc1 <https://github.com/eclipse-score/bazel_cpp_toolchains/releases/tag/v1.0.5-rc1>`__ · `v1.0.6 <https://github.com/eclipse-score/bazel_cpp_toolchains/releases/tag/v1.0.6>`__ · `v1.0.6-rc1 <https://github.com/eclipse-score/bazel_cpp_toolchains/releases/tag/v1.0.6-rc1>`__ · `v1.0.6-rc2 <https://github.com/eclipse-score/bazel_cpp_toolchains/releases/tag/v1.0.6-rc2>`__ · `v1.1.0 <https://github.com/eclipse-score/bazel_cpp_toolchains/releases/tag/v1.1.0>`__
