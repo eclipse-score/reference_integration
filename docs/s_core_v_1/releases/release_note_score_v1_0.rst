@@ -72,12 +72,20 @@ source organization, can not take over any liability for its content.
 Module set
 ~~~~~~~~~~
 
-- New software modules: **Crypto** ``v0.1.0``
-  (`#490 <https://github.com/eclipse-score/reference_integration/pull/490>`__)
-  and **Diagnostics** ``v0.4.0``, which deploys the OpenSOVD gateway, the
-  classic diagnostic adapter (CDA) and ``sovd-client`` into the Linux, EB
-  corbos, AutoSD and QNX images
-  (`#482 <https://github.com/eclipse-score/reference_integration/pull/482>`__).
+- New software modules:
+
+  - **Crypto** ``v0.1.0`` provides cryptographic services to applications: a
+    crypto daemon, a PKCS#11 library (cryptoki) and a post-quantum
+    cryptography (PQC) provider. ``reference_integration`` builds it for all
+    images; running it is a follow-up
+    (`#490 <https://github.com/eclipse-score/reference_integration/pull/490>`__).
+  - **Diagnostics** ``v0.4.0`` provides vehicle diagnostics based on Eclipse
+    OpenSOVD: the SOVD gateway offers the diagnostic services of the platform
+    and its applications, and the classic diagnostic adapter (CDA) connects
+    classic UDS-based ECUs. Both run in the Linux, EB corbos, AutoSD and QNX
+    images
+    (`#482 <https://github.com/eclipse-score/reference_integration/pull/482>`__).
+
 - New infrastructure modules: ``score_openssl``, ``score_os_images`` and
   ``score_rules_imagefs``.
 - First major releases: Persistency ``v1.0.0`` (see *Breaking Changes*), ITF
@@ -123,56 +131,31 @@ The product SBOM also covers Crypto, Config Management, Diagnostics and the
 Launch Manager, and ``sbom.spdx.json`` is attached to the GitHub release
 (`#551 <https://github.com/eclipse-score/reference_integration/pull/551>`__).
 
-Aligned toolchain, warning and sanitizer settings in the modules
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Same build and analysis settings in all modules
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The software development plan requires central compiler settings and static
-analysis configuration (``score_cpp_policies`` ``minimal_warnings`` and
-``warnings_as_errors``, ``.clang-tidy`` per module, Clippy via
-``score_rust_policies``, Miri for unsafe code)
-(`score#3516 <https://github.com/eclipse-score/score/pull/3516>`__).
-Baselibs, Logging and Persistency adopt the shared ``score_toolchain.bazelrc``
-with the ``score-<os>-<arch>`` configurations and the same sanitizer
-configurations (``asan``, ``ubsan``, ``lsan``, ``tsan``, ``tsan_ubsan``,
-``asan_ubsan_lsan``); Logging takes its warning features from
-``score_cpp_policies``
-(`baselibs#892 <https://github.com/eclipse-score/baselibs/pull/892>`__,
-`logging#396 <https://github.com/eclipse-score/logging/pull/396>`__,
-`logging#454 <https://github.com/eclipse-score/logging/pull/454>`__,
-`logging#474 <https://github.com/eclipse-score/logging/pull/474>`__,
-`persistency#774 <https://github.com/eclipse-score/persistency/pull/774>`__).
+A module is now built and checked the same way in its own repository and in
+the integration:
 
-C++ coverage is measured with LLVM source coverage (``llvm-cov``) on the Linux
-host instead of gcov
-(`score#3137 <https://github.com/eclipse-score/score/pull/3137>`__), and a draft
-catalogue of Rust coding rules is available
-(`score#3262 <https://github.com/eclipse-score/score/pull/3262>`__).
-
-Linux aarch64 platform
-~~~~~~~~~~~~~~~~~~~~~~
-
-New target Linux aarch64, e.g. Raspberry Pi OS (64-bit), with
-``--config=linux-aarch64`` (S-CORE GCC 12.2 and Ferrocene). The workflow
-"Linux - Release Archives on Stock Distributions" installs the release archives
-of Linux x86_64 and aarch64 into unmodified Ubuntu 24.04 and Debian 12
-containers and runs the showcases there
-(`#445 <https://github.com/eclipse-score/reference_integration/pull/445>`__).
-
-Images
-~~~~~~
-
-- **AutoSD:** the QEMU image is published on the GitHub release, and
-  ``--config=autosd-crossland`` cross-compiles for AutoSD aarch64
-  (`#413 <https://github.com/eclipse-score/reference_integration/pull/413>`__,
-  `#476 <https://github.com/eclipse-score/reference_integration/pull/476>`__).
-- **QNX aarch64:** ``//images/qnx_aarch64:image`` builds and boots on QEMU virt;
-  CI builds it
-  (`#527 <https://github.com/eclipse-score/reference_integration/pull/527>`__).
-- **EB corbos Linux for Safety Applications:** the image is built with the
-  prebuilt-image rules of ``score_os_images`` on SDK ``2.0.0-beta3``
-  (`#323 <https://github.com/eclipse-score/reference_integration/pull/323>`__,
-  `#426 <https://github.com/eclipse-score/reference_integration/pull/426>`__,
-  `#540 <https://github.com/eclipse-score/reference_integration/pull/540>`__).
+- **Common Bazel configurations:** Baselibs, Logging and Persistency use the
+  shared target configurations (``--config=score-linux-x86_64``,
+  ``score-qnx-aarch64``, ...) and the same sanitizer configurations
+  (``asan``, ``ubsan``, ``lsan``, ``tsan``)
+  (`baselibs#892 <https://github.com/eclipse-score/baselibs/pull/892>`__,
+  `logging#396 <https://github.com/eclipse-score/logging/pull/396>`__,
+  `logging#454 <https://github.com/eclipse-score/logging/pull/454>`__,
+  `persistency#774 <https://github.com/eclipse-score/persistency/pull/774>`__).
+- **Central warning and static analysis rules:** compiler warnings, clang-tidy,
+  Clippy and Miri are configured through the policy modules
+  ``score_cpp_policies`` and ``score_rust_policies`` instead of per module;
+  the software development plan requires this for all modules
+  (`score#3516 <https://github.com/eclipse-score/score/pull/3516>`__,
+  `logging#474 <https://github.com/eclipse-score/logging/pull/474>`__).
+- **Coverage and coding rules:** C++ coverage is measured with LLVM
+  (``llvm-cov``) on the Linux host instead of gcov, and a draft catalogue of
+  Rust coding rules is available
+  (`score#3137 <https://github.com/eclipse-score/score/pull/3137>`__,
+  `score#3262 <https://github.com/eclipse-score/score/pull/3262>`__).
 
 Showcases and platform integration tests
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -195,8 +178,8 @@ Showcases and platform integration tests
 - New feature integration test for the Time clocks
   (`#300 <https://github.com/eclipse-score/reference_integration/pull/300>`__).
 
-Platform scope and release process
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Platform scope
+~~~~~~~~~~~~~~
 
 - The stakeholder requirements are restructured and refined, see *Breaking
   Changes*
@@ -206,13 +189,6 @@ Platform scope and release process
   part of v1.0
   (`score#3497 <https://github.com/eclipse-score/score/pull/3497>`__,
   `score#3564 <https://github.com/eclipse-score/score/pull/3564>`__).
-- Release management: release branches ``release/<major>.<minor>``, approval of
-  the release candidate in ``reference_integration`` by module committers,
-  testing, infrastructure community and a project lead, and a weekly
-  pre-release check of the latest module releases
-  (`score#3443 <https://github.com/eclipse-score/score/pull/3443>`__,
-  `score#3533 <https://github.com/eclipse-score/score/pull/3533>`__,
-  `#468 <https://github.com/eclipse-score/reference_integration/pull/468>`__).
 
 Documentation
 ~~~~~~~~~~~~~
@@ -235,34 +211,17 @@ Documentation
 💥 Breaking Changes
 --------------------
 
-reference_integration: platform targets moved to ``//deploy``
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+reference_integration: platform and test targets moved
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-With the separation of platform and showcases, ``//images/common/apps``,
-``//showcases/standalone:config_management`` and
-``//images/linux_x86_64:datarouter_tar`` were removed. The Launch Manager and
-the config daemon are no longer part of the showcases. The datarouter
-configuration moved from ``feature_integration_tests/configs/datarouter/etc``
-to ``deploy/logging/etc``; ``//feature_integration_tests/configs/datarouter``
-and ``feature_integration_tests/configs/etc`` were removed
-(`#401 <https://github.com/eclipse-score/reference_integration/pull/401>`__).
+The platform daemons are now built in ``//deploy``, and the ITF tests are part
+of the platform integration tests. The old targets in ``//images/common/apps``
+and ``//feature_integration_tests/itf`` were removed
+(`#401 <https://github.com/eclipse-score/reference_integration/pull/401>`__,
+`#515 <https://github.com/eclipse-score/reference_integration/pull/515>`__).
 
-Action required: take the platform from ``//deploy:platform_bundle`` or
-``//deploy:platform_tar`` and the logging configuration from
-``deploy/logging/etc``.
-
-reference_integration: ITF tests moved into the platform integration tests
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The remote logging and SSH tests moved to
-``//platform_integration_tests/logging:remote_logging`` and
-``//platform_integration_tests/ssh`` and run in
-``//platform_integration_tests:pit``. The targets
-``//feature_integration_tests/itf:linux_x86_64``, ``:qnx_x86_64`` and
-``:all_tests`` were removed
-(`#515 <https://github.com/eclipse-score/reference_integration/pull/515>`__).
-
-Action required: run ``//platform_integration_tests:pit`` or the new targets.
+Action required: use ``//deploy:platform_tar`` and
+``//platform_integration_tests:pit``.
 
 reference_integration: EB corbos image build
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -484,7 +443,7 @@ release.
      - Module verification report
    * - `Platform <https://github.com/eclipse-score/score/tree/3119b404c6b53a0ab5b2702e141121d322327c5a>`__
      - ``3119b40 (unreleased)``
-     - `v0.7.5 <https://github.com/eclipse-score/score/releases/tag/v0.7.5>`__ · `v0.7.6 <https://github.com/eclipse-score/score/releases/tag/v0.7.6>`__ · `v0.7.7 <https://github.com/eclipse-score/score/releases/tag/v0.7.7>`__ · `v0.7.8 <https://github.com/eclipse-score/score/releases/tag/v0.7.8>`__
+     - `v0.7.5 <https://github.com/eclipse-score/score/releases/tag/v0.7.5>`__ · `v0.7.6 <https://github.com/eclipse-score/score/releases/tag/v0.7.6>`__ · `v0.7.7 <https://github.com/eclipse-score/score/releases/tag/v0.7.7>`__ · `v0.7.8 <https://github.com/eclipse-score/score/releases/tag/v0.7.8>`__ · `v0.7.9 <https://github.com/eclipse-score/score/releases/tag/v0.7.9>`__
      - ---
    * - `Baselibs <https://github.com/eclipse-score/baselibs/tree/v0.2.22>`__
      - ``v0.2.22``
@@ -590,26 +549,26 @@ release.
    * - Linux x86_64
      - | `score-platform-linux-x86_64.tar.gz <https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/score-platform-linux-x86_64.tar.gz>`__
        | `score-showcases-linux-x86_64.tar.gz <https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/score-showcases-linux-x86_64.tar.gz>`__
-     - Two archives: the S-CORE platform components and the showcases. Unpack both into ``/`` and run ``/showcases/bin/cli --examples all``; CI runs them on stock Ubuntu 24.04 and Debian 12. `How-to <https://github.com/eclipse-score/reference_integration/blob/v1.0.0/deploy/README.md#release-downloads-layer-2-and-layer-3-separately>`__.
+     - Two archives: the S-CORE platform components and the showcases. Unpack both into ``/`` and run ``/showcases/bin/cli --examples all``; CI runs them on stock Ubuntu 24.04 and Debian 12. How-to: `Install and run <https://github.com/eclipse-score/reference_integration/blob/v1.0.0/deploy/README.md#release-downloads-layer-2-and-layer-3-separately>`__.
    * - Linux aarch64
      - | `score-platform-linux-aarch64.tar.gz <https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/score-platform-linux-aarch64.tar.gz>`__
        | `score-showcases-linux-aarch64.tar.gz <https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/score-showcases-linux-aarch64.tar.gz>`__
-     - Two archives: the S-CORE platform components and the showcases. Unpack both into ``/`` and run ``/showcases/bin/cli --examples all``; CI runs them on stock Ubuntu 24.04 and Debian 12. Also for Raspberry Pi OS (64-bit). `How-to <https://github.com/eclipse-score/reference_integration/blob/v1.0.0/deploy/README.md#linux-aarch64-eg-raspberry-pi-4>`__.
+     - Two archives: the S-CORE platform components and the showcases. Unpack both into ``/`` and run ``/showcases/bin/cli --examples all``; CI runs them on stock Ubuntu 24.04 and Debian 12. Also for Raspberry Pi OS (64-bit). How-tos: `Install and run <https://github.com/eclipse-score/reference_integration/blob/v1.0.0/deploy/README.md#release-downloads-layer-2-and-layer-3-separately>`__, `Raspberry Pi <https://github.com/eclipse-score/reference_integration/blob/v1.0.0/deploy/README.md#linux-aarch64-eg-raspberry-pi-4>`__.
    * - QNX 8.0 x86_64
      - | `Build how-to <https://github.com/eclipse-score/reference_integration/blob/v1.0.0/README.md#build-and-deploy-showcases-on-raspberry-pi-qnx-aarch64>`__
-     - Not published: the image is built with the licensed QNX SDP 8.0. Same steps as for aarch64 with ``--config=qnx-x86_64`` and ``//images/qnx_x86_64``; QEMU needs bridge networking. `Run in QEMU <https://github.com/eclipse-score/reference_integration/blob/v1.0.0/README.md#run-in-qemu-development-and-testing>`__. `QEMU networking <https://github.com/eclipse-score/reference_integration/blob/v1.0.0/runners/qemu_x86_64/README.md>`__.
+     - Not published: the image is built with the licensed QNX SDP 8.0. Same steps as for aarch64 with ``--config=qnx-x86_64`` and ``//images/qnx_x86_64``; QEMU needs bridge networking. How-tos: `Run in QEMU <https://github.com/eclipse-score/reference_integration/blob/v1.0.0/README.md#run-in-qemu-development-and-testing>`__, `QEMU networking <https://github.com/eclipse-score/reference_integration/blob/v1.0.0/runners/qemu_x86_64/README.md>`__.
    * - QNX 8.0 aarch64
      - | `Build how-to <https://github.com/eclipse-score/reference_integration/blob/v1.0.0/README.md#build-and-deploy-showcases-on-raspberry-pi-qnx-aarch64>`__
-     - Not published: the image is built with the licensed QNX SDP 8.0. Runs in QEMU or on a Raspberry Pi 4/5. `Run in QEMU <https://github.com/eclipse-score/reference_integration/blob/v1.0.0/README.md#run-in-qemu-development-and-testing>`__. `Raspberry Pi <https://github.com/eclipse-score/reference_integration/blob/v1.0.0/README.md#flash-qnx-on-raspberry-pi>`__.
+     - Not published: the image is built with the licensed QNX SDP 8.0. Runs in QEMU (user-mode networking, SSH on port 2222) or on a Raspberry Pi 4/5. How-tos: `Run in QEMU <https://github.com/eclipse-score/reference_integration/blob/v1.0.0/README.md#run-in-qemu-development-and-testing>`__, `Raspberry Pi <https://github.com/eclipse-score/reference_integration/blob/v1.0.0/README.md#flash-qnx-on-raspberry-pi>`__.
    * - Red Hat AutoSD x86_64 (Experimental)
      - | `eclipse-autosd-bootc-qemu-x86_64.qcow2.xz <https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/eclipse-autosd-bootc-qemu-x86_64.qcow2.xz>`__
        | `score-platform-autosd-x86_64.tar.gz <https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/score-platform-autosd-x86_64.tar.gz>`__
        | `score-showcases-autosd-x86_64.tar.gz <https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/score-showcases-autosd-x86_64.tar.gz>`__
-     - QEMU image (qcow2) with the showcases, and the platform and showcases archives built for AutoSD. `How-to <https://github.com/eclipse-score/reference_integration/blob/v1.0.0/README.md#operating-system-integrations>`__.
+     - QEMU image (qcow2) with the showcases, and the platform and showcases archives built for AutoSD. How-to: `Operating system integrations <https://github.com/eclipse-score/reference_integration/blob/v1.0.0/README.md#operating-system-integrations>`__.
    * - EB corbos Linux aarch64 (Experimental)
      - | `score-platform-eb-aarch64.tar.gz <https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/score-platform-eb-aarch64.tar.gz>`__
        | `score-showcases-eb-aarch64.tar.gz <https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/score-showcases-eb-aarch64.tar.gz>`__
-     - Platform and showcases archives built for Elektrobit corbos Linux for Safety Applications. `How-to <https://github.com/eclipse-score/reference_integration/blob/v1.0.0/images/ebclfsa_aarch64/README.md>`__.
+     - Platform and showcases archives built for Elektrobit corbos Linux for Safety Applications. How-to: `Build and run <https://github.com/eclipse-score/reference_integration/blob/v1.0.0/images/ebclfsa_aarch64/README.md>`__.
 
 🐞 Known Issues/Vulnerabilities and Bug Fixes
 ----------------------------------------------
