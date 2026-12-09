@@ -36,13 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/modern.css?v=c1bc121d" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/custom.css?v=89f02737" />
   
   <!-- So that users can add custom icons -->
@@ -59,8 +58,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../../../../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../../../../../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../../../../../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../../../../../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../../../../../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'modules/functional_modules/score_lifecycle/components/health_monitor/detailed_design/detailed_design';</script>
     <script>
@@ -443,9 +440,9 @@
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../../../../index.html">Functional Modules</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_baselibs/index.html">Base Libraries</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../score_persistency/index.html">Persistency Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_persistency/index.html">Persistency</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_kyron/index.html">Kyron</a></li>
-<li class="toctree-l2 current active has-children"><a class="reference internal" href="../../../index.html">Lifecycle Documentation</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../../../index.html">Lifecycle</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../../../features/index.html">Features</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../module/index.html">Lifecycle Module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../verification_report/module_verification_report.html">Verification Report</a></li>
@@ -458,8 +455,11 @@
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_logging/index.html">Logging</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../score_time/index.html">time_daemon Documentation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../score_platform/index.html">S-CORE Platform Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_time/index.html">Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_crypto/index.html">Crypto Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_config_management/index.html">Config Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_diagnostics/index.html">Module Template Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_platform/index.html">S-CORE Platform</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../process_methods_tools/index.html">Process, Methods, and Tools</a></li>
@@ -510,7 +510,7 @@
     <li class="breadcrumb-item"><a href="../../../../index.html" class="nav-link">Functional Modules</a></li>
     
     
-    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Lifecycle Documentation</a></li>
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Lifecycle</a></li>
     
     
     <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Components</a></li>
@@ -540,7 +540,7 @@
                   
   <section id="detailed-design">
 <span id="component-detailed-design-hm"></span><h1>Detailed Design<a class="headerlink" href="#detailed-design" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-a870b87e">
+<div class="need_container docutils container" id="SNCB-71a9acab">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__health_monitor_detailed_design">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -560,6 +560,7 @@
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">template</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_lifecycle</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="reference internal" href="../../../../../process_methods_tools/score_process_description/process_areas/implementation/implementation_workproducts.html#wp__sw_implementation" title="doc__health_monitor_detailed_design">wp__sw_implementation</a></span></span></div>
@@ -601,6 +602,7 @@
 <p>HealthMonitor component consists of these units:</p>
 <ul class="simple">
 <li><p><cite>deadline_monitor</cite></p></li>
+<li><p><cite>heartbeat_monitor</cite></p></li>
 <li><p><cite>logic_monitor</cite></p></li>
 <li><p><cite>health_monitor</cite></p></li>
 </ul>
@@ -612,20 +614,24 @@
 <section id="implementation-structure">
 <h3>Implementation structure<a class="headerlink" href="#implementation-structure" title="Link to this heading">#</a></h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>src
-└──<span class="w"> </span>health_monitoring_lib
-<span class="w">    </span>├──<span class="w"> </span>cpp<span class="w">             </span><span class="c1"># C++ API using Rust FFI</span>
-<span class="w">    </span>│<span class="w">   </span>├──<span class="w"> </span>include<span class="w">     </span><span class="c1"># C++ public header files.</span>
-<span class="w">    </span>│<span class="w">   </span>│<span class="w">   </span>└──<span class="w"> </span>...
-<span class="w">    </span>│<span class="w">   </span>└──<span class="w"> </span>tests
-<span class="w">    </span>└──<span class="w"> </span>rust<span class="w">            </span><span class="c1"># Rust implementation + FFI for C++</span>
-<span class="w">        </span>└──<span class="w"> </span>deadline
+├──<span class="w"> </span>cpp<span class="w">                     </span><span class="c1"># C++ implementation, public headers included as score/health_monitor/&lt;file&gt;.h</span>
+│<span class="w">   </span>├──<span class="w"> </span>deadline_monitor
+│<span class="w">   </span>├──<span class="w"> </span>heartbeat_monitor
+│<span class="w">   </span>├──<span class="w"> </span>logic_monitor
+│<span class="w">   </span>├──<span class="w"> </span>internal<span class="w">            </span><span class="c1"># Worker thread, monitoring logic and thread setup</span>
+│<span class="w">   </span>└──<span class="w"> </span>supervisor_client<span class="w">   </span><span class="c1"># Launch manager alive client and stub backend</span>
+└──<span class="w"> </span>rust<span class="w">                    </span><span class="c1"># Rust implementation and its C-compatible FFI</span>
+<span class="w">    </span>├──<span class="w"> </span>deadline
+<span class="w">    </span>├──<span class="w"> </span>heartbeat
+<span class="w">    </span>├──<span class="w"> </span>logic
+<span class="w">    </span>└──<span class="w"> </span>supervisor_api_client
 </pre></div>
 </div>
 <section id="implementation-approach-for-multi-language">
 <h4>Implementation approach for multi language<a class="headerlink" href="#implementation-approach-for-multi-language" title="Link to this heading">#</a></h4>
-<p>The implementation is done primarily in <cite>Rust</cite> language to leverage its memory safety features and concurrency model.
-Due to a need to interface with existing C++ codebases, a C-compatible Foreign Function Interface (FFI) is provided by this <cite>Rust</cite> implementation.
-<cite>C++</cite> API is designed to be an idiomatic wrapper around the <cite>Rust</cite> FFI, ensuring ease of use for C++ developers while maintaining the safe usage.</p>
+<p>The Health Monitor has two independent implementations with the same monitoring behaviour: <cite>Rust</cite> in <code class="docutils literal notranslate"><span class="pre">src/rust</span></code> and <cite>C++</cite> in <code class="docutils literal notranslate"><span class="pre">src/cpp</span></code>.
+An application uses the implementation of its own language and links no code of the other.
+The <cite>Rust</cite> implementation also provides a C-compatible Foreign Function Interface (FFI); no <cite>C++</cite> code uses it.</p>
 </section>
 <section id="rationale-behind-decomposition-into-units">
 <h4>Rationale Behind Decomposition into Units<a class="headerlink" href="#rationale-behind-decomposition-into-units" title="Link to this heading">#</a></h4>

@@ -36,13 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../../../../../../../../../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../../../../../../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../../../../../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../../../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../../../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../../../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../../../../../../../../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../../../../../../../../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../../../../../../../../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../../../../../../../../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../../../../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../../../../_static/sphinx-needs/modern.css?v=c1bc121d" />
     <link rel="stylesheet" type="text/css" href="../../../../../../../../../_static/custom.css?v=89f02737" />
   
   <!-- So that users can add custom icons -->
@@ -59,8 +58,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../../../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../../../../../../../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../../../../../../../../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../../../../../../../../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../../../../../../../../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../../../../../../../../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'modules/functional_modules/score_baselibs/baselibs/components/json/vajson/detailed_design/logical/Reader';</script>
     <script>
@@ -454,7 +451,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../../containers_rust/index.html">containers_rust</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../filesystem/index.html">filesystem</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../flatbuffers/index.html">FlatBuffers-Library</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../../../hash/index.html">hash</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../hash/index.html">Hash</a></li>
 <li class="toctree-l4 current active"><a class="reference internal" href="../../../index.html">JSON-Library</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../language/index.html">language</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../memory/index.html">Memory</a></li>
@@ -465,18 +462,21 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../../shared_layout/index.html">Cross-Language Shared-Layout Data Types</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../static_reflection_with_serialization/index.html">static_reflection_with_serialization</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../string_manipulation/index.html">String Manipulation</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../../../utils/index.html">utils</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../utils/index.html">Utils</a></li>
 </ul>
 </details></li>
 
 </ul>
 </details></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../../../score_persistency/index.html">Persistency Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../../score_persistency/index.html">Persistency</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../../../score_kyron/index.html">Kyron</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../../../score_lifecycle/index.html">Lifecycle Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../../score_lifecycle/index.html">Lifecycle</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../../../score_logging/index.html">Logging</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../../../score_time/index.html">time_daemon Documentation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../../../score_platform/index.html">S-CORE Platform Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../../score_time/index.html">Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../../score_crypto/index.html">Crypto Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../../score_config_management/index.html">Config Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../../score_diagnostics/index.html">Module Template Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../../score_platform/index.html">S-CORE Platform</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../../../process_methods_tools/index.html">Process, Methods, and Tools</a></li>
@@ -568,17 +568,17 @@
 <section id="structureparser">
 <h3>StructureParser<a class="headerlink" href="#structureparser" title="Link to this heading">#</a></h3>
 <p class="plantuml">
-<object data="../../../../../../../../../_images/plantuml-d19871cf4f94ae531f0cdd2e80b3a0f808f27ac5.svg" type="image/svg+xml" style="width:547px;height:626px;background:#FFFFFF;"></object></p>
+<object data="../../../../../../../../../_images/plantuml-f5f9649f7bdd4e0d90bd841410ebb1690baa8498.svg" type="image/svg+xml" style="width:545px;height:626px;background:#FFFFFF;"></object></p>
 </section>
 <section id="jsondata">
 <h3>JsonData<a class="headerlink" href="#jsondata" title="Link to this heading">#</a></h3>
 <p class="plantuml">
-<object data="../../../../../../../../../_images/plantuml-e52099ac1e90e28f8ebab9cb8c7ee2880b23e236.svg" type="image/svg+xml" style="width:531px;height:420px;background:#FFFFFF;"></object></p>
+<object data="../../../../../../../../../_images/plantuml-1cc80caa3c5da3a44ff1aac9eed9ea2b71550218.svg" type="image/svg+xml" style="width:651px;height:328px;background:#FFFFFF;"></object></p>
 </section>
 <section id="util">
 <h3>Util<a class="headerlink" href="#util" title="Link to this heading">#</a></h3>
 <p class="plantuml">
-<object data="../../../../../../../../../_images/plantuml-8567661ea98991ca210a002bb830d5b7ed4e90fa.svg" type="image/svg+xml" style="width:1033px;height:500px;background:#FFFFFF;"></object></p>
+<object data="../../../../../../../../../_images/plantuml-3ae570d61bb34b583fe9bba2c2216e961ce42fdf.svg" type="image/svg+xml" style="width:693px;height:500px;background:#FFFFFF;"></object></p>
 </section>
 </section>
 </section>

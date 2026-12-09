@@ -36,13 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../../../../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/modern.css?v=c1bc121d" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=89f02737" />
   
   <!-- So that users can add custom icons -->
@@ -59,8 +58,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../../../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../../../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../../../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../../../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'modules/process_methods_tools/score_itf/reference/bazel_macros';</script>
     <script>
@@ -73,8 +70,8 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="Plugins Reference" href="plugins.html" />
-    <link rel="prev" title="Reference" href="index.html" />
+    <link rel="next" title="Packs" href="plugins.html" />
+    <link rel="prev" title="Contracts" href="contracts.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -444,10 +441,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../functional_modules/index.html">Functional Modules</a></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../../index.html">Process, Methods, and Tools</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="../index.html">Score ITF</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../how-to/start_here.html">Start here</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/tutorial.html">Tutorial</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../how-to/index.html">How To</a></li>
 <li class="toctree-l3 current active has-children"><a class="reference internal" href="index.html">Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="contracts.html">Contracts</a></li>
 <li class="toctree-l4 current active"><a aria-current="page" class="current reference internal" href="#">Bazel Macros and Rules</a></li>
-<li class="toctree-l4"><a class="reference internal" href="plugins.html">Plugins Reference</a></li>
+<li class="toctree-l4"><a class="reference internal" href="plugins.html">Packs</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3"><a class="reference internal" href="../concepts/index.html">Concepts</a></li>
@@ -534,9 +534,112 @@
                   
   <section id="bazel-macros-and-rules">
 <span id="itf-bazel-macros"></span><h1>Bazel Macros and Rules<a class="headerlink" href="#bazel-macros-and-rules" title="Link to this heading">#</a></h1>
-<p>ITF provides two public Bazel build definitions: the <code class="docutils literal notranslate"><span class="pre">py_itf_test</span></code> macro
-for declaring test targets and the <code class="docutils literal notranslate"><span class="pre">py_itf_plugin</span></code> rule for declaring
-plugin targets.</p>
+<p>ITF provides three public Bazel build definitions: the <code class="docutils literal notranslate"><span class="pre">itf_target</span></code> macro, which compiles a target file
+during the build, the <code class="docutils literal notranslate"><span class="pre">py_itf_test</span></code> macro for declaring tests, and the <code class="docutils literal notranslate"><span class="pre">py_itf_plugin</span></code> rule for declaring the
+Bazel target of a pack (or of a plain pytest plugin). The words are defined in the glossary of <a class="reference internal" href="../concepts/model.html"><span class="doc">The ITF model: what things are called, where each fact lives, who decides</span></a>.</p>
+<section id="itf-target">
+<h2><code class="docutils literal notranslate"><span class="pre">itf_target</span></code><a class="headerlink" href="#itf-target" title="Link to this heading">#</a></h2>
+<p>Defined in <code class="docutils literal notranslate"><span class="pre">//bazel:itf_target.bzl</span></code>. Declare with:</p>
+<div class="highlight-starlark notranslate"><div class="highlight"><pre><span></span><span class="n">load</span><span class="p">(</span><span class="s2">"@score_itf//:defs.bzl"</span><span class="p">,</span> <span class="s2">"itf_target"</span><span class="p">)</span>
+
+<span class="n">itf_target</span><span class="p">(</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"ecu"</span><span class="p">,</span>
+    <span class="n">src</span> <span class="o">=</span> <span class="s2">"ecu.itf.yaml"</span><span class="p">,</span>
+    <span class="n">overrides</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"lab2.itf.yaml"</span><span class="p">],</span>
+    <span class="n">packs</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"@score_itf//score/itf/packs/docker"</span><span class="p">,</span> <span class="s2">"@score_itf//score/itf/packs/ssh"</span><span class="p">],</span>
+    <span class="n">srcs</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"policy.py"</span><span class="p">],</span>
+    <span class="n">files</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"ITF_IMAGE_LOAD"</span><span class="p">:</span> <span class="s2">"//images:load"</span><span class="p">},</span>   <span class="c1"># the target file says ${ITF_IMAGE_LOAD}</span>
+   <span class="n">tools</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"ITF_TCPDUMP"</span><span class="p">:</span> <span class="s2">"//tools:tcpdump"</span><span class="p">},</span>    <span class="c1"># built for the execution platform</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">itf_target</span></code> supplies every <code class="docutils literal notranslate"><span class="pre">${NAME}</span></code> its target file uses: <code class="docutils literal notranslate"><span class="pre">files</span></code> for target-built files,
+<code class="docutils literal notranslate"><span class="pre">tools</span></code> for execution-platform files, and <code class="docutils literal notranslate"><span class="pre">env</span></code> for other values. Its tests inherit them; a test’s own
+<code class="docutils literal notranslate"><span class="pre">env</span></code> can still override a value. It also carries the
+Python policy sources named by YAML <code class="docutils literal notranslate"><span class="pre">policies:</span></code> to its tests through <code class="docutils literal notranslate"><span class="pre">ItfTargetInfo</span></code>. For the snippet
+above, explicitly declare <code class="docutils literal notranslate"><span class="pre">policies:</span> <span class="pre">[./policy.py]</span></code> in <code class="docutils literal notranslate"><span class="pre">ecu.itf.yaml</span></code> and invoke from the project root
+containing that Python file. YAML selects policies; <code class="docutils literal notranslate"><span class="pre">srcs</span></code> only bundles the files. There is no required
+basename, proximity or single-file restriction, and no planner <code class="docutils literal notranslate"><span class="pre">--policy</span></code> selection.</p>
+<p>Relative paths are based on the YAML that declares them; absolute paths stay absolute. Inline YAML uses the
+invocation working directory. See <a class="reference internal" href="../how-to/write_tests.html"><span class="doc">Write tests</span></a> for policy selection and merge rules. Direct
+Session, CLI and pytest share the same explicit selection; legacy handling stays in compat.</p>
+<p><code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">build</span> <span class="pre">:ecu</span></code> loads the packs, compiles the target file exactly as a test run does (both gates, nothing
+constructed), writes <code class="docutils literal notranslate"><span class="pre">ecu.plan.json</span></code> and fails, printing ITF’s diagnostics, when the target file does not
+compile or when a factory label names a pack that is not in <code class="docutils literal notranslate"><span class="pre">packs</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 15.0%" />
+<col style="width: 10.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">src</span></code></p></td>
+<td><p>label</p></td>
+<td><p><em>mandatory</em></p></td>
+<td><p>The target file (YAML).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">overrides</span></code></p></td>
+<td><p>label list</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>Override files: target files holding only what changes, merged by role in this order.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">packs</span></code></p></td>
+<td><p>label list</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>Pack targets (<code class="docutils literal notranslate"><span class="pre">py_itf_plugin</span></code> with a <code class="docutils literal notranslate"><span class="pre">pack</span></code> name) the target file’s factory labels may name.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data</span></code></p></td>
+<td><p>label list</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>Files the target file includes (<code class="docutils literal notranslate"><span class="pre">include:</span></code>), relative to <code class="docutils literal notranslate"><span class="pre">src</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">srcs</span></code></p></td>
+<td><p>label list</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>Python source files named by YAML <code class="docutils literal notranslate"><span class="pre">policies:</span></code>. Bundles them for planning and tests without
+selecting policies; the tests do not list them again. Any Python filename and multiple modules
+are supported, without requiring them beside <code class="docutils literal notranslate"><span class="pre">src</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">contracts</span></code></p></td>
+<td><p>label list</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>Directories of contract definitions (optional).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">env</span></code></p></td>
+<td><p>string dict</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{}</span></code></p></td>
+<td><p>Values for the target file’s <code class="docutils literal notranslate"><span class="pre">${NAME}</span></code> references that are not built files. Used when compiling and
+passed to every test of the target. A <code class="docutils literal notranslate"><span class="pre">${NAME}</span></code> that <code class="docutils literal notranslate"><span class="pre">env</span></code> does not give (a login) compiles as the
+placeholder <code class="docutils literal notranslate"><span class="pre">${NAME}</span></code>, since compiling builds nothing; the test run must then supply it, for example
+<code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">test</span> <span class="pre">--test_env=SSH_PASSWORD</span></code>. Keep secrets out of <code class="docutils literal notranslate"><span class="pre">env</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">files</span></code></p></td>
+<td><p>dict of name to label</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{}</span></code></p></td>
+<td><p>Built files the target file refers to: <code class="docutils literal notranslate"><span class="pre">{&quot;ITF_IMAGE_LOAD&quot;:</span> <span class="pre">&quot;//images:load&quot;}</span></code>. Every test of the target
+gets the file in its runfiles and <code class="docutils literal notranslate"><span class="pre">${NAME}</span></code> set to its path, so tests need no <code class="docutils literal notranslate"><span class="pre">data</span></code> or
+<code class="docutils literal notranslate"><span class="pre">$(location)</span></code>. While compiling, <code class="docutils literal notranslate"><span class="pre">${NAME}</span></code> is the label written as a path: nothing is opened, so the
+check never builds or downloads the file.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tools</span></code></p></td>
+<td><p>dict of name to label</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{}</span></code></p></td>
+<td><p>Host-executed tools, with the same environment/runfiles behavior as <code class="docutils literal notranslate"><span class="pre">files</span></code>, but built in the execution
+configuration. Keep guest images in <code class="docutils literal notranslate"><span class="pre">files</span></code> and host tools such as tcpdump in <code class="docutils literal notranslate"><span class="pre">tools</span></code>. A name cannot
+appear in both mappings.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 <section id="py-itf-test">
 <h2><code class="docutils literal notranslate"><span class="pre">py_itf_test</span></code><a class="headerlink" href="#py-itf-test" title="Link to this heading">#</a></h2>
 <p>Defined in <code class="docutils literal notranslate"><span class="pre">//bazel:py_itf_test.bzl</span></code>. Declare with:</p>
@@ -547,8 +650,7 @@ plugin targets.</p>
 <div class="highlight-starlark notranslate"><div class="highlight"><pre><span></span><span class="n">py_itf_test</span><span class="p">(</span>
     <span class="n">name</span> <span class="o">=</span> <span class="s2">"test_example"</span><span class="p">,</span>
     <span class="n">srcs</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"test_example.py"</span><span class="p">],</span>
-    <span class="n">args</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"--docker-image=ubuntu:24.04"</span><span class="p">],</span>
-    <span class="n">plugins</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"@score_itf//score/itf/plugins:docker_plugin"</span><span class="p">],</span>
+    <span class="n">target</span> <span class="o">=</span> <span class="s2">":ecu"</span><span class="p">,</span>          <span class="c1"># an itf_target: the target file this test runs against</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -577,9 +679,24 @@ plugin targets.</p>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plugins</span></code></p></td>
 <td><p>label list</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
-<td><p>List of <code class="docutils literal notranslate"><span class="pre">py_itf_plugin</span></code> targets. Each plugin activates a target type
-or supporting capability and contributes CLI args and runfiles to the
-test.</p></td>
+<td><p>List of <code class="docutils literal notranslate"><span class="pre">py_itf_plugin</span></code> targets for pytest plugins and packs without capabilities (<code class="docutils literal notranslate"><span class="pre">core_dump</span></code>, the
+<code class="docutils literal notranslate"><span class="pre">dlt</span></code> <code class="docutils literal notranslate"><span class="pre">on_target</span></code> fixture). Each contributes CLI args and runfiles to the test. The packs of a
+target file come from its <code class="docutils literal notranslate"><span class="pre">packs</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">target</span></code></p></td>
+<td><p>label</p></td>
+<td><p>none</p></td>
+<td><p>An <code class="docutils literal notranslate"><span class="pre">itf_target</span></code>: the target file this test runs against, with its override files and the packs it
+names (their dependencies come from its <code class="docutils literal notranslate"><span class="pre">packs</span></code>). The target file arrives through <code class="docutils literal notranslate"><span class="pre">ITF_TARGET</span></code> and
+<code class="docutils literal notranslate"><span class="pre">ITF_OVERRIDE</span></code> (several files separated by <code class="docutils literal notranslate"><span class="pre">os.pathsep</span></code>). Its YAML-selected policies keep
+<code class="docutils literal notranslate"><span class="pre">itf_verify</span></code>, <code class="docutils literal notranslate"><span class="pre">itf_teardown</span></code> and the project’s own capabilities and actions, bundled by the rule’s
+<code class="docutils literal notranslate"><span class="pre">srcs</span></code>: the test does not list them. Pytest fixtures stay in <code class="docutils literal notranslate"><span class="pre">conftest.py</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">contracts</span></code></p></td>
+<td><p>label list</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>Directories of contract definitions (YAML) loaded besides ITF’s own, for the test and its plan
+(<code class="docutils literal notranslate"><span class="pre">ITF_CONTRACTS_PATH</span></code>).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">args</span></code></p></td>
 <td><p>string list</p></td>
@@ -643,9 +760,10 @@ these targets.</p></td>
 <div class="highlight-starlark notranslate"><div class="highlight"><pre><span></span><span class="n">load</span><span class="p">(</span><span class="s2">"@score_itf//bazel:py_itf_plugin.bzl"</span><span class="p">,</span> <span class="s2">"py_itf_plugin"</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>Example — defining a custom plugin:</p>
+<p>Example, the Bazel target of a pack:</p>
 <div class="highlight-starlark notranslate"><div class="highlight"><pre><span></span><span class="n">py_itf_plugin</span><span class="p">(</span>
     <span class="n">name</span> <span class="o">=</span> <span class="s2">"my_plugin"</span><span class="p">,</span>
+    <span class="n">pack</span> <span class="o">=</span> <span class="s2">"my"</span><span class="p">,</span>                   <span class="c1"># the pack's name: the first part of its labels (my.exec)</span>
     <span class="n">enabled_plugins</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"my_plugin"</span><span class="p">],</span>
     <span class="n">py_library</span> <span class="o">=</span> <span class="s2">"//path/to:my_plugin_lib"</span><span class="p">,</span>
     <span class="n">visibility</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"//visibility:public"</span><span class="p">],</span>
@@ -676,32 +794,38 @@ these targets.</p></td>
 Its <code class="docutils literal notranslate"><span class="pre">PyInfo</span></code> and <code class="docutils literal notranslate"><span class="pre">DefaultInfo</span></code> providers are forwarded so the
 plugin target can be used as a <code class="docutils literal notranslate"><span class="pre">py_test</span></code> dependency.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">enabled_plugins</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pack</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>The pack this target loads, as named in factory labels (<code class="docutils literal notranslate"><span class="pre">docker</span></code> for <code class="docutils literal notranslate"><span class="pre">docker.platform</span></code>). An
+<code class="docutils literal notranslate"><span class="pre">itf_target</span></code> reads the pack names of its <code class="docutils literal notranslate"><span class="pre">packs</span></code> here. Leave empty for a plain pytest plugin.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">enabled_plugins</span></code></p></td>
 <td><p>string list</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
 <td><p>Pytest plugin module paths to activate (passed as <code class="docutils literal notranslate"><span class="pre">-p</span> <span class="pre">&lt;path&gt;</span></code>
-to pytest). Example: <code class="docutils literal notranslate"><span class="pre">[&quot;score.itf.plugins.docker&quot;]</span></code>.</p></td>
+to pytest). Example: <code class="docutils literal notranslate"><span class="pre">[&quot;score.itf.packs.docker.plugin&quot;]</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plugin_args</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plugin_args</span></code></p></td>
 <td><p>string list</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
 <td><p>Additional CLI arguments contributed to every test that uses this
 plugin. Supports <code class="docutils literal notranslate"><span class="pre">$(location</span> <span class="pre">&lt;label&gt;)</span></code> referencing
 <code class="docutils literal notranslate"><span class="pre">plugin_data</span></code> targets.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plugin_data</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plugin_data</span></code></p></td>
 <td><p>label list</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
 <td><p>Data files built for target configuration that are required by the
 plugin at runtime.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plugin_data_as_exec</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plugin_data_as_exec</span></code></p></td>
 <td><p>label list</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
 <td><p>Data files built for exec (host) configuration required by the
 plugin.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">env</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">env</span></code></p></td>
 <td><p>string dict</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">{}</span></code></p></td>
 <td><p>Environment variables contributed by the plugin to every test that
@@ -725,12 +849,12 @@ uses it.</p></td>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="index.html"
+       href="contracts.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Reference</p>
+        <p class="prev-next-title">Contracts</p>
       </div>
     </a>
     <a class="right-next"
@@ -738,7 +862,7 @@ uses it.</p></td>
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Plugins Reference</p>
+        <p class="prev-next-title">Packs</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -761,6 +885,7 @@ uses it.</p></td>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#itf-target"><code class="docutils literal notranslate"><span class="pre">itf_target</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#py-itf-test"><code class="docutils literal notranslate"><span class="pre">py_itf_test</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#attributes">Attributes</a></li>
 </ul>

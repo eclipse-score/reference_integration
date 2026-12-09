@@ -36,13 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../../../../../../../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../../../../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../../../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../../../../../../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../../../../../../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../../../../../../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../../../../../../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../../_static/sphinx-needs/modern.css?v=c1bc121d" />
     <link rel="stylesheet" type="text/css" href="../../../../../../../_static/custom.css?v=89f02737" />
   
   <!-- So that users can add custom icons -->
@@ -59,8 +58,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../../../../../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../../../../../../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../../../../../../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../../../../../../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../../../../../../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'modules/functional_modules/score_baselibs/baselibs/components/mw_log/requirements/index';</script>
     <script>
@@ -454,7 +451,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../containers_rust/index.html">containers_rust</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../filesystem/index.html">filesystem</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../flatbuffers/index.html">FlatBuffers-Library</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../hash/index.html">hash</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../hash/index.html">Hash</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../json/index.html">JSON-Library</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../language/index.html">language</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../memory/index.html">Memory</a></li>
@@ -465,18 +462,21 @@
 <li class="toctree-l4"><a class="reference internal" href="../../shared_layout/index.html">Cross-Language Shared-Layout Data Types</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../static_reflection_with_serialization/index.html">static_reflection_with_serialization</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../string_manipulation/index.html">String Manipulation</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../utils/index.html">utils</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../utils/index.html">Utils</a></li>
 </ul>
 </details></li>
 
 </ul>
 </details></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../score_persistency/index.html">Persistency Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../score_persistency/index.html">Persistency</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../score_kyron/index.html">Kyron</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../score_lifecycle/index.html">Lifecycle Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../score_lifecycle/index.html">Lifecycle</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../score_logging/index.html">Logging</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../score_time/index.html">time_daemon Documentation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../score_platform/index.html">S-CORE Platform Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../score_time/index.html">Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../score_crypto/index.html">Crypto Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../score_config_management/index.html">Config Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../score_diagnostics/index.html">Module Template Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../score_platform/index.html">S-CORE Platform</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../process_methods_tools/index.html">Process, Methods, and Tools</a></li>
@@ -552,7 +552,51 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <div class="need_container docutils container" id="SNCB-94189a40">
+  
+<style>
+.score-testcase-result {
+  font-weight: bold;
+}
+.score-testcase-result--passed {
+  color: #146c2e;
+}
+.score-testcase-result--failed {
+  color: #b42318;
+}
+.score-testcase-result--skipped {
+  color: #8a5300;
+}
+.score-testcase-result--disabled {
+  color: #5f6368;
+}
+html[data-theme="dark"] .score-testcase-result--passed {
+  color: #7ee787;
+}
+html[data-theme="dark"] .score-testcase-result--failed {
+  color: #ff7b72;
+}
+html[data-theme="dark"] .score-testcase-result--skipped {
+  color: #d29922;
+}
+html[data-theme="dark"] .score-testcase-result--disabled {
+  color: #c4cad2;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .score-testcase-result--passed {
+    color: #7ee787;
+  }
+  html:not([data-theme="light"]) .score-testcase-result--failed {
+    color: #ff7b72;
+  }
+  html:not([data-theme="light"]) .score-testcase-result--skipped {
+    color: #d29922;
+  }
+  html:not([data-theme="light"]) .score-testcase-result--disabled {
+    color: #c4cad2;
+  }
+}
+</style>
+<div class="need_container docutils container" id="SNCB-9b1a4bc1">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__log_requirements">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -572,6 +616,7 @@
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">log</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="reference internal" href="../../../../../../process_methods_tools/score_process_description/process_areas/requirements_engineering/requirements_workproducts.html#wp__requirements_comp" title="doc__log_requirements">wp__requirements_comp</a></span></span></div>
@@ -600,7 +645,7 @@
 <h1>Log Frontend Requirements<a class="headerlink" href="#log-frontend-requirements" title="Link to this heading">#</a></h1>
 <section id="configuration">
 <h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-da67a885">
+<div class="need_container docutils container" id="SNCB-a79260c6">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__log__cfg_file">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -620,11 +665,13 @@
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__config_buffer_size" title="comp_req__log__cfg_file">feat_req__logging__config_buffer_size</a>, <a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__config_entity_id" title="comp_req__log__cfg_file">feat_req__logging__config_entity_id</a>, <a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__config_fallback" title="comp_req__log__cfg_file">feat_req__logging__config_fallback</a>, <a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__config_log_filter" title="comp_req__log__cfg_file">feat_req__logging__config_log_filter</a>, <a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__config_log_level" title="comp_req__log__cfg_file">feat_req__logging__config_log_level</a>, <a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__config_on_demand" title="comp_req__log__cfg_file">feat_req__logging__config_on_demand</a>, <a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__config_permissions" title="comp_req__log__cfg_file">feat_req__logging__config_permissions</a>, <a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__config_storage_size" title="comp_req__log__cfg_file">feat_req__logging__config_storage_size</a>, <a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__sink_device" title="comp_req__log__cfg_file">feat_req__logging__sink_device</a>, <a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__sink_multiple_device" title="comp_req__log__cfg_file">feat_req__logging__sink_multiple_device</a>, <a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__sink_strategy" title="comp_req__log__cfg_file">feat_req__logging__sink_strategy</a></span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__config_buffer_size" title="comp_req__log__cfg_file">feat_req__logging__config_buffer_size</a>, <a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__config_entity_id" title="comp_req__log__cfg_file">feat_req__logging__config_entity_id</a>, <a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__config_fallback" title="comp_req__log__cfg_file">feat_req__logging__config_fallback</a>, <a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__config_log_filter" title="comp_req__log__cfg_file">feat_req__logging__config_log_filter</a>, <a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__config_log_level" title="comp_req__log__cfg_file">feat_req__logging__config_log_level</a>, <a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__config_on_demand" title="comp_req__log__cfg_file">feat_req__logging__config_on_demand</a>, <a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__config_permissions" title="comp_req__log__cfg_file">feat_req__logging__config_permissions</a>, <a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__config_storage_size" title="comp_req__log__cfg_file">feat_req__logging__config_storage_size</a>, <a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__sink_device" title="comp_req__log__cfg_file">feat_req__logging__sink_device</a>, <a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__sink_multiple_device" title="comp_req__log__cfg_file">feat_req__logging__sink_multiple_device</a>, <a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__sink_strategy" title="comp_req__log__cfg_file">feat_req__logging__sink_strategy</a></span></span></div>
 <div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_req__log__cfg_file">comp__log</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_dyn__log__cpp_configuration" title="comp_req__log__cfg_file">comp_arc_dyn__log__cpp_configuration</a>, <a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_sta__log__cpp_configuration" title="comp_req__log__cfg_file">comp_arc_sta__log__cpp_configuration</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -650,7 +697,7 @@ configuration file.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-b76043ac">
+<div class="need_container docutils container" id="SNCB-6105e26b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__log__cfg_file_loc">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -670,11 +717,13 @@ configuration file.</p>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__config_fallback" title="comp_req__log__cfg_file_loc">feat_req__logging__config_fallback</a></span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__config_fallback" title="comp_req__log__cfg_file_loc">feat_req__logging__config_fallback</a></span></span></div>
 <div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_req__log__cfg_file_loc">comp__log</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_dyn__log__cpp_configuration" title="comp_req__log__cfg_file_loc">comp_arc_dyn__log__cpp_configuration</a>, <a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_sta__log__cpp_configuration" title="comp_req__log__cfg_file_loc">comp_arc_sta__log__cpp_configuration</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -706,7 +755,7 @@ from the following locations.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-5ec68195">
+<div class="need_container docutils container" id="SNCB-4075fab5">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__log__global_config">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -726,11 +775,13 @@ from the following locations.</p>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__config_fallback" title="comp_req__log__global_config">feat_req__logging__config_fallback</a></span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__config_fallback" title="comp_req__log__global_config">feat_req__logging__config_fallback</a></span></span></div>
 <div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_req__log__global_config">comp__log</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_dyn__log__cpp_configuration" title="comp_req__log__global_config">comp_arc_dyn__log__cpp_configuration</a>, <a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_sta__log__cpp_configuration" title="comp_req__log__global_config">comp_arc_sta__log__cpp_configuration</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -757,7 +808,7 @@ from the following locations.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-31163483">
+<div class="need_container docutils container" id="SNCB-a46c5d6c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__log__cfg_defaults">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -777,11 +828,13 @@ from the following locations.</p>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__config_fallback" title="comp_req__log__cfg_defaults">feat_req__logging__config_fallback</a></span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__config_fallback" title="comp_req__log__cfg_defaults">feat_req__logging__config_fallback</a></span></span></div>
 <div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_req__log__cfg_defaults">comp__log</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_dyn__log__cpp_configuration" title="comp_req__log__cfg_defaults">comp_arc_dyn__log__cpp_configuration</a>, <a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_sta__log__cpp_configuration" title="comp_req__log__cfg_defaults">comp_arc_sta__log__cpp_configuration</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -808,7 +861,7 @@ that is not available from the configuration files.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-4d282d30">
+<div class="need_container docutils container" id="SNCB-797f8c72">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__log__cfg_precedence">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -828,11 +881,13 @@ that is not available from the configuration files.</p>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__config_fallback" title="comp_req__log__cfg_precedence">feat_req__logging__config_fallback</a></span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__config_fallback" title="comp_req__log__cfg_precedence">feat_req__logging__config_fallback</a></span></span></div>
 <div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_req__log__cfg_precedence">comp__log</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_dyn__log__cpp_configuration" title="comp_req__log__cfg_precedence">comp_arc_dyn__log__cpp_configuration</a>, <a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_sta__log__cpp_configuration" title="comp_req__log__cfg_precedence">comp_arc_sta__log__cpp_configuration</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -863,7 +918,7 @@ following precedence order:</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-83c5d850">
+<div class="need_container docutils container" id="SNCB-b72d4f35">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__log__cfg_syntax_err">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -883,11 +938,13 @@ following precedence order:</p>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__error_handling_recoverable" title="comp_req__log__cfg_syntax_err">feat_req__logging__error_handling_recoverable</a></span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__error_handling_recoverable" title="comp_req__log__cfg_syntax_err">feat_req__logging__error_handling_recoverable</a></span></span></div>
 <div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_req__log__cfg_syntax_err">comp__log</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_dyn__log__cpp_configuration" title="comp_req__log__cfg_syntax_err">comp_arc_dyn__log__cpp_configuration</a>, <a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_sta__log__cpp_configuration" title="comp_req__log__cfg_syntax_err">comp_arc_sta__log__cpp_configuration</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -913,7 +970,7 @@ continue using other sources of configuration.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-19338aee">
+<div class="need_container docutils container" id="SNCB-ff540087">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__log__cfg_invalid">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -933,11 +990,13 @@ continue using other sources of configuration.</p>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__error_handling_recoverable" title="comp_req__log__cfg_invalid">feat_req__logging__error_handling_recoverable</a></span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__error_handling_recoverable" title="comp_req__log__cfg_invalid">feat_req__logging__error_handling_recoverable</a></span></span></div>
 <div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_req__log__cfg_invalid">comp__log</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_dyn__log__cpp_configuration" title="comp_req__log__cfg_invalid">comp_arc_dyn__log__cpp_configuration</a>, <a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_sta__log__cpp_configuration" title="comp_req__log__cfg_invalid">comp_arc_sta__log__cpp_configuration</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -965,7 +1024,7 @@ continue using other sources of configuration.</p>
 </div>
 <section id="configuration-fields">
 <h3>Configuration Fields<a class="headerlink" href="#configuration-fields" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-be90bb16">
+<div class="need_container docutils container" id="SNCB-0e86361f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__log__cfg_sink_device">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -985,11 +1044,13 @@ continue using other sources of configuration.</p>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__sink_device" title="comp_req__log__cfg_sink_device">feat_req__logging__sink_device</a></span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__sink_device" title="comp_req__log__cfg_sink_device">feat_req__logging__sink_device</a></span></span></div>
 <div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_req__log__cfg_sink_device">comp__log</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_sta__log__cpp_recorders" title="comp_req__log__cfg_sink_device">comp_arc_sta__log__cpp_recorders</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -1015,7 +1076,7 @@ are written.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-c795b1ad">
+<div class="need_container docutils container" id="SNCB-b5a8c3f5">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__log__cfg_buffer_size">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1035,11 +1096,13 @@ are written.</p>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__config_buffer_size" title="comp_req__log__cfg_buffer_size">feat_req__logging__config_buffer_size</a></span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__config_buffer_size" title="comp_req__log__cfg_buffer_size">feat_req__logging__config_buffer_size</a></span></span></div>
 <div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_req__log__cfg_buffer_size">comp__log</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_dyn__log__cpp_slot_allocation" title="comp_req__log__cfg_buffer_size">comp_arc_dyn__log__cpp_slot_allocation</a>, <a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_sta__log__cpp_recorders" title="comp_req__log__cfg_buffer_size">comp_arc_sta__log__cpp_recorders</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -1064,7 +1127,7 @@ are written.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-f9e097ed">
+<div class="need_container docutils container" id="SNCB-7e591c92">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__log__cfg_log_ecu_id">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1084,11 +1147,13 @@ are written.</p>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__config_entity_id" title="comp_req__log__cfg_log_ecu_id">feat_req__logging__config_entity_id</a>, <a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__entity_identifier" title="comp_req__log__cfg_log_ecu_id">feat_req__logging__entity_identifier</a></span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__config_entity_id" title="comp_req__log__cfg_log_ecu_id">feat_req__logging__config_entity_id</a>, <a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__entity_identifier" title="comp_req__log__cfg_log_ecu_id">feat_req__logging__entity_identifier</a></span></span></div>
 <div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_req__log__cfg_log_ecu_id">comp__log</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_sta__log__cpp_configuration" title="comp_req__log__cfg_log_ecu_id">comp_arc_sta__log__cpp_configuration</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -1111,7 +1176,7 @@ be a DLT-style ASCII uppercase 4 character string.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-51887845">
+<div class="need_container docutils container" id="SNCB-ebb7d1ac">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__log__cfg_log_app_id">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1131,11 +1196,13 @@ be a DLT-style ASCII uppercase 4 character string.</p></td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__config_entity_id" title="comp_req__log__cfg_log_app_id">feat_req__logging__config_entity_id</a>, <a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__entity_identifier" title="comp_req__log__cfg_log_app_id">feat_req__logging__entity_identifier</a></span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__config_entity_id" title="comp_req__log__cfg_log_app_id">feat_req__logging__config_entity_id</a>, <a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__entity_identifier" title="comp_req__log__cfg_log_app_id">feat_req__logging__entity_identifier</a></span></span></div>
 <div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_req__log__cfg_log_app_id">comp__log</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_sta__log__cpp_configuration" title="comp_req__log__cfg_log_app_id">comp_arc_sta__log__cpp_configuration</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -1162,7 +1229,7 @@ which shall be a DLT-style ASCII uppercase 4 character string.</p></td>
 </section>
 <section id="log-handling">
 <h2>Log Handling<a class="headerlink" href="#log-handling" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-53efa4c9">
+<div class="need_container docutils container" id="SNCB-68b3c36c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__log__cfg_custom_types">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1182,10 +1249,12 @@ which shall be a DLT-style ASCII uppercase 4 character string.</p></td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
+<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/logging/blob/0.2.10/external/score_baselibs+/score/mw/log/log_stream_test.cpp#L813">LogStreamFixture__CanLogACustomType<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__config_custom_types" title="comp_req__log__cfg_custom_types">feat_req__logging__config_custom_types</a></span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__config_custom_types" title="comp_req__log__cfg_custom_types">feat_req__logging__config_custom_types</a></span></span></div>
 <div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_req__log__cfg_custom_types">comp__log</a></span></span></div>
 <div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../detailed_design/rust_bridge_design.html#comp_arc_dyn__log__log_op" title="comp_req__log__cfg_custom_types">comp_arc_dyn__log__log_op</a>, <a class="reference internal" href="../detailed_design/rust_bridge_design.html#comp_arc_sta__log__class_diagram" title="comp_req__log__cfg_custom_types">comp_arc_sta__log__class_diagram</a></span></span></div>
 </span></div>
@@ -1215,7 +1284,7 @@ which shall be a DLT-style ASCII uppercase 4 character string.</p></td>
 </section>
 <section id="log-message-format">
 <h2>Log Message Format<a class="headerlink" href="#log-message-format" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-d0facd03">
+<div class="need_container docutils container" id="SNCB-5b4c9c9e">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__log__timestamp_local">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1235,10 +1304,11 @@ which shall be a DLT-style ASCII uppercase 4 character string.</p></td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__timestamping_local" title="comp_req__log__timestamp_local">feat_req__logging__timestamping_local</a></span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__timestamping_local" title="comp_req__log__timestamp_local">feat_req__logging__timestamping_local</a></span></span></div>
 <div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_req__log__timestamp_local">comp__log</a></span></span></div>
 </span></div>
 </div>
@@ -1267,7 +1337,7 @@ which shall be a DLT-style ASCII uppercase 4 character string.</p></td>
 </section>
 <section id="system-backend">
 <h2>System Backend<a class="headerlink" href="#system-backend" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-963b4e34">
+<div class="need_container docutils container" id="SNCB-8221bec3">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__log__system_logger">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1287,11 +1357,14 @@ which shall be a DLT-style ASCII uppercase 4 character string.</p></td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
+<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.22/score/mw/log/detail/text_recorder/text_recorder_test.cpp#L417">TextRecorderFixture__LogSlog2Message<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__early_startup" title="comp_req__log__system_logger">feat_req__logging__early_startup</a></span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__early_startup" title="comp_req__log__system_logger">feat_req__logging__early_startup</a></span></span></div>
 <div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_req__log__system_logger">comp__log</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_dyn__log__cpp_backend_registration" title="comp_req__log__system_logger">comp_arc_dyn__log__cpp_backend_registration</a>, <a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_dyn__log__cpp_recorder_factory" title="comp_req__log__system_logger">comp_arc_dyn__log__cpp_recorder_factory</a>, <a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_sta__log__cpp_backend_registration" title="comp_req__log__system_logger">comp_arc_sta__log__cpp_backend_registration</a>, <a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_sta__log__cpp_frontend_dependencies" title="comp_req__log__system_logger">comp_arc_sta__log__cpp_frontend_dependencies</a>, <a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_sta__log__cpp_recorders" title="comp_req__log__system_logger">comp_arc_sta__log__cpp_recorders</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -1319,7 +1392,7 @@ which shall be a DLT-style ASCII uppercase 4 character string.</p></td>
 </section>
 <section id="console-backend">
 <h2>Console Backend<a class="headerlink" href="#console-backend" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-3dc73e98">
+<div class="need_container docutils container" id="SNCB-569ba42e">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__log__console_backend">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1339,11 +1412,14 @@ which shall be a DLT-style ASCII uppercase 4 character string.</p></td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
+<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.22/score/mw/log/detail/console_registrant_enabled_test.cpp#L28">ConsoleRegistrantTest__ConsoleBackendIsRegisteredAfterStaticInitialization<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/0.2.22/score/mw/log/detail/console_registrant_enabled_test.cpp#L38">ConsoleRegistrantTest__ConsoleBackendCreatorReturnsNonNullRecorder<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__log_sinks_stdout" title="comp_req__log__console_backend">feat_req__logging__log_sinks_stdout</a></span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__log_sinks_stdout" title="comp_req__log__console_backend">feat_req__logging__log_sinks_stdout</a></span></span></div>
 <div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_req__log__console_backend">comp__log</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_dyn__log__cpp_backend_registration" title="comp_req__log__console_backend">comp_arc_dyn__log__cpp_backend_registration</a>, <a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_dyn__log__cpp_recorder_factory" title="comp_req__log__console_backend">comp_arc_dyn__log__cpp_recorder_factory</a>, <a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_dyn__log__cpp_slot_drainer_flush" title="comp_req__log__console_backend">comp_arc_dyn__log__cpp_slot_drainer_flush</a>, <a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_dyn__log__cpp_slot_drainer_sequence" title="comp_req__log__console_backend">comp_arc_dyn__log__cpp_slot_drainer_sequence</a>, <a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_sta__log__cpp_backend_registration" title="comp_req__log__console_backend">comp_arc_sta__log__cpp_backend_registration</a>, <a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_sta__log__cpp_console_logging" title="comp_req__log__console_backend">comp_arc_sta__log__cpp_console_logging</a>, <a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_sta__log__cpp_frontend_dependencies" title="comp_req__log__console_backend">comp_arc_sta__log__cpp_frontend_dependencies</a>, <a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_sta__log__cpp_recorders" title="comp_req__log__console_backend">comp_arc_sta__log__cpp_recorders</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -1371,7 +1447,7 @@ which shall be a DLT-style ASCII uppercase 4 character string.</p></td>
 </section>
 <section id="non-functional-requirements">
 <h2>Non-Functional Requirements<a class="headerlink" href="#non-functional-requirements" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-4b22080c">
+<div class="need_container docutils container" id="SNCB-96fbdd88">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__log__local_allocation_strategy2">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1391,11 +1467,13 @@ which shall be a DLT-style ASCII uppercase 4 character string.</p></td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Non-Functional</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__asil_support" title="comp_req__log__local_allocation_strategy2">feat_req__logging__asil_support</a></span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__asil_support" title="comp_req__log__local_allocation_strategy2">feat_req__logging__asil_support</a></span></span></div>
 <div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_req__log__local_allocation_strategy2">comp__log</a></span></span></div>
+<div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_dyn__log__cpp_slot_allocation" title="comp_req__log__local_allocation_strategy2">comp_arc_dyn__log__cpp_slot_allocation</a>, <a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_dyn__log__cpp_slot_drainer_flush" title="comp_req__log__local_allocation_strategy2">comp_arc_dyn__log__cpp_slot_drainer_flush</a>, <a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_dyn__log__cpp_slot_drainer_sequence" title="comp_req__log__local_allocation_strategy2">comp_arc_dyn__log__cpp_slot_drainer_sequence</a>, <a class="reference internal" href="../detailed_design/log_frontend_design.html#comp_arc_dyn__log__cpp_wait_free_stack" title="comp_req__log__local_allocation_strategy2">comp_arc_dyn__log__cpp_wait_free_stack</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -1422,7 +1500,7 @@ that phase from pre-allocated, bounded memory resources.</p></td>
 </section>
 <section id="compatibility">
 <h2>Compatibility<a class="headerlink" href="#compatibility" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-0b9f67b1">
+<div class="need_container docutils container" id="SNCB-c5a0810d">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__log__compat_os">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1442,10 +1520,11 @@ that phase from pre-allocated, bounded memory resources.</p></td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Interface</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__compat_os" title="comp_req__log__compat_os">feat_req__logging__compat_os</a></span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__compat_os" title="comp_req__log__compat_os">feat_req__logging__compat_os</a></span></span></div>
 <div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_req__log__compat_os">comp__log</a></span></span></div>
 </span></div>
 </div>
@@ -1471,7 +1550,7 @@ that phase from pre-allocated, bounded memory resources.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-108d8588">
+<div class="need_container docutils container" id="SNCB-764f6eba">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__log__compat_languages">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1491,10 +1570,11 @@ that phase from pre-allocated, bounded memory resources.</p></td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Interface</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/logging/requirements/index.html#feat_req__logging__compat_languages" title="comp_req__log__compat_languages">feat_req__logging__compat_languages</a></span></span></div>
+<div class="line"><span><div class="line">derived from: <span class="derived_from"><span><a class="reference internal" href="../../../../../score_platform/features/log_and_trace/requirements/index.html#feat_req__logging__compat_languages" title="comp_req__log__compat_languages">feat_req__logging__compat_languages</a></span></span></div>
 <div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_req__log__compat_languages">comp__log</a></span></span></div>
 <div class="line">fulfilled by: <span class="fulfils"><span><a class="reference internal" href="../detailed_design/rust_bridge_design.html#comp_arc_dyn__log__log_op" title="comp_req__log__compat_languages">comp_arc_dyn__log__log_op</a>, <a class="reference internal" href="../detailed_design/rust_bridge_design.html#comp_arc_dyn__log__log_to_level" title="comp_req__log__compat_languages">comp_arc_dyn__log__log_to_level</a>, <a class="reference internal" href="../detailed_design/rust_bridge_design.html#comp_arc_sta__log__class_diagram" title="comp_req__log__compat_languages">comp_arc_sta__log__class_diagram</a>, <a class="reference internal" href="../architecture/component_architecture.html#comp_arc_sta__log__static_view" title="comp_req__log__compat_languages">comp_arc_sta__log__static_view</a></span></span></div>
 </span></div>
