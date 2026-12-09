@@ -17,15 +17,11 @@ Verification Reports
 
 This page provides an overview of the available verification reports.
 
-Verification Overview
----------------------
-
-* :doc:`Verification Overview <verification_overview>` — one summary row per module
-
 Platform Verification Report
 -----------------------------
 
-* :doc:`Platform Verification Report <platform_verification_report>`
+* :doc:`Platform Verification Report <platform_verification_report>` — starts
+  with the verification overview, one summary row per feature
 
 Module Verification Reports
 -----------------------------
@@ -36,6 +32,5 @@ Module Verification Reports
    :titlesonly:
    :hidden:
 
-   Verification Overview <verification_overview>
    Platform Verification Report <platform_verification_report>
    Modules <modules/index>
