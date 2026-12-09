@@ -42,15 +42,6 @@ HEADER_FAINT = "#a996bf"
 FONT = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
 MONO = "'JetBrains Mono', Menlo, Consolas, monospace"
 
-# images/<dir> -> (operating system, architecture)
-IMAGE_LABELS = {
-    "linux_x86_64": ("Linux", "x86_64"),
-    "qnx_x86_64": ("QNX 8.0", "x86_64"),
-    "qnx_aarch64": ("QNX 8.0", "aarch64"),
-    "autosd": ("Red Hat AutoSD", "x86_64"),
-    "ebclfsa_aarch64": ("EB corbos Linux", "aarch64"),
-}
-
 # Module maturity (DR-003-Strat, eclipse-score/score), assessed by assess_maturity().
 MATURITY_COLORS = {"Release": "#1e7b34", "Experimental": "#b25e00", "Preview": "#6b7a90"}
 
@@ -199,7 +190,11 @@ def assess_maturity(needs: dict[str, dict], entries: list[grn.Entry]) -> dict[st
             result[e.key] = declared[e.key]
             continue
         own = [n for n in needs.values() if grn.module_docname(n.get("docname") or "", e.key)]
-        has_report = any(n["type"] == "mod_ver_report" for n in own) or bool(grn.dependable_elements(e))
+        has_report = (
+            any(n["type"] == "mod_ver_report" for n in own)
+            or bool(grn.dependable_elements(e))
+            or bool(e.published_elements)
+        )
         reqs = [n for n in own if n["type"] == "comp_req"]
         complete = bool(reqs) and all(n.get("fully_verifies_back") and _inspected(n) for n in reqs)
         result[e.key] = "Preview" if not has_report else "Release" if complete else "Experimental"
@@ -314,11 +309,7 @@ def render(
     sw = [e for e in groups["target_sw"] if e.key != grn.PLATFORM_MODULE]
     infra = [e for e in groups["target_sw"] if e.key == grn.PLATFORM_MODULE] + groups["tooling"]
 
-    images = [
-        (IMAGE_LABELS.get(directory, (name, directory)), "(Experimental)" in name)
-        for name, directory, _, _ in grn.IMAGES
-        if grn._exists(ref, f"images/{directory}")
-    ]
+    images = [((p.os, p.arch), p.experimental) for p in grn.PLATFORMS if grn._exists(ref, p.requires)]
     new_count = sum(history(e)[0] for e in sw + infra)
 
     parts: list[str] = []
