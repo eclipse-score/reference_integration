@@ -160,7 +160,8 @@ def load_components(needs: dict[str, dict], entries: list[grn.Entry], release: s
                     found[e.key][comp["id"]] = comp["title"]
     return {
         key: sorted(
-            (title for cid, title in comps.items() if in_scope(needs, needs[cid], release)), key=lambda t: (t.lower(), t)
+            (title for cid, title in comps.items() if in_scope(needs, needs[cid], release)),
+            key=lambda t: (t.lower(), t),
         )
         for key, comps in found.items()
     }
