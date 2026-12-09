@@ -131,15 +131,17 @@ Rendered by every note run and embedded in the Overview with `.. figure::`.
 | Area | Content |
 |---|---|
 | Header | Release, DRAFT/FINAL badge, release date, origin, key figures |
-| Left column | `score_platform` and group `tooling` |
-| Right | One tile per software module: version, origin version ("was ..."), components, maturity badge (3.7); below: target images (dashed = experimental) |
+| Left column | `score_platform` and group `tooling`; below: target images (dashed = experimental) |
+| Right | One tile per software module: on the left version, origin version ("was ..."), NEW and maturity badge (3.7); on the right its components. Modules with more than 5 components span the full width, the others share a row |
 | Colour bar | Green = release tag, orange = commit pin; NEW = not in the origin release |
 | Legend | Number of modules per maturity level |
 | Footer | Commit of the checkout |
 
 - **Components** come from `needs.json` of the checkout (`bazel build
   //:needs_json_file`): every `comp` need in `modules/<module key>/` plus the
-  `includes` of the module's `mod` need. None found: the tile shows "no
+  `includes` of the module's `mod` need. A component is left out if all
+  feature requirements its component requirements derive from are valid only
+  from a later release (`valid_from`). None found: the tile shows "no
   components documented"; report it, do not add components by hand.
 - **Bazel build fails:** fix it; never use another `needs.json` (`--needs` is
   only for reproducing an old diagram).
