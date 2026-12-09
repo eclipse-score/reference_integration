@@ -33,7 +33,7 @@ _SHA256_REUSE = "8f585fe7ca7042a029007ca4236b2a7ae5b7c1c34f3cb11da03ad121e80222c
 
 
 @add_test_properties(
-    partially_verifies=["stkh_req__security__crypto_support"],
+    partially_verifies=["stkh_req__dependability__security_features"],
     test_type="interface-test",
     derivation_technique="requirements-analysis",
 )
