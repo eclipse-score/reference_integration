@@ -520,7 +520,7 @@
 2026-12-14). This note shows the current state of the integration and changes
 until the release is published.</p>
 </div>
-<div class="need_container docutils container" id="SNCB-d2bdf1d9">
+<div class="need_container docutils container" id="SNCB-8677dce1">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__score_v10_release_note">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -575,11 +575,11 @@ until the release is published.</p>
 <p>This document provides an overview of the changes, improvements, and bug fixes
 included in the software platform release version v1.0.0 as compared to the
 previous platform release (v0.10.0).</p>
-<figure class="align-default" id="id2">
+<figure class="align-default" id="id1">
 <a class="reference internal image-reference" href="../../_images/architecture_v1_0.svg"><img alt="S-CORE v1.0 reference integration architecture" src="../../_images/architecture_v1_0.svg" style="width: 50%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 127 </span><span class="caption-text">Modules, components and images of the reference integration v1.0.0.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 127 </span><span class="caption-text">Modules, components and images of the reference integration v1.0.0.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The maturity classification of the software modules (Release, Experimental,
@@ -600,12 +600,21 @@ source organization, can not take over any liability for its content.</p>
 <section id="module-set">
 <h4>Module set<a class="headerlink" href="#module-set" title="Link to this heading">#</a></h4>
 <ul class="simple">
-<li><p>New software modules: <strong>Crypto</strong> <code class="docutils literal notranslate"><span class="pre">v0.1.0</span></code>
-(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/490">#490</a>)
-and <strong>Diagnostics</strong> <code class="docutils literal notranslate"><span class="pre">v0.4.0</span></code>, which deploys the OpenSOVD gateway, the
-classic diagnostic adapter (CDA) and <code class="docutils literal notranslate"><span class="pre">sovd-client</span></code> into the Linux, EB
-corbos, AutoSD and QNX images
+<li><p>New software modules:</p>
+<ul>
+<li><p><strong>Crypto</strong> <code class="docutils literal notranslate"><span class="pre">v0.1.0</span></code> provides cryptographic services to applications: a
+crypto daemon, a PKCS#11 library (cryptoki) and a post-quantum
+cryptography (PQC) provider. <code class="docutils literal notranslate"><span class="pre">reference_integration</span></code> builds it for all
+images; running it is a follow-up
+(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/490">#490</a>).</p></li>
+<li><p><strong>Diagnostics</strong> <code class="docutils literal notranslate"><span class="pre">v0.4.0</span></code> provides vehicle diagnostics based on Eclipse
+OpenSOVD: the SOVD gateway offers the diagnostic services of the platform
+and its applications, and the classic diagnostic adapter (CDA) connects
+classic UDS-based ECUs. Both run in the Linux, EB corbos, AutoSD and QNX
+images
 (<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/482">#482</a>).</p></li>
+</ul>
+</li>
 <li><p>New infrastructure modules: <code class="docutils literal notranslate"><span class="pre">score_openssl</span></code>, <code class="docutils literal notranslate"><span class="pre">score_os_images</span></code> and
 <code class="docutils literal notranslate"><span class="pre">score_rules_imagefs</span></code>.</p></li>
 <li><p>First major releases: Persistency <code class="docutils literal notranslate"><span class="pre">v1.0.0</span></code> (see <em>Breaking Changes</em>), ITF
@@ -648,53 +657,30 @@ x86_64)
 Launch Manager, and <code class="docutils literal notranslate"><span class="pre">sbom.spdx.json</span></code> is attached to the GitHub release
 (<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/551">#551</a>).</p>
 </section>
-<section id="aligned-toolchain-warning-and-sanitizer-settings-in-the-modules">
-<h4>Aligned toolchain, warning and sanitizer settings in the modules<a class="headerlink" href="#aligned-toolchain-warning-and-sanitizer-settings-in-the-modules" title="Link to this heading">#</a></h4>
-<p>The software development plan requires central compiler settings and static
-analysis configuration (<code class="docutils literal notranslate"><span class="pre">score_cpp_policies</span></code> <code class="docutils literal notranslate"><span class="pre">minimal_warnings</span></code> and
-<code class="docutils literal notranslate"><span class="pre">warnings_as_errors</span></code>, <code class="docutils literal notranslate"><span class="pre">.clang-tidy</span></code> per module, Clippy via
-<code class="docutils literal notranslate"><span class="pre">score_rust_policies</span></code>, Miri for unsafe code)
-(<a class="reference external" href="https://github.com/eclipse-score/score/pull/3516">score#3516</a>).
-Baselibs, Logging and Persistency adopt the shared <code class="docutils literal notranslate"><span class="pre">score_toolchain.bazelrc</span></code>
-with the <code class="docutils literal notranslate"><span class="pre">score-&lt;os&gt;-&lt;arch&gt;</span></code> configurations and the same sanitizer
-configurations (<code class="docutils literal notranslate"><span class="pre">asan</span></code>, <code class="docutils literal notranslate"><span class="pre">ubsan</span></code>, <code class="docutils literal notranslate"><span class="pre">lsan</span></code>, <code class="docutils literal notranslate"><span class="pre">tsan</span></code>, <code class="docutils literal notranslate"><span class="pre">tsan_ubsan</span></code>,
-<code class="docutils literal notranslate"><span class="pre">asan_ubsan_lsan</span></code>); Logging takes its warning features from
-<code class="docutils literal notranslate"><span class="pre">score_cpp_policies</span></code>
+<section id="same-build-and-analysis-settings-in-all-modules">
+<h4>Same build and analysis settings in all modules<a class="headerlink" href="#same-build-and-analysis-settings-in-all-modules" title="Link to this heading">#</a></h4>
+<p>A module is now built and checked the same way in its own repository and in
+the integration:</p>
+<ul class="simple">
+<li><p><strong>Common Bazel configurations:</strong> Baselibs, Logging and Persistency use the
+shared target configurations (<code class="docutils literal notranslate"><span class="pre">--config=score-linux-x86_64</span></code>,
+<code class="docutils literal notranslate"><span class="pre">score-qnx-aarch64</span></code>, …) and the same sanitizer configurations
+(<code class="docutils literal notranslate"><span class="pre">asan</span></code>, <code class="docutils literal notranslate"><span class="pre">ubsan</span></code>, <code class="docutils literal notranslate"><span class="pre">lsan</span></code>, <code class="docutils literal notranslate"><span class="pre">tsan</span></code>)
 (<a class="reference external" href="https://github.com/eclipse-score/baselibs/pull/892">baselibs#892</a>,
 <a class="reference external" href="https://github.com/eclipse-score/logging/pull/396">logging#396</a>,
 <a class="reference external" href="https://github.com/eclipse-score/logging/pull/454">logging#454</a>,
-<a class="reference external" href="https://github.com/eclipse-score/logging/pull/474">logging#474</a>,
-<a class="reference external" href="https://github.com/eclipse-score/persistency/pull/774">persistency#774</a>).</p>
-<p>C++ coverage is measured with LLVM source coverage (<code class="docutils literal notranslate"><span class="pre">llvm-cov</span></code>) on the Linux
-host instead of gcov
-(<a class="reference external" href="https://github.com/eclipse-score/score/pull/3137">score#3137</a>), and a draft
-catalogue of Rust coding rules is available
-(<a class="reference external" href="https://github.com/eclipse-score/score/pull/3262">score#3262</a>).</p>
-</section>
-<section id="linux-aarch64-platform">
-<h4>Linux aarch64 platform<a class="headerlink" href="#linux-aarch64-platform" title="Link to this heading">#</a></h4>
-<p>New target Linux aarch64, e.g. Raspberry Pi OS (64-bit), with
-<code class="docutils literal notranslate"><span class="pre">--config=linux-aarch64</span></code> (S-CORE GCC 12.2 and Ferrocene). The workflow
-“Linux - Release Archives on Stock Distributions” installs the release archives
-of Linux x86_64 and aarch64 into unmodified Ubuntu 24.04 and Debian 12
-containers and runs the showcases there
-(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/445">#445</a>).</p>
-</section>
-<section id="images">
-<h4>Images<a class="headerlink" href="#images" title="Link to this heading">#</a></h4>
-<ul class="simple">
-<li><p><strong>AutoSD:</strong> the QEMU image is published on the GitHub release, and
-<code class="docutils literal notranslate"><span class="pre">--config=autosd-crossland</span></code> cross-compiles for AutoSD aarch64
-(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/413">#413</a>,
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/476">#476</a>).</p></li>
-<li><p><strong>QNX aarch64:</strong> <code class="docutils literal notranslate"><span class="pre">//images/qnx_aarch64:image</span></code> builds and boots on QEMU virt;
-CI builds it
-(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/527">#527</a>).</p></li>
-<li><p><strong>EB corbos Linux for Safety Applications:</strong> the image is built with the
-prebuilt-image rules of <code class="docutils literal notranslate"><span class="pre">score_os_images</span></code> on SDK <code class="docutils literal notranslate"><span class="pre">2.0.0-beta3</span></code>
-(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/323">#323</a>,
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/426">#426</a>,
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/540">#540</a>).</p></li>
+<a class="reference external" href="https://github.com/eclipse-score/persistency/pull/774">persistency#774</a>).</p></li>
+<li><p><strong>Central warning and static analysis rules:</strong> compiler warnings, clang-tidy,
+Clippy and Miri are configured through the policy modules
+<code class="docutils literal notranslate"><span class="pre">score_cpp_policies</span></code> and <code class="docutils literal notranslate"><span class="pre">score_rust_policies</span></code> instead of per module;
+the software development plan requires this for all modules
+(<a class="reference external" href="https://github.com/eclipse-score/score/pull/3516">score#3516</a>,
+<a class="reference external" href="https://github.com/eclipse-score/logging/pull/474">logging#474</a>).</p></li>
+<li><p><strong>Coverage and coding rules:</strong> C++ coverage is measured with LLVM
+(<code class="docutils literal notranslate"><span class="pre">llvm-cov</span></code>) on the Linux host instead of gcov, and a draft catalogue of
+Rust coding rules is available
+(<a class="reference external" href="https://github.com/eclipse-score/score/pull/3137">score#3137</a>,
+<a class="reference external" href="https://github.com/eclipse-score/score/pull/3262">score#3262</a>).</p></li>
 </ul>
 </section>
 <section id="showcases-and-platform-integration-tests">
@@ -719,8 +705,8 @@ daemon, and Logging via DLT and file
 (<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/300">#300</a>).</p></li>
 </ul>
 </section>
-<section id="platform-scope-and-release-process">
-<h4>Platform scope and release process<a class="headerlink" href="#platform-scope-and-release-process" title="Link to this heading">#</a></h4>
+<section id="platform-scope">
+<h4>Platform scope<a class="headerlink" href="#platform-scope" title="Link to this heading">#</a></h4>
 <ul class="simple">
 <li><p>The stakeholder requirements are restructured and refined, see <em>Breaking
 Changes</em>
@@ -730,13 +716,6 @@ classic diagnostic adapter), and the Orchestration feature requirements are
 part of v1.0
 (<a class="reference external" href="https://github.com/eclipse-score/score/pull/3497">score#3497</a>,
 <a class="reference external" href="https://github.com/eclipse-score/score/pull/3564">score#3564</a>).</p></li>
-<li><p>Release management: release branches <code class="docutils literal notranslate"><span class="pre">release/&lt;major&gt;.&lt;minor&gt;</span></code>, approval of
-the release candidate in <code class="docutils literal notranslate"><span class="pre">reference_integration</span></code> by module committers,
-testing, infrastructure community and a project lead, and a weekly
-pre-release check of the latest module releases
-(<a class="reference external" href="https://github.com/eclipse-score/score/pull/3443">score#3443</a>,
-<a class="reference external" href="https://github.com/eclipse-score/score/pull/3533">score#3533</a>,
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/468">#468</a>).</p></li>
 </ul>
 </section>
 <section id="documentation">
@@ -761,30 +740,15 @@ and Kyron are integrated
 </section>
 <section id="breaking-changes">
 <h3>💥 Breaking Changes<a class="headerlink" href="#breaking-changes" title="Link to this heading">#</a></h3>
-<section id="reference-integration-platform-targets-moved-to-deploy">
-<h4>reference_integration: platform targets moved to <code class="docutils literal notranslate"><span class="pre">//deploy</span></code><a class="headerlink" href="#reference-integration-platform-targets-moved-to-deploy" title="Link to this heading">#</a></h4>
-<p>With the separation of platform and showcases, <code class="docutils literal notranslate"><span class="pre">//images/common/apps</span></code>,
-<code class="docutils literal notranslate"><span class="pre">//showcases/standalone:config_management</span></code> and
-<code class="docutils literal notranslate"><span class="pre">//images/linux_x86_64:datarouter_tar</span></code> were removed. The Launch Manager and
-the config daemon are no longer part of the showcases. The datarouter
-configuration moved from <code class="docutils literal notranslate"><span class="pre">feature_integration_tests/configs/datarouter/etc</span></code>
-to <code class="docutils literal notranslate"><span class="pre">deploy/logging/etc</span></code>; <code class="docutils literal notranslate"><span class="pre">//feature_integration_tests/configs/datarouter</span></code>
-and <code class="docutils literal notranslate"><span class="pre">feature_integration_tests/configs/etc</span></code> were removed
-(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/401">#401</a>).</p>
-<p>Action required: take the platform from <code class="docutils literal notranslate"><span class="pre">//deploy:platform_bundle</span></code> or
-<code class="docutils literal notranslate"><span class="pre">//deploy:platform_tar</span></code> and the logging configuration from
-<code class="docutils literal notranslate"><span class="pre">deploy/logging/etc</span></code>.</p>
-</section>
-<section id="reference-integration-itf-tests-moved-into-the-platform-integration-tests">
-<h4>reference_integration: ITF tests moved into the platform integration tests<a class="headerlink" href="#reference-integration-itf-tests-moved-into-the-platform-integration-tests" title="Link to this heading">#</a></h4>
-<p>The remote logging and SSH tests moved to
-<code class="docutils literal notranslate"><span class="pre">//platform_integration_tests/logging:remote_logging</span></code> and
-<code class="docutils literal notranslate"><span class="pre">//platform_integration_tests/ssh</span></code> and run in
-<code class="docutils literal notranslate"><span class="pre">//platform_integration_tests:pit</span></code>. The targets
-<code class="docutils literal notranslate"><span class="pre">//feature_integration_tests/itf:linux_x86_64</span></code>, <code class="docutils literal notranslate"><span class="pre">:qnx_x86_64</span></code> and
-<code class="docutils literal notranslate"><span class="pre">:all_tests</span></code> were removed
-(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/515">#515</a>).</p>
-<p>Action required: run <code class="docutils literal notranslate"><span class="pre">//platform_integration_tests:pit</span></code> or the new targets.</p>
+<section id="reference-integration-platform-and-test-targets-moved">
+<h4>reference_integration: platform and test targets moved<a class="headerlink" href="#reference-integration-platform-and-test-targets-moved" title="Link to this heading">#</a></h4>
+<p>The platform daemons are now built in <code class="docutils literal notranslate"><span class="pre">//deploy</span></code>, and the ITF tests are part
+of the platform integration tests. The old targets in <code class="docutils literal notranslate"><span class="pre">//images/common/apps</span></code>
+and <code class="docutils literal notranslate"><span class="pre">//feature_integration_tests/itf</span></code> were removed
+(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/401">#401</a>,
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/515">#515</a>).</p>
+<p>Action required: use <code class="docutils literal notranslate"><span class="pre">//deploy:platform_tar</span></code> and
+<code class="docutils literal notranslate"><span class="pre">//platform_integration_tests:pit</span></code>.</p>
 </section>
 <section id="reference-integration-eb-corbos-image-build">
 <h4>reference_integration: EB corbos image build<a class="headerlink" href="#reference-integration-eb-corbos-image-build" title="Link to this heading">#</a></h4>
@@ -1001,7 +965,7 @@ release.</p>
 <tbody>
 <tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/score/tree/3119b404c6b53a0ab5b2702e141121d322327c5a">Platform</a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">3119b40</span> <span class="pre">(unreleased)</span></code></p></td>
-<td><p><a class="reference external" href="https://github.com/eclipse-score/score/releases/tag/v0.7.5">v0.7.5</a> · <a class="reference external" href="https://github.com/eclipse-score/score/releases/tag/v0.7.6">v0.7.6</a> · <a class="reference external" href="https://github.com/eclipse-score/score/releases/tag/v0.7.7">v0.7.7</a> · <a class="reference external" href="https://github.com/eclipse-score/score/releases/tag/v0.7.8">v0.7.8</a></p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/releases/tag/v0.7.5">v0.7.5</a> · <a class="reference external" href="https://github.com/eclipse-score/score/releases/tag/v0.7.6">v0.7.6</a> · <a class="reference external" href="https://github.com/eclipse-score/score/releases/tag/v0.7.7">v0.7.7</a> · <a class="reference external" href="https://github.com/eclipse-score/score/releases/tag/v0.7.8">v0.7.8</a> · <a class="reference external" href="https://github.com/eclipse-score/score/releases/tag/v0.7.9">v0.7.9</a></p></td>
 <td><p>—</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/baselibs/tree/v0.2.22">Baselibs</a></p></td>
@@ -1129,8 +1093,8 @@ release.</p>
 </table>
 </div>
 </section>
-<section id="id1">
-<h3>💿 Images<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<section id="images">
+<h3>💿 Images<a class="headerlink" href="#images" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 20.0%" />
@@ -1150,7 +1114,7 @@ release.</p>
 <div class="line"><a class="reference external" href="https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/score-showcases-linux-x86_64.tar.gz">score-showcases-linux-x86_64.tar.gz</a></div>
 </div>
 </td>
-<td><p>Two archives: the S-CORE platform components and the showcases. Unpack both into <code class="docutils literal notranslate"><span class="pre">/</span></code> and run <code class="docutils literal notranslate"><span class="pre">/showcases/bin/cli</span> <span class="pre">--examples</span> <span class="pre">all</span></code>; CI runs them on stock Ubuntu 24.04 and Debian 12. <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/v1.0.0/deploy/README.md#release-downloads-layer-2-and-layer-3-separately">How-to</a>.</p></td>
+<td><p>Two archives: the S-CORE platform components and the showcases. Unpack both into <code class="docutils literal notranslate"><span class="pre">/</span></code> and run <code class="docutils literal notranslate"><span class="pre">/showcases/bin/cli</span> <span class="pre">--examples</span> <span class="pre">all</span></code>; CI runs them on stock Ubuntu 24.04 and Debian 12. How-to: <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/v1.0.0/deploy/README.md#release-downloads-layer-2-and-layer-3-separately">Install and run</a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Linux aarch64</p></td>
 <td><div class="line-block">
@@ -1158,21 +1122,21 @@ release.</p>
 <div class="line"><a class="reference external" href="https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/score-showcases-linux-aarch64.tar.gz">score-showcases-linux-aarch64.tar.gz</a></div>
 </div>
 </td>
-<td><p>Two archives: the S-CORE platform components and the showcases. Unpack both into <code class="docutils literal notranslate"><span class="pre">/</span></code> and run <code class="docutils literal notranslate"><span class="pre">/showcases/bin/cli</span> <span class="pre">--examples</span> <span class="pre">all</span></code>; CI runs them on stock Ubuntu 24.04 and Debian 12. Also for Raspberry Pi OS (64-bit). <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/v1.0.0/deploy/README.md#linux-aarch64-eg-raspberry-pi-4">How-to</a>.</p></td>
+<td><p>Two archives: the S-CORE platform components and the showcases. Unpack both into <code class="docutils literal notranslate"><span class="pre">/</span></code> and run <code class="docutils literal notranslate"><span class="pre">/showcases/bin/cli</span> <span class="pre">--examples</span> <span class="pre">all</span></code>; CI runs them on stock Ubuntu 24.04 and Debian 12. Also for Raspberry Pi OS (64-bit). How-tos: <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/v1.0.0/deploy/README.md#release-downloads-layer-2-and-layer-3-separately">Install and run</a>, <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/v1.0.0/deploy/README.md#linux-aarch64-eg-raspberry-pi-4">Raspberry Pi</a>.</p></td>
 </tr>
 <tr class="row-even"><td><p>QNX 8.0 x86_64</p></td>
 <td><div class="line-block">
 <div class="line"><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/v1.0.0/README.md#build-and-deploy-showcases-on-raspberry-pi-qnx-aarch64">Build how-to</a></div>
 </div>
 </td>
-<td><p>Not published: the image is built with the licensed QNX SDP 8.0. Same steps as for aarch64 with <code class="docutils literal notranslate"><span class="pre">--config=qnx-x86_64</span></code> and <code class="docutils literal notranslate"><span class="pre">//images/qnx_x86_64</span></code>; QEMU needs bridge networking. <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/v1.0.0/README.md#run-in-qemu-development-and-testing">Run in QEMU</a>. <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/v1.0.0/runners/qemu_x86_64/README.md">QEMU networking</a>.</p></td>
+<td><p>Not published: the image is built with the licensed QNX SDP 8.0. Same steps as for aarch64 with <code class="docutils literal notranslate"><span class="pre">--config=qnx-x86_64</span></code> and <code class="docutils literal notranslate"><span class="pre">//images/qnx_x86_64</span></code>; QEMU needs bridge networking. How-tos: <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/v1.0.0/README.md#run-in-qemu-development-and-testing">Run in QEMU</a>, <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/v1.0.0/runners/qemu_x86_64/README.md">QEMU networking</a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p>QNX 8.0 aarch64</p></td>
 <td><div class="line-block">
 <div class="line"><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/v1.0.0/README.md#build-and-deploy-showcases-on-raspberry-pi-qnx-aarch64">Build how-to</a></div>
 </div>
 </td>
-<td><p>Not published: the image is built with the licensed QNX SDP 8.0. Runs in QEMU or on a Raspberry Pi 4/5. <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/v1.0.0/README.md#run-in-qemu-development-and-testing">Run in QEMU</a>. <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/v1.0.0/README.md#flash-qnx-on-raspberry-pi">Raspberry Pi</a>.</p></td>
+<td><p>Not published: the image is built with the licensed QNX SDP 8.0. Runs in QEMU (user-mode networking, SSH on port 2222) or on a Raspberry Pi 4/5. How-tos: <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/v1.0.0/README.md#run-in-qemu-development-and-testing">Run in QEMU</a>, <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/v1.0.0/README.md#flash-qnx-on-raspberry-pi">Raspberry Pi</a>.</p></td>
 </tr>
 <tr class="row-even"><td><p>Red Hat AutoSD x86_64 (Experimental)</p></td>
 <td><div class="line-block">
@@ -1181,7 +1145,7 @@ release.</p>
 <div class="line"><a class="reference external" href="https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/score-showcases-autosd-x86_64.tar.gz">score-showcases-autosd-x86_64.tar.gz</a></div>
 </div>
 </td>
-<td><p>QEMU image (qcow2) with the showcases, and the platform and showcases archives built for AutoSD. <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/v1.0.0/README.md#operating-system-integrations">How-to</a>.</p></td>
+<td><p>QEMU image (qcow2) with the showcases, and the platform and showcases archives built for AutoSD. How-to: <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/v1.0.0/README.md#operating-system-integrations">Operating system integrations</a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p>EB corbos Linux aarch64 (Experimental)</p></td>
 <td><div class="line-block">
@@ -1189,7 +1153,7 @@ release.</p>
 <div class="line"><a class="reference external" href="https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/score-showcases-eb-aarch64.tar.gz">score-showcases-eb-aarch64.tar.gz</a></div>
 </div>
 </td>
-<td><p>Platform and showcases archives built for Elektrobit corbos Linux for Safety Applications. <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/v1.0.0/images/ebclfsa_aarch64/README.md">How-to</a>.</p></td>
+<td><p>Platform and showcases archives built for Elektrobit corbos Linux for Safety Applications. How-to: <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/v1.0.0/images/ebclfsa_aarch64/README.md">Build and run</a>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1276,17 +1240,14 @@ release.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#platform-info-service">Platform info service</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#s-core-platform-run">S-CORE Platform Run</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#sbom-for-all-modules-attached-to-releases">SBOM for all modules, attached to releases</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#aligned-toolchain-warning-and-sanitizer-settings-in-the-modules">Aligned toolchain, warning and sanitizer settings in the modules</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#linux-aarch64-platform">Linux aarch64 platform</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#images">Images</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#same-build-and-analysis-settings-in-all-modules">Same build and analysis settings in all modules</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#showcases-and-platform-integration-tests">Showcases and platform integration tests</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#platform-scope-and-release-process">Platform scope and release process</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#platform-scope">Platform scope</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation">Documentation</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking-changes">💥 Breaking Changes</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reference-integration-platform-targets-moved-to-deploy">reference_integration: platform targets moved to <code class="docutils literal notranslate"><span class="pre">//deploy</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reference-integration-itf-tests-moved-into-the-platform-integration-tests">reference_integration: ITF tests moved into the platform integration tests</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reference-integration-platform-and-test-targets-moved">reference_integration: platform and test targets moved</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reference-integration-eb-corbos-image-build">reference_integration: EB corbos image build</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reference-integration-qnx-builds-need-a-github-token">reference_integration: QNX builds need a GitHub token</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reference-integration-showcase-cli-fails-on-failed-examples">reference_integration: showcase CLI fails on failed examples</a></li>
@@ -1303,7 +1264,7 @@ release.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reference-integration-scope">🎯 Reference Integration scope</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#integrated-software-modules">🧩 Integrated Software Modules</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#associated-infrastructure-modules">🔧 Associated Infrastructure Modules</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">💿 Images</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#images">💿 Images</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#known-issues-vulnerabilities-and-bug-fixes">🐞 Known Issues/Vulnerabilities and Bug Fixes</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#upgrade-instructions">🚀 Upgrade Instructions</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#contact-information">📧 Contact Information</a></li>
