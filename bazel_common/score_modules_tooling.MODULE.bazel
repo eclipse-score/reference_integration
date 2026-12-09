@@ -86,13 +86,10 @@ single_version_override(
 )
 
 bazel_dep(name = "score_docs_as_code")
-single_version_override(
+git_override(
     module_name = "score_docs_as_code",
-    patch_strip = 1,
-    patches = [
-        "//patches/docs_as_code:001-process-description-2.3.0-req-versions.patch",
-    ],
-    version = "9.2.0",
+    commit = "c00d9441436467c5c7bd47a9ad7786a3a8e1164a",
+    remote = "https://github.com/eclipse-score/docs-as-code.git",
 )
 
 bazel_dep(name = "score_process_description")
