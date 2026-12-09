@@ -6,6 +6,27 @@ For remote (DLT) logging, please refer to the following documentation:
 
 [Remote logging](https://github.com/eclipse-score/logging/blob/main/score/datarouter/doc/guideline/dlt_capture_demo.md)
 
+# Persistency (KVS) Showcases
+
+[standalone/persistency.score.json](standalone/persistency.score.json) runs `kvs_tool`
+against its own directory under `/data/kvs_showcase/`. Each `kvs_tool` call is a new
+process, so every read reloads what earlier calls stored on disk.
+
+| Showcase | Requirements (`feat_req__persistency__…`) | What it shows |
+|----------|-------------------------------------------|---------------|
+| `Persistency KVS Example` | store_data | `createtestdata` writes typed keys to `/data` |
+| `Persistency KVS Store and Load` | store_data, load_data, support_datatype_value | set, list, get and remove keys |
+| `Persistency KVS Snapshots` | snapshot_create, snapshot_restore | four stores keep 3 snapshots; snapshot 2 is restored |
+| `Persistency KVS Default Values` | default_values, default_value_file, default_value_get, reset_to_default | defaults from [configs/kvs_0_default.json](standalone/configs/kvs_0_default.json); override, then reset |
+| `Persistency KVS Integrity Check` | integrity_check | a stored file changed afterwards fails the hash check |
+| `Persistency KVS Multiple Apps` | multiple_kvs, multiple_app | two `kvs_counter` (C++) processes write instances 0 and 1 concurrently; each reloads only its own counter |
+| `Lifecycle-managed Persistency Recovery` ([combined/lifecycle_persistency](combined/lifecycle_persistency)) | recovery_from_reset, reset_resistant, cpp_rust | launch_manager runs `kvs_counter`; after SIGKILL the fallback run target relaunches it and it continues from the stored counter; Rust `kvs_tool` reads the C++-written KVS |
+
+The defaults file is only loaded together with `kvs_0_default.hash` (adler32,
+4 bytes big-endian), which Bazel generates from the JSON. Each showcase prints
+`PASSED`; `//platform_integration_tests/persistency` asserts the output and the
+files left on the target.
+
 # Drive Replay Demo
 
 A scripted highway drive into a forward collision warning, supervised by the launch

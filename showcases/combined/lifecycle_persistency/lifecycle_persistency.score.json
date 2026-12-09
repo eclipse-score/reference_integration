@@ -1,0 +1,42 @@
+{
+    "name": "Lifecycle-managed Persistency Recovery",
+    "description": "launch_manager runs a C++ KVS writer; it is killed (SIGKILL), the recovery run target relaunches it and it continues from the stored counter; the Rust kvs_tool then reads the C++-written KVS. Example takes ~10s.",
+    "apps": [
+        {
+            "path": "/bin/sh",
+            "dir": "/showcases/data/lifecycle_persistency",
+            "args": [
+                "-c",
+                "rm -rf /data/kvs_showcase/lifecycle; mkdir -p /data/kvs_showcase/lifecycle; exec /usr/bin/launch_manager"
+            ],
+            "env": {}
+        },
+        {
+            "path": "/showcases/bin/lifecycle_signal.sh",
+            "args": [
+                "kvs_counter",
+                "SIGKILL"
+            ],
+            "env": {},
+            "delay": 3
+        },
+        {
+            "path": "/showcases/bin/lifecycle_signal.sh",
+            "args": [
+                "launch_manager",
+                "SIGTERM"
+            ],
+            "env": {},
+            "delay": 7
+        },
+        {
+            "path": "/bin/sh",
+            "args": [
+                "-c",
+                "/showcases/bin/kvs_tool -d /data/kvs_showcase/lifecycle -o getkey -k counter && echo 'Lifecycle persistency recovery: PASSED'"
+            ],
+            "env": {},
+            "delay": 9
+        }
+    ]
+}

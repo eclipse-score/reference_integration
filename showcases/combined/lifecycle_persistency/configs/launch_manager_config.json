@@ -1,0 +1,123 @@
+{
+    "schema_version": 3,
+    "defaults": {
+        "deployment_config": {
+            "bin_dir": "/showcases/bin/",
+            "activation_attempts": 2,
+            "activation_retry_delay_ms": 500,
+            "sandbox": {
+                "uid": 0,
+                "gid": 0,
+                "supplementary_group_ids": [],
+                "scheduling_policy": "SCHED_OTHER",
+                "scheduling_priority": 1
+            }
+        },
+        "component_properties": {
+            "application_profile": {
+                "application_type": "Reporting",
+                "is_self_terminating": false,
+                "alive_supervision": {
+                    "min_indications": 0
+                }
+            },
+            "depends_on": [],
+            "process_arguments": [],
+            "ready_condition": {
+                "process_state": "Running"
+            }
+        },
+        "run_target": {
+            "transition_timeout_ms": 5000,
+            "recovery_action": {
+                "switch_run_target": {
+                    "run_target": "fallback_run_target"
+                }
+            }
+        },
+        "alive_supervision": {
+            "evaluation_cycle_ms": 500
+        }
+    },
+    "components": {
+        "state_manager": {
+            "description": "State Manager application",
+            "component_properties": {
+                "binary_name": "control_daemon",
+                "application_profile": {
+                    "application_type": "State_Manager"
+                },
+                "depends_on": []
+            },
+            "deployment_config": {
+                "working_dir": "/showcases/data/lifecycle_persistency"
+            }
+        },
+        "kvs_writer": {
+            "description": "C++ KVS writer, increments the counter until it is killed",
+            "component_properties": {
+                "binary_name": "kvs_counter",
+                "process_arguments": [
+                    "/data/kvs_showcase/lifecycle",
+                    "0",
+                    "0",
+                    "200"
+                ],
+                "application_profile": {
+                    "application_type": "Native"
+                },
+                "depends_on": [
+                    "state_manager"
+                ]
+            }
+        },
+        "kvs_recovery": {
+            "description": "Relaunched C++ KVS writer, reloads the counter stored before the crash",
+            "component_properties": {
+                "binary_name": "kvs_counter",
+                "process_arguments": [
+                    "/data/kvs_showcase/lifecycle",
+                    "0",
+                    "3",
+                    "200"
+                ],
+                "application_profile": {
+                    "application_type": "Native",
+                    "is_self_terminating": true
+                },
+                "ready_condition": {
+                    "process_state": "Running"
+                },
+                "depends_on": [
+                    "state_manager"
+                ]
+            }
+        }
+    },
+    "run_targets": {
+        "Startup": {
+            "description": "KVS writer running under launch_manager",
+            "depends_on": [
+                "kvs_writer",
+                "state_manager"
+            ],
+            "recovery_action": {
+                "switch_run_target": {
+                    "run_target": "fallback_run_target"
+                }
+            }
+        }
+    },
+    "initial_run_target": "Startup",
+    "fallback_run_target": {
+        "description": "Relaunch the KVS writer after its crash",
+        "depends_on": [
+            "state_manager",
+            "kvs_recovery"
+        ],
+        "transition_timeout_ms": 3000
+    },
+    "alive_supervision": {
+        "evaluation_cycle_ms": 500
+    }
+}
