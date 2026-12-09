@@ -127,7 +127,7 @@ PLATFORMS = [
         LINUX_COMMENT,
         assets=("score-platform-linux-x86_64.tar.gz", "score-showcases-linux-x86_64.tar.gz"),
         workflow=LINUX_WORKFLOW,
-        links=(("How-to", (("deploy/README.md", "Release downloads: layer 2 and layer 3 separately"),)),),
+        links=(("Install and run", (("deploy/README.md", "Release downloads: layer 2 and layer 3 separately"),)),),
     ),
     Platform(
         "Linux",
@@ -136,7 +136,10 @@ PLATFORMS = [
         LINUX_COMMENT + " Also for Raspberry Pi OS (64-bit).",
         assets=("score-platform-linux-aarch64.tar.gz", "score-showcases-linux-aarch64.tar.gz"),
         workflow=LINUX_WORKFLOW,
-        links=(("How-to", (("deploy/README.md", "Linux aarch64, e.g. Raspberry Pi 4"),)),),
+        links=(
+            ("Install and run", (("deploy/README.md", "Release downloads: layer 2 and layer 3 separately"),)),
+            ("Raspberry Pi", (("deploy/README.md", "Linux aarch64, e.g. Raspberry Pi 4"),)),
+        ),
     ),
     Platform(
         "QNX 8.0",
@@ -151,7 +154,7 @@ PLATFORMS = [
         "QNX 8.0",
         "aarch64",
         "images/qnx_aarch64",
-        QNX_COMMENT + " Runs in QEMU or on a Raspberry Pi 4/5.",
+        QNX_COMMENT + " Runs in QEMU (user-mode networking, SSH on port 2222) or on a Raspberry Pi 4/5.",
         build=QNX_BUILD,
         links=(QNX_QEMU, ("Raspberry Pi", (("README.md", "Flash QNX on Raspberry Pi"),))),
     ),
@@ -166,7 +169,7 @@ PLATFORMS = [
             "score-showcases-autosd-x86_64.tar.gz",
         ),
         workflow=".github/workflows/build_and_test_autosd.yml",
-        links=(("How-to", (("README.md", "Operating system integrations"),)),),
+        links=(("Operating system integrations", (("README.md", "Operating system integrations"),)),),
         experimental=True,
     ),
     Platform(
@@ -176,7 +179,7 @@ PLATFORMS = [
         "Platform and showcases archives built for Elektrobit corbos Linux for Safety Applications.",
         assets=("score-platform-eb-aarch64.tar.gz", "score-showcases-eb-aarch64.tar.gz"),
         workflow=".github/workflows/build_and_test_ebclfsa.yml",
-        links=(("How-to", (("images/ebclfsa_aarch64/README.md", None),)),),
+        links=(("Build and run", (("images/ebclfsa_aarch64/README.md", None),)),),
         experimental=True,
     ),
 ]
@@ -548,9 +551,9 @@ def render_images(release: str, ref: str | None, final: bool) -> str:
         if not p.assets and (build := _howto(ref, release, list(p.build))):
             artifacts.append(f"`Build how-to <{build}>`__")
         comment = p.comment
-        for label, candidates in p.links:
-            if url := _howto(ref, release, list(candidates)):
-                comment += f" `{label} <{url}>`__."
+        howtos = [f"`{label} <{url}>`__" for label, c in p.links if (url := _howto(ref, release, list(c)))]
+        if howtos:
+            comment += f" How-to{'s' if len(howtos) > 1 else ''}: {', '.join(howtos)}."
         rows += [
             f"   * - {p.name}",
             f"     - {_links(artifacts)}" if artifacts else f"     - {EMPTY_CELL}",
