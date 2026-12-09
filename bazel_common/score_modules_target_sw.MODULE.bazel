@@ -22,6 +22,7 @@ single_version_override(
         "//patches/baselibs:001-restore-trace-library-mock-visibility.patch",
         "//patches/baselibs:002-restore-qnx8-poll-workaround.patch",
         "//patches/baselibs:004-expose-integration-examples.patch",
+        "//patches/baselibs:005-platform-main-stakeholder-ids.patch",
     ],
     version = "0.2.22",
 )
@@ -56,7 +57,7 @@ single_version_override(
     patches = [
         "//patches/kyron:001-undev-integration-test-deps.patch",
     ],
-    version = "0.2.1",
+    version = "1.0.0",
 )
 
 bazel_dep(name = "score_lifecycle")
@@ -79,6 +80,7 @@ single_version_override(
         "//patches/logging:002-undev-component-test-deps.patch",
         "//patches/logging:006-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch",
         "//patches/logging:009-single-owner-of-log-frontend.patch",
+        "//patches/logging:010-platform-main-stakeholder-ids.patch",
     ],
     version = "0.2.10",
 )
@@ -88,10 +90,9 @@ single_version_override(
     module_name = "score_time",
     patch_strip = 1,
     patches = [
-        "//patches/time:007-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch",
         "//patches/time:003-undev-rules-imagefs.patch",
     ],
-    version = "0.5.0",
+    version = "0.5.1",
 )
 
 bazel_dep(name = "score_crypto")

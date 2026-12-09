@@ -43,6 +43,7 @@ import os
 import re
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -87,45 +88,104 @@ NEEDS_TARGET = "//:needs_json_file"
 # Old module names in earlier known_good.json versions -> current name used in the docs tree.
 KEY_ALIASES = {"score_lifecycle_health": "score_lifecycle", "score_process": "score_process_description"}
 
-# (name, images/<dir>, description, how-to candidates [(path, heading or None)] tried in order)
-IMAGES = [
-    (
-        "Reference Linux x86_64 image",
-        "linux_x86_64",
-        "Linux x86_64 Docker image bundling the S-CORE showcases.",
-        [("README.md", "Run showcases"), ("README.md", "Operating system integrations")],
+# (path, heading or None) of a how-to document; candidates are tried in order.
+HowTo = tuple[str, "str | None"]
+
+
+@dataclass(frozen=True)
+class Platform:
+    """One row of the Images table and one tile of the diagram's target images."""
+
+    os: str
+    arch: str
+    requires: str  # path that must exist at the release ref, else the platform is not part of the release
+    comment: str
+    assets: tuple[str, ...] = ()  # GitHub release assets, uploaded by `workflow` when the release is created
+    workflow: str = ""
+    build: tuple[HowTo, ...] = ()  # Artifacts column of a platform without assets
+    links: tuple[tuple[str, tuple[HowTo, ...]], ...] = ()  # (label, how-to candidates), appended to the comment
+    experimental: bool = False
+
+    @property
+    def name(self) -> str:
+        return f"{self.os} {self.arch}" + (" (Experimental)" if self.experimental else "")
+
+
+LINUX_WORKFLOW = ".github/workflows/build_and_test_linux_target.yml"
+LINUX_COMMENT = (
+    "Two archives: the S-CORE platform components and the showcases. Unpack both into ``/`` and run "
+    "``/showcases/bin/cli --examples all``; CI runs them on stock Ubuntu 24.04 and Debian 12."
+)
+QNX_COMMENT = "Not published: the image is built with the licensed QNX SDP 8.0."
+QNX_BUILD = (("README.md", "Build and deploy showcases on Raspberry Pi (QNX aarch64)"),)
+QNX_QEMU = ("Run in QEMU", (("README.md", "Run in QEMU (development and testing)"),))
+PLATFORMS = [
+    Platform(
+        "Linux",
+        "x86_64",
+        LINUX_WORKFLOW,
+        LINUX_COMMENT,
+        assets=("score-platform-linux-x86_64.tar.gz", "score-showcases-linux-x86_64.tar.gz"),
+        workflow=LINUX_WORKFLOW,
+        links=(("Install and run", (("deploy/README.md", "Release downloads: layer 2 and layer 3 separately"),)),),
     ),
-    (
-        "Reference QNX x86_64 image",
-        "qnx_x86_64",
-        "QNX x86_64 image, run in QEMU.",
-        [("runners/qemu_x86_64/README.md", None)],
+    Platform(
+        "Linux",
+        "aarch64",
+        LINUX_WORKFLOW,
+        LINUX_COMMENT + " Also for Raspberry Pi OS (64-bit).",
+        assets=("score-platform-linux-aarch64.tar.gz", "score-showcases-linux-aarch64.tar.gz"),
+        workflow=LINUX_WORKFLOW,
+        links=(
+            ("Install and run", (("deploy/README.md", "Release downloads: layer 2 and layer 3 separately"),)),
+            ("Raspberry Pi", (("deploy/README.md", "Linux aarch64, e.g. Raspberry Pi 4"),)),
+        ),
     ),
-    (
-        "Reference QNX aarch64 image",
-        "qnx_aarch64",
-        "QNX 8.0 aarch64 image, run in QEMU or on Raspberry Pi 4/5.",
-        [("README.md", "Build and deploy showcases on Raspberry Pi (QNX aarch64)")],
+    Platform(
+        "QNX 8.0",
+        "x86_64",
+        "images/qnx_x86_64",
+        QNX_COMMENT + " Same steps as for aarch64 with ``--config=qnx-x86_64`` and ``//images/qnx_x86_64``; "
+        "QEMU needs bridge networking.",
+        build=QNX_BUILD,
+        links=(QNX_QEMU, ("QEMU networking", (("runners/qemu_x86_64/README.md", None),))),
     ),
-    (
-        "Reference Red Hat AutoSD Linux image (Experimental)",
-        "autosd",
-        "Red Hat AutoSD x86_64 QEMU image (qcow2) with the S-CORE showcases.",
-        [("README.md", "Operating system integrations")],
+    Platform(
+        "QNX 8.0",
+        "aarch64",
+        "images/qnx_aarch64",
+        QNX_COMMENT + " Runs in QEMU (user-mode networking, SSH on port 2222) or on a Raspberry Pi 4/5.",
+        build=QNX_BUILD,
+        links=(QNX_QEMU, ("Raspberry Pi", (("README.md", "Flash QNX on Raspberry Pi"),))),
     ),
-    (
-        "Reference Elektrobit corbos Linux for Safety Applications image (Experimental)",
-        "ebclfsa_aarch64",
-        "Elektrobit corbos Linux for Safety Applications (aarch64) image.",
-        [("images/ebclfsa_aarch64/README.md", None)],
+    Platform(
+        "Red Hat AutoSD",
+        "x86_64",
+        "images/autosd",
+        "QEMU image (qcow2) with the showcases, and the platform and showcases archives built for AutoSD.",
+        assets=(
+            "eclipse-autosd-bootc-qemu-x86_64.qcow2.xz",
+            "score-platform-autosd-x86_64.tar.gz",
+            "score-showcases-autosd-x86_64.tar.gz",
+        ),
+        workflow=".github/workflows/build_and_test_autosd.yml",
+        links=(("Operating system integrations", (("README.md", "Operating system integrations"),)),),
+        experimental=True,
+    ),
+    Platform(
+        "EB corbos Linux",
+        "aarch64",
+        "images/ebclfsa_aarch64",
+        "Platform and showcases archives built for Elektrobit corbos Linux for Safety Applications.",
+        assets=("score-platform-eb-aarch64.tar.gz", "score-showcases-eb-aarch64.tar.gz"),
+        workflow=".github/workflows/build_and_test_ebclfsa.yml",
+        links=(("Build and run", (("images/ebclfsa_aarch64/README.md", None),)),),
+        experimental=True,
     ),
 ]
-
-# images/<dir> -> (workflow that uploads the image to the GitHub release, asset file name).
-# The link is built from the release tag, so it is valid as soon as the release is published.
-IMAGE_DOWNLOADS = {
-    "autosd": (".github/workflows/build_and_test_autosd.yml", "eclipse-autosd-bootc-qemu-x86_64.qcow2.xz"),
-}
+# Architecture part of an asset name; workflows write it as a matrix or shell variable.
+ARCH_IN_ASSET = re.compile(r"x86_64|aarch64")
+ARCH_IN_WORKFLOW = r"(?:x86_64|aarch64|\$\{\{\s*matrix\.\w+\s*\}\}|\$\{?\w+\}?)"
 
 DISPLAY_NAMES = {
     "score_baselibs": "Baselibs",
@@ -163,6 +223,8 @@ class Entry:
     pin: str  # version or hash as written in known_good.json
     verification_doc: str | None = None  # absolute Sphinx doc path of the module verification report
     at_tag: str | None = None  # tag on the pinned commit of a hash pin; only bounds the release range
+    # Dependable element docs that reference_integration publishes itself (known_good.json metadata).
+    published_elements: tuple[str, ...] = ()
 
     @property
     def source_url(self) -> str:
@@ -266,17 +328,20 @@ def resolve(key: str, module: dict, cache: dict[str, dict[str, str]]) -> Entry:
     name = DISPLAY_NAMES.get(key) or key.removeprefix("score_").replace("_", " ").title()
 
     version = module.get("version")
+    published = tuple(module.get("metadata", {}).get("dependable_element_docs", ()))
     if version:
         tag = next((c for c in (f"v{version}", version) if c in tags), None)
         if tag is None:
             print(f"warning: {key}: no tag for version {version} in {repo}", file=sys.stderr)
             tag = f"v{version}"
-        return Entry(key, name, repo_url, tag, tag, version)
+        return Entry(key, name, repo_url, tag, tag, version, published_elements=published)
 
     commit = module["hash"]
     matches = sorted((t for t, c in tags.items() if c == commit), key=_version_key)
     # A hash pin is not a registry release, even if a tag points at the commit.
-    return Entry(key, name, repo_url, None, commit, commit, at_tag=matches[-1] if matches else None)
+    return Entry(
+        key, name, repo_url, None, commit, commit, at_tag=matches[-1] if matches else None, published_elements=published
+    )
 
 
 def module_docname(docname: str, key: str) -> bool:
@@ -433,39 +498,66 @@ def milestone_date(release: str) -> str:
     return due[:10]
 
 
-def _download(ref: str | None, release: str, directory: str) -> str | None:
-    """Release asset link of an image, if the workflow at the ref still uploads that asset."""
-    if directory not in IMAGE_DOWNLOADS:
-        return None
-    workflow, asset = IMAGE_DOWNLOADS[directory]
-    if not _exists(ref, workflow) or asset not in _read(ref, workflow):
-        print(f"warning: {workflow} does not upload {asset}; update IMAGE_DOWNLOADS", file=sys.stderr)
-        return None
-    return f"`{asset} <{ORG_URL}/{RELEASE_REPO}/releases/download/{release}/{asset}>`__"
+def _uploads(ref: str | None, workflow: str, asset: str) -> bool:
+    """Whether the workflow at the ref uploads the asset to the GitHub release."""
+    if not _exists(ref, workflow):
+        return False
+    text = _read(ref, workflow)
+    pattern = ARCH_IN_ASSET.sub(lambda _: ARCH_IN_WORKFLOW, re.escape(asset))
+    return "gh release upload" in text and re.search(pattern, text) is not None
 
 
-def render_images(release: str, ref: str | None) -> str:
+def release_assets(release: str) -> frozenset[str] | None:
+    """Asset names of the published GitHub release, None if the release does not exist yet."""
+    try:
+        data = _github_get(f"/repos/eclipse-score/{RELEASE_REPO}/releases/tags/{release}")
+    except urllib.error.HTTPError as err:
+        if err.code == 404:
+            return None
+        raise
+    return frozenset(a["name"] for a in data["assets"])
+
+
+def _links(items: list[str]) -> str:
+    """One link per line inside a list-table cell."""
+    return "\n       ".join(f"| {item}" for item in items)
+
+
+def render_images(release: str, ref: str | None, final: bool) -> str:
+    published = release_assets(release) if final else None
+    if final and published is None:
+        print(f"warning: release {release} is not published yet; download links not verified", file=sys.stderr)
     rows = [
         "",
         ".. list-table::",
         "   :header-rows: 1",
-        "   :widths: 30 15 15 40",
+        "   :widths: 20 35 45",
         "",
-        "   * - Name",
-        "     - Download",
-        "     - How-to",
-        "     - Description",
+        "   * - Platform",
+        "     - Artifacts",
+        "     - Comment",
     ]
-    for name, directory, description, candidates in IMAGES:
-        if not _exists(ref, f"images/{directory}"):
+    for p in PLATFORMS:
+        if not _exists(ref, p.requires):
             continue
-        download = _download(ref, release, directory)
-        howto = _howto(ref, release, candidates)
+        artifacts = []
+        for asset in p.assets:
+            if not _uploads(ref, p.workflow, asset):
+                print(f"warning: {p.workflow} does not upload {asset}; update PLATFORMS", file=sys.stderr)
+            elif published is not None and asset not in published:
+                print(f"warning: release {release} has no asset {asset}", file=sys.stderr)
+            else:
+                artifacts.append(f"`{asset} <{ORG_URL}/{RELEASE_REPO}/releases/download/{release}/{asset}>`__")
+        if not p.assets and (build := _howto(ref, release, list(p.build))):
+            artifacts.append(f"`Build how-to <{build}>`__")
+        comment = p.comment
+        howtos = [f"`{label} <{url}>`__" for label, c in p.links if (url := _howto(ref, release, list(c)))]
+        if howtos:
+            comment += f" How-to{'s' if len(howtos) > 1 else ''}: {', '.join(howtos)}."
         rows += [
-            f"   * - {name}",
-            f"     - {download or EMPTY_CELL}",
-            f"     - `How-to <{howto}>`__" if howto else f"     - {EMPTY_CELL}",
-            f"     - {description}",
+            f"   * - {p.name}",
+            f"     - {_links(artifacts)}" if artifacts else f"     - {EMPTY_CELL}",
+            f"     - {comment}",
         ]
     return "\n".join(rows)
 
@@ -610,7 +702,7 @@ release.
     for group, title_text in SECTIONS.items():
         table = render_table(groups[group], old, with_verification=group == "target_sw")
         parts += [_heading(title_text, "-"), table + "\n"]
-    parts += [_heading("Images", "-"), render_images(release, ref) + "\n"]
+    parts += [_heading("Images", "-"), render_images(release, ref, status == "valid") + "\n"]
 
     unreleased = any(e.tag is None for entries in groups.values() for e in entries)
     unreleased_hint = (
@@ -669,7 +761,7 @@ def write_diagram(args: argparse.Namespace, date: str, groups: dict[str, list[En
 
     software = [e for e in groups["target_sw"] if e.key != PLATFORM_MODULE]
     needs = architecture_diagram.read_needs(args.needs or build_needs())
-    components = architecture_diagram.load_components(needs, software)
+    components = architecture_diagram.load_components(needs, software, args.release)
     maturity = architecture_diagram.assess_maturity(needs, software)
     declared = architecture_diagram.declared_maturity(needs, software)
     print(
