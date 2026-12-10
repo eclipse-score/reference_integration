@@ -1,0 +1,227 @@
+Assumed System Requirements
+===========================
+
+**Coverage:** 77.8% (7 of 9 items OK)
+
+.. _lobster-item-d396d14610ac1aacb08af3ce07d13f91f308bfdb:
+
+.. dropdown:: [MISSING] TRLC Assumedsystemreq MessagePassing.RuntimeFailureDetectability
+   :open:
+   :class-title: sd-bg-danger sd-text-white
+
+   .. pull-quote::
+
+      The system shall provide the communicating application with the means to determine, during operation, that a communication attempt has failed rather than succeeded.
+
+   .. raw:: html
+
+      <hr>
+
+   **Traces to:**
+
+   .. card::
+      :class-card: lobster-issue-card
+
+      * missing reference to Component Requirements or Feature Requirements
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/assumed\_system/assumed\_system\_requirements.trlc:50:27 <../../../../../score/message_passing/dependability/assumed_system/assumed_system_requirements.trlc#L50>`__
+
+.. _lobster-item-2910c6875f1ba6a91c5fb1850570d0d618021940:
+
+.. dropdown:: [MISSING] TRLC Assumedsystemreq MessagePassing.IntegrationMisconfigurationDetectability
+   :open:
+   :class-title: sd-bg-danger sd-text-white
+
+   .. pull-quote::
+
+      The system shall provide the means to detect, when a client and a server first attempt to communicate, that they have been configured with incompatible communication parameters.
+
+   .. raw:: html
+
+      <hr>
+
+   **Traces to:**
+
+   .. card::
+      :class-card: lobster-issue-card
+
+      * missing reference to Component Requirements or Feature Requirements
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/assumed\_system/assumed\_system\_requirements.trlc:57:27 <../../../../../score/message_passing/dependability/assumed_system/assumed_system_requirements.trlc#L57>`__
+
+.. _lobster-item-4168c01c2f55f9e1924d83d27db4bf27310ac057:
+
+.. dropdown:: [OK] TRLC Assumedsystemreq MessagePassing.ClientServerCommunicationModel
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      The system shall provide a mechanism for two application processes to communicate as a client and a server across process boundaries: a server process accepts connections addressed to a named service, and a client process initiates a connection to that named service.
+
+   .. raw:: html
+
+      <hr>
+
+   **Traces to:**
+
+   * :ref:`MessagePassing.ServerInterface <lobster-item-f4728a059e1e0a10e0cd4410460e1633af193f73>`
+   * :ref:`MessagePassing.ClientInterface <lobster-item-6d471d1d971e93044b2bff56e88d633b253e2944>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/assumed\_system/assumed\_system\_requirements.trlc:22:27 <../../../../../score/message_passing/dependability/assumed_system/assumed_system_requirements.trlc#L22>`__
+
+.. _lobster-item-58b0efdffca67f54b6acc641108ae795b0737e2e:
+
+.. dropdown:: [OK] TRLC Assumedsystemreq MessagePassing.PointToPointConnectionTopology
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      Each connection the system establishes between a client and a server shall connect exactly one client endpoint to exactly one server endpoint for the connection's entire lifetime.
+
+   .. raw:: html
+
+      <hr>
+
+   **Traces to:**
+
+   * :ref:`MessagePassing.PointToPointConnections <lobster-item-a825aba417f691a5f3123dfa486fa142a4ff1cc9>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/assumed\_system/assumed\_system\_requirements.trlc:29:27 <../../../../../score/message_passing/dependability/assumed_system/assumed_system_requirements.trlc#L29>`__
+
+.. _lobster-item-beb2b3817c0702230cbbbd19e9d30c2d6e291169:
+
+.. dropdown:: [OK] TRLC Assumedsystemreq MessagePassing.RequestReplyInteractionCapability
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      The system shall support a request-reply interaction, in which a request sent to a server yields a corresponding reply from that server as part of the same interaction.
+
+   .. raw:: html
+
+      <hr>
+
+   **Traces to:**
+
+   * :ref:`MessagePassing.SynchronousBidirectionalCommunication <lobster-item-4d4739f75f79fb3025389970abd4524c6f3281c1>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/assumed\_system/assumed\_system\_requirements.trlc:36:27 <../../../../../score/message_passing/dependability/assumed_system/assumed_system_requirements.trlc#L36>`__
+
+.. _lobster-item-821bbf715ab3fe6dda53edb6b1673360d1177f11:
+
+.. dropdown:: [OK] TRLC Assumedsystemreq MessagePassing.OneWayMessageDeliveryCapability
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      The system shall support delivering a message from either end of a connection to the other without the sender waiting for or expecting a reply.
+
+   .. raw:: html
+
+      <hr>
+
+   **Traces to:**
+
+   * :ref:`MessagePassing.SynchronousUnidirectionalCommunication <lobster-item-78e568a0bd29ee997bbc89d77a556b4b347e7b52>`
+   * :ref:`MessagePassing.AsynchronousUnidirectionalCommunication <lobster-item-e0a331bc1f530d94070d43bc91e45ed18fc6c50c>`
+   * :ref:`MessagePassing.AsynchronousServerNotification <lobster-item-b1b51c71dba830c5e0e7d53b5d804c0544198838>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/assumed\_system/assumed\_system\_requirements.trlc:43:27 <../../../../../score/message_passing/dependability/assumed_system/assumed_system_requirements.trlc#L43>`__
+
+.. _lobster-item-6eeb63a428f9cb07e4c250588edd8b13f33cfdd2:
+
+.. dropdown:: [OK] TRLC Assumedsystemreq MessagePassing.PlatformAbstraction
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      The system shall provide its client-server communication API in a form usable across more than one host operating system, to support development, evaluation, and testing convenience, and deployment in non-safety (QM) contexts on platforms other than the certified safety target.
+
+   .. raw:: html
+
+      <hr>
+
+   **Traces to:**
+
+   * :ref:`MessagePassing.QMImplementationOnNonQnxOS <lobster-item-6c9104785b51328dd3ac66363807185fa4836887>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/assumed\_system/assumed\_system\_requirements.trlc:64:27 <../../../../../score/message_passing/dependability/assumed_system/assumed_system_requirements.trlc#L64>`__
+
+.. _lobster-item-4eb24e3c7697c56c8f11d0ab8d6bede5be54ff49:
+
+.. dropdown:: [OK] TRLC Assumedsystemreq MessagePassing.QnxAsilBQualifiedImplementation
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      On QNX, the system's certified safety target platform, the common client-server API, its shared abstraction code, and the underlying transport implementation shall be capable of ASIL B qualification.
+
+   .. raw:: html
+
+      <hr>
+
+   **Traces to:**
+
+   * :ref:`MessagePassing.OSIndependentAPI <lobster-item-9931ba53b300691e0563bca0c321fc6ced735ac4>`
+   * :ref:`MessagePassing.SafetyCertifiedTransportMechanism <lobster-item-b41252240f68be0bdf1e3135dbc3a280b5313013>`
+   * :ref:`MessagePassing.SingletonFreeImplementation <lobster-item-75942ae52ea4a9b57c80544c22a76c8d806d29e9>`
+   * :ref:`MessagePassing.AllowsBoundedMonotonicMemoryAllocation <lobster-item-13ab3e95e90ecab64403d39ec451cfedd2efe973>`
+   * :ref:`MessagePassing.AllowsResourceMockInjectionForTesting <lobster-item-21c7def39d91dea649a7aada0e3466298c4e5413>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/assumed\_system/assumed\_system\_requirements.trlc:71:27 <../../../../../score/message_passing/dependability/assumed_system/assumed_system_requirements.trlc#L71>`__
+
+.. _lobster-item-03ace2dfd61f0574cf3aa5ed5062b07a141953d6:
+
+.. dropdown:: [OK] TRLC Assumedsystemreq MessagePassing.PeerIdentityInformationForAccessControl
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      The system shall provide the server with information identifying the connecting client, sufficient to support the integrator's own authentication and/or access-control decisions.
+
+   .. raw:: html
+
+      <hr>
+
+   **Traces to:**
+
+   * :ref:`MessagePassing.ClientIdentificationForAccessControl <lobster-item-c88f14db4a6927bc2363f7a7e986db0cdfd0cc1d>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/assumed\_system/assumed\_system\_requirements.trlc:78:27 <../../../../../score/message_passing/dependability/assumed_system/assumed_system_requirements.trlc#L78>`__
+
