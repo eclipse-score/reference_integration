@@ -36,13 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/modern.css?v=c1bc121d" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/custom.css?v=89f02737" />
   
   <!-- So that users can add custom icons -->
@@ -59,8 +58,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../../../../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../../../../../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../../../../../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../../../../../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../../../../../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'modules/functional_modules/score_diagnostics/components/fault_manager/requirements/index';</script>
     <script>
@@ -73,7 +70,7 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../../../search.html" />
-    <link rel="next" title="S-CORE Platform Documentation" href="../../../../score_platform/index.html" />
+    <link rel="next" title="Release Notes" href="../../../release_notes/index.html" />
     <link rel="prev" title="Diagnostic Fault Manager" href="../index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -450,8 +447,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_time/index.html">Time</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_crypto/index.html">Crypto Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_config_management/index.html">Config Management</a></li>
-<li class="toctree-l2 current active has-children"><a class="reference internal" href="../../../index.html">Module Template Documentation</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../../../index.html">Diagnostics</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../../../module/index.html">Diagnostics Module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../module/platform_integration.html">Platform integration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../sovd_gateway/index.html">SOVD Gateway</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../uds_data_bridge/index.html">UDS Data Bridge</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../cda/index.html">Classic Diagnostic Adapter</a></li>
@@ -460,9 +458,10 @@
 <li class="toctree-l4 current active"><a aria-current="page" class="current reference internal" href="#">Requirements</a></li>
 </ul>
 </details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release_notes/index.html">Release Notes</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../score_platform/index.html">S-CORE Platform Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_platform/index.html">S-CORE Platform</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../process_methods_tools/index.html">Process, Methods, and Tools</a></li>
@@ -513,7 +512,7 @@
     <li class="breadcrumb-item"><a href="../../../../index.html" class="nav-link">Functional Modules</a></li>
     
     
-    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module Template Documentation</a></li>
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Diagnostics</a></li>
     
     
     <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Diagnostic Fault Manager</a></li>
@@ -537,7 +536,7 @@
                   
   <section id="requirements">
 <span id="fault-manager-requirements"></span><h1>Requirements<a class="headerlink" href="#requirements" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-84ef8c68">
+<div class="need_container docutils container" id="SNCB-2ffd978b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__fault_manager_requirements">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -584,7 +583,7 @@
 </div>
 <section id="functional-requirements">
 <h2>Functional Requirements<a class="headerlink" href="#functional-requirements" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-bd768d04">
+<div class="need_container docutils container" id="SNCB-f3df8e36">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__fault_manager__catalog_aggregation">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -631,7 +630,7 @@ keep the faults of different catalogs apart, also when they use the same fault I
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-e95e8341">
+<div class="need_container docutils container" id="SNCB-9cc2a19a">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__fault_manager__status">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -678,7 +677,7 @@ reports of the fault libraries, including faults that were never reported.</p></
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-f6283025">
+<div class="need_container docutils container" id="SNCB-dddd4383">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__fault_manager__env_data">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -725,7 +724,7 @@ status.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-8943d5d8">
+<div class="need_container docutils container" id="SNCB-cd27377e">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__fault_manager__aging">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -773,7 +772,7 @@ SOVD client.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-4c0a6719">
+<div class="need_container docutils container" id="SNCB-17bbd485">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__fault_manager__persistence">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -820,7 +819,7 @@ timestamps of all faults persistently, so that they survive a restart.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-91cea933">
+<div class="need_container docutils container" id="SNCB-28996389">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__fault_manager__queries">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -867,7 +866,7 @@ environment data.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-29829572">
+<div class="need_container docutils container" id="SNCB-1ddff8e2">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__fault_manager__deletion">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -917,7 +916,7 @@ request, and shall remove the stored data of each deleted fault.</p></td>
 </section>
 <section id="assumptions-of-use-aou">
 <h2>Assumptions of Use (AoU)<a class="headerlink" href="#assumptions-of-use-aou" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-ba89ed4c">
+<div class="need_container docutils container" id="SNCB-140d4e01">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_aou_req table" id="aou_req__fault_manager__single_instance">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1029,11 +1028,11 @@ not tag its tests with requirement IDs yet, so they are listed here instead of b
       </div>
     </a>
     <a class="right-next"
-       href="../../../../score_platform/index.html"
+       href="../../../release_notes/index.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">S-CORE Platform Documentation</p>
+        <p class="prev-next-title">Release Notes</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
