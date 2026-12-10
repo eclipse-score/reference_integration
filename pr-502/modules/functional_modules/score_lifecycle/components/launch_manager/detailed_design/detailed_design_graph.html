@@ -458,7 +458,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_time/index.html">Time</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_crypto/index.html">Crypto Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_config_management/index.html">Config Management</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../score_diagnostics/index.html">Module Template Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_diagnostics/index.html">Diagnostics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_platform/index.html">S-CORE Platform</a></li>
 </ul>
 </details></li>
@@ -575,7 +575,7 @@ is only scheduled on a thread pool.</p>
 <p>The component activation sequence is executed synchronously on a worker thread.</p>
 <figure class="align-center">
 <p class="plantuml">
-<object data="../../../../../../_images/plantuml-caaa02a532c79d670d71ec9bb6337be503261d3c.svg" type="image/svg+xml" style="width:2948px;height:2439px;background:#FFFFFF;"></object></p>
+<object data="../../../../../../_images/plantuml-1386b0b781ffe22e7027b2c4069b88a21c50466b.svg" type="image/svg+xml" style="width:3414px;height:2714px;background:#FFFFFF;"></object></p>
 </figure>
 </section>
 <section id="component-deactivation">
@@ -636,7 +636,7 @@ The latter is the focus of the diagram below.</p>
 </section>
 <section id="supervision-failure">
 <h3>Supervision Failure<a class="headerlink" href="#supervision-failure" title="Link to this heading">#</a></h3>
-<p>A component activates the alive supervision once the Running state is reached.
+<p>A component activates the alive supervision once its ready condition is fulfilled (see Component Activation).
 The supervision failure may be detected at any time and is reported to the component event queue.
 The graph forwards the failure to the affected component, which kills its process unless the failure
 is outdated (the component is no longer ready, component was restarted since, or the process has
@@ -644,7 +644,7 @@ already terminated). The resulting unexpected termination then triggers the fall
 described in Process Termination.</p>
 <figure class="align-center">
 <p class="plantuml">
-<object data="../../../../../../_images/plantuml-a66ab0c7ed02459d741e673a2f44b7751f1d82a7.svg" type="image/svg+xml" style="width:1872px;height:1080px;background:#FFFFFF;"></object></p>
+<object data="../../../../../../_images/plantuml-edc45766afa29d419a3dfda978411771809c36f6.svg" type="image/svg+xml" style="width:1872px;height:1157px;background:#FFFFFF;"></object></p>
 </figure>
 </section>
 <section id="run-target-transition">

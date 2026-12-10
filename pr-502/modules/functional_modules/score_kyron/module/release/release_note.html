@@ -458,7 +458,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../score_time/index.html">Time</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../score_crypto/index.html">Crypto Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../score_config_management/index.html">Config Management</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../score_diagnostics/index.html">Module Template Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../score_diagnostics/index.html">Diagnostics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../score_platform/index.html">S-CORE Platform</a></li>
 </ul>
 </details></li>
@@ -534,7 +534,7 @@
                   
   <section id="kyron-release-note">
 <span id="id1"></span><h1>Kyron Release Note<a class="headerlink" href="#kyron-release-note" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-d0a96a28">
+<div class="need_container docutils container" id="SNCB-5f5a50f0">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__kyron_release_note">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -554,7 +554,7 @@
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_kyron</span></span></div>
-<div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>4</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="reference internal" href="../../../../process_methods_tools/score_process_description/process_areas/release_management/release_workproducts.html#wp__module_sw_release_note" title="doc__kyron_release_note">wp__module_sw_release_note</a></span></span></div>
 </span></div>
@@ -580,17 +580,16 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Module Name:</strong> Kyron</div>
-<div class="line"><strong>Release Tag:</strong> v0.2.1</div>
-<div class="line"><strong>Origin Release Tag:</strong> v0.2.0</div>
+<div class="line"><strong>Release Tag:</strong> v1.0.1</div>
+<div class="line"><strong>Origin Release Tag:</strong> v1.0.0</div>
 <div class="line"><strong>Release Date:</strong> the date of the GitHub release</div>
 </div>
 <section id="overview">
 <h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
-<p>This document lists the changes in Kyron v0.2.1 compared with the origin release v0.2.0.
-It is a bug fix release for the scheduler: work stealing, the safety worker, task re-queueing
-and worker shutdown. It also adds the executor component requirements with their linked
-tests, the QM classification of the module, unit tests on QNX and Miri in the Bazel build.
-The public API is unchanged. Updating is recommended for all users.</p>
+<p>This document lists the changes in Kyron v1.0.1 compared with the origin release v1.0.0.
+It is a documentation release: the module verification report is declared as the module’s
+verification report work product, so that tools looking for it find it. The source code, the
+public API and the behaviour are unchanged. Updating is optional.</p>
 <section id="disclaimer">
 <h3>Disclaimer<a class="headerlink" href="#disclaimer" title="Link to this heading">#</a></h3>
 <p>This release note does not “release for production”, as it does not come with a safety
@@ -608,88 +607,47 @@ source organization, cannot take over any liability for their content.</p>
 <section id="improvements">
 <h3>Improvements<a class="headerlink" href="#improvements" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p><strong>Executor requirements:</strong> component requirements for the executor core, scheduling and
-worker threads (worker priority and affinity, FIFO task queue, queue size and overflow,
-<code class="docutils literal notranslate"><span class="pre">yield_now</span></code>), derived from the orchestration feature requirements and linked to the
-architecture and the component integration tests (#189, #190).</p></li>
-<li><p><strong>Component integration tests:</strong> stronger checks for engine isolation, dedicated worker
-locality and tasks that yield. Test cases linked to requirements go from 83 to 103
-(#202, #206).</p></li>
-<li><p><strong>Coverage gate:</strong> the unit test line coverage gate is raised from 44% to 72% (#206).</p></li>
-<li><p><strong>QNX unit tests:</strong> the unit tests of <code class="docutils literal notranslate"><span class="pre">kyron</span></code>, <code class="docutils literal notranslate"><span class="pre">kyron-foundation</span></code> and <code class="docutils literal notranslate"><span class="pre">kyron-testing</span></code>
-run on QNX 8 (x86_64, aarch64) in a QEMU microVM, in CI and in the release verification
-(#111).</p></li>
-<li><p><strong>Miri:</strong> Miri runs in the Bazel build. The internal waker detects Miri at compile time
-instead of reading an environment variable on every pipe creation (#79).</p></li>
-<li><p><strong>Process documentation:</strong> Kyron is classified as a QM element in the module safety and
-security plans, with the tailoring of the safety work products until ASIL B
-qualification (#186). The user manual is written (#187).</p></li>
-<li><p><strong>Safety API documentation:</strong> the <code class="docutils literal notranslate"><span class="pre">safety::spawn*</span></code> functions state that the
-<code class="docutils literal notranslate"><span class="pre">SafetyWorker</span></code> wake-up applies when the <code class="docutils literal notranslate"><span class="pre">JoinHandle</span></code> is awaited with a waker of the
-runtime.</p></li>
+<li><p><strong>Module verification report:</strong> the report is a <code class="docutils literal notranslate"><span class="pre">mod_ver_report</span></code> Need with the ID
+<code class="docutils literal notranslate"><span class="pre">mod_vrep__kyron__report</span></code>, status <code class="docutils literal notranslate"><span class="pre">valid</span></code> and <code class="docutils literal notranslate"><span class="pre">applies_to_module_version</span></code> v1.0, like
+the reports of the other modules. Before, it was a generic document Need, so the
+verification overview of the platform did not find it. The module safety plan, the module
+security plan and this release note reference the new ID (#262).</p></li>
 </ul>
 </section>
 <section id="bug-fixes">
 <h3>Bug Fixes<a class="headerlink" href="#bug-fixes" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p><strong>Work stealing:</strong> when a worker refills its local queue from the global queue, the free
-space is measured from the steal cursor, so slots that a concurrent steal is still copying
-are not reused (#211).</p></li>
-<li><p><strong>Safety worker:</strong> when a safety task finishes with an error and its <code class="docutils literal notranslate"><span class="pre">JoinHandle</span></code> is
-awaited through a waker not created by the runtime (for example <code class="docutils literal notranslate"><span class="pre">FuturesUnordered</span></code>,
-<code class="docutils literal notranslate"><span class="pre">join_all</span></code> over more than 30 handles, or another executor), that waker is woken through
-its own implementation and a warning with the task id is logged.</p></li>
-<li><p><strong>Task re-queueing:</strong> the safety worker and the dedicated workers report a full task queue
-with a non-recoverable error when re-queueing a woken task. Before, the task was dropped
-and its <code class="docutils literal notranslate"><span class="pre">JoinHandle</span></code> never resolved (#205).</p></li>
-<li><p><strong>Worker shutdown:</strong> waking a worker no longer overwrites its shutdown state, so a stopped
-worker does not run one more task (#203).</p></li>
-<li><p><strong>Bazel integration:</strong> Kyron loads as a dependency module when it is not the root module.
-The product SBOM moves to <code class="docutils literal notranslate"><span class="pre">//tools/sbom:sbom_product</span></code>; <code class="docutils literal notranslate"><span class="pre">//:sbom_product</span></code> stays as an
-alias (#201).</p></li>
-</ul>
+<p>None.</p>
 </section>
 <section id="other-changes-by-label">
 <h3>Other changes by Label<a class="headerlink" href="#other-changes-by-label" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p><strong>ci:</strong> the QNX workflow runs the unit tests for both QNX configurations (#111).</p></li>
-<li><p><strong>ci:</strong> the Miri run is part of the Bazel test workflow (#79).</p></li>
-<li><p><strong>dependencies:</strong> <code class="docutils literal notranslate"><span class="pre">score_qnx_unit_tests</span></code> 0.3.0 and <code class="docutils literal notranslate"><span class="pre">score_rules_imagefs</span></code> 0.0.3 are new
-development dependencies for the QNX unit tests (#111).</p></li>
-</ul>
+<p>None.</p>
 </section>
 </section>
 <section id="compatibility">
 <h2>Compatibility<a class="headerlink" href="#compatibility" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><strong>Public API:</strong> unchanged since v0.2.0.</p></li>
-<li><p><strong>Behaviour:</strong></p>
-<ul>
-<li><p>A full task queue when the safety worker or a dedicated worker re-queues a woken task is
-a non-recoverable error, as for the other spawn paths (#205).</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">SafetyWorker</span></code> wake-up for a safety task error applies only when the
-<code class="docutils literal notranslate"><span class="pre">JoinHandle</span></code> is awaited with a waker of the runtime. Otherwise the error reaches the
-awaiting task through the regular wake-up.</p></li>
-</ul>
-</li>
-<li><p><strong>Dependencies:</strong> no change to the product dependencies since v0.2.0. Rust 1.90.0 for
-Cargo builds and for Bazel builds without a platform configuration; the platform
-configurations use the Ferrocene toolchains.</p></li>
+<li><p><strong>Public API:</strong> unchanged since v1.0.0.</p></li>
+<li><p><strong>Behaviour:</strong> unchanged since v1.0.0.</p></li>
+<li><p><strong>Dependencies:</strong> unchanged since v1.0.0.</p></li>
+<li><p><strong>Documentation:</strong> links to the old Need ID <code class="docutils literal notranslate"><span class="pre">doc__kyron_verification_report</span></code> must use
+<code class="docutils literal notranslate"><span class="pre">mod_vrep__kyron__report</span></code>.</p></li>
 </ul>
 </section>
 <section id="performed-verification">
 <h2>Performed Verification<a class="headerlink" href="#performed-verification" title="Link to this heading">#</a></h2>
 <p>This release note is based on the verification documented in the module verification report
-<a class="reference internal" href="../../verification_report/module_verification_report.html#doc__kyron_verification_report" title="doc__kyron_verification_report"><em class="xref need">Kyron Module Verification R... (doc__kyron_verification_report)</em></a>. The release run also runs the unit tests on QNX 8
+<a class="reference internal" href="../../verification_report/module_verification_report.html#mod_vrep__kyron__report" title="mod_vrep__kyron__report"><em class="xref need">Kyron Module Verification R... (mod_vrep__kyron__report)</em></a>. The release run also runs the unit tests on QNX 8
 (x86_64, aarch64). Its results are attached to the GitHub release: coverage archive with the
 unit test results, component integration test results, Miri report, static analysis report,
 vulnerability scan results, SBOM and the documentation.</p>
 <section id="known-issues">
 <h3>Known Issues<a class="headerlink" href="#known-issues" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p><strong>Safety wake-up through foreign wakers:</strong> a <code class="docutils literal notranslate"><span class="pre">JoinHandle</span></code> of a safety task that is
-awaited through a waker not created by the runtime does not get the <code class="docutils literal notranslate"><span class="pre">SafetyWorker</span></code>
-wake-up on an error. Await such handles directly from a task.</p></li>
+<li><p><strong>Safety spawn after a safety error:</strong> a task that awaited a failed safety task continues
+on the safety worker. If that task then calls a <code class="docutils literal notranslate"><span class="pre">safety::spawn*</span></code> function, the call fails
+with the non-recoverable error “Cannot do safety spawn on dedicated worker”, because the
+safety worker counts as a dedicated worker. Spawn further safety tasks from a task that
+stays on the async workers.</p></li>
 </ul>
 <p>Other known issues are tracked in the
 <a class="reference external" href="https://github.com/eclipse-score/kyron/issues">Kyron issue tracker</a>.</p>
@@ -710,13 +668,8 @@ not use <code class="docutils literal notranslate"><span class="pre">heapless</s
 <h2>Upgrade Instructions<a class="headerlink" href="#upgrade-instructions" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
 <li><p><strong>Bazel users:</strong> update <code class="docutils literal notranslate"><span class="pre">bazel_dep(name</span> <span class="pre">=</span> <span class="pre">&quot;score_kyron&quot;,</span> <span class="pre">...)</span></code>. No code changes are
-needed. If you build the SBOM of Kyron, <code class="docutils literal notranslate"><span class="pre">//:sbom_product</span></code> still works; the target is
-defined in <code class="docutils literal notranslate"><span class="pre">//tools/sbom</span></code>.</p></li>
-<li><p><strong>Cargo users:</strong> no change to the dependencies. Kyron needs Rust 1.87.0 or newer; it is
-tested with 1.90.0.</p></li>
-<li><p><strong>Safety API users:</strong> if you await safety <code class="docutils literal notranslate"><span class="pre">JoinHandle</span></code> values through combinators such
-as <code class="docutils literal notranslate"><span class="pre">FuturesUnordered</span></code> or <code class="docutils literal notranslate"><span class="pre">join_all</span></code>, await them directly from a task to keep the
-<code class="docutils literal notranslate"><span class="pre">SafetyWorker</span></code> wake-up on errors.</p></li>
+needed.</p></li>
+<li><p><strong>Cargo users:</strong> no change to the dependencies.</p></li>
 </ol>
 <p>For any questions or support, please contact the <em>Project lead</em> or raise an issue/discussion.</p>
 </section>
