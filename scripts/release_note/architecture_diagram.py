@@ -45,6 +45,13 @@ MONO = "'JetBrains Mono', Menlo, Consolas, monospace"
 # Module maturity (DR-003-Strat, eclipse-score/score), assessed by assess_maturity().
 MATURITY_COLORS = {"Release": "#1e7b34", "Preview": "#b25e00", "Experimental": "#6b7a90"}
 
+# The v1.0 platform scope excludes these components, but their needs either
+# trace to an in-scope feature or do not declare a component release scope.
+# https://github.com/eclipse-score/score/pull/3497
+RELEASE_SCOPE_EXCLUSIONS = {
+    (1, 0): {"comp__fault_lib", "comp__fault_manager", "comp__uds_data_bridge"},
+}
+
 
 def text_width(s: str, size: float, weight: int = 400) -> float:
     return len(s) * size * (0.64 if weight >= 600 else 0.56)
@@ -176,6 +183,8 @@ def in_scope(needs: dict[str, dict], comp: dict, release: str) -> bool:
 
     The component requirements are the comp_req needs in the component's docs directory.
     """
+    if comp["id"] in RELEASE_SCOPE_EXCLUSIONS.get(_version(release)[:2], set()):
+        return False
     directory = (comp.get("docname") or "").rsplit("/", 1)[0] + "/"
     valid_from = set()
     for req in needs.values():
