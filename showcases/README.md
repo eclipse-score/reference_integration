@@ -10,7 +10,9 @@ For remote (DLT) logging, please refer to the following documentation:
 
 A scripted highway drive into a forward collision warning, supervised by the launch
 manager: a hanging or crashing warning function is detected, the system falls back to a
-degraded mode and recovers, visible step by step in the DLT log. See
+degraded mode and recovers, visible step by step in the DLT log. The warning function
+takes its thresholds from the config daemon, checks the age of the frames with the
+score_time steady clock and chains its warnings with SHA-256 from the crypto daemon. See
 [drive_replay/README.md](drive_replay/README.md).
 
 # Simple Lifecycle Demo
