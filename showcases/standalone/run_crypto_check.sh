@@ -12,14 +12,12 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
-# Runs the hashing example against the crypto daemon. The showcase CLI waits
-# for every app of the showcase, so the daemon must not outlive this script.
-# Not "stop": QNX ksh predefines the alias stop='kill -STOP'.
-
 set -eu
 
 SIGNAL=/showcases/bin/lifecycle_signal.sh
 
+# The CLI waits for every app of the showcase, so the daemon must not outlive this script.
+# Not "stop": QNX ksh predefines the alias stop='kill -STOP'.
 stop_crypto() {
   "$SIGNAL" crypto_daemon SIGTERM >/dev/null 2>&1 || true
 }

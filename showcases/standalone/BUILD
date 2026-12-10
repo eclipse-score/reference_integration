@@ -140,7 +140,7 @@ score_pkg_bundle(
     package_dir = "standalone",
 )
 
-exports_files(["crypto_check.sh"])
+exports_files(["run_crypto_check.sh"])
 
 score_pkg_bundle(
     name = "crypto",
@@ -148,7 +148,7 @@ score_pkg_bundle(
         "@score_crypto//score/crypto/src/daemon:crypto_daemon",
         "@score_crypto//score/cryptoki:cryptoki_cdylib",
         "@score_crypto//examples:hashing_example",
-        "//showcases/standalone:crypto_check.sh",
+        "//showcases/standalone:run_crypto_check.sh",
     ],
     config_data = ["//showcases/standalone:crypto.score.json"],
     custom_layout = {
