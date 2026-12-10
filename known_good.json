@@ -7,7 +7,8 @@
                     "//patches/baselibs:001-restore-trace-library-mock-visibility.patch",
                     "//patches/baselibs:002-restore-qnx8-poll-workaround.patch",
                     "//patches/baselibs:004-expose-integration-examples.patch",
-                    "//patches/baselibs:005-static-analysis-contract.patch"
+                    "//patches/baselibs:005-static-analysis-contract.patch",
+                    "//patches/baselibs:006-maturity-preview.patch"
                 ],
                 "metadata": {
                     "code_root_path": "//score/...",
@@ -86,7 +87,8 @@
                 "bazel_patches": [
                     "//patches/persistency:003-undev-deps-for-root-module.patch",
                     "//patches/persistency:005-undev-integration-test-deps.patch",
-                    "//patches/persistency:006-static-analysis-contract.patch"
+                    "//patches/persistency:006-static-analysis-contract.patch",
+                    "//patches/persistency:007-maturity-preview.patch"
                 ],
                 "metadata": {
                     "code_root_path": "//score/kvs/...",
@@ -117,7 +119,8 @@
                 "version": "1.0.1",
                 "bazel_patches": [
                     "//patches/kyron:001-undev-integration-test-deps.patch",
-                    "//patches/kyron:002-static-analysis-contract.patch"
+                    "//patches/kyron:002-static-analysis-contract.patch",
+                    "//patches/kyron:003-maturity-experimental.patch"
                 ],
                 "metadata": {
                     "code_root_path": "//src/...",
@@ -143,7 +146,8 @@
                 "bazel_patches": [
                     "//patches/lifecycle:002-undev-integration-test-deps.patch",
                     "//patches/lifecycle:003-dev-only-codeql-pip-hub.patch",
-                    "//patches/lifecycle:004-static-analysis-contract.patch"
+                    "//patches/lifecycle:004-static-analysis-contract.patch",
+                    "//patches/lifecycle:007-maturity-preview.patch"
                 ],
                 "metadata": {
                     "code_root_path": "//score/...",
@@ -180,7 +184,8 @@
                     "//patches/logging:006-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch",
                     "//patches/logging:009-single-owner-of-log-frontend.patch",
                     "//patches/logging:010-platform-main-stakeholder-ids.patch",
-                    "//patches/logging:011-static-analysis-contract.patch"
+                    "//patches/logging:011-static-analysis-contract.patch",
+                    "//patches/logging:012-maturity-preview.patch"
                 ],
                 "metadata": {
                     "code_root_path": "//score/mw/log/...",
@@ -221,7 +226,8 @@
                 "version": "0.5.1",
                 "bazel_patches": [
                     "//patches/time:003-undev-rules-imagefs.patch",
-                    "//patches/time:004-static-analysis-contract.patch"
+                    "//patches/time:004-static-analysis-contract.patch",
+                    "//patches/time:008-maturity-experimental.patch"
                 ],
                 "metadata": {
                     "code_root_path": "//score/...",
@@ -249,7 +255,8 @@
                 "version": "0.1.0",
                 "bazel_patches": [
                     "//patches/crypto:001-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch",
-                    "//patches/crypto:002-module-specific-quick-start-label.patch"
+                    "//patches/crypto:002-module-specific-quick-start-label.patch",
+                    "//patches/crypto:004-maturity-experimental.patch"
                 ],
                 "metadata": {
                     "code_root_path": "//score/...",
@@ -306,6 +313,9 @@
             "score_diagnostics": {
                 "repo": "https://github.com/eclipse-score/diagnostics.git",
                 "version": "0.6.0",
+                "bazel_patches": [
+                    "//patches/diagnostics:001-maturity-experimental.patch"
+                ],
                 "metadata": {
                     "code_root_path": "//score/...",
                     "langs": [
@@ -373,6 +383,9 @@
                 "docs": {
                     "mount_at": "modules/functional_modules/score_platform"
                 },
+                "bazel_patches": [
+                    "//patches/platform:001-maturity-experimental.patch"
+                ],
                 "version": "0.7.9"
             },
             "score_rules_imagefs": {

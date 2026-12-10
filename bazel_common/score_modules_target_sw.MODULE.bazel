@@ -23,6 +23,7 @@ single_version_override(
         "//patches/baselibs:002-restore-qnx8-poll-workaround.patch",
         "//patches/baselibs:004-expose-integration-examples.patch",
         "//patches/baselibs:005-static-analysis-contract.patch",
+        "//patches/baselibs:006-maturity-preview.patch",
     ],
     version = "0.3.0",
 )
@@ -48,6 +49,7 @@ single_version_override(
         "//patches/persistency:003-undev-deps-for-root-module.patch",
         "//patches/persistency:005-undev-integration-test-deps.patch",
         "//patches/persistency:006-static-analysis-contract.patch",
+        "//patches/persistency:007-maturity-preview.patch",
     ],
     version = "1.0.0",
 )
@@ -59,6 +61,7 @@ single_version_override(
     patches = [
         "//patches/kyron:001-undev-integration-test-deps.patch",
         "//patches/kyron:002-static-analysis-contract.patch",
+        "//patches/kyron:003-maturity-experimental.patch",
     ],
     version = "1.0.1",
 )
@@ -71,6 +74,7 @@ single_version_override(
         "//patches/lifecycle:002-undev-integration-test-deps.patch",
         "//patches/lifecycle:003-dev-only-codeql-pip-hub.patch",
         "//patches/lifecycle:004-static-analysis-contract.patch",
+        "//patches/lifecycle:007-maturity-preview.patch",
     ],
     version = "0.12.1",
 )
@@ -85,6 +89,7 @@ single_version_override(
         "//patches/logging:009-single-owner-of-log-frontend.patch",
         "//patches/logging:010-platform-main-stakeholder-ids.patch",
         "//patches/logging:011-static-analysis-contract.patch",
+        "//patches/logging:012-maturity-preview.patch",
     ],
     version = "0.2.10",
 )
@@ -96,6 +101,7 @@ single_version_override(
     patches = [
         "//patches/time:003-undev-rules-imagefs.patch",
         "//patches/time:004-static-analysis-contract.patch",
+        "//patches/time:008-maturity-experimental.patch",
     ],
     version = "0.5.1",
 )
@@ -107,6 +113,7 @@ single_version_override(
     patches = [
         "//patches/crypto:001-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch",
         "//patches/crypto:002-module-specific-quick-start-label.patch",
+        "//patches/crypto:004-maturity-experimental.patch",
     ],
     version = "0.1.0",
 )
@@ -126,5 +133,9 @@ single_version_override(
 bazel_dep(name = "score_diagnostics")
 single_version_override(
     module_name = "score_diagnostics",
+    patch_strip = 1,
+    patches = [
+        "//patches/diagnostics:001-maturity-experimental.patch",
+    ],
     version = "0.6.0",
 )
