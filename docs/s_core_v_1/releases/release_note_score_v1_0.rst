@@ -79,19 +79,41 @@ Module set
     cryptography (PQC) provider. ``reference_integration`` builds it for all
     images; running it is a follow-up
     (`#490 <https://github.com/eclipse-score/reference_integration/pull/490>`__).
-  - **Diagnostics** ``v0.6.0`` provides vehicle diagnostics based on Eclipse
-    OpenSOVD: the SOVD gateway forwards requests for classic UDS-based ECUs to
-    the classic diagnostic adapter (CDA). Both are included in the Linux, EB
-    corbos, AutoSD and QNX images. They are prototypes; the showcase uses
-    development credentials, not production authentication
-    (`#482 <https://github.com/eclipse-score/reference_integration/pull/482>`__,
-    `integration guide <https://github.com/eclipse-score/diagnostics/blob/v0.6.0/docs/module/platform_integration.rst>`__).
+  - **Diagnostics** ``v0.6.0`` adds a prototype SOVD gateway and classic
+    diagnostic adapter for access to classic UDS-based ECUs. See *Diagnostics
+    for consumer applications* below
+    (`#482 <https://github.com/eclipse-score/reference_integration/pull/482>`__).
 
 - New infrastructure modules: ``score_openssl``, ``score_os_images`` and
   ``score_rules_imagefs``.
 - First major releases: Kyron ``v1.0.0``, Persistency ``v1.0.0`` (see
   *Breaking Changes*) and ITF ``v1.0.0``; Docs-as-code moves from ``v8.6.0`` to
   version 9.
+
+Diagnostics for consumer applications
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The v1.0 Diagnostics scope gives a diagnostic client application a prototype
+SOVD HTTP entry point to configured classic ECUs. Through the gateway and
+classic diagnostic adapter (CDA), the client is intended to discover ECUs, read
+and clear their diagnostic trouble codes, read identification data, and start,
+observe and stop supported ECU routines. The CDA translates requests to UDS over
+DoIP (`platform scope <https://github.com/eclipse-score/score/blob/v0.7.9/docs/features/diagnostics/index.rst>`__).
+
+The platform bundle includes the gateway, CDA and an example client in the
+Linux, EB corbos, AutoSD and QNX images. It does not configure or start them:
+integrators must provide ECU-specific configuration and databases, networking,
+startup and security controls. The showcase uses development credentials and
+is not a production security configuration. It checks gateway-to-CDA discovery
+without a real ECU; it does not verify vehicle communication or diagnostic
+operations (`integration guide <https://github.com/eclipse-score/diagnostics/blob/v0.6.0/docs/module/platform_integration.rst>`__).
+
+S-CORE v1.0 does not provide a supported facility for an S-CORE application to
+publish its own faults and data through SOVD. The fault library and fault manager
+are outside the v1.0 scope; the UDS data bridge is a prototype, not part of the
+v1.0 delivery
+(`score#3497 <https://github.com/eclipse-score/score/pull/3497>`__,
+`bridge prototype <https://github.com/eclipse-score/diagnostics/blob/v0.6.0/docs/components/uds_data_bridge/index.rst>`__).
 
 Platform and showcases as separate deliverables
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -172,7 +194,8 @@ Showcases and platform integration tests
   (`#478 <https://github.com/eclipse-score/reference_integration/pull/478>`__).
 - Diagnostics Stack showcase: starts the classic diagnostic adapter with the
   ECU databases of the showcases and the OpenSOVD gateway in front of it, and
-  checks with the OpenSOVD client that the gateway forwards to the adapter;
+  checks with the OpenSOVD client that the gateway forwards discovery to the
+  adapter; no ECU or diagnostic operation is tested.
   ``//platform_integration_tests/diagnostics`` runs it
   (`#482 <https://github.com/eclipse-score/reference_integration/pull/482>`__).
 - New standalone showcases and platform integration tests for Baselibs,
