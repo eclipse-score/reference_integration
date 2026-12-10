@@ -77,7 +77,8 @@ Module set
   - **Crypto** ``v0.1.0`` provides cryptographic services to applications: a
     crypto daemon, a PKCS#11 library (cryptoki) and a post-quantum
     cryptography (PQC) provider. ``reference_integration`` builds it for all
-    images; running it is a follow-up.
+    images; running it is a follow-up
+    (`#490 <https://github.com/eclipse-score/reference_integration/pull/490>`__).
   - **Diagnostics** ``v0.6.0`` adds a prototype SOVD gateway and classic
     diagnostic adapter for access to classic UDS-based ECUs.
 
@@ -107,7 +108,8 @@ Module set
     to publish its own faults and data through SOVD. The fault library and
     fault manager are outside the v1.0 scope; the UDS data bridge is a
     prototype, not part of the v1.0 delivery
-    (`bridge prototype <https://github.com/eclipse-score/diagnostics/blob/v0.6.0/docs/components/uds_data_bridge/index.rst>`__).
+    (`score#3497 <https://github.com/eclipse-score/score/pull/3497>`__,
+    `bridge prototype <https://github.com/eclipse-score/diagnostics/blob/v0.6.0/docs/components/uds_data_bridge/index.rst>`__).
 
 - New infrastructure modules: ``score_openssl``, ``score_os_images`` and
   ``score_rules_imagefs``.
@@ -123,7 +125,9 @@ The deployed platform (layer 2) is separated from the showcases that verify it
 (lifecycle, logging, config management, platform info, diagnostics) as
 ``//deploy:platform_bundle`` and ``//deploy:platform_tar``; every image consumes
 it. The contract between the layers is described in ``deploy/README.md``.
-Releases carry both layers as separate archives per target, see *Images*.
+Releases carry both layers as separate archives per target, see *Images*
+(`#401 <https://github.com/eclipse-score/reference_integration/pull/401>`__,
+`#445 <https://github.com/eclipse-score/reference_integration/pull/445>`__).
 
 Platform info service
 ~~~~~~~~~~~~~~~~~~~~~
@@ -132,7 +136,8 @@ Platform info service
 (``score/platform/info``) that reports the ``known_good.json`` timestamp and the
 module versions of the running platform, sealed with a CRC32. The showcase
 "Platform Version Check" and ``//platform_integration_tests/platform_info``
-use it.
+use it
+(`#446 <https://github.com/eclipse-score/reference_integration/pull/446>`__).
 
 S-CORE Platform Run
 ~~~~~~~~~~~~~~~~~~~
@@ -141,13 +146,16 @@ In ``showcases/platform_run`` the Launch Manager starts the platform daemons
 (datarouter, platform info service, config daemon) and then the test
 applications in sequence and checks their exit codes;
 ``//platform_integration_tests/platform_run`` analyses the DLT output (Linux
-x86_64).
+x86_64)
+(`#462 <https://github.com/eclipse-score/reference_integration/pull/462>`__,
+`#484 <https://github.com/eclipse-score/reference_integration/pull/484>`__).
 
 SBOM for all modules, attached to releases
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The product SBOM also covers Crypto, Config Management, Diagnostics and the
-Launch Manager, and ``sbom.spdx.json`` is attached to the GitHub release.
+Launch Manager, and ``sbom.spdx.json`` is attached to the GitHub release
+(`#551 <https://github.com/eclipse-score/reference_integration/pull/551>`__).
 
 Same build and analysis settings in all modules
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -158,24 +166,34 @@ the integration:
 - **Common Bazel configurations:** Baselibs, Logging and Persistency use the
   shared target configurations (``--config=score-linux-x86_64``,
   ``score-qnx-aarch64``, ...) and the same sanitizer configurations
-  (``asan``, ``ubsan``, ``lsan``, ``tsan``).
+  (``asan``, ``ubsan``, ``lsan``, ``tsan``)
+  (`baselibs#892 <https://github.com/eclipse-score/baselibs/pull/892>`__,
+  `logging#396 <https://github.com/eclipse-score/logging/pull/396>`__,
+  `logging#454 <https://github.com/eclipse-score/logging/pull/454>`__,
+  `persistency#774 <https://github.com/eclipse-score/persistency/pull/774>`__).
 - **Central warning and static analysis rules:** compiler warnings, clang-tidy,
   Clippy and Miri are configured through the policy modules
   ``score_cpp_policies`` and ``score_rust_policies`` instead of per module;
-  the software development plan requires this for all modules.
+  the software development plan requires this for all modules
+  (`score#3516 <https://github.com/eclipse-score/score/pull/3516>`__,
+  `logging#474 <https://github.com/eclipse-score/logging/pull/474>`__).
 - **Coverage and coding rules:** C++ coverage is measured with LLVM
   (``llvm-cov``) on the Linux host instead of gcov, and a draft catalogue of
-  Rust coding rules is available.
+  Rust coding rules is available
+  (`score#3137 <https://github.com/eclipse-score/score/pull/3137>`__,
+  `score#3262 <https://github.com/eclipse-score/score/pull/3262>`__).
 
 Showcases and platform integration tests
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Combined multi-module showcases in ``showcases/combined`` (Lifecycle with
   Communication, Kyron and Time; Kyron with Logging) and
-  ``//platform_integration_tests/combined``.
+  ``//platform_integration_tests/combined``
+  (`#452 <https://github.com/eclipse-score/reference_integration/pull/452>`__).
 - Drive replay demo: a replayed highway lap feeds a forward collision warning
   under Launch Manager supervision with recovery; optional visualisation with
-  Lichtblick.
+  Lichtblick
+  (`#478 <https://github.com/eclipse-score/reference_integration/pull/478>`__).
 - Diagnostics Stack showcase: starts the classic diagnostic adapter with the
   ECU databases of the showcases and the OpenSOVD gateway in front of it, and
   checks with the OpenSOVD client that the gateway forwards discovery to the
@@ -183,30 +201,46 @@ Showcases and platform integration tests
   ``//platform_integration_tests/diagnostics`` runs it.
 - New standalone showcases and platform integration tests for Baselibs,
   Lifecycle run-target switching and crash recovery, the Config Management
-  daemon, and Logging via DLT and file.
-- New feature integration test for the Time clocks.
+  daemon, and Logging via DLT and file
+  (`#411 <https://github.com/eclipse-score/reference_integration/pull/411>`__,
+  `#441 <https://github.com/eclipse-score/reference_integration/pull/441>`__,
+  `#484 <https://github.com/eclipse-score/reference_integration/pull/484>`__,
+  `#532 <https://github.com/eclipse-score/reference_integration/pull/532>`__).
+- New feature integration test for the Time clocks
+  (`#300 <https://github.com/eclipse-score/reference_integration/pull/300>`__).
 
 Platform scope
 ~~~~~~~~~~~~~~
 
 - The stakeholder requirements are restructured and refined, see *Breaking
-  Changes*.
+  Changes*
+  (`score#3524 <https://github.com/eclipse-score/score/pull/3524>`__).
 - The v1.0 scope of Diagnostics follows the OpenSOVD MVP (SOVD gateway and
   classic diagnostic adapter). Fault management and other capabilities are
   deferred until at least v2.0.0: 15 feature requirements moved, including
   eight previously planned for v1.0.0 and seven for v1.5.0. The UDS data
   bridge is a prototype, not part of the v1.0 delivery. The Orchestration
-  feature requirements are part of v1.0.
+  feature requirements are part of v1.0
+  (`score#3497 <https://github.com/eclipse-score/score/pull/3497>`__,
+  `score#3564 <https://github.com/eclipse-score/score/pull/3564>`__).
 
 Documentation
 ~~~~~~~~~~~~~
 
-- Modules are grouped into *Functional Modules* and *Process, Methods & Tools*.
-- The Release-wide Progress Overview replaces the Overall Status page.
+- Modules are grouped into *Functional Modules* and *Process, Methods & Tools*
+  (`#505 <https://github.com/eclipse-score/reference_integration/pull/505>`__).
+- The Release-wide Progress Overview replaces the Overall Status page
+  (`#392 <https://github.com/eclipse-score/reference_integration/pull/392>`__,
+  `#538 <https://github.com/eclipse-score/reference_integration/pull/538>`__).
 - The dependable element documentation of Communication is published next to
-  the main documentation.
+  the main documentation
+  (`#432 <https://github.com/eclipse-score/reference_integration/pull/432>`__,
+  `#497 <https://github.com/eclipse-score/reference_integration/pull/497>`__).
 - The Config Management documentation and the verification reports of Time
-  and Kyron are integrated.
+  and Kyron are integrated
+  (`#535 <https://github.com/eclipse-score/reference_integration/pull/535>`__,
+  `#469 <https://github.com/eclipse-score/reference_integration/pull/469>`__,
+  `#534 <https://github.com/eclipse-score/reference_integration/pull/534>`__).
 
 💥 Breaking Changes
 --------------------
@@ -216,7 +250,9 @@ reference_integration: platform and test targets moved
 
 The platform daemons are now built in ``//deploy``, and the ITF tests are part
 of the platform integration tests. The old targets in ``//images/common/apps``
-and ``//feature_integration_tests/itf`` were removed.
+and ``//feature_integration_tests/itf`` were removed
+(`#401 <https://github.com/eclipse-score/reference_integration/pull/401>`__,
+`#515 <https://github.com/eclipse-score/reference_integration/pull/515>`__).
 
 Action required: use ``//deploy:platform_tar`` and
 ``//platform_integration_tests:pit``.
@@ -226,7 +262,8 @@ reference_integration: EB corbos image build
 
 ``images/ebclfsa_aarch64/build/build_image.sh`` and the targets
 ``//images/ebclfsa_aarch64/build:fastdev-image`` and ``:extract-fastdev-image``
-were removed; the image is built with ``score_os_images``.
+were removed; the image is built with ``score_os_images``
+(`#323 <https://github.com/eclipse-score/reference_integration/pull/323>`__).
 
 Action required: use ``//images/ebclfsa_aarch64:image`` and ``:run``.
 
@@ -235,7 +272,10 @@ reference_integration: QNX builds need a GitHub token
 
 ``score_bazel_cpp_toolchains`` ``v1.1.0`` downloads QNX SDP 8.0.5 from a
 release of ``eclipse-score/qnx_sdp_pkg`` and reads ``GH_TOKEN``; without it
-the download fails.
+the download fails
+(`#481 <https://github.com/eclipse-score/reference_integration/pull/481>`__,
+`#514 <https://github.com/eclipse-score/reference_integration/pull/514>`__,
+`#526 <https://github.com/eclipse-score/reference_integration/pull/526>`__).
 
 .. note::
 
@@ -249,7 +289,8 @@ reference_integration: showcase CLI fails on failed examples
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ``/showcases/bin/cli`` lists the examples that exited non-zero or were killed
-by a signal and exits non-zero; before, exit codes were ignored.
+by a signal and exits non-zero; before, exit codes were ignored
+(`#511 <https://github.com/eclipse-score/reference_integration/pull/511>`__).
 
 Action required: treat a non-zero exit code of the CLI as a failed showcase run.
 
@@ -260,7 +301,8 @@ Platform: stakeholder requirement IDs refined
 example ``stkh_req__functional_req__base_libraries`` became
 ``stkh_req__common__base_libraries`` and
 ``stkh_req__dev_experience__logging_support`` became
-``stkh_req__logging__support``. Links to an old ID fail the documentation build.
+``stkh_req__logging__support``. Links to an old ID fail the documentation build
+(`score#3525 <https://github.com/eclipse-score/score/pull/3525>`__).
 
 .. note::
 
@@ -268,7 +310,9 @@ example ``stkh_req__functional_req__base_libraries`` became
    ``v0.7.9`` and relinks the Baselibs and Logging
    documentation with patches (``patches/baselibs/005-platform-main-stakeholder-ids.patch``,
    ``patches/logging/010-platform-main-stakeholder-ids.patch``) and its own
-   platform integration tests.
+   platform integration tests
+   (`#557 <https://github.com/eclipse-score/reference_integration/pull/557>`__,
+   `#562 <https://github.com/eclipse-score/reference_integration/pull/562>`__).
 
 Action required: link module documentation and tests to the new stakeholder
 requirement IDs.
@@ -277,14 +321,19 @@ Platform: feature and architecture IDs renamed or moved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - ``feat__security_crypto`` became ``feat__crypto``, and
-  ``feat_req__sec_crypt__*`` became ``feat_req__crypto__*``.
+  ``feat_req__sec_crypt__*`` became ``feat_req__crypto__*``
+  (`score#3397 <https://github.com/eclipse-score/score/pull/3397>`__).
 - ``feat__logging`` and ``feat__tracing`` are unified as
-  ``feat__log_and_trace``; the feature requirement IDs are unchanged.
+  ``feat__log_and_trace``; the feature requirement IDs are unchanged
+  (`score#3420 <https://github.com/eclipse-score/score/pull/3420>`__).
 - The Baselibs logical interfaces ``logic_arc_int__baselibs__utils_base64`` and
-  ``__utils_scoped_op`` are replaced by finer-grained interfaces.
+  ``__utils_scoped_op`` are replaced by finer-grained interfaces
+  (`score#3511 <https://github.com/eclipse-score/score/pull/3511>`__).
 - The Communication architecture and component needs and
   ``comp__orch_executor`` were removed from the platform repository; the
-  Communication and Kyron modules document them.
+  Communication and Kyron modules document them
+  (`score#3359 <https://github.com/eclipse-score/score/pull/3359>`__,
+  `score#3554 <https://github.com/eclipse-score/score/pull/3554>`__).
 
 Action required: update links to the renamed or removed IDs.
 
@@ -296,14 +345,25 @@ Baselibs
   control characters in strings, nesting deeper than 64 levels, and in
   ``FromFile`` non-regular files and files larger than 64 MiB; error codes are
   more specific (``kIoError``, ``kOutOfRange``, ``kInvalidValue``). This
-  applies to every module that reads JSON configuration with Baselibs.
+  applies to every module that reads JSON configuration with Baselibs
+  (`baselibs#785 <https://github.com/eclipse-score/baselibs/pull/785>`__,
+  `baselibs#827 <https://github.com/eclipse-score/baselibs/pull/827>`__,
+  `baselibs#809 <https://github.com/eclipse-score/baselibs/pull/809>`__,
+  `baselibs#788 <https://github.com/eclipse-score/baselibs/pull/788>`__,
+  `baselibs#854 <https://github.com/eclipse-score/baselibs/pull/854>`__).
 - **JSON headers:** the data model headers are public under ``score/json/``;
-  ``score/json/internal/model/*`` was removed.
+  ``score/json/internal/model/*`` was removed
+  (`baselibs#812 <https://github.com/eclipse-score/baselibs/pull/812>`__,
+  `baselibs#902 <https://github.com/eclipse-score/baselibs/pull/902>`__).
 - **Removed flags:** ``//score/json:base_library`` and the logging flags
   ``//score/mw/log/detail/flags:KFile_Logging`` and ``:config_KFile_Logging``
-  (now in Logging).
-- **SHA-1 removed** from ``score/hash``.
-- **Rust log examples moved** to ``examples/integration``.
+  (now in Logging)
+  (`baselibs#904 <https://github.com/eclipse-score/baselibs/pull/904>`__,
+  `baselibs#861 <https://github.com/eclipse-score/baselibs/pull/861>`__).
+- **SHA-1 removed** from ``score/hash``
+  (`baselibs#765 <https://github.com/eclipse-score/baselibs/pull/765>`__).
+- **Rust log examples moved** to ``examples/integration``
+  (`baselibs#836 <https://github.com/eclipse-score/baselibs/pull/836>`__).
 
 Action required: make JSON configuration files valid RFC 8259 without
 duplicate keys; include ``score/json/<header>.h``; remove the deleted flags
@@ -312,7 +372,8 @@ from configurations; use another hash algorithm than SHA-1.
 Persistency
 ~~~~~~~~~~~
 
-Persistency ``v1.0.0`` removes the deprecated API:
+Persistency ``v1.0.0`` removes the deprecated API
+(`persistency#812 <https://github.com/eclipse-score/persistency/pull/812>`__):
 
 - C++ snake_case forwarders (e.g. ``build()``, ``set_value()``), the
   non-prefixed enumerators (use ``kXxx``), the namespace alias
@@ -324,16 +385,21 @@ Persistency ``v1.0.0`` removes the deprecated API:
 Further changes in the range:
 
 - ``KvsBuilder::Build()`` returns ``Result<std::shared_ptr<Kvs>>``; one ``Kvs``
-  is shared per instance ID.
+  is shared per instance ID
+  (`persistency#538 <https://github.com/eclipse-score/persistency/pull/538>`__).
 - KVS operations wait for the mutex instead of failing;
-  ``ErrorCode::kMutexLockFailed`` was removed.
+  ``ErrorCode::kMutexLockFailed`` was removed
+  (`persistency#633 <https://github.com/eclipse-score/persistency/pull/633>`__).
 - New value types ``u8``, ``u16``, ``i8``, ``i16``, ``f32``; the numeric values
-  of ``KvsValue::Type`` changed.
+  of ``KvsValue::Type`` changed
+  (`persistency#660 <https://github.com/eclipse-score/persistency/pull/660>`__).
 
 .. note::
 
    Important for integrators: ``reference_integration`` adapted its feature
-   integration tests and the drive replay showcase, and runs ``//:cit_tests``.
+   integration tests and the drive replay showcase, and runs ``//:cit_tests``
+   (`#508 <https://github.com/eclipse-score/reference_integration/pull/508>`__,
+   `#552 <https://github.com/eclipse-score/reference_integration/pull/552>`__).
 
 Action required: migrate to the PascalCase API in ``score::kvs`` and to
 ``//score/kvs``, and hold the ``std::shared_ptr<Kvs>`` returned by ``Build()``.
@@ -350,19 +416,25 @@ Lifecycle
   (`v0.10.1 <https://github.com/eclipse-score/lifecycle/releases/tag/v0.10.1>`__,
   `v0.12.0 <https://github.com/eclipse-score/lifecycle/releases/tag/v0.12.0>`__).
 - **Health Monitor C++ API:** namespace ``score::mw::health`` became
-  ``score::health_monitor``.
+  ``score::health_monitor``
+  (`lifecycle#1117 <https://github.com/eclipse-score/lifecycle/pull/1117>`__).
 - **Run target activation:** ``ILmControl::activate_run_target()`` takes an
   ``ActivationType`` (``Queued`` or ``Forced``); the ``bool`` overload is
   deprecated
   (`v0.12.0 <https://github.com/eclipse-score/lifecycle/releases/tag/v0.12.0>`__).
 - **Watchdog:** the legacy ``/dev/watchdog`` implementation was removed; a
-  custom one is set with ``--@score_lifecycle//config:watchdog_impl``.
+  custom one is set with ``--@score_lifecycle//config:watchdog_impl``
+  (`lifecycle#1133 <https://github.com/eclipse-score/lifecycle/pull/1133>`__,
+  `lifecycle#1134 <https://github.com/eclipse-score/lifecycle/pull/1134>`__).
 
 .. note::
 
    Important for integrators: ``reference_integration`` migrated all showcase
    Launch Manager configurations to schema 3 and the drive replay showcase to
-   the new APIs.
+   the new APIs
+   (`#517 <https://github.com/eclipse-score/reference_integration/pull/517>`__,
+   `#552 <https://github.com/eclipse-score/reference_integration/pull/552>`__,
+   `#553 <https://github.com/eclipse-score/reference_integration/pull/553>`__).
 
 Action required: migrate Launch Manager configurations to schema 3 (old
 ``activation_retry_attempts`` + 1 = ``activation_attempts``), use
@@ -374,7 +446,8 @@ Logging
 The datarouter client API was split: the Unix domain socket helpers moved to
 namespace ``score::platform::unix_domain``, ``:libdrconfighdrs`` was renamed to
 ``:data_router_cfg`` (deprecated alias kept), and ``:libstructdatasource`` was
-removed.
+removed
+(`logging#439 <https://github.com/eclipse-score/logging/pull/439>`__).
 
 Action required: datarouter clients use the new namespace and targets.
 
