@@ -1,0 +1,95 @@
+diff --git a/.bazelrc b/.bazelrc
+index 0fb11a9..de06cda 100644
+--- a/.bazelrc
++++ b/.bazelrc
+@@ -83,3 +83,9 @@ build:arm64-qnx --extra_toolchains=@score_qnx_aarch64_ifs_toolchain//:ifs-aarch6
+ test:arm64-qnx --run_under=@score_qnx_unit_tests//src:run_under_qnx
+ test:arm64-qnx --test_timeout=300
+ test:arm64-qnx --test_lang_filters=cc,rust
++
++# Lint with the central S-CORE policies: bazel build --config=lint //...
++build:lint --aspects=//tools/lint:linters.bzl%clang_tidy_aspect
++build:lint --extra_toolchains=@llvm_toolchain//:cc-toolchain-x86_64-linux
++build:lint --features=-strict_warnings --features=-warnings_as_errors --features=-treat_warnings_as_errors
++build:lint --output_groups=+rules_lint_human
+diff --git a/MODULE.bazel b/MODULE.bazel
+index 08aba5e..ed4164a 100644
+--- a/MODULE.bazel
++++ b/MODULE.bazel
+@@ -178,3 +178,6 @@ bazel_dep(name = "score_persistency", version = "0.6.0")
+ # TRLC / lobster: versions matching score_tooling 3.2.0
+ bazel_dep(name = "trlc", version = "3.1.2", dev_dependency = True)
+ bazel_dep(name = "lobster", version = "1.0.6", dev_dependency = True)
++
++bazel_dep(name = "score_tools", version = "0.0.5", dev_dependency = True)
++bazel_dep(name = "score_cpp_policies", version = "0.1.3", dev_dependency = True)
+diff --git a/quality/static_analysis/BUILD b/quality/static_analysis/BUILD
+new file mode 100644
+index 0000000..4773501
+--- /dev/null
++++ b/quality/static_analysis/BUILD
+@@ -0,0 +1,20 @@
++# *******************************************************************************
++# Copyright (c) 2026 Contributors to the Eclipse Foundation
++#
++# See the NOTICE file(s) distributed with this work for additional
++# information regarding copyright ownership.
++#
++# This program and the accompanying materials are made available under the
++# terms of the Apache License Version 2.0 which is available at
++# https://www.apache.org/licenses/LICENSE-2.0
++#
++# SPDX-License-Identifier: Apache-2.0
++# *******************************************************************************
++load("@score_tools//codeql:defs.bzl", "codeql_analysis")
++
++# CodeQL MISRA C++ analysis of a traced build: bazel run //quality/static_analysis:codeql
++codeql_analysis(
++    name = "codeql",
++    targets = ["//score/config_management/..."],
++    keep_going = True,
++)
+diff --git a/tools/lint/BUILD b/tools/lint/BUILD
+new file mode 100644
+index 0000000..ca5de74
+--- /dev/null
++++ b/tools/lint/BUILD
+@@ -0,0 +1,12 @@
++# *******************************************************************************
++# Copyright (c) 2026 Contributors to the Eclipse Foundation
++#
++# See the NOTICE file(s) distributed with this work for additional
++# information regarding copyright ownership.
++#
++# This program and the accompanying materials are made available under the
++# terms of the Apache License Version 2.0 which is available at
++# https://www.apache.org/licenses/LICENSE-2.0
++#
++# SPDX-License-Identifier: Apache-2.0
++# *******************************************************************************
+diff --git a/tools/lint/linters.bzl b/tools/lint/linters.bzl
+new file mode 100644
+index 0000000..b59ff8a
+--- /dev/null
++++ b/tools/lint/linters.bzl
+@@ -0,0 +1,20 @@
++# *******************************************************************************
++# Copyright (c) 2026 Contributors to the Eclipse Foundation
++#
++# See the NOTICE file(s) distributed with this work for additional
++# information regarding copyright ownership.
++#
++# This program and the accompanying materials are made available under the
++# terms of the Apache License Version 2.0 which is available at
++# https://www.apache.org/licenses/LICENSE-2.0
++#
++# SPDX-License-Identifier: Apache-2.0
++# *******************************************************************************
++
++"""Lint aspects of the central S-CORE policies."""
++
++load("@score_cpp_policies//clang_tidy:defs.bzl", "make_clang_tidy_aspect")
++
++clang_tidy_aspect = make_clang_tidy_aspect(
++    binary = Label("@llvm_toolchain//:clang-tidy"),
++)

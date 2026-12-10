@@ -7,7 +7,7 @@
                     "//patches/baselibs:001-restore-trace-library-mock-visibility.patch",
                     "//patches/baselibs:002-restore-qnx8-poll-workaround.patch",
                     "//patches/baselibs:004-expose-integration-examples.patch",
-                    "//patches/baselibs:005-platform-main-stakeholder-ids.patch"
+                    "//patches/baselibs:005-static-analysis-contract.patch"
                 ],
                 "metadata": {
                     "code_root_path": "//score/...",
@@ -36,7 +36,7 @@
                         "//..."
                     ]
                 },
-                "version": "0.2.22"
+                "version": "0.3.0"
             },
             "score_communication": {
                 "repo": "https://github.com/eclipse-score/communication.git",
@@ -44,7 +44,8 @@
                 "hash": "f9eeaa68b9e7b4db9092d0690f097cb4c7caf7c0",
                 "bazel_patches": [
                     "//patches/communication:001-expose-comm-examples.patch",
-                    "//patches/communication:002-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch"
+                    "//patches/communication:002-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch",
+                    "//patches/communication:003-static-analysis-contract.patch"
                 ],
                 "metadata": {
                     "code_root_path": "//score/mw/com/impl/...",
@@ -84,7 +85,8 @@
                 "repo": "https://github.com/eclipse-score/persistency.git",
                 "bazel_patches": [
                     "//patches/persistency:003-undev-deps-for-root-module.patch",
-                    "//patches/persistency:005-undev-integration-test-deps.patch"
+                    "//patches/persistency:005-undev-integration-test-deps.patch",
+                    "//patches/persistency:006-static-analysis-contract.patch"
                 ],
                 "metadata": {
                     "code_root_path": "//score/kvs/...",
@@ -114,7 +116,8 @@
                 "repo": "https://github.com/eclipse-score/kyron.git",
                 "version": "1.0.1",
                 "bazel_patches": [
-                    "//patches/kyron:001-undev-integration-test-deps.patch"
+                    "//patches/kyron:001-undev-integration-test-deps.patch",
+                    "//patches/kyron:002-static-analysis-contract.patch"
                 ],
                 "metadata": {
                     "code_root_path": "//src/...",
@@ -139,7 +142,8 @@
                 "repo": "https://github.com/eclipse-score/lifecycle.git",
                 "bazel_patches": [
                     "//patches/lifecycle:002-undev-integration-test-deps.patch",
-                    "//patches/lifecycle:003-dev-only-codeql-pip-hub.patch"
+                    "//patches/lifecycle:003-dev-only-codeql-pip-hub.patch",
+                    "//patches/lifecycle:004-static-analysis-contract.patch"
                 ],
                 "metadata": {
                     "code_root_path": "//score/...",
@@ -175,7 +179,8 @@
                     "//patches/logging:002-undev-component-test-deps.patch",
                     "//patches/logging:006-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch",
                     "//patches/logging:009-single-owner-of-log-frontend.patch",
-                    "//patches/logging:010-platform-main-stakeholder-ids.patch"
+                    "//patches/logging:010-platform-main-stakeholder-ids.patch",
+                    "//patches/logging:011-static-analysis-contract.patch"
                 ],
                 "metadata": {
                     "code_root_path": "//score/mw/log/...",
@@ -215,7 +220,8 @@
                 "repo": "https://github.com/eclipse-score/time.git",
                 "version": "0.5.1",
                 "bazel_patches": [
-                    "//patches/time:003-undev-rules-imagefs.patch"
+                    "//patches/time:003-undev-rules-imagefs.patch",
+                    "//patches/time:004-static-analysis-contract.patch"
                 ],
                 "metadata": {
                     "code_root_path": "//score/...",
@@ -266,7 +272,8 @@
                 "version": "0.3.7",
                 "bazel_patches": [
                     "//patches/config_management:001-expose-mw-com-config.patch",
-                    "//patches/config_management:004-qnx-sdp-8.0.5.patch"
+                    "//patches/config_management:004-qnx-sdp-8.0.5.patch",
+                    "//patches/config_management:005-static-analysis-contract.patch"
                 ],
                 "metadata": {
                     "code_root_path": "//score/config_management/...",
@@ -344,7 +351,12 @@
             "score_tools": {
                 "repo": "https://github.com/eclipse-score/tools.git",
                 "docs": false,
-                "version": "0.0.5"
+                "hash": "968417472bdb65dc38a47b2c012dbd5de14f0a81"
+            },
+            "score_cpp_policies": {
+                "repo": "https://github.com/eclipse-score/score_cpp_policies.git",
+                "docs": false,
+                "hash": "2d5f0600a654f62a7091696ef237706f6a3a6ede"
             },
             "score_tooling": {
                 "repo": "https://github.com/eclipse-score/tooling.git",
@@ -380,7 +392,7 @@
             },
             "score_docs_as_code": {
                 "repo": "https://github.com/eclipse-score/docs-as-code.git",
-                "hash": "c00d9441436467c5c7bd47a9ad7786a3a8e1164a"
+                "hash": "15afba91eb779bc9fa4d4515179dfb8bbb5a33f1"
             },
             "score_process_description": {
                 "repo": "https://github.com/eclipse-score/process_description.git",

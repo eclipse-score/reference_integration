@@ -43,9 +43,17 @@ single_version_override(
 )
 
 bazel_dep(name = "score_tools")
-single_version_override(
+git_override(
     module_name = "score_tools",
-    version = "0.0.5",
+    commit = "968417472bdb65dc38a47b2c012dbd5de14f0a81",
+    remote = "https://github.com/eclipse-score/tools.git",
+)
+
+bazel_dep(name = "score_cpp_policies")
+git_override(
+    module_name = "score_cpp_policies",
+    commit = "2d5f0600a654f62a7091696ef237706f6a3a6ede",
+    remote = "https://github.com/eclipse-score/score_cpp_policies.git",
 )
 
 bazel_dep(name = "score_tooling")
@@ -87,7 +95,7 @@ single_version_override(
 bazel_dep(name = "score_docs_as_code")
 git_override(
     module_name = "score_docs_as_code",
-    commit = "c00d9441436467c5c7bd47a9ad7786a3a8e1164a",
+    commit = "15afba91eb779bc9fa4d4515179dfb8bbb5a33f1",
     remote = "https://github.com/eclipse-score/docs-as-code.git",
 )
 
