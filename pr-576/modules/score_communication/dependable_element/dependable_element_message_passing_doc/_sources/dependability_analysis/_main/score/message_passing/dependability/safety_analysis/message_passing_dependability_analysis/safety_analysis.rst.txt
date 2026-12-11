@@ -1,0 +1,2339 @@
+..
+   # *******************************************************************************
+   # Copyright (c) 2026 Contributors to the Eclipse Foundation
+   #
+   # See the NOTICE file(s) distributed with this work for additional
+   # information regarding copyright ownership.
+   #
+   # This program and the accompanying materials are made available under the
+   # terms of the Apache License Version 2.0 which is available at
+   # https://www.apache.org/licenses/LICENSE-2.0
+   #
+   # SPDX-License-Identifier: Apache-2.0
+   # *******************************************************************************
+
+message_passing_safety_analysis
+===============================
+
+Overview
+--------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Failure Mode
+     - Guidewords
+     - ASIL
+     - Interface
+   * - :ref:`CreateReturnsNullAlthoughSuccessful <safety-analysis-messagepassing-createreturnsnullalthoughsuccessful>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientFactory_Create``, ``message_passing_api.score_message_passing_IServerFactory_Create``
+   * - :ref:`SendAllocatesHeapMemory <safety-analysis-messagepassing-sendallocatesheapmemory>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_Send``, ``message_passing_api.score_message_passing_IClientConnection_SendWaitReply``, ``message_passing_api.score_message_passing_IClientConnection_SendWithCallback``, ``message_passing_api.score_message_passing_IServerConnection_Reply``, ``message_passing_api.score_message_passing_IServerConnection_Notify``
+   * - :ref:`FactoryConstructorIgnoresMemoryResource <safety-analysis-messagepassing-factoryconstructorignoresmemoryresource>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_ClientFactory_ClientFactory``, ``message_passing_api.score_message_passing_ServerFactory_ServerFactory``
+   * - :ref:`GetEngineDoesNotReturnRelatedEngine <safety-analysis-messagepassing-getenginedoesnotreturnrelatedengine>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_ClientFactory_GetEngine``, ``message_passing_api.score_message_passing_ServerFactory_GetEngine``
+   * - :ref:`EngineDoesNotUseProvidedMemoryResource <safety-analysis-messagepassing-enginedoesnotuseprovidedmemoryresource>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_Engine_Engine``
+   * - :ref:`ConnectionDoesNotShareProvidedEngineResources <safety-analysis-messagepassing-connectiondoesnotshareprovidedengineresources>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_Start``, ``message_passing_api.score_message_passing_IClientConnection_Restart``, ``message_passing_api.score_message_passing_IClientConnection_Stop``, ``message_passing_api.score_message_passing_IClientConnection_Send``, ``message_passing_api.score_message_passing_IClientConnection_SendWaitReply``, ``message_passing_api.score_message_passing_IClientConnection_SendWithCallback``, ``message_passing_api.score_message_passing_IServer_StartListening``, ``message_passing_api.score_message_passing_IServer_StopListening``
+   * - :ref:`FirstConnectAttemptUsesWrongExecutionContext <safety-analysis-messagepassing-firstconnectattemptuseswrongexecutioncontext>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_Start``, ``message_passing_api.score_message_passing_IClientConnection_Restart``
+   * - :ref:`RestartDoesNotRestartConnectionAlthoughStopped <safety-analysis-messagepassing-restartdoesnotrestartconnectionalthoughstopped>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_Restart``
+   * - :ref:`RestartChangesConnectionStateAlthoughNotStopped <safety-analysis-messagepassing-restartchangesconnectionstatealthoughnotstopped>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_Restart``
+   * - :ref:`GetStateReturnsWrongConnectionState <safety-analysis-messagepassing-getstatereturnswrongconnectionstate>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_GetState``
+   * - :ref:`GetStopReasonReturnsWrongStopReason <safety-analysis-messagepassing-getstopreasonreturnswrongstopreason>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_GetStopReason``
+   * - :ref:`BufferIsAccessedAfterCallFinished <safety-analysis-messagepassing-bufferisaccessedaftercallfinished>`
+     - ``UnintendedFunction``, ``Corrupted``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_Send``, ``message_passing_api.score_message_passing_IClientConnection_SendWaitReply``, ``message_passing_api.score_message_passing_IClientConnection_SendWithCallback``
+   * - :ref:`ReturnsFailureAlthoughSendWasSuccessful <safety-analysis-messagepassing-returnsfailurealthoughsendwassuccessful>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_Send``
+   * - :ref:`ReturnsNoFailureAlthoughSendFailed <safety-analysis-messagepassing-returnsnofailurealthoughsendfailed>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_Send``
+   * - :ref:`SendCallBlocksAndDoesNotReturnDirectly <safety-analysis-messagepassing-sendcallblocksanddoesnotreturndirectly>`
+     - ``DelayedFunction``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_Send``
+   * - :ref:`SendDoesNotDeferForPendingReplyWhenFullyOrderedConfigured <safety-analysis-messagepassing-senddoesnotdeferforpendingreplywhenfullyorderedconfigured>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_Send``
+   * - :ref:`SendQueueCapacityDoesNotMatchConfiguration <safety-analysis-messagepassing-sendqueuecapacitydoesnotmatchconfiguration>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_Send``, ``message_passing_api.score_message_passing_IClientConnection_SendWaitReply``, ``message_passing_api.score_message_passing_IClientConnection_SendWithCallback``
+   * - :ref:`SendWaitReplyDoesNotReturnAlthoughReplyWasSent <safety-analysis-messagepassing-sendwaitreplydoesnotreturnalthoughreplywassent>`
+     - ``LossOfFunction``, ``PartialFunction``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_SendWaitReply``
+   * - :ref:`SendWaitReplyReceivesWrongServerData <safety-analysis-messagepassing-sendwaitreplyreceiveswrongserverdata>`
+     - ``Corrupted``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_SendWaitReply``
+   * - :ref:`SendWaitReplyReturnsErrorAlthoughSuccessful <safety-analysis-messagepassing-sendwaitreplyreturnserroralthoughsuccessful>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_SendWaitReply``
+   * - :ref:`ReturnsNoFailureAlthoughFailed <safety-analysis-messagepassing-returnsnofailurealthoughfailed>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_SendWaitReply``
+   * - :ref:`SendWithCallbackFinishesSuccessfullyButErrorIsReturned <safety-analysis-messagepassing-sendwithcallbackfinishessuccessfullybuterrorisreturned>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_SendWithCallback``
+   * - :ref:`SendWithCallbackFinishesSuccessfullyButCallbackIsNotCalled <safety-analysis-messagepassing-sendwithcallbackfinishessuccessfullybutcallbackisnotcalled>`
+     - ``LossOfFunction``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_SendWithCallback``
+   * - :ref:`SendWithCallbackFailsButNoErrorIsReturned <safety-analysis-messagepassing-sendwithcallbackfailsbutnoerrorisreturned>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_SendWithCallback``
+   * - :ref:`SendWithCallbackBlocksAndDoesNotReturnDirectly <safety-analysis-messagepassing-sendwithcallbackblocksanddoesnotreturndirectly>`
+     - ``DelayedFunction``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_SendWithCallback``
+   * - :ref:`ReplyCallbackNotInvokedForReplyOnMessage <safety-analysis-messagepassing-replycallbacknotinvokedforreplyonmessage>`
+     - ``LossOfFunction``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_ReplyCallback_operator_call``
+   * - :ref:`ReplyCallbackInvokedForUnrelatedReply <safety-analysis-messagepassing-replycallbackinvokedforunrelatedreply>`
+     - ``LossOfFunction``, ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_ReplyCallback_operator_call``
+   * - :ref:`ReplyCallbackReceivesWrongMessageContent <safety-analysis-messagepassing-replycallbackreceiveswrongmessagecontent>`
+     - ``Corrupted``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_ReplyCallback_operator_call``
+   * - :ref:`ErrorIsNotForwardedToReplyCallback <safety-analysis-messagepassing-errorisnotforwardedtoreplycallback>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_ReplyCallback_operator_call``
+   * - :ref:`ReplyCallbackIsInvokedOutOfSequence <safety-analysis-messagepassing-replycallbackisinvokedoutofsequence>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_ReplyCallback_operator_call``
+   * - :ref:`CallbackHasNotBeenRegistered <safety-analysis-messagepassing-callbackhasnotbeenregistered>`
+     - ``LossOfFunction``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_Start``, ``message_passing_api.score_message_passing_IServer_StartListening``
+   * - :ref:`StateCallbackNotInvokedForStateChange <safety-analysis-messagepassing-statecallbacknotinvokedforstatechange>`
+     - ``LossOfFunction``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_StateCallback_operator_call``
+   * - :ref:`StateCallbackReceivesWrongState <safety-analysis-messagepassing-statecallbackreceiveswrongstate>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_StateCallback_operator_call``
+   * - :ref:`ConnectionStateUpdateIsNotTriggerToSetToReady <safety-analysis-messagepassing-connectionstateupdateisnottriggertosettoready>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_Start``, ``message_passing_api.score_message_passing_IClientConnection_GetState``
+   * - :ref:`ConnectionErrorDoesNotTriggerStateUpdateToStopped <safety-analysis-messagepassing-connectionerrordoesnottriggerstateupdatetostopped>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_Start``, ``message_passing_api.score_message_passing_IClientConnection_GetState``
+   * - :ref:`SuccessfulRestartDoesNotTriggerStateUpdateToReady <safety-analysis-messagepassing-successfulrestartdoesnottriggerstateupdatetoready>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_Restart``, ``message_passing_api.score_message_passing_IClientConnection_GetState``
+   * - :ref:`ConnectionErrorDuringRestartDoesNotTriggerStateUpdateToStopped <safety-analysis-messagepassing-connectionerrorduringrestartdoesnottriggerstateupdatetostopped>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_Restart``, ``message_passing_api.score_message_passing_IClientConnection_GetState``
+   * - :ref:`SuccessfulStopDoesNotTriggerStateUpdateToStopped <safety-analysis-messagepassing-successfulstopdoesnottriggerstateupdatetostopped>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_Stop``, ``message_passing_api.score_message_passing_IClientConnection_GetState``
+   * - :ref:`StateCallbackIsInvokedOutOfSequence <safety-analysis-messagepassing-statecallbackisinvokedoutofsequence>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_StateCallback_operator_call``
+   * - :ref:`NotifyCallbackNotInvokedForNotificationEvent <safety-analysis-messagepassing-notifycallbacknotinvokedfornotificationevent>`
+     - ``LossOfFunction``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_NotifyCallback_operator_call``
+   * - :ref:`NotifyCallbackReceivesWrongMessageContent <safety-analysis-messagepassing-notifycallbackreceiveswrongmessagecontent>`
+     - ``Corrupted``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_NotifyCallback_operator_call``
+   * - :ref:`NotifyCallbackIsInvokedOutOfSequence <safety-analysis-messagepassing-notifycallbackisinvokedoutofsequence>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IClientConnection_NotifyCallback_operator_call``
+   * - :ref:`StartListeningFailedButNoErrorReturned <safety-analysis-messagepassing-startlisteningfailedbutnoerrorreturned>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IServer_StartListening``
+   * - :ref:`StartListeningSuccessfulButErrorReturned <safety-analysis-messagepassing-startlisteningsuccessfulbuterrorreturned>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IServer_StartListening``
+   * - :ref:`CallbacksAreStillCalled <safety-analysis-messagepassing-callbacksarestillcalled>`
+     - ``UnintendedFunction``
+     - B
+     - ``message_passing_api.score_message_passing_IServer_StopListening``
+   * - :ref:`GetClientIdentityReturnsWrongClientIdentity <safety-analysis-messagepassing-getclientidentityreturnswrongclientidentity>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IServerConnection_GetClientIdentity``
+   * - :ref:`GetUserDataReturnsWrongUserData <safety-analysis-messagepassing-getuserdatareturnswronguserdata>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IServerConnection_GetUserData``
+   * - :ref:`ReplyReturnsErrorAlthoughSuccessful <safety-analysis-messagepassing-replyreturnserroralthoughsuccessful>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IServerConnection_Reply``
+   * - :ref:`ReplyDoesNotReturnErrorForFailure <safety-analysis-messagepassing-replydoesnotreturnerrorforfailure>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IServerConnection_Reply``
+   * - :ref:`ReplyBufferIsAccessedAfterCallFinished <safety-analysis-messagepassing-replybufferisaccessedaftercallfinished>`
+     - ``UnintendedFunction``, ``Corrupted``
+     - B
+     - ``message_passing_api.score_message_passing_IServerConnection_Reply``
+   * - :ref:`NotifyReturnsErrorAlthoughSuccessful <safety-analysis-messagepassing-notifyreturnserroralthoughsuccessful>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IServerConnection_Notify``
+   * - :ref:`NotifyDoesNotReturnErrorForFailure <safety-analysis-messagepassing-notifydoesnotreturnerrorforfailure>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IServerConnection_Notify``
+   * - :ref:`NotifyBufferIsAccessedAfterCallFinished <safety-analysis-messagepassing-notifybufferisaccessedaftercallfinished>`
+     - ``UnintendedFunction``, ``Corrupted``
+     - B
+     - ``message_passing_api.score_message_passing_IServerConnection_Notify``
+   * - :ref:`RequestDisconnectDoesNotDisconnectConnection <safety-analysis-messagepassing-requestdisconnectdoesnotdisconnectconnection>`
+     - ``LossOfFunction``
+     - B
+     - ``message_passing_api.score_message_passing_IServerConnection_RequestDisconnect``
+   * - :ref:`IsCalledForWrongConnection <safety-analysis-messagepassing-iscalledforwrongconnection>`
+     - ``LossOfFunction``, ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IConnectionHandler_OnMessageSent``, ``message_passing_api.score_message_passing_IConnectionHandler_OnMessageSentWithReply``, ``message_passing_api.score_message_passing_IConnectionHandler_OnDisconnect``
+   * - :ref:`UsersErrorReturnValueNotHandledByFramework <safety-analysis-messagepassing-userserrorreturnvaluenothandledbyframework>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_IConnectionHandler_OnMessageSent``, ``message_passing_api.score_message_passing_IConnectionHandler_OnMessageSentWithReply``, ``message_passing_api.score_message_passing_MessageCallback_operator_call``
+   * - :ref:`ReceivesWrongMessageContent <safety-analysis-messagepassing-receiveswrongmessagecontent>`
+     - ``Corrupted``
+     - B
+     - ``message_passing_api.score_message_passing_IConnectionHandler_OnMessageSent``, ``message_passing_api.score_message_passing_IConnectionHandler_OnMessageSentWithReply``, ``message_passing_api.score_message_passing_MessageCallback_operator_call``
+   * - :ref:`UserDataReturnValueIsNotRegistered <safety-analysis-messagepassing-userdatareturnvalueisnotregistered>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_ConnectCallback_operator_call``
+   * - :ref:`UserErrorIsNotHandled <safety-analysis-messagepassing-usererrorisnothandled>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_ConnectCallback_operator_call``
+   * - :ref:`ConnectCallbackIsNotInvoked <safety-analysis-messagepassing-connectcallbackisnotinvoked>`
+     - ``LossOfFunction``
+     - B
+     - ``message_passing_api.score_message_passing_ConnectCallback_operator_call``
+   * - :ref:`ConnectCallbackIsInvokedOutOfSequence <safety-analysis-messagepassing-connectcallbackisinvokedoutofsequence>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_ConnectCallback_operator_call``
+   * - :ref:`DisconnectCallbackIsNotInvoked <safety-analysis-messagepassing-disconnectcallbackisnotinvoked>`
+     - ``LossOfFunction``
+     - B
+     - ``message_passing_api.score_message_passing_DisconnectCallback_operator_call``
+   * - :ref:`DisconnectCallbackInvokedAlthoughConnectionHandlerRegistered <safety-analysis-messagepassing-disconnectcallbackinvokedalthoughconnectionhandlerregistered>`
+     - ``LossOfFunction``, ``UnintendedFunction``
+     - B
+     - ``message_passing_api.score_message_passing_DisconnectCallback_operator_call``
+   * - :ref:`DisconnectCallbackIsInvokedOutOfSequence <safety-analysis-messagepassing-disconnectcallbackisinvokedoutofsequence>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_DisconnectCallback_operator_call``
+   * - :ref:`MessageCallbackIsNotInvoked <safety-analysis-messagepassing-messagecallbackisnotinvoked>`
+     - ``LossOfFunction``
+     - B
+     - ``message_passing_api.score_message_passing_MessageCallback_operator_call``
+   * - :ref:`MessageCallbackInvokedAlthoughConnectionHandlerRegistered <safety-analysis-messagepassing-messagecallbackinvokedalthoughconnectionhandlerregistered>`
+     - ``LossOfFunction``, ``UnintendedFunction``
+     - B
+     - ``message_passing_api.score_message_passing_MessageCallback_operator_call``
+   * - :ref:`MessageCallbackIsInvokedOutOfSequence <safety-analysis-messagepassing-messagecallbackisinvokedoutofsequence>`
+     - ``Wrong``
+     - B
+     - ``message_passing_api.score_message_passing_MessageCallback_operator_call``
+
+
+Failure Modes
+-------------
+
+.. dropdown:: MessagePassing.CreateReturnsNullAlthoughSuccessful
+   :name: safety-analysis-messagepassing-createreturnsnullalthoughsuccessful
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientFactory_Create``, ``message_passing_api.score_message_passing_IServerFactory_Create``
+
+      .. grid-item-card:: Failure Effect
+
+         The user would dereference the returned pointer as if it were a valid IClientConnection/IServer instance, e.g. by calling its methods, which would lead to an application crash.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         Create returns a null pointer although the operation was successful and a valid IClientConnection/IServer instance should have been returned.
+
+.. dropdown:: MessagePassing.SendAllocatesHeapMemory
+   :name: safety-analysis-messagepassing-sendallocatesheapmemory
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_Send``, ``message_passing_api.score_message_passing_IClientConnection_SendWaitReply``, ``message_passing_api.score_message_passing_IClientConnection_SendWithCallback``, ``message_passing_api.score_message_passing_IServerConnection_Reply``, ``message_passing_api.score_message_passing_IServerConnection_Notify``
+
+      .. grid-item-card:: Failure Effect
+
+         The operation allocates new heap memory, which could lead to memory exhaustion and break the component's expectations.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         An operation is allocating new heap memory although all memory should be pre-allocated.
+
+.. dropdown:: MessagePassing.FactoryConstructorIgnoresMemoryResource
+   :name: safety-analysis-messagepassing-factoryconstructorignoresmemoryresource
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_ClientFactory_ClientFactory``, ``message_passing_api.score_message_passing_ServerFactory_ServerFactory``
+
+      .. grid-item-card:: Failure Effect
+
+         The factory's Engine uses a different memory resource than the application supplied, so its allocations bypass the application's intended memory budget or allocation controls and may exhaust resources needed by other parts of the application.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The Factory is constructed with a memory resource, but this memory resource is not used when constructing the factory's used Engine.
+
+.. dropdown:: MessagePassing.GetEngineDoesNotReturnRelatedEngine
+   :name: safety-analysis-messagepassing-getenginedoesnotreturnrelatedengine
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_ClientFactory_GetEngine``, ``message_passing_api.score_message_passing_ServerFactory_GetEngine``
+
+      .. grid-item-card:: Failure Effect
+
+         The application receives an unrelated Engine and may believe that its factories or connections share the intended Engine, memory resource, and execution context when they do not. This can cause unexpected resource use or concurrent access to application state.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The Factory does not return the Engine that the factory was constructed with.
+
+.. dropdown:: MessagePassing.EngineDoesNotUseProvidedMemoryResource
+   :name: safety-analysis-messagepassing-enginedoesnotuseprovidedmemoryresource
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_Engine_Engine``
+
+      .. grid-item-card:: Failure Effect
+
+         Engine allocations use a different memory resource than the application supplied, bypassing its intended memory budget or allocation controls and potentially causing resource exhaustion or failure to provide messaging service.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The Engine is getting constructed with a memory resource that is not the one that has been provided in the constructor.
+
+.. dropdown:: MessagePassing.ConnectionDoesNotShareProvidedEngineResources
+   :name: safety-analysis-messagepassing-connectiondoesnotshareprovidedengineresources
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_Start``, ``message_passing_api.score_message_passing_IClientConnection_Restart``, ``message_passing_api.score_message_passing_IClientConnection_Stop``, ``message_passing_api.score_message_passing_IClientConnection_Send``, ``message_passing_api.score_message_passing_IClientConnection_SendWaitReply``, ``message_passing_api.score_message_passing_IClientConnection_SendWithCallback``, ``message_passing_api.score_message_passing_IServer_StartListening``, ``message_passing_api.score_message_passing_IServer_StopListening``
+
+      .. grid-item-card:: Failure Effect
+
+         The connection or server runs on a separate Engine instead of the shared one, so the application may consume additional resources and callbacks may execute concurrently with work it expected to share an execution context, risking races in shared application state.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         A client connection or server created from a Factory that ignores its caller-provided Engine ends up backed by a different, unshared Engine instance. The connection/server silently consumes its own additional background thread and memory resource instead of the ones the caller explicitly shared across its Factories, and any serialization the caller relied upon from that sharing is lost.
+
+.. dropdown:: MessagePassing.FirstConnectAttemptUsesWrongExecutionContext
+   :name: safety-analysis-messagepassing-firstconnectattemptuseswrongexecutioncontext
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_Start``, ``message_passing_api.score_message_passing_IClientConnection_Restart``
+
+      .. grid-item-card:: Failure Effect
+
+         The initial connection attempt runs on an unexpected thread or with unexpected blocking: Start or Restart may return before the attempt when the application expects it to be synchronous, or block the caller when it expects asynchronous behavior. If called from a callback, unexpected synchronous work can also cause a deadlock.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The first connection attempt is performed on the calling thread although ClientConfig::sync_first_connect is not configured, or the engine's background thread is used although sync_first_connect is configured.
+
+.. dropdown:: MessagePassing.RestartDoesNotRestartConnectionAlthoughStopped
+   :name: safety-analysis-messagepassing-restartdoesnotrestartconnectionalthoughstopped
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_Restart``
+
+      .. grid-item-card:: Failure Effect
+
+         Users would assume that the connection is being re-established and will eventually become available for communication, but it silently remains stopped; since Restart is void and establishment can be asynchronous, readiness is not guaranteed immediately on return, so the missing attempt may go unnoticed and any operations relying on the connection could be delayed indefinitely or lead to data loss.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         Restart is called on a connection that is in the state 'kStopped', but no new connection establishment attempt is initiated and the connection remains in the 'kStopped' state.
+
+.. dropdown:: MessagePassing.RestartChangesConnectionStateAlthoughNotStopped
+   :name: safety-analysis-messagepassing-restartchangesconnectionstatealthoughnotstopped
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_Restart``
+
+      .. grid-item-card:: Failure Effect
+
+         The currently in use connection might be restarted and any ongoing communication might be interrupted which could lead to data loss.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         Restart is called on a connection that is not in the state 'kStopped' but the connection will be restarted anyways.
+
+.. dropdown:: MessagePassing.GetStateReturnsWrongConnectionState
+   :name: safety-analysis-messagepassing-getstatereturnswrongconnectionstate
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_GetState``
+
+      .. grid-item-card:: Failure Effect
+
+         If GetState is used in a polling loop to detect a relevant state might miss this and leave the loop to early or never leave it.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         GetState returns a wrong connection state that the connection never has been in.
+
+.. dropdown:: MessagePassing.GetStopReasonReturnsWrongStopReason
+   :name: safety-analysis-messagepassing-getstopreasonreturnswrongstopreason
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_GetStopReason``
+
+      .. grid-item-card:: Failure Effect
+
+         User applications might rely on the stop reason to determine recovery mechanism and the wrong stop reason might lead to the wrong error handling.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         GetStopReason returns a wrong stop reason that does not match the actual stop reason.
+
+.. dropdown:: MessagePassing.BufferIsAccessedAfterCallFinished
+   :name: safety-analysis-messagepassing-bufferisaccessedaftercallfinished
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`UnintendedFunction` :bdg-info:`Corrupted`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_Send``, ``message_passing_api.score_message_passing_IClientConnection_SendWaitReply``, ``message_passing_api.score_message_passing_IClientConnection_SendWithCallback``
+
+      .. grid-item-card:: Failure Effect
+
+         Since the application may already have reused or released the buffer once the call returns, a continued access by the operation can read stale or already-overwritten content, write corrupted bytes into data still being transmitted or into the application's own memory, or, once the memory has been released, cause a use-after-free.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The operation continues to access a buffer supplied by the caller (the outgoing message buffer for Send/SendWaitReply/SendWithCallback, or the reply buffer written by SendWaitReply) after the call has returned, although the client application remains entitled to reuse or release that buffer at that point.
+
+.. dropdown:: MessagePassing.ReturnsFailureAlthoughSendWasSuccessful
+   :name: safety-analysis-messagepassing-returnsfailurealthoughsendwassuccessful
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_Send``
+
+      .. grid-item-card:: Failure Effect
+
+         The user application might assume that the send operation failed and take unnecessary resends or error reporting.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         Although the Send call was successful an error is returned.
+
+.. dropdown:: MessagePassing.ReturnsNoFailureAlthoughSendFailed
+   :name: safety-analysis-messagepassing-returnsnofailurealthoughsendfailed
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_Send``
+
+      .. grid-item-card:: Failure Effect
+
+         Due to a missing error return value the application assumes the data was sent successfully, skipping a potential resend and therefore causing data loss.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The send call failed, but the expected error code is not reported.
+
+.. dropdown:: MessagePassing.SendCallBlocksAndDoesNotReturnDirectly
+   :name: safety-analysis-messagepassing-sendcallblocksanddoesnotreturndirectly
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`DelayedFunction`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_Send``
+
+      .. grid-item-card:: Failure Effect
+
+         The user application might experience unexpected delays, potentially leading to timeouts or degraded performance.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The call of Send does not return directly but blocks longer than expected, including in the documented configuration where this is guaranteed not to happen, e.g. an ASIL B client sending to a QM server with messages queued on the client side (ClientConfig::maxQueuedSends configured to be non-zero).
+
+.. dropdown:: MessagePassing.SendDoesNotDeferForPendingReplyWhenFullyOrderedConfigured
+   :name: safety-analysis-messagepassing-senddoesnotdeferforpendingreplywhenfullyorderedconfigured
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_Send``
+
+      .. grid-item-card:: Failure Effect
+
+         Later traffic on the connection may be sent and reach the server before the preceding request/reply exchange has completed, potentially violating protocol steps that depend on that exchange having finished first.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         Although ClientConfig::fully_ordered is configured, a Send call is transmitted immediately while a SendWaitReply/SendWithCallback reply is still pending on the same connection.
+
+.. dropdown:: MessagePassing.SendQueueCapacityDoesNotMatchConfiguration
+   :name: safety-analysis-messagepassing-sendqueuecapacitydoesnotmatchconfiguration
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_Send``, ``message_passing_api.score_message_passing_IClientConnection_SendWaitReply``, ``message_passing_api.score_message_passing_IClientConnection_SendWithCallback``
+
+      .. grid-item-card:: Failure Effect
+
+         Those rejected calls might lead to data loss or degraded performance if calls have to be retriggered.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The send queue does not provide as many slots as actually configured and expected and therefore calls are rejected.
+
+.. dropdown:: MessagePassing.SendWaitReplyDoesNotReturnAlthoughReplyWasSent
+   :name: safety-analysis-messagepassing-sendwaitreplydoesnotreturnalthoughreplywassent
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`LossOfFunction` :bdg-info:`PartialFunction`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_SendWaitReply``
+
+      .. grid-item-card:: Failure Effect
+
+         The user application might experience unexpected delays, potentially leading to timeouts or degraded performance.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The call of SendWaitReply does not return and hangs indefinitely although the server has sent the reply.
+
+.. dropdown:: MessagePassing.SendWaitReplyReceivesWrongServerData
+   :name: safety-analysis-messagepassing-sendwaitreplyreceiveswrongserverdata
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Corrupted`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_SendWaitReply``
+
+      .. grid-item-card:: Failure Effect
+
+         A user application will work on wrong data which will lead to a corrupt system.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The call of SendWaitReply will return the wrong server data as a response, i.e. different from what the server actually sent.
+
+.. dropdown:: MessagePassing.SendWaitReplyReturnsErrorAlthoughSuccessful
+   :name: safety-analysis-messagepassing-sendwaitreplyreturnserroralthoughsuccessful
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_SendWaitReply``
+
+      .. grid-item-card:: Failure Effect
+
+         The user application might assume that the send operation failed and take unnecessary resends or error reporting.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         SendWaitReply returns an error although the operation was successful.
+
+.. dropdown:: MessagePassing.ReturnsNoFailureAlthoughFailed
+   :name: safety-analysis-messagepassing-returnsnofailurealthoughfailed
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_SendWaitReply``
+
+      .. grid-item-card:: Failure Effect
+
+         Due to a missing error return value the application assumes the data was sent successfully, skipping a potential resend and therefore causing data loss.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         SendWaitReply does not report an error although the operation failed.
+
+.. dropdown:: MessagePassing.SendWithCallbackFinishesSuccessfullyButErrorIsReturned
+   :name: safety-analysis-messagepassing-sendwithcallbackfinishessuccessfullybuterrorisreturned
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_SendWithCallback``
+
+      .. grid-item-card:: Failure Effect
+
+         The user application might assume that the send operation failed and take unnecessary resends or error reporting.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         SendWithCallback returns an error although the call was successfully accepted/armed.
+
+.. dropdown:: MessagePassing.SendWithCallbackFinishesSuccessfullyButCallbackIsNotCalled
+   :name: safety-analysis-messagepassing-sendwithcallbackfinishessuccessfullybutcallbackisnotcalled
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`LossOfFunction`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_SendWithCallback``
+
+      .. grid-item-card:: Failure Effect
+
+         The user application will not be able to receive the reply, which leads to data loss.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         SendWithCallback was successfully accepted/armed and a terminal reply or error event for it has occurred, but the provided callback is not invoked.
+
+.. dropdown:: MessagePassing.SendWithCallbackFailsButNoErrorIsReturned
+   :name: safety-analysis-messagepassing-sendwithcallbackfailsbutnoerrorisreturned
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_SendWithCallback``
+
+      .. grid-item-card:: Failure Effect
+
+         The user application might assume that the communication was successful and will not retrigger the send.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         SendWithCallback fails during the call (i.e. error occurs directly during the call and not on callback level) but returns no error code.
+
+.. dropdown:: MessagePassing.SendWithCallbackBlocksAndDoesNotReturnDirectly
+   :name: safety-analysis-messagepassing-sendwithcallbackblocksanddoesnotreturndirectly
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`DelayedFunction`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_SendWithCallback``
+
+      .. grid-item-card:: Failure Effect
+
+         The user application might experience unexpected delays, potentially leading to timeouts or degraded performance.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The call of SendWithCallback does not return directly but blocks longer than expected, including in the documented configuration where this is guaranteed not to happen, e.g. an ASIL B client sending to a QM server with messages queued on the client side (ClientConfig::maxQueuedSends configured to be non-zero).
+
+.. dropdown:: MessagePassing.ReplyCallbackNotInvokedForReplyOnMessage
+   :name: safety-analysis-messagepassing-replycallbacknotinvokedforreplyonmessage
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`LossOfFunction`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_ReplyCallback_operator_call``
+
+      .. grid-item-card:: Failure Effect
+
+         The user application will not be able to react on the incoming reply leading to degraded system functionality and data loss.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         A reply is received for a message that has been sent via SentWithCallback, but the related ReplyCallback is not invoked.
+
+.. dropdown:: MessagePassing.ReplyCallbackInvokedForUnrelatedReply
+   :name: safety-analysis-messagepassing-replycallbackinvokedforunrelatedreply
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`LossOfFunction` :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_ReplyCallback_operator_call``
+
+      .. grid-item-card:: Failure Effect
+
+         The application might react to a reply with a callback implementation that does not fit this reply, causing degraded system functionality.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         A ReplyCallback is invoked although the reply is for a message that has not been sent with a ReplyCallback or with a different ReplyCallback.
+
+.. dropdown:: MessagePassing.ReplyCallbackReceivesWrongMessageContent
+   :name: safety-analysis-messagepassing-replycallbackreceiveswrongmessagecontent
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Corrupted`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_ReplyCallback_operator_call``
+
+      .. grid-item-card:: Failure Effect
+
+         Based on the wrongly received message content the callback implementation might react in an unintended way, causing degraded system functionality or an application crash.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The ReplyCallback receives message content that does not match the message that was sent by the server.
+
+.. dropdown:: MessagePassing.ErrorIsNotForwardedToReplyCallback
+   :name: safety-analysis-messagepassing-errorisnotforwardedtoreplycallback
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_ReplyCallback_operator_call``
+
+      .. grid-item-card:: Failure Effect
+
+         Instead of handling the error directly a potential error might not be detected and the systems runs in a potential invalid state.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The message_passing framework does not report an error that occurred while receiving the reply to the callback.
+
+.. dropdown:: MessagePassing.ReplyCallbackIsInvokedOutOfSequence
+   :name: safety-analysis-messagepassing-replycallbackisinvokedoutofsequence
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_ReplyCallback_operator_call``
+
+      .. grid-item-card:: Failure Effect
+
+         When the callback is being processed the application state might not be correct, causing an incorrect behavior and degraded system functionality.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The ReplyCallback is invoked in a way that violates the guaranteed sequencing.
+
+.. dropdown:: MessagePassing.CallbackHasNotBeenRegistered
+   :name: safety-analysis-messagepassing-callbackhasnotbeenregistered
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`LossOfFunction`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_Start``, ``message_passing_api.score_message_passing_IServer_StartListening``
+
+      .. grid-item-card:: Failure Effect
+
+         The missing callback will lead to wrong application behavior and degraded functionality, because a connection state will not be considered, incoming messages will not be considered or the application behaves differently due to missing state information.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The provided callback has not been registered and later calls on it will not be reported to the user application.
+
+.. dropdown:: MessagePassing.StateCallbackNotInvokedForStateChange
+   :name: safety-analysis-messagepassing-statecallbacknotinvokedforstatechange
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`LossOfFunction`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_StateCallback_operator_call``
+
+      .. grid-item-card:: Failure Effect
+
+         The user application will not be able to react on a state change, and (re)establish communication to the server, which could lead to data loss.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The registered StateCallback is not being invoked although a state change occurred for the related IClientConnection.
+
+.. dropdown:: MessagePassing.StateCallbackReceivesWrongState
+   :name: safety-analysis-messagepassing-statecallbackreceiveswrongstate
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_StateCallback_operator_call``
+
+      .. grid-item-card:: Failure Effect
+
+         Due to the wrong state the user application might trigger the wrong action and therefore closing or restarting a valid connection, causing data loss or degraded system performance.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The StateCallback is invoked with a wrong state that does not match the actual state of the connection.
+
+.. dropdown:: MessagePassing.ConnectionStateUpdateIsNotTriggerToSetToReady
+   :name: safety-analysis-messagepassing-connectionstateupdateisnottriggertosettoready
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_Start``, ``message_passing_api.score_message_passing_IClientConnection_GetState``
+
+      .. grid-item-card:: Failure Effect
+
+         The user application might indefinitely wait for the connection to be ready and therefore cause system delay.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         Start was called and the connection could be established but the connection's internal state is never transitioned to 'kReady'. Future operations will imply that the connection is not ready and cannot be used.
+
+.. dropdown:: MessagePassing.ConnectionErrorDoesNotTriggerStateUpdateToStopped
+   :name: safety-analysis-messagepassing-connectionerrordoesnottriggerstateupdatetostopped
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_Start``, ``message_passing_api.score_message_passing_IClientConnection_GetState``
+
+      .. grid-item-card:: Failure Effect
+
+         The user application might assume that the connection is still valid and send data, causing data loss or unnecessary resend attempts.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         During the call of Start a connection error occurred but the connection's internal state is never transitioned to 'kStopped'.
+
+.. dropdown:: MessagePassing.SuccessfulRestartDoesNotTriggerStateUpdateToReady
+   :name: safety-analysis-messagepassing-successfulrestartdoesnottriggerstateupdatetoready
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_Restart``, ``message_passing_api.score_message_passing_IClientConnection_GetState``
+
+      .. grid-item-card:: Failure Effect
+
+         The user application might indefinitely wait for the connection to be ready and therefore cause system delay.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         After a successful call of Restart the connection's internal state is never transitioned to 'kReady' and future operations will imply that the connection is not ready and cannot be used.
+
+.. dropdown:: MessagePassing.ConnectionErrorDuringRestartDoesNotTriggerStateUpdateToStopped
+   :name: safety-analysis-messagepassing-connectionerrorduringrestartdoesnottriggerstateupdatetostopped
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_Restart``, ``message_passing_api.score_message_passing_IClientConnection_GetState``
+
+      .. grid-item-card:: Failure Effect
+
+         The user application might assume that the connection is still valid and send data, causing data loss or unnecessary resend attempts.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         During the call of Restart a connection error occurred but the connection's internal state is never transitioned to 'kStopped' and the user does not know about the connection issue.
+
+.. dropdown:: MessagePassing.SuccessfulStopDoesNotTriggerStateUpdateToStopped
+   :name: safety-analysis-messagepassing-successfulstopdoesnottriggerstateupdatetostopped
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_Stop``, ``message_passing_api.score_message_passing_IClientConnection_GetState``
+
+      .. grid-item-card:: Failure Effect
+
+         The user application might assume that the connection is still valid and send data, causing data loss or unnecessary resend attempts.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         After a successful call of Stop the connection's internal state is never transitioned to 'kStopped' and will imply that the connection is still ready and can be used.
+
+.. dropdown:: MessagePassing.StateCallbackIsInvokedOutOfSequence
+   :name: safety-analysis-messagepassing-statecallbackisinvokedoutofsequence
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_StateCallback_operator_call``
+
+      .. grid-item-card:: Failure Effect
+
+         When the callback is being processed the application state might not be correct, causing an incorrect behavior and degraded system functionality.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The StateCallback is invoked in a way that violates the guaranteed sequencing.
+
+.. dropdown:: MessagePassing.NotifyCallbackNotInvokedForNotificationEvent
+   :name: safety-analysis-messagepassing-notifycallbacknotinvokedfornotificationevent
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`LossOfFunction`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_NotifyCallback_operator_call``
+
+      .. grid-item-card:: Failure Effect
+
+         The user application will not be able to react on an incoming notification leading to degraded system functionality and data loss.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The registered NotifyCallback is not being invoked although a notification is received for the related IClientConnection.
+
+.. dropdown:: MessagePassing.NotifyCallbackReceivesWrongMessageContent
+   :name: safety-analysis-messagepassing-notifycallbackreceiveswrongmessagecontent
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Corrupted`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_NotifyCallback_operator_call``
+
+      .. grid-item-card:: Failure Effect
+
+         Based on the wrongly received notification content the application drives incorrect, data-driven behavior, causing degraded system functionality or an application crash.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The NotifyCallback receives message content that does not match the notify message that was sent by the server.
+
+.. dropdown:: MessagePassing.NotifyCallbackIsInvokedOutOfSequence
+   :name: safety-analysis-messagepassing-notifycallbackisinvokedoutofsequence
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IClientConnection_NotifyCallback_operator_call``
+
+      .. grid-item-card:: Failure Effect
+
+         When the callback is being processed the application state might not be correct, causing an incorrect behavior and degraded system functionality.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The NotifyCallback is invoked in a way that violates the guaranteed sequencing.
+
+.. dropdown:: MessagePassing.StartListeningFailedButNoErrorReturned
+   :name: safety-analysis-messagepassing-startlisteningfailedbutnoerrorreturned
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IServer_StartListening``
+
+      .. grid-item-card:: Failure Effect
+
+         The application will not be informed about the error and be able to trigger the intended error handling, but remains in a state where it assumes the server is listening for incoming messages, causing data loss.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         StartListening fails but the intended error is not returned.
+
+.. dropdown:: MessagePassing.StartListeningSuccessfulButErrorReturned
+   :name: safety-analysis-messagepassing-startlisteningsuccessfulbuterrorreturned
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IServer_StartListening``
+
+      .. grid-item-card:: Failure Effect
+
+         The application might incorrectly assume that StartListening failed and trigger unnecessary StartListening calls, decreasing system performance or terminating the application, decreasing the system functionality.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         StartListening succeeds but an error is returned.
+
+.. dropdown:: MessagePassing.CallbacksAreStillCalled
+   :name: safety-analysis-messagepassing-callbacksarestillcalled
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`UnintendedFunction`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IServer_StopListening``
+
+      .. grid-item-card:: Failure Effect
+
+         A callback may access application state captured by reference after StopListening returns, even though the application is permitted to release that state then; this can cause use-after-free, memory corruption, or a crash.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         After StopListening returns, the previously registered callbacks are still accessed by the IServer or invoked for any future connection events.
+
+.. dropdown:: MessagePassing.GetClientIdentityReturnsWrongClientIdentity
+   :name: safety-analysis-messagepassing-getclientidentityreturnswrongclientidentity
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IServerConnection_GetClientIdentity``
+
+      .. grid-item-card:: Failure Effect
+
+         Server application might either not allow communication with valid client, causing decrease of system functionality, or allow communication with an invalid client, causing invalid access and a security issue.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         GetClientIdentity returns a wrong client identity that does not match the actual client identity.
+
+.. dropdown:: MessagePassing.GetUserDataReturnsWrongUserData
+   :name: safety-analysis-messagepassing-getuserdatareturnswronguserdata
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IServerConnection_GetUserData``
+
+      .. grid-item-card:: Failure Effect
+
+         The server application receives another connection's user data or handler and may process a client using the wrong application context, causing incorrect routing or state changes; using an invalid pointer from that data can also crash or corrupt the application.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         GetUserData returns wrong user data that does not match the actual user data for this connection.
+
+.. dropdown:: MessagePassing.ReplyReturnsErrorAlthoughSuccessful
+   :name: safety-analysis-messagepassing-replyreturnserroralthoughsuccessful
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IServerConnection_Reply``
+
+      .. grid-item-card:: Failure Effect
+
+         The application might incorrectly assume that Reply failed and trigger additionally, unnecessary Reply calls, decreasing system performance or terminating the application, decreasing the system functionality.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         Reply returns an error although the reply operation finished successfully.
+
+.. dropdown:: MessagePassing.ReplyDoesNotReturnErrorForFailure
+   :name: safety-analysis-messagepassing-replydoesnotreturnerrorforfailure
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IServerConnection_Reply``
+
+      .. grid-item-card:: Failure Effect
+
+         The application will not be informed about the error and be able to trigger the intended error handling, but remains in a state in which it is not able to send replies, causing data loss.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         Reply does not return an error although the reply operation failed.
+
+.. dropdown:: MessagePassing.ReplyBufferIsAccessedAfterCallFinished
+   :name: safety-analysis-messagepassing-replybufferisaccessedaftercallfinished
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`UnintendedFunction` :bdg-info:`Corrupted`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IServerConnection_Reply``
+
+      .. grid-item-card:: Failure Effect
+
+         Since the application may already have reused or released the buffer once the call returns, a continued access by Reply can read stale or already-overwritten content, write corrupted bytes into data still being transmitted or into the application's own memory, or, once the memory has been released, cause a use-after-free.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         Reply continues to access the provided message buffer after the call has returned, although the server application remains entitled to reuse or release that buffer at that point.
+
+.. dropdown:: MessagePassing.NotifyReturnsErrorAlthoughSuccessful
+   :name: safety-analysis-messagepassing-notifyreturnserroralthoughsuccessful
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IServerConnection_Notify``
+
+      .. grid-item-card:: Failure Effect
+
+         The application might incorrectly assume that Notify failed and trigger unnecessary Notify calls, which decrease system performance, or terminate the application, decreasing the system functionality.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         Notify returns an error although the notify operation finished successfully.
+
+.. dropdown:: MessagePassing.NotifyDoesNotReturnErrorForFailure
+   :name: safety-analysis-messagepassing-notifydoesnotreturnerrorforfailure
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IServerConnection_Notify``
+
+      .. grid-item-card:: Failure Effect
+
+         The application will not be informed about the error and be able to trigger the intended error handling, but remains in a state in which it is not able to send notifications, causing data loss.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         Notify does not return an error although the notify operation failed.
+
+.. dropdown:: MessagePassing.NotifyBufferIsAccessedAfterCallFinished
+   :name: safety-analysis-messagepassing-notifybufferisaccessedaftercallfinished
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`UnintendedFunction` :bdg-info:`Corrupted`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IServerConnection_Notify``
+
+      .. grid-item-card:: Failure Effect
+
+         Since the application may already have reused or released the buffer once the call returns, a continued access by Notify can read stale or already-overwritten content, write corrupted bytes into data still being transmitted or into the application's own memory, or, once the memory has been released, cause a use-after-free.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         Notify continues to access the provided message buffer after the call has returned, although the server application remains entitled to reuse or release that buffer at that point.
+
+.. dropdown:: MessagePassing.RequestDisconnectDoesNotDisconnectConnection
+   :name: safety-analysis-messagepassing-requestdisconnectdoesnotdisconnectconnection
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`LossOfFunction`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IServerConnection_RequestDisconnect``
+
+      .. grid-item-card:: Failure Effect
+
+         The server application assumes the connection has been severed, but the client remains connected and able to continue communicating; a connection the application intended to terminate, e.g. due to a detected fault, keeps consuming resources and processing or sending messages, and the expected disconnect notification is never delivered.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         RequestDisconnect is called for an IServerConnection, but the connection is not actually terminated and remains active.
+
+.. dropdown:: MessagePassing.IsCalledForWrongConnection
+   :name: safety-analysis-messagepassing-iscalledforwrongconnection
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`LossOfFunction` :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IConnectionHandler_OnMessageSent``, ``message_passing_api.score_message_passing_IConnectionHandler_OnMessageSentWithReply``, ``message_passing_api.score_message_passing_IConnectionHandler_OnDisconnect``
+
+      .. grid-item-card:: Failure Effect
+
+         The application might react to an event (incoming message, disconnect) with a method implementation that does not fit to this event, causing degraded system functionality.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         A method is called for a different IServerConnection than it was actually registered for.
+
+.. dropdown:: MessagePassing.UsersErrorReturnValueNotHandledByFramework
+   :name: safety-analysis-messagepassing-userserrorreturnvaluenothandledbyframework
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IConnectionHandler_OnMessageSent``, ``message_passing_api.score_message_passing_IConnectionHandler_OnMessageSentWithReply``, ``message_passing_api.score_message_passing_MessageCallback_operator_call``
+
+      .. grid-item-card:: Failure Effect
+
+         A returned error is silently discarded instead of triggering containment, e.g. closing the connection; as a result, the framework keeps using a connection its own user code has flagged as failed, letting the system continue to run in a potential invalid state.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The user's implementations of OnMessageSent/OnMessageSentWithReply or the MessageCallback return an error, which is not handled by the message_passing framework.
+
+.. dropdown:: MessagePassing.ReceivesWrongMessageContent
+   :name: safety-analysis-messagepassing-receiveswrongmessagecontent
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Corrupted`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_IConnectionHandler_OnMessageSent``, ``message_passing_api.score_message_passing_IConnectionHandler_OnMessageSentWithReply``, ``message_passing_api.score_message_passing_MessageCallback_operator_call``
+
+      .. grid-item-card:: Failure Effect
+
+         Based on the wrongly received message content the method or callback implementation might react in an unintended way, causing degraded system functionality or an application crash.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         OnMessageSent/OnMessageSentWithReply, or the MessageCallback used as its fallback delivery path when no IConnectionHandler is registered, receives a different message content than actually sent by the client.
+
+.. dropdown:: MessagePassing.UserDataReturnValueIsNotRegistered
+   :name: safety-analysis-messagepassing-userdatareturnvalueisnotregistered
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_ConnectCallback_operator_call``
+
+      .. grid-item-card:: Failure Effect
+
+         The intended IConnectionHandler instance will not be considered for this connection and therefore not all functionalities will be available.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The user's ConnectCallback implementation is returning a UserData instance, but the return value is not registered by the message_passing framework.
+
+.. dropdown:: MessagePassing.UserErrorIsNotHandled
+   :name: safety-analysis-messagepassing-usererrorisnothandled
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_ConnectCallback_operator_call``
+
+      .. grid-item-card:: Failure Effect
+
+         Instead of handling the error directly a potential error might not be detected and the systems runs in a potential invalid state.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The user's ConnectCallback implementation is returning an error, but the error is not handled by the message_passing framework.
+
+.. dropdown:: MessagePassing.ConnectCallbackIsNotInvoked
+   :name: safety-analysis-messagepassing-connectcallbackisnotinvoked
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`LossOfFunction`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_ConnectCallback_operator_call``
+
+      .. grid-item-card:: Failure Effect
+
+         The user application will not have the chance to react on the new connection, e.g. register an IConnectionHandler instance, which will lead to a loss of functionality.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         A connection event occurs for an IServer, but the related ConnectCallback is not invoked.
+
+.. dropdown:: MessagePassing.ConnectCallbackIsInvokedOutOfSequence
+   :name: safety-analysis-messagepassing-connectcallbackisinvokedoutofsequence
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_ConnectCallback_operator_call``
+
+      .. grid-item-card:: Failure Effect
+
+         When the callback is being processed the application state might not be correct, causing an incorrect behavior and degraded system functionality.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The ConnectCallback is invoked in a way that violates the guaranteed sequencing.
+
+.. dropdown:: MessagePassing.DisconnectCallbackIsNotInvoked
+   :name: safety-analysis-messagepassing-disconnectcallbackisnotinvoked
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`LossOfFunction`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_DisconnectCallback_operator_call``
+
+      .. grid-item-card:: Failure Effect
+
+         The server application will not be able to react on the disconnect event, which leads to a loss of functionality.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         A disconnect event occurs for an IServerConnection and no IConnectionHandler is registered for this connection, but the related DisconnectCallback is not invoked.
+
+.. dropdown:: MessagePassing.DisconnectCallbackInvokedAlthoughConnectionHandlerRegistered
+   :name: safety-analysis-messagepassing-disconnectcallbackinvokedalthoughconnectionhandlerregistered
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`LossOfFunction` :bdg-info:`UnintendedFunction`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_DisconnectCallback_operator_call``
+
+      .. grid-item-card:: Failure Effect
+
+         The registered IConnectionHandler's OnDisconnect is skipped, so its intended processing and cleanup for the connection never happens; since no DisconnectCallback was registered by the user in this case, the default fallback is an empty callable, and invoking it is undefined behavior that may crash the application.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         A disconnect event occurs for an IServerConnection and although an IConnectionHandler has been registered for this connection, the DisconnectCallback is invoked.
+
+.. dropdown:: MessagePassing.DisconnectCallbackIsInvokedOutOfSequence
+   :name: safety-analysis-messagepassing-disconnectcallbackisinvokedoutofsequence
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_DisconnectCallback_operator_call``
+
+      .. grid-item-card:: Failure Effect
+
+         When the callback is being processed the application state might not be correct, causing an incorrect behavior and degraded system functionality.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The DisconnectCallback is invoked in a way that violates the guaranteed sequencing.
+
+.. dropdown:: MessagePassing.MessageCallbackIsNotInvoked
+   :name: safety-analysis-messagepassing-messagecallbackisnotinvoked
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`LossOfFunction`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_MessageCallback_operator_call``
+
+      .. grid-item-card:: Failure Effect
+
+         The server application will not be able to react on the incoming message, which leads to a loss of data and functionality.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         A message is received on an IServerConnection and no IConnectionHandler is registered for this connection, but the related MessageCallback is not invoked.
+
+.. dropdown:: MessagePassing.MessageCallbackInvokedAlthoughConnectionHandlerRegistered
+   :name: safety-analysis-messagepassing-messagecallbackinvokedalthoughconnectionhandlerregistered
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`LossOfFunction` :bdg-info:`UnintendedFunction`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_MessageCallback_operator_call``
+
+      .. grid-item-card:: Failure Effect
+
+         The registered IConnectionHandler's OnMessageSent/OnMessageSentWithReply is skipped, so its intended processing and cleanup for the message never happens; since no MessageCallback was registered by the user in this case, the default fallback is an empty callable, and invoking it is undefined behavior that may crash the application.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         A message is received on an IServerConnection and although an IConnectionHandler has been registered for this connection, the MessageCallback is invoked.
+
+.. dropdown:: MessagePassing.MessageCallbackIsInvokedOutOfSequence
+   :name: safety-analysis-messagepassing-messagecallbackisinvokedoutofsequence
+
+   .. grid:: 2
+      :gutter: 3
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-info:`Wrong`
+
+      .. grid-item::
+         :class: sd-text-center
+
+         :bdg-warning:`ASIL B`
+
+      .. grid-item-card:: Interface
+
+         ``message_passing_api.score_message_passing_MessageCallback_operator_call``
+
+      .. grid-item-card:: Failure Effect
+
+         When the callback is being processed the application state might not be correct, causing an incorrect behavior and degraded system functionality.
+
+   .. grid:: 1
+
+      .. grid-item-card:: Description
+
+         The MessageCallback is invoked in a way that violates the guaranteed sequencing.
+
+Safety Measures
+---------------
+
+.. grid:: 1
+
+   .. grid-item-card::
+
+      **OsIpcFaultHandling** :bdg-success:`Control Measure` :bdg-warning:`ASIL B` :bdg-light:`v1` :bdg-warning:`Not in an assessment`
+
+      The component shall detect OS IPC transport failures by checking the return value of every OS call.
+
+   .. grid-item-card::
+
+      **SendBufferArgumentValidation** :bdg-success:`Control Measure` :bdg-warning:`ASIL B` :bdg-light:`v1` :bdg-warning:`Not in an assessment`
+
+      The component shall validate all arguments of Send, SendWaitReply, and SendWithCallback before any IPC operation is initiated.
+
+   .. grid-item-card::
+
+      **BE_MessageTooBig** :bdg-success:`Control Measure` :bdg-warning:`ASIL B` :bdg-light:`v1` :bdg-warning:`Not in an assessment`
+
+      The component shall enforce the configured max_send_size, max_reply_size, and max_notify_size limits on every client send path and every server Reply and Notify path.
+
+   .. grid-item-card::
+
+      **BE_SendQueueExhausted** :bdg-success:`Control Measure` :bdg-warning:`ASIL B` :bdg-light:`v1` :bdg-warning:`Not in an assessment`
+
+      The component shall use a pre-allocated, bounded pool for asynchronous client send messages and return an error when the pool is exhausted without blocking or silently dropping the message.
+
