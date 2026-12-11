@@ -1,5 +1,5 @@
 diff --git a/MODULE.bazel b/MODULE.bazel
-index 8b995c6..fe04533 100644
+index 2a218ab..1ca45b7 100644
 --- a/MODULE.bazel
 +++ b/MODULE.bazel
 @@ -56,7 +56,7 @@ bazel_dep(name = "score_bazel_cpp_toolchains", version = "1.1.0", dev_dependency
@@ -11,7 +11,16 @@ index 8b995c6..fe04533 100644
  
  # Temporary override until score_test_scenarios publishes a BCR release with score/ paths.
  git_override(
-@@ -125,7 +125,7 @@ python.toolchain(
+@@ -120,7 +120,7 @@ use_repo(
+ )
+ 
+ # QNX unit tests: rust_test_qnx runs a rust_test in a QEMU microVM booted from a QNX IFS image.
+-bazel_dep(name = "score_qnx_unit_tests", version = "0.3.0", dev_dependency = True)
++bazel_dep(name = "score_qnx_unit_tests", version = "0.3.0")
+ 
+ # IFS (Image File System) toolchains for the microVM boot image, built from the SDP package of
+ # the QCC toolchains above. sdp_version is the QNX 8.0 platform version (see .bazelrc), not the SDP
+@@ -158,7 +158,7 @@ python.toolchain(
      python_version = PYTHON_VERSION,
  )
  

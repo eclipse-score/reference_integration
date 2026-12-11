@@ -43,6 +43,8 @@ struct DriveFrame
     double lead_position_m;
     double lead_speed_mps;
     DrivePhase phase;
+    // score_time SteadyClock when the frame was published; monotonic and shared by all processes.
+    std::int64_t publish_steady_ns;
 };
 
 template <typename Trait>

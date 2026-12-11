@@ -20,7 +20,7 @@
 #include <string>
 #include <vector>
 
-using namespace score::mw::per::kvs;
+using namespace score::kvs;
 using kvs_build_helpers::create_kvs;
 
 namespace {
@@ -38,12 +38,12 @@ public:
         const auto kvs_instance{create_kvs(params)};
         auto& kvs{*kvs_instance};
 
-        auto set_result{kvs.set_value("checksum_test_key", KvsValue{1.0})};
+        auto set_result{kvs.SetValue("checksum_test_key", KvsValue{1.0})};
         if (!set_result) {
             throw std::runtime_error{"Failed to set value"};
         }
 
-        auto flush_result{kvs.flush()};
+        auto flush_result{kvs.Flush()};
         if (!flush_result) {
             throw std::runtime_error{"Failed to flush"};
         }

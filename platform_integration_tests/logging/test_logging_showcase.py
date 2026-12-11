@@ -17,12 +17,38 @@ integration tests. All such tests in this package are combined into a single
 suite by the ``pit`` target in this package's ``BUILD`` file.
 """
 
+import os
+from pathlib import Path
+
 from attribute_plugin import add_test_properties
+from score.itf.plugins.dlt.dlt_window import DltLogRecord
 from showcase_runner import run_showcases
 
 
 @add_test_properties(
-    partially_verifies=["stkh_req__dev_experience__logging_support"],
+    partially_verifies=["stkh_req__logging__support"],
+    test_type="interface-test",
+    derivation_technique="requirements-analysis",
+)
+def test_logging_file_showcase(target):
+    """The kFile logging backend writes a valid DLT binary to the target filesystem."""
+    target.execute("rm -f /tmp/EXA.dlt")
+    output = run_showcases(target, "Logging File Demo")
+    assert "mw::log initialization error" not in output, (
+        f"mw::log fell back to console logging — kFile config was not found:\n{output}"
+    )
+    assert "EXA DFLT" in output, f"logging_app APID/CTID not found — kFile config was not applied:\n{output}"
+
+    local_dlt = str(Path(os.environ["TEST_UNDECLARED_OUTPUTS_DIR"]) / "EXA.dlt")
+    target.download("/tmp/EXA.dlt", local_dlt)
+    record = DltLogRecord(local_dlt)
+    assert record.find(query={"apid": "EXA", "ctid": "DFLT"}, full_match=False), (
+        "EXA.dlt contains no EXA/DFLT messages — kFile backend did not write valid DLT data"
+    )
+
+
+@add_test_properties(
+    partially_verifies=["stkh_req__logging__support"],
     test_type="interface-test",
     derivation_technique="requirements-analysis",
 )

@@ -1,10 +1,10 @@
 {
-    "schema_version": 2,
+    "schema_version": 3,
     "defaults": {
         "deployment_config": {
             "bin_dir": "/showcases/bin/",
             "working_dir": "/showcases/data/drive_replay",
-            "activation_retry_attempts": 1,
+            "activation_attempts": 2,
             "activation_retry_delay_ms": 500,
             "sandbox": {
                 "uid": 0,
@@ -60,6 +60,42 @@
                 "working_dir": "/usr/bin/datarouter"
             }
         },
+        "config_daemon": {
+            "description": "Config daemon of score_config_management, offers the FCW thresholds (etc/demo_parameters.json) via mw::com",
+            "component_properties": {
+                "binary_name": "config_daemon",
+                "application_profile": {
+                    "application_type": "Native"
+                },
+                "depends_on": [
+                    "datarouter"
+                ]
+            },
+            "deployment_config": {
+                "bin_dir": "/usr/bin/config_management/",
+                "environmental_variables": {
+                    "MW_LOG_CONFIG_FILE": "/showcases/data/drive_replay/etc/logging_config_daemon.json"
+                }
+            }
+        },
+        "crypto_daemon": {
+            "description": "Crypto daemon of score_crypto, computes the SHA-256 evidence chain of the warnings",
+            "component_properties": {
+                "binary_name": "crypto_daemon",
+                "application_profile": {
+                    "application_type": "Native"
+                },
+                "depends_on": [
+                    "datarouter"
+                ]
+            },
+            "deployment_config": {
+                "bin_dir": "/usr/bin/crypto/",
+                "environmental_variables": {
+                    "MW_LOG_CONFIG_FILE": "/showcases/data/drive_replay/etc/logging_crypto_daemon.json"
+                }
+            }
+        },
         "state_manager": {
             "description": "Watches Run Target changes and recovers from the degraded Run Target",
             "component_properties": {
@@ -102,10 +138,13 @@
                     "application_type": "Reporting_And_Supervised"
                 },
                 "depends_on": [
-                    "replay_app"
+                    "replay_app",
+                    "config_daemon",
+                    "crypto_daemon"
                 ]
             },
             "deployment_config": {
+                "ready_timeout_ms": 2000,
                 "environmental_variables": {
                     "IDENTIFIER": "warn_app",
                     "MW_LOG_CONFIG_FILE": "/showcases/data/drive_replay/etc/logging_fcw.json",
@@ -119,6 +158,8 @@
             "description": "Full functionality: drive replay with forward collision warning",
             "depends_on": [
                 "datarouter",
+                "config_daemon",
+                "crypto_daemon",
                 "state_manager",
                 "replay_app",
                 "warn_app"
@@ -135,6 +176,8 @@
         "description": "Degraded: the drive continues, the forward collision warning is off",
         "depends_on": [
             "datarouter",
+            "config_daemon",
+            "crypto_daemon",
             "state_manager",
             "replay_app"
         ],

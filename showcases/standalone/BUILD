@@ -11,6 +11,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 load("@rules_cc//cc:defs.bzl", "cc_binary")
+load("@score_lifecycle//:defs.bzl", "launch_manager_config")
 load("//bazel_common:bundlers.bzl", "score_pkg_bundle")
 
 score_pkg_bundle(
@@ -75,6 +76,18 @@ score_pkg_bundle(
 # (//deploy/config_management). This showcase only contributes the manifest
 # that drives the deployed daemon and the console logging config it runs with.
 score_pkg_bundle(
+    name = "logging_file",
+    bins = [],
+    config_data = [
+        "//showcases/standalone:logging_file.score.json",
+    ],
+    custom_layout = {
+        "//showcases/standalone/configs:logging_app_file.json": "logging_app/etc/logging.json",
+    },
+    package_dir = "standalone",
+)
+
+score_pkg_bundle(
     name = "config_management",
     bins = [],
     config_data = [
@@ -127,14 +140,50 @@ score_pkg_bundle(
     package_dir = "standalone",
 )
 
-# Build-only bundle: it is part of the showcases solely to make sure the crypto
-# daemon and cryptoki get built for QNX, which would otherwise not be verified
-# in the integration. Running them is a follow-up activity.
+exports_files(["run_crypto_check.sh"])
+
 score_pkg_bundle(
     name = "crypto",
     bins = [
-        "@score_crypto//score/crypto/src/daemon:crypto_daemon",
         "@score_crypto//score/cryptoki:cryptoki_cdylib",
+        "@score_crypto//examples:hashing_example",
+        "//showcases/standalone:run_crypto_check.sh",
     ],
+    config_data = ["//showcases/standalone:crypto.score.json"],
+    custom_layout = {
+        "//showcases/standalone/configs:crypto_daemon_minimal_bin": "crypto_daemon_minimal.bin",
+    },
+    package_dir = "standalone",
+)
+
+launch_manager_config(
+    name = "lifecycle_run_target_recovery_configs",
+    config = "//showcases/standalone/configs:lifecycle_run_target_recovery_lm_config.json",
+    flatbuffer_out_dir = "etc",
+)
+
+# The launch manager, the lifecycle control client and the supervised apps are
+# built from @score_lifecycle. The signal helper is not packaged here: it is
+# shipped once by //showcases/simple_lifecycle at /showcases/bin/lifecycle_signal.sh
+# (as is rust_health_monitor_supervised_app),
+# and packaging it twice makes mkifs fail on duplicate entries. The logging
+# configuration is taken directly from //showcases/simple_lifecycle.
+score_pkg_bundle(
+    name = "lifecycle_run_target_recovery",
+    bins = [
+        "@score_lifecycle//score/launch_manager",
+        "@score_lifecycle//examples/c_alive_supervised_app",
+        "@score_lifecycle//examples/cpp_alive_supervised_app",
+        "@score_lifecycle//examples/cpp_lifecycle_app",
+        "@score_lifecycle//examples/control_application:lmcontrol",
+    ],
+    config_data = ["//showcases/standalone:lifecycle_run_target_recovery.score.json"],
+    custom_layout = {
+        ":lifecycle_run_target_recovery_configs": "etc/",
+        "//showcases/simple_lifecycle/configs:logging.json": "etc/logging.json",
+        # The launch manager serves lm_control over mw::com and reads this
+        # from ./etc relative to its working directory; without it it aborts.
+        "@score_lifecycle//score/launch_manager:example_com_config": "etc/mw_com_config.json",
+    },
     package_dir = "standalone",
 )

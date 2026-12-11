@@ -116,6 +116,9 @@ class Metadata:
                     resolved dependency versions forced.
             dependable_element_docs: Labels of the module's dependable element sphinx targets.
                     scripts/module_tests.py builds them and keeps their HTML for the main docs.
+            static_analysis: The static analyses ref_int runs on the module: "codeql" (its
+                    //quality/static_analysis:codeql target) and/or "lint" (its --config=lint).
+                    Empty means none; see scripts/module_tests.py list-static-analysis-modules.
     """
 
     code_root_path: str = "//score/..."
@@ -128,6 +131,7 @@ class Metadata:
     integration_test_config: list[str] = field(default_factory=lambda: [])
     test_args: list[str] = field(default_factory=lambda: [])
     dependable_element_docs: list[str] = field(default_factory=lambda: [])
+    static_analysis: list[str] = field(default_factory=lambda: [])
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> Metadata:
@@ -150,6 +154,7 @@ class Metadata:
             integration_test_config=data.get("integration_test_config", []),
             test_args=data.get("test_args", []),
             dependable_element_docs=data.get("dependable_element_docs", []),
+            static_analysis=data.get("static_analysis", []),
         )
 
     def to_dict(self) -> Dict[str, Any]:
@@ -171,6 +176,8 @@ class Metadata:
             "test_args": self.test_args,
             # Only where set, so modules without dependable element docs keep their JSON unchanged.
             **({"dependable_element_docs": self.dependable_element_docs} if self.dependable_element_docs else {}),
+            # Only where set, so modules without static analysis keep their JSON unchanged.
+            **({"static_analysis": self.static_analysis} if self.static_analysis else {}),
         }
 
 

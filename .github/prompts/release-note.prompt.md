@@ -15,4 +15,4 @@ State: `${input:state:draft or final}`
 
 Follow the workflow of the agent and the [release-note skill](../skills/release-note/SKILL.md).
 Always generate the whole note from scratch, also if the note file already
-exists (skill, 6).
+exists (skill, 1).

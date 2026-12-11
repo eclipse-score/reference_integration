@@ -41,6 +41,7 @@ cc_binary(
         "@score_communication//score/mw/com",
         "@score_lifecycle//score/launch_manager:lifecycle_cc",
         "@score_logging//score/mw/log",
+        "@score_time//score/time/steady_time",
     ],
 )
 
@@ -50,13 +51,18 @@ cc_binary(
     deps = [
         ":drive_data",
         ":viz_link",
-        "@score_baselibs//score/log_rust/stdout_logger_cpp_init",
         "@score_baselibs//score/string_manipulation/arguments",
         "@score_communication//score/mw/com",
+        "@score_config_management//score/config_management/config_provider:config_provider_builder_impl",
+        "@score_crypto//score/crypto:crypto_stack",
+        "@score_crypto//score/crypto/config:context_configs",
+        "@score_crypto//score/crypto/contexts:crypto_contexts",
         "@score_lifecycle//score/health_monitor:health_monitoring_cc",
         "@score_lifecycle//score/launch_manager:lifecycle_cc",
         "@score_logging//score/mw/log",
         "@score_persistency//score/kvs",
+        "@score_time//score/time/steady_time",
+        "@score_time//score/time/system_time",
     ],
 )
 
@@ -91,7 +97,11 @@ score_pkg_bundle(
     ],
     custom_layout = {
         ":lifecycle_configs": "etc/",
+        "//showcases/drive_replay/configs:buffer_size_report.json": "etc/buffer_size_report.json",
+        "//showcases/drive_replay/configs:demo_parameters.json": "etc/demo_parameters.json",
         "//showcases/drive_replay/configs:logging.json": "etc/logging.json",
+        "//showcases/drive_replay/configs:logging_config_daemon.json": "etc/logging_config_daemon.json",
+        "//showcases/drive_replay/configs:logging_crypto_daemon.json": "etc/logging_crypto_daemon.json",
         "//showcases/drive_replay/configs:logging_fcw.json": "etc/logging_fcw.json",
         "//showcases/drive_replay/configs:logging_replay.json": "etc/logging_replay.json",
         "//showcases/drive_replay/configs:logging_sm.json": "etc/logging_sm.json",

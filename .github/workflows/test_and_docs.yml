@@ -28,8 +28,9 @@ on:
     types: [created]
 # Do not flood CI with unneeded previous runs in PR
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
-  cancel-in-progress: ${{ github.ref_name != 'main' && !startsWith(github.ref_name, 'release/') }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  # pull_request_target runs with github.ref = the base branch (main), so a ref_name check never cancels PR runs.
+  cancel-in-progress: ${{ github.event_name == 'pull_request_target' }}
 env:
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 jobs:
@@ -87,7 +88,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install Graphviz
-        uses: eclipse-score/apt-install@main
+        uses: eclipse-score/apt-install@v1
         with:
           packages: graphviz
           cache: false
@@ -142,14 +143,16 @@ jobs:
       - name: Download module test reports
         uses: actions/download-artifact@v4.1.8
         with:
-          pattern: module-tests-*
+          # module-tests-*, module-codeql-* and module-lint-*: one <module>/ folder each, merged.
+          pattern: module-*
           path: _module_reports
           merge-multiple: true
-      - name: Write unit test and coverage summaries
+      - name: Write unit test, coverage and static analysis summaries
         # Module unit tests and their coverage come only from module_tests.yml, which runs each
         # module's own tests against ref_int's resolved dependency versions. The report command
-        # also combines their rebased LCOV into coverage-report/coverage_report.dat, the input
-        # read by docs-as-code when //:docs_shim runs in this workspace below.
+        # also combines their rebased LCOV into coverage-report/coverage_report.dat and copies the
+        # modules' SARIF into static-analysis-report/, the inputs read by docs-as-code when
+        # //:docs_shim runs in this workspace below.
         run: python ./scripts/module_tests.py report _module_reports
       - name: Collect test reports for the documentation
         # The source code linker reads tests-report/ instead of bazel-testlogs/ when it exists, so

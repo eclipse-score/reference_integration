@@ -27,6 +27,7 @@ pkg_filegroup(
     srcs = [
         "//deploy/config_management:config_daemon_bin",
         "//deploy/config_management:config_daemon_configs",
+        "//deploy/crypto:crypto_daemon_bin",
         "//deploy/diagnostics:diagnostics_bin",
         "//deploy/lifecycle:launch_manager_bin",
         "//deploy/logging:datarouter_bin",
