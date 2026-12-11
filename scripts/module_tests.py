@@ -15,7 +15,7 @@
   run <module>      test <module> at its known_good commit with those versions forced
   codeql <module>   run <module>'s //quality/static_analysis:codeql target the same way
   lint <module>     build the SARIF reports of <module>'s --config=lint the same way
-  static-analysis-modules  print the codeql and lint job matrices as GitHub Actions outputs
+  list-static-analysis-modules  print the codeql and lint job matrices as GitHub Actions outputs
   report <dir>      write the verification report's unit test, coverage and static analysis summaries
 
 Every module in the module's dependency graph that ref_int also resolves is pinned with
@@ -741,7 +741,7 @@ def main() -> int:
     lint_parser.add_argument("module")
     lint_parser.add_argument("--work-dir", type=Path, default=REF_INT / "_module_lint")
     lint_parser.set_defaults(func=lint)
-    sub.add_parser("static-analysis-modules").set_defaults(func=static_analysis_modules)
+    sub.add_parser("list-static-analysis-modules").set_defaults(func=static_analysis_modules)
     report_parser = sub.add_parser("report")
     report_parser.add_argument("reports_dir", type=Path, help="directory with one 'run' report per module")
     report_parser.add_argument("--out-dir", type=Path, default=REF_INT / "docs" / "verification_report")
