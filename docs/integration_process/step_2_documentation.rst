@@ -100,7 +100,7 @@ explicitly with ``"docs": false``:
    "score_bazel_platforms": {
        "repo": "https://github.com/eclipse-score/bazel_platforms.git",
        "docs": false,
-       "hash": "607672cdf2f05f21af7113dab0849726dd59bf86"
+       "version": "1.3.0"
    }
 
 Treat ``"docs": false`` as a gap to close, not a normal state — the point of the
@@ -122,16 +122,15 @@ live-preview server which rebuilds on every change:
    bazel run //:live_preview
 
 The docs are built and published by the ``test_and_docs`` workflow (see
-:ref:`ci_checks`).
+:ref:`ci_checks`). On pull requests the ``docs_check`` workflow additionally
+builds them with the shared ``docs.yml`` workflow of
+`cicd-workflows <https://github.com/eclipse-score/cicd-workflows>`_, so warnings
+and errors show up without waiting for the tests.
 
 .. note::
 
-   **Planned refactoring.** Today documentation generation is entangled with
-   unit tests, coverage and feature integration tests in the single
+   **Planned refactoring.** The published documentation is still built in the
    ``test_and_docs`` workflow
-   (`test_and_docs.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/test_and_docs.yml>`_). This
-   should be refactored: the documentation build (including the metamodel /
-   process-compliance checks) belongs in a **dedicated, reusable workflow shared
-   across all S-CORE repositories**, hosted centrally in the
-   `cicd-workflows <https://github.com/eclipse-score/cicd-workflows>`_
-   repository, instead of being duplicated and maintained per repo.
+   (`test_and_docs.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/test_and_docs.yml>`_),
+   after the tests whose results it renders. Only the fast check uses the shared
+   workflow. Building and publishing should move to the shared workflow as well.

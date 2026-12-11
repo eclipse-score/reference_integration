@@ -47,11 +47,13 @@ declared in the workflows.
      - Gating
      - Your action
    * - `build_and_test_qnx.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_qnx.yml>`_
-     - Builds the QNX IFS and runs the platform integration tests on QEMU.
+     - Builds the QNX x86_64 IFS and runs the platform integration tests on QEMU;
+       builds the QNX aarch64 IFS.
      - **yes**
      - none (graph-wide)
    * - `build_and_test_autosd.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_autosd.yml>`_
-     - Builds the AutoSD OCI image with the Automotive Image Builder.
+     - Builds the AutoSD OCI images (x86_64, aarch64) with the Automotive Image
+       Builder and packages the AutoSD release archives.
      - **yes**
      - none (graph-wide)
    * - `build_and_test_ebclfsa.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_ebclfsa.yml>`_
@@ -70,15 +72,32 @@ declared in the workflows.
      - Runs the code-formatting checks.
      - **yes**
      - run the format targets
+   * - `copyright.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/copyright.yml>`_
+     - Checks the copyright headers of this repository's files.
+     - **yes**
+     - add the header to new files
+   * - `pr_description.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/pr_description.yml>`_
+     - Checks the pull request title (Conventional Commits) and description.
+     - **yes**
+     - fix title or description
    * - `codeql-multiple-repo-scan.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/codeql-multiple-repo-scan.yml>`_
-     - Multi-repository CodeQL security scan across the integrated modules.
+     - *Legacy:* multi-repository CodeQL MISRA C++ scan without a build across
+       all repositories pinned in ``known_good.json``; superseded by the
+       per-module CodeQL jobs of ``module_tests.yml``.
      - **yes**
      - none
    * - `test_and_docs.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/test_and_docs.yml>`_
-     - Code-quality checks and the feature and Linux platform integration tests;
-       builds the docs and reports, publishes to Pages.
+     - Calls ``module_tests.yml`` (module unit tests and coverage), runs the
+       feature, Linux platform and module integration tests, builds the docs
+       and reports and publishes them to Pages.
      - **yes**
-     - wire docs in Step 2, reports in Step 7
+     - ``metadata`` in Step 1, docs in Step 2, reports in Step 7
+   * - `module_tests.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/module_tests.yml>`_
+     - One job per ``target_sw`` module: its own unit tests (and coverage)
+       against the integration's dependency set (Step 3), plus the CodeQL and
+       lint jobs of the modules listed in ``metadata.static_analysis`` (Step 8).
+     - via ``test_and_docs.yml``
+     - set ``metadata.test_args`` and ``metadata.static_analysis``
    * - `check_release_approvals.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/check_release_approvals.yml>`_
      - Enforces required approvals on PRs targeting ``releases/*`` branches.
      - release branches only
@@ -97,8 +116,17 @@ declared in the workflows.
      - Runs the integration tooling tests (``//scripts/tooling:tooling_tests``).
      - no
      - only if you change scripts
-   * - `docs_cleanup.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/docs_cleanup.yml>`_
-     - Scheduled cleanup of published documentation versions.
+   * - `docs_check.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/docs_check.yml>`_
+     - Fast documentation build with the shared ``cicd-workflows`` docs workflow,
+       to surface warnings early; publishes nothing.
+     - no
+     - fix docs warnings
+   * - `daily.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/daily.yml>`_
+     - Scheduled maintenance from ``cicd-workflows`` (e.g. stale pull requests).
+     - no
+     - none
+   * - `drive_replay_preview.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/drive_replay_preview.yml>`_
+     - Temporary preview of the drive replay showcase.
      - no
      - none
    * - `test_integration.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/test_integration.yml>`_ /
@@ -106,8 +134,7 @@ declared in the workflows.
        `reusable_integration-build.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/reusable_integration-build.yml>`_
      - Smoke-test / reusable build of the latest module ``main`` branches.
      - no
-     - add runtime targets to
-       `ci/showcase_targets_run.txt <https://github.com/eclipse-score/reference_integration/blob/main/ci/showcase_targets_run.txt>`_
+     - none
 
 .. _reports:
 
@@ -128,25 +155,33 @@ The consolidated outputs published by the integration. They are built by
      - All integrated module docs merged into one Sphinx site.
      - `BUILD <https://github.com/eclipse-score/reference_integration/blob/main/BUILD>`_ ``docs(...)`` → ``bazel run //:docs``
    * - Platform verification report
-     - Per-release requirements/architecture verification, safety analyses and
-       per-test-case results.
+     - Verification overview (one row per feature), then requirements,
+       architecture and inspection statistics of every feature in the build,
+       plus the unit-test, coverage and static analysis summaries.
      - `docs/verification_report/platform_verification_report.rst <https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/platform_verification_report.rst>`_
+   * - Module verification reports
+     - Links to each module's own ``module_verification_report`` page
+       (maintained by hand).
+     - `docs/verification_report/modules/index.rst <https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/modules/index.rst>`_
    * - Unit test summary
      - Per-module unit-test execution table (generated at build time by
-       ``quality_runners.py``).
+       ``module_tests.py report``).
      - `docs/verification_report/unit_test_summary.md <https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/unit_test_summary.md>`_
    * - Coverage summary
-     - Per-module C++ and Rust coverage table (generated at build time by
-       ``quality_runners.py``).
+     - Per-module line/function/branch coverage table for the modules in
+       ``COVERAGE_MODULES`` (generated at build time by
+       ``module_tests.py report``).
      - `docs/verification_report/coverage_summary.md <https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/coverage_summary.md>`_
-   * - C++ coverage (per module)
-     - lcov/genhtml line/function/branch report for modules declaring ``cpp``.
-     - `scripts/quality_runners.py <https://github.com/eclipse-score/reference_integration/blob/main/scripts/quality_runners.py>`_ →
-       ``python3 scripts/quality_runners.py --modules-to-test <module>``
-   * - Rust coverage reports
-     - Per-module Rust line coverage (C0/C1) for modules declaring ``rust``.
-     - `rust_coverage/BUILD <https://github.com/eclipse-score/reference_integration/blob/main/rust_coverage/BUILD>`_ →
-       ``bazel run //rust_coverage:rust_coverage_<module>``
+   * - Static analysis summary
+     - Per-module status of the CodeQL and lint analyses (generated at build
+       time by ``module_tests.py report``); the findings themselves are in the
+       module verification reports.
+     - `docs/verification_report/static_analysis_summary.md <https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/static_analysis_summary.md>`_
+   * - Component coverage
+     - Combined LCOV of the modules, rendered per component by docs-as-code;
+       the detailed HTML report per module is in its ``module_tests`` artifact.
+     - ``coverage-report/coverage_report.dat`` ←
+       ``python3 scripts/module_tests.py report <reports dir>``
    * - Release-wide progress overview
      - Per-release progress charts, current release split by module.
      - `docs/s_core_v_1/releases/progress_overview.rst <https://github.com/eclipse-score/reference_integration/blob/main/docs/s_core_v_1/releases/progress_overview.rst>`_
