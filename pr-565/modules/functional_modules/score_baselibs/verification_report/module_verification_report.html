@@ -564,7 +564,7 @@ html[data-theme="dark"] .score-testcase-result--disabled {
 </style>
 <section id="verification-report">
 <h1>Verification Report<a class="headerlink" href="#verification-report" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-7a8d3983">
+<div class="need_container docutils container" id="SNCB-44338110">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_mod_ver_report table" id="mod_vrep__baselibs__report">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -975,9 +975,79 @@ status have not yet been inspected.</p>
 <p>Open findings of the static analysis tools (SARIF), assigned to this component
 by its source files and classified as critical, high, medium or low.</p>
 <div class="score-static-analysis-report docutils container">
-<p>No static analysis data available for this module.</p>
+<p>198 open findings in 17/20 selected source files; 0 suppressed. Tools: ClangTidy, CodeQL 2.23.9, Ruff, clippy.</p>
+<div class="chart-legend"><span class="chart-legend-group"><span class="chart-legend-head">Findings</span><span title="security-severity of 9.0 or more (e.g. CodeQL security queries)"><span class="chart-legend-dot" style="background: #7a0000;"></span>critical</span><span title="MISRA mandatory, SARIF level error, security-severity 7.0 to 8.9, clang-tidy bugprone-, cert-, clang-analyzer-, concurrency- checks, or ruff S, B rules"><span class="chart-legend-dot" style="background: #ca2828;"></span>high</span><span title="MISRA required, SARIF level warning, security-severity 4.0 to 6.9, clang-tidy cppcoreguidelines-, misc-, performance-, hicpp-, clang-diagnostic- checks, ruff F, PL and other rules, or no classification available"><span class="chart-legend-dot" style="background: #f0a500;"></span>medium</span><span title="MISRA advisory, SARIF level note, security-severity below 4.0, clang-tidy modernize-, readability-, google-, portability- checks, or ruff E, W, I, N, D, UP, SIM, RUF rules"><span class="chart-legend-dot" style="background: #9bc3e6;"></span>low</span></span></div><details class="chart-legend-details"><summary>What the colours mean</summary><p><span class="chart-legend-dot" style="background: #7a0000;"></span><code>critical</code> — security-severity of 9.0 or more (e.g. CodeQL security queries)<br><span class="chart-legend-dot" style="background: #ca2828;"></span><code>high</code> — MISRA mandatory, SARIF level error, security-severity 7.0 to 8.9, clang-tidy bugprone-, cert-, clang-analyzer-, concurrency- checks, or ruff S, B rules<br><span class="chart-legend-dot" style="background: #f0a500;"></span><code>medium</code> — MISRA required, SARIF level warning, security-severity 4.0 to 6.9, clang-tidy cppcoreguidelines-, misc-, performance-, hicpp-, clang-diagnostic- checks, ruff F, PL and other rules, or no classification available<br><span class="chart-legend-dot" style="background: #9bc3e6;"></span><code>low</code> — MISRA advisory, SARIF level note, security-severity below 4.0, clang-tidy modernize-, readability-, google-, portability- checks, or ruff E, W, I, N, D, UP, SIM, RUF rules</p></details><img alt="JSON Static Analysis — Findings: critical 0, high 16, medium 63, low 119" class="score-report-bars" src="../../../../_images/score_static_analysis_bars_e9a6df09fb.svg" />
+<p>The following table lists the 10 most critical rules with open findings in the source files of this component, sorted by classification (critical first) and then by number of open findings. Open findings is the number of non-suppressed results of the rule in these files:</p>
 </div>
-</section>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Show most critical rules table</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="score-static-analysis-report docutils container">
+<div class="pst-scrollable-table-container"><table class="score-static-analysis-rules table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Rule</p></th>
+<th class="head"><p>Tool</p></th>
+<th class="head"><p>Classification</p></th>
+<th class="head"><p>Open findings</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>bugprone-exception-escape</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>high</p></td>
+<td><p>15</p></td>
+</tr>
+<tr class="row-odd"><td><p>bugprone-branch-clone</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>high</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/type-aliases-declaration</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>17</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/no-c-style-or-functional-casts</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/no-conversion-from-bool</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/unreachable-statement</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/functions-call-themselves-either-directly-or-indirectly</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/no-signedness-change-from-promotion</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-even"><td><p>misc-no-recursion</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>medium</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/exception-unfriendly-function-must-be-noexcept</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</details></section>
 <section id="verification-safety-analysis-documents">
 <h4>Verification &amp; Safety Analysis Documents<a class="headerlink" href="#verification-safety-analysis-documents" title="Link to this heading">#</a></h4>
 <p>Presence of the standard verification and safety analysis work products for
@@ -1346,7 +1416,7 @@ status have not yet been inspected.</p>
 <p>Open findings of the static analysis tools (SARIF), assigned to this component
 by its source files and classified as critical, high, medium or low.</p>
 <div class="score-static-analysis-report docutils container">
-<p>No static analysis data available for this module.</p>
+<p>No source files are assigned to this component, so no findings can be attributed to it.</p>
 </div>
 </section>
 <section id="id11">
@@ -1531,7 +1601,7 @@ status have not yet been inspected.</p>
 <p>Open findings of the static analysis tools (SARIF), assigned to this component
 by its source files and classified as critical, high, medium or low.</p>
 <div class="score-static-analysis-report docutils container">
-<p>No static analysis data available for this module.</p>
+<p>No source files are assigned to this component, so no findings can be attributed to it.</p>
 </div>
 </section>
 <section id="id20">
@@ -1721,9 +1791,59 @@ status have not yet been inspected.</p>
 <p>Open findings of the static analysis tools (SARIF), assigned to this component
 by its source files and classified as critical, high, medium or low.</p>
 <div class="score-static-analysis-report docutils container">
-<p>No static analysis data available for this module.</p>
+<p>32 open findings in 3/5 selected source files; 0 suppressed. Tools: ClangTidy, CodeQL 2.23.9, Ruff, clippy.</p>
+<div class="chart-legend"><span class="chart-legend-group"><span class="chart-legend-head">Findings</span><span title="security-severity of 9.0 or more (e.g. CodeQL security queries)"><span class="chart-legend-dot" style="background: #7a0000;"></span>critical</span><span title="MISRA mandatory, SARIF level error, security-severity 7.0 to 8.9, clang-tidy bugprone-, cert-, clang-analyzer-, concurrency- checks, or ruff S, B rules"><span class="chart-legend-dot" style="background: #ca2828;"></span>high</span><span title="MISRA required, SARIF level warning, security-severity 4.0 to 6.9, clang-tidy cppcoreguidelines-, misc-, performance-, hicpp-, clang-diagnostic- checks, ruff F, PL and other rules, or no classification available"><span class="chart-legend-dot" style="background: #f0a500;"></span>medium</span><span title="MISRA advisory, SARIF level note, security-severity below 4.0, clang-tidy modernize-, readability-, google-, portability- checks, or ruff E, W, I, N, D, UP, SIM, RUF rules"><span class="chart-legend-dot" style="background: #9bc3e6;"></span>low</span></span></div><details class="chart-legend-details"><summary>What the colours mean</summary><p><span class="chart-legend-dot" style="background: #7a0000;"></span><code>critical</code> — security-severity of 9.0 or more (e.g. CodeQL security queries)<br><span class="chart-legend-dot" style="background: #ca2828;"></span><code>high</code> — MISRA mandatory, SARIF level error, security-severity 7.0 to 8.9, clang-tidy bugprone-, cert-, clang-analyzer-, concurrency- checks, or ruff S, B rules<br><span class="chart-legend-dot" style="background: #f0a500;"></span><code>medium</code> — MISRA required, SARIF level warning, security-severity 4.0 to 6.9, clang-tidy cppcoreguidelines-, misc-, performance-, hicpp-, clang-diagnostic- checks, ruff F, PL and other rules, or no classification available<br><span class="chart-legend-dot" style="background: #9bc3e6;"></span><code>low</code> — MISRA advisory, SARIF level note, security-severity below 4.0, clang-tidy modernize-, readability-, google-, portability- checks, or ruff E, W, I, N, D, UP, SIM, RUF rules</p></details><img alt="Memory Static Analysis — Findings: critical 0, high 0, medium 28, low 4" class="score-report-bars" src="../../../../_images/score_static_analysis_bars_252e6bfb90.svg" />
+<p>The following table lists the 6 most critical rules with open findings in the source files of this component, sorted by classification (critical first) and then by number of open findings. Open findings is the number of non-suppressed results of the rule in these files:</p>
 </div>
-</section>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Show most critical rules table</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="score-static-analysis-report docutils container">
+<div class="pst-scrollable-table-container"><table class="score-static-analysis-rules table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Rule</p></th>
+<th class="head"><p>Tool</p></th>
+<th class="head"><p>Classification</p></th>
+<th class="head"><p>Open findings</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>cppcoreguidelines-avoid-magic-numbers</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>medium</p></td>
+<td><p>26</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/no-memory-functions-from-c-string</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/numeric-assignment-type-mismatch</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>modernize-use-nodiscard</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>low</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p>readability-else-after-return</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>low</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/missing-precedence-clarifying-parenthesis</p></td>
+<td><p>CodeQL</p></td>
+<td><p>low</p></td>
+<td><p>1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</details></section>
 <section id="id29">
 <h4>Verification &amp; Safety Analysis Documents<a class="headerlink" href="#id29" title="Link to this heading">#</a></h4>
 <p>Presence of the standard verification and safety analysis work products for
@@ -1953,9 +2073,79 @@ status have not yet been inspected.</p>
 <p>Open findings of the static analysis tools (SARIF), assigned to this component
 by its source files and classified as critical, high, medium or low.</p>
 <div class="score-static-analysis-report docutils container">
-<p>No static analysis data available for this module.</p>
+<p>176 open findings in 7/15 selected source files; 0 suppressed. Tools: ClangTidy, CodeQL 2.23.9, Ruff, clippy.</p>
+<div class="chart-legend"><span class="chart-legend-group"><span class="chart-legend-head">Findings</span><span title="security-severity of 9.0 or more (e.g. CodeQL security queries)"><span class="chart-legend-dot" style="background: #7a0000;"></span>critical</span><span title="MISRA mandatory, SARIF level error, security-severity 7.0 to 8.9, clang-tidy bugprone-, cert-, clang-analyzer-, concurrency- checks, or ruff S, B rules"><span class="chart-legend-dot" style="background: #ca2828;"></span>high</span><span title="MISRA required, SARIF level warning, security-severity 4.0 to 6.9, clang-tidy cppcoreguidelines-, misc-, performance-, hicpp-, clang-diagnostic- checks, ruff F, PL and other rules, or no classification available"><span class="chart-legend-dot" style="background: #f0a500;"></span>medium</span><span title="MISRA advisory, SARIF level note, security-severity below 4.0, clang-tidy modernize-, readability-, google-, portability- checks, or ruff E, W, I, N, D, UP, SIM, RUF rules"><span class="chart-legend-dot" style="background: #9bc3e6;"></span>low</span></span></div><details class="chart-legend-details"><summary>What the colours mean</summary><p><span class="chart-legend-dot" style="background: #7a0000;"></span><code>critical</code> — security-severity of 9.0 or more (e.g. CodeQL security queries)<br><span class="chart-legend-dot" style="background: #ca2828;"></span><code>high</code> — MISRA mandatory, SARIF level error, security-severity 7.0 to 8.9, clang-tidy bugprone-, cert-, clang-analyzer-, concurrency- checks, or ruff S, B rules<br><span class="chart-legend-dot" style="background: #f0a500;"></span><code>medium</code> — MISRA required, SARIF level warning, security-severity 4.0 to 6.9, clang-tidy cppcoreguidelines-, misc-, performance-, hicpp-, clang-diagnostic- checks, ruff F, PL and other rules, or no classification available<br><span class="chart-legend-dot" style="background: #9bc3e6;"></span><code>low</code> — MISRA advisory, SARIF level note, security-severity below 4.0, clang-tidy modernize-, readability-, google-, portability- checks, or ruff E, W, I, N, D, UP, SIM, RUF rules</p></details><img alt="Result Static Analysis — Findings: critical 0, high 7, medium 69, low 100" class="score-report-bars" src="../../../../_images/score_static_analysis_bars_083ffa4e9c.svg" />
+<p>The following table lists the 10 most critical rules with open findings in the source files of this component, sorted by classification (critical first) and then by number of open findings. Open findings is the number of non-suppressed results of the rule in these files:</p>
 </div>
-</section>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Show most critical rules table</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="score-static-analysis-report docutils container">
+<div class="pst-scrollable-table-container"><table class="score-static-analysis-rules table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Rule</p></th>
+<th class="head"><p>Tool</p></th>
+<th class="head"><p>Classification</p></th>
+<th class="head"><p>Open findings</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>bugprone-exception-escape</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>high</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>bugprone-std-namespace-modification</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>high</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/object-used-while-in-potentially-moved-from-state</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>18</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/exception-unfriendly-function-must-be-noexcept</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>13</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/non-explicit-conversion-member</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>10</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/function-pointer-conversion-context</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-even"><td><p>cppcoreguidelines-rvalue-reference-param-not-moved</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>medium</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/inherited-non-overridable-member-function</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/unused-return-value-misra-cpp</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/forwarding-references-and-forward-not-used-together</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>2</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</details></section>
 <section id="id38">
 <h4>Verification &amp; Safety Analysis Documents<a class="headerlink" href="#id38" title="Link to this heading">#</a></h4>
 <p>Presence of the standard verification and safety analysis work products for
@@ -2323,9 +2513,79 @@ status have not yet been inspected.</p>
 <p>Open findings of the static analysis tools (SARIF), assigned to this component
 by its source files and classified as critical, high, medium or low.</p>
 <div class="score-static-analysis-report docutils container">
-<p>No static analysis data available for this module.</p>
+<p>30 open findings in 2/4 selected source files; 0 suppressed. Tools: ClangTidy, CodeQL 2.23.9, Ruff, clippy.</p>
+<div class="chart-legend"><span class="chart-legend-group"><span class="chart-legend-head">Findings</span><span title="security-severity of 9.0 or more (e.g. CodeQL security queries)"><span class="chart-legend-dot" style="background: #7a0000;"></span>critical</span><span title="MISRA mandatory, SARIF level error, security-severity 7.0 to 8.9, clang-tidy bugprone-, cert-, clang-analyzer-, concurrency- checks, or ruff S, B rules"><span class="chart-legend-dot" style="background: #ca2828;"></span>high</span><span title="MISRA required, SARIF level warning, security-severity 4.0 to 6.9, clang-tidy cppcoreguidelines-, misc-, performance-, hicpp-, clang-diagnostic- checks, ruff F, PL and other rules, or no classification available"><span class="chart-legend-dot" style="background: #f0a500;"></span>medium</span><span title="MISRA advisory, SARIF level note, security-severity below 4.0, clang-tidy modernize-, readability-, google-, portability- checks, or ruff E, W, I, N, D, UP, SIM, RUF rules"><span class="chart-legend-dot" style="background: #9bc3e6;"></span>low</span></span></div><details class="chart-legend-details"><summary>What the colours mean</summary><p><span class="chart-legend-dot" style="background: #7a0000;"></span><code>critical</code> — security-severity of 9.0 or more (e.g. CodeQL security queries)<br><span class="chart-legend-dot" style="background: #ca2828;"></span><code>high</code> — MISRA mandatory, SARIF level error, security-severity 7.0 to 8.9, clang-tidy bugprone-, cert-, clang-analyzer-, concurrency- checks, or ruff S, B rules<br><span class="chart-legend-dot" style="background: #f0a500;"></span><code>medium</code> — MISRA required, SARIF level warning, security-severity 4.0 to 6.9, clang-tidy cppcoreguidelines-, misc-, performance-, hicpp-, clang-diagnostic- checks, ruff F, PL and other rules, or no classification available<br><span class="chart-legend-dot" style="background: #9bc3e6;"></span><code>low</code> — MISRA advisory, SARIF level note, security-severity below 4.0, clang-tidy modernize-, readability-, google-, portability- checks, or ruff E, W, I, N, D, UP, SIM, RUF rules</p></details><img alt="Bit Manipulation Static Analysis — Findings: critical 0, high 0, medium 12, low 18" class="score-report-bars" src="../../../../_images/score_static_analysis_bars_959f9f6c84.svg" />
+<p>The following table lists the 10 most critical rules with open findings in the source files of this component, sorted by classification (critical first) and then by number of open findings. Open findings is the number of non-suppressed results of the rule in these files:</p>
 </div>
-</section>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Show most critical rules table</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="score-static-analysis-report docutils container">
+<div class="pst-scrollable-table-container"><table class="score-static-analysis-rules table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Rule</p></th>
+<th class="head"><p>Tool</p></th>
+<th class="head"><p>Classification</p></th>
+<th class="head"><p>Open findings</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>cpp/misra/no-signedness-change-from-promotion</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/out-of-range-enum-cast-critical-unspecified-behavior</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/non-explicit-conversion-member</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>cppcoreguidelines-avoid-magic-numbers</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>medium</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/exception-unfriendly-function-must-be-noexcept</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/global-namespace-declarations</p></td>
+<td><p>CodeQL</p></td>
+<td><p>low</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-even"><td><p>modernize-type-traits</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>low</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>modernize-use-nodiscard</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>low</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p>readability-simplify-boolean-expr</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>low</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>modernize-concat-nested-namespaces</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>low</p></td>
+<td><p>1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</details></section>
 <section id="id47">
 <h4>Verification &amp; Safety Analysis Documents<a class="headerlink" href="#id47" title="Link to this heading">#</a></h4>
 <p>Presence of the standard verification and safety analysis work products for
@@ -2681,9 +2941,79 @@ status have not yet been inspected.</p>
 <p>Open findings of the static analysis tools (SARIF), assigned to this component
 by its source files and classified as critical, high, medium or low.</p>
 <div class="score-static-analysis-report docutils container">
-<p>No static analysis data available for this module.</p>
+<p>29 open findings in 3/6 selected source files; 0 suppressed. Tools: ClangTidy, CodeQL 2.23.9, Ruff, clippy.</p>
+<div class="chart-legend"><span class="chart-legend-group"><span class="chart-legend-head">Findings</span><span title="security-severity of 9.0 or more (e.g. CodeQL security queries)"><span class="chart-legend-dot" style="background: #7a0000;"></span>critical</span><span title="MISRA mandatory, SARIF level error, security-severity 7.0 to 8.9, clang-tidy bugprone-, cert-, clang-analyzer-, concurrency- checks, or ruff S, B rules"><span class="chart-legend-dot" style="background: #ca2828;"></span>high</span><span title="MISRA required, SARIF level warning, security-severity 4.0 to 6.9, clang-tidy cppcoreguidelines-, misc-, performance-, hicpp-, clang-diagnostic- checks, ruff F, PL and other rules, or no classification available"><span class="chart-legend-dot" style="background: #f0a500;"></span>medium</span><span title="MISRA advisory, SARIF level note, security-severity below 4.0, clang-tidy modernize-, readability-, google-, portability- checks, or ruff E, W, I, N, D, UP, SIM, RUF rules"><span class="chart-legend-dot" style="background: #9bc3e6;"></span>low</span></span></div><details class="chart-legend-details"><summary>What the colours mean</summary><p><span class="chart-legend-dot" style="background: #7a0000;"></span><code>critical</code> — security-severity of 9.0 or more (e.g. CodeQL security queries)<br><span class="chart-legend-dot" style="background: #ca2828;"></span><code>high</code> — MISRA mandatory, SARIF level error, security-severity 7.0 to 8.9, clang-tidy bugprone-, cert-, clang-analyzer-, concurrency- checks, or ruff S, B rules<br><span class="chart-legend-dot" style="background: #f0a500;"></span><code>medium</code> — MISRA required, SARIF level warning, security-severity 4.0 to 6.9, clang-tidy cppcoreguidelines-, misc-, performance-, hicpp-, clang-diagnostic- checks, ruff F, PL and other rules, or no classification available<br><span class="chart-legend-dot" style="background: #9bc3e6;"></span><code>low</code> — MISRA advisory, SARIF level note, security-severity below 4.0, clang-tidy modernize-, readability-, google-, portability- checks, or ruff E, W, I, N, D, UP, SIM, RUF rules</p></details><img alt="Containers Static Analysis — Findings: critical 0, high 0, medium 10, low 19" class="score-report-bars" src="../../../../_images/score_static_analysis_bars_dd55e919c7.svg" />
+<p>The following table lists the 10 most critical rules with open findings in the source files of this component, sorted by classification (critical first) and then by number of open findings. Open findings is the number of non-suppressed results of the rule in these files:</p>
 </div>
-</section>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Show most critical rules table</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="score-static-analysis-report docutils container">
+<div class="pst-scrollable-table-container"><table class="score-static-analysis-rules table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Rule</p></th>
+<th class="head"><p>Tool</p></th>
+<th class="head"><p>Classification</p></th>
+<th class="head"><p>Open findings</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>cppcoreguidelines-use-default-member-init</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>medium</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>performance-move-const-arg</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>medium</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p>cppcoreguidelines-noexcept-swap</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>medium</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>misc-misplaced-const</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>medium</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/exception-unfriendly-function-must-be-noexcept</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/global-variable-used</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/improperly-provided-special-member-functions</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/non-explicit-conversion-member</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>modernize-use-nodiscard</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>low</p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-odd"><td><p>readability-avoid-unconditional-preprocessor-if</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>low</p></td>
+<td><p>3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</details></section>
 <section id="id56">
 <h4>Verification &amp; Safety Analysis Documents<a class="headerlink" href="#id56" title="Link to this heading">#</a></h4>
 <p>Presence of the standard verification and safety analysis work products for
@@ -3069,9 +3399,79 @@ status have not yet been inspected.</p>
 <p>Open findings of the static analysis tools (SARIF), assigned to this component
 by its source files and classified as critical, high, medium or low.</p>
 <div class="score-static-analysis-report docutils container">
-<p>No static analysis data available for this module.</p>
+<p>525 open findings in 33/36 selected source files; 0 suppressed. Tools: ClangTidy, CodeQL 2.23.9, Ruff, clippy.</p>
+<div class="chart-legend"><span class="chart-legend-group"><span class="chart-legend-head">Findings</span><span title="security-severity of 9.0 or more (e.g. CodeQL security queries)"><span class="chart-legend-dot" style="background: #7a0000;"></span>critical</span><span title="MISRA mandatory, SARIF level error, security-severity 7.0 to 8.9, clang-tidy bugprone-, cert-, clang-analyzer-, concurrency- checks, or ruff S, B rules"><span class="chart-legend-dot" style="background: #ca2828;"></span>high</span><span title="MISRA required, SARIF level warning, security-severity 4.0 to 6.9, clang-tidy cppcoreguidelines-, misc-, performance-, hicpp-, clang-diagnostic- checks, ruff F, PL and other rules, or no classification available"><span class="chart-legend-dot" style="background: #f0a500;"></span>medium</span><span title="MISRA advisory, SARIF level note, security-severity below 4.0, clang-tidy modernize-, readability-, google-, portability- checks, or ruff E, W, I, N, D, UP, SIM, RUF rules"><span class="chart-legend-dot" style="background: #9bc3e6;"></span>low</span></span></div><details class="chart-legend-details"><summary>What the colours mean</summary><p><span class="chart-legend-dot" style="background: #7a0000;"></span><code>critical</code> — security-severity of 9.0 or more (e.g. CodeQL security queries)<br><span class="chart-legend-dot" style="background: #ca2828;"></span><code>high</code> — MISRA mandatory, SARIF level error, security-severity 7.0 to 8.9, clang-tidy bugprone-, cert-, clang-analyzer-, concurrency- checks, or ruff S, B rules<br><span class="chart-legend-dot" style="background: #f0a500;"></span><code>medium</code> — MISRA required, SARIF level warning, security-severity 4.0 to 6.9, clang-tidy cppcoreguidelines-, misc-, performance-, hicpp-, clang-diagnostic- checks, ruff F, PL and other rules, or no classification available<br><span class="chart-legend-dot" style="background: #9bc3e6;"></span><code>low</code> — MISRA advisory, SARIF level note, security-severity below 4.0, clang-tidy modernize-, readability-, google-, portability- checks, or ruff E, W, I, N, D, UP, SIM, RUF rules</p></details><img alt="Filesystem Static Analysis — Findings: critical 0, high 28, medium 215, low 282" class="score-report-bars" src="../../../../_images/score_static_analysis_bars_bb9fbf5fb1.svg" />
+<p>The following table lists the 10 most critical rules with open findings in the source files of this component, sorted by classification (critical first) and then by number of open findings. Open findings is the number of non-suppressed results of the rule in these files:</p>
 </div>
-</section>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Show most critical rules table</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="score-static-analysis-report docutils container">
+<div class="pst-scrollable-table-container"><table class="score-static-analysis-rules table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Rule</p></th>
+<th class="head"><p>Tool</p></th>
+<th class="head"><p>Classification</p></th>
+<th class="head"><p>Open findings</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>bugprone-exception-escape</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>high</p></td>
+<td><p>22</p></td>
+</tr>
+<tr class="row-odd"><td><p>bugprone-easily-swappable-parameters</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>high</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-even"><td><p>bugprone-unchecked-optional-access</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>high</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/type-aliases-declaration</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>124</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/no-character-numerical-value</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>13</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/inappropriate-bitwise-or-shift-operands</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>11</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/functions-call-themselves-either-directly-or-indirectly</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/exception-unfriendly-function-must-be-noexcept</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/unscoped-enum-without-fixed-underlying-type-used</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>misc-const-correctness</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>medium</p></td>
+<td><p>5</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</details></section>
 <section id="id65">
 <h4>Verification &amp; Safety Analysis Documents<a class="headerlink" href="#id65" title="Link to this heading">#</a></h4>
 <p>Presence of the standard verification and safety analysis work products for
@@ -3439,9 +3839,79 @@ status have not yet been inspected.</p>
 <p>Open findings of the static analysis tools (SARIF), assigned to this component
 by its source files and classified as critical, high, medium or low.</p>
 <div class="score-static-analysis-report docutils container">
-<p>No static analysis data available for this module.</p>
+<p>100 open findings in 5/8 selected source files; 0 suppressed. Tools: ClangTidy, CodeQL 2.23.9, Ruff, clippy.</p>
+<div class="chart-legend"><span class="chart-legend-group"><span class="chart-legend-head">Findings</span><span title="security-severity of 9.0 or more (e.g. CodeQL security queries)"><span class="chart-legend-dot" style="background: #7a0000;"></span>critical</span><span title="MISRA mandatory, SARIF level error, security-severity 7.0 to 8.9, clang-tidy bugprone-, cert-, clang-analyzer-, concurrency- checks, or ruff S, B rules"><span class="chart-legend-dot" style="background: #ca2828;"></span>high</span><span title="MISRA required, SARIF level warning, security-severity 4.0 to 6.9, clang-tidy cppcoreguidelines-, misc-, performance-, hicpp-, clang-diagnostic- checks, ruff F, PL and other rules, or no classification available"><span class="chart-legend-dot" style="background: #f0a500;"></span>medium</span><span title="MISRA advisory, SARIF level note, security-severity below 4.0, clang-tidy modernize-, readability-, google-, portability- checks, or ruff E, W, I, N, D, UP, SIM, RUF rules"><span class="chart-legend-dot" style="background: #9bc3e6;"></span>low</span></span></div><details class="chart-legend-details"><summary>What the colours mean</summary><p><span class="chart-legend-dot" style="background: #7a0000;"></span><code>critical</code> — security-severity of 9.0 or more (e.g. CodeQL security queries)<br><span class="chart-legend-dot" style="background: #ca2828;"></span><code>high</code> — MISRA mandatory, SARIF level error, security-severity 7.0 to 8.9, clang-tidy bugprone-, cert-, clang-analyzer-, concurrency- checks, or ruff S, B rules<br><span class="chart-legend-dot" style="background: #f0a500;"></span><code>medium</code> — MISRA required, SARIF level warning, security-severity 4.0 to 6.9, clang-tidy cppcoreguidelines-, misc-, performance-, hicpp-, clang-diagnostic- checks, ruff F, PL and other rules, or no classification available<br><span class="chart-legend-dot" style="background: #9bc3e6;"></span><code>low</code> — MISRA advisory, SARIF level note, security-severity below 4.0, clang-tidy modernize-, readability-, google-, portability- checks, or ruff E, W, I, N, D, UP, SIM, RUF rules</p></details><img alt="Utils Static Analysis — Findings: critical 0, high 1, medium 72, low 27" class="score-report-bars" src="../../../../_images/score_static_analysis_bars_7c3557abd1.svg" />
+<p>The following table lists the 10 most critical rules with open findings in the source files of this component, sorted by classification (critical first) and then by number of open findings. Open findings is the number of non-suppressed results of the rule in these files:</p>
 </div>
-</section>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Show most critical rules table</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="score-static-analysis-report docutils container">
+<div class="pst-scrollable-table-container"><table class="score-static-analysis-rules table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Rule</p></th>
+<th class="head"><p>Tool</p></th>
+<th class="head"><p>Classification</p></th>
+<th class="head"><p>Open findings</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>bugprone-easily-swappable-parameters</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>high</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>cppcoreguidelines-pro-bounds-avoid-unchecked-container-access</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>medium</p></td>
+<td><p>23</p></td>
+</tr>
+<tr class="row-even"><td><p>cppcoreguidelines-avoid-magic-numbers</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>medium</p></td>
+<td><p>11</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/no-signedness-change-from-promotion</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>11</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/function-pointer-conversion-context</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/local-variable-static-storage-duration</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/signed-integer-overflow</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/unparenthesized-macro-argument</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/exception-unfriendly-function-must-be-noexcept</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/global-variable-used</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>2</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</details></section>
 <section id="id74">
 <h4>Verification &amp; Safety Analysis Documents<a class="headerlink" href="#id74" title="Link to this heading">#</a></h4>
 <p>Presence of the standard verification and safety analysis work products for
@@ -3899,9 +4369,79 @@ status have not yet been inspected.</p>
 <p>Open findings of the static analysis tools (SARIF), assigned to this component
 by its source files and classified as critical, high, medium or low.</p>
 <div class="score-static-analysis-report docutils container">
-<p>No static analysis data available for this module.</p>
+<p>253 open findings in 42/71 selected source files; 0 suppressed. Tools: ClangTidy, CodeQL 2.23.9, Ruff, clippy.</p>
+<div class="chart-legend"><span class="chart-legend-group"><span class="chart-legend-head">Findings</span><span title="security-severity of 9.0 or more (e.g. CodeQL security queries)"><span class="chart-legend-dot" style="background: #7a0000;"></span>critical</span><span title="MISRA mandatory, SARIF level error, security-severity 7.0 to 8.9, clang-tidy bugprone-, cert-, clang-analyzer-, concurrency- checks, or ruff S, B rules"><span class="chart-legend-dot" style="background: #ca2828;"></span>high</span><span title="MISRA required, SARIF level warning, security-severity 4.0 to 6.9, clang-tidy cppcoreguidelines-, misc-, performance-, hicpp-, clang-diagnostic- checks, ruff F, PL and other rules, or no classification available"><span class="chart-legend-dot" style="background: #f0a500;"></span>medium</span><span title="MISRA advisory, SARIF level note, security-severity below 4.0, clang-tidy modernize-, readability-, google-, portability- checks, or ruff E, W, I, N, D, UP, SIM, RUF rules"><span class="chart-legend-dot" style="background: #9bc3e6;"></span>low</span></span></div><details class="chart-legend-details"><summary>What the colours mean</summary><p><span class="chart-legend-dot" style="background: #7a0000;"></span><code>critical</code> — security-severity of 9.0 or more (e.g. CodeQL security queries)<br><span class="chart-legend-dot" style="background: #ca2828;"></span><code>high</code> — MISRA mandatory, SARIF level error, security-severity 7.0 to 8.9, clang-tidy bugprone-, cert-, clang-analyzer-, concurrency- checks, or ruff S, B rules<br><span class="chart-legend-dot" style="background: #f0a500;"></span><code>medium</code> — MISRA required, SARIF level warning, security-severity 4.0 to 6.9, clang-tidy cppcoreguidelines-, misc-, performance-, hicpp-, clang-diagnostic- checks, ruff F, PL and other rules, or no classification available<br><span class="chart-legend-dot" style="background: #9bc3e6;"></span><code>low</code> — MISRA advisory, SARIF level note, security-severity below 4.0, clang-tidy modernize-, readability-, google-, portability- checks, or ruff E, W, I, N, D, UP, SIM, RUF rules</p></details><img alt="Concurrency Static Analysis — Findings: critical 0, high 2, medium 87, low 164" class="score-report-bars" src="../../../../_images/score_static_analysis_bars_cb725cc9f0.svg" />
+<p>The following table lists the 10 most critical rules with open findings in the source files of this component, sorted by classification (critical first) and then by number of open findings. Open findings is the number of non-suppressed results of the rule in these files:</p>
 </div>
-</section>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Show most critical rules table</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="score-static-analysis-report docutils container">
+<div class="pst-scrollable-table-container"><table class="score-static-analysis-rules table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Rule</p></th>
+<th class="head"><p>Tool</p></th>
+<th class="head"><p>Classification</p></th>
+<th class="head"><p>Open findings</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>bugprone-easily-swappable-parameters</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>high</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>clang-analyzer-optin.performance.Padding</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>high</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>misc-const-correctness</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>medium</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>cppcoreguidelines-rvalue-reference-param-not-moved</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>medium</p></td>
+<td><p>11</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/type-aliases-declaration</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>11</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/duplicate-type-definitions</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/exception-unfriendly-function-must-be-noexcept</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>cppcoreguidelines-use-default-member-init</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>medium</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-even"><td><p>misc-non-private-member-variables-in-classes</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>medium</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/function-pointer-conversion-context</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>4</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</details></section>
 <section id="id83">
 <h4>Verification &amp; Safety Analysis Documents<a class="headerlink" href="#id83" title="Link to this heading">#</a></h4>
 <p>Presence of the standard verification and safety analysis work products for
@@ -4263,9 +4803,79 @@ status have not yet been inspected.</p>
 <p>Open findings of the static analysis tools (SARIF), assigned to this component
 by its source files and classified as critical, high, medium or low.</p>
 <div class="score-static-analysis-report docutils container">
-<p>No static analysis data available for this module.</p>
+<p>329 open findings in 34/69 selected source files; 0 suppressed. Tools: ClangTidy, CodeQL 2.23.9, Ruff, clippy.</p>
+<div class="chart-legend"><span class="chart-legend-group"><span class="chart-legend-head">Findings</span><span title="security-severity of 9.0 or more (e.g. CodeQL security queries)"><span class="chart-legend-dot" style="background: #7a0000;"></span>critical</span><span title="MISRA mandatory, SARIF level error, security-severity 7.0 to 8.9, clang-tidy bugprone-, cert-, clang-analyzer-, concurrency- checks, or ruff S, B rules"><span class="chart-legend-dot" style="background: #ca2828;"></span>high</span><span title="MISRA required, SARIF level warning, security-severity 4.0 to 6.9, clang-tidy cppcoreguidelines-, misc-, performance-, hicpp-, clang-diagnostic- checks, ruff F, PL and other rules, or no classification available"><span class="chart-legend-dot" style="background: #f0a500;"></span>medium</span><span title="MISRA advisory, SARIF level note, security-severity below 4.0, clang-tidy modernize-, readability-, google-, portability- checks, or ruff E, W, I, N, D, UP, SIM, RUF rules"><span class="chart-legend-dot" style="background: #9bc3e6;"></span>low</span></span></div><details class="chart-legend-details"><summary>What the colours mean</summary><p><span class="chart-legend-dot" style="background: #7a0000;"></span><code>critical</code> — security-severity of 9.0 or more (e.g. CodeQL security queries)<br><span class="chart-legend-dot" style="background: #ca2828;"></span><code>high</code> — MISRA mandatory, SARIF level error, security-severity 7.0 to 8.9, clang-tidy bugprone-, cert-, clang-analyzer-, concurrency- checks, or ruff S, B rules<br><span class="chart-legend-dot" style="background: #f0a500;"></span><code>medium</code> — MISRA required, SARIF level warning, security-severity 4.0 to 6.9, clang-tidy cppcoreguidelines-, misc-, performance-, hicpp-, clang-diagnostic- checks, ruff F, PL and other rules, or no classification available<br><span class="chart-legend-dot" style="background: #9bc3e6;"></span><code>low</code> — MISRA advisory, SARIF level note, security-severity below 4.0, clang-tidy modernize-, readability-, google-, portability- checks, or ruff E, W, I, N, D, UP, SIM, RUF rules</p></details><img alt="SafeCpp Static Analysis — Findings: critical 0, high 3, medium 66, low 260" class="score-report-bars" src="../../../../_images/score_static_analysis_bars_75251f9059.svg" />
+<p>The following table lists the 10 most critical rules with open findings in the source files of this component, sorted by classification (critical first) and then by number of open findings. Open findings is the number of non-suppressed results of the rule in these files:</p>
 </div>
-</section>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Show most critical rules table</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="score-static-analysis-report docutils container">
+<div class="pst-scrollable-table-container"><table class="score-static-analysis-rules table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Rule</p></th>
+<th class="head"><p>Tool</p></th>
+<th class="head"><p>Classification</p></th>
+<th class="head"><p>Open findings</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>bugprone-std-namespace-modification</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>high</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/non-explicit-conversion-member</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>10</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/inappropriate-bitwise-or-shift-operands</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-odd"><td><p>cppcoreguidelines-rvalue-reference-param-not-moved</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>medium</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/improperly-provided-special-member-functions</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/advanced-memory-management-used</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-even"><td><p>cppcoreguidelines-missing-std-forward</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>medium</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p>misc-const-correctness</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>medium</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/exception-unfriendly-function-must-be-noexcept</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/function-pointer-conversion-context</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</details></section>
 <section id="id92">
 <h4>Verification &amp; Safety Analysis Documents<a class="headerlink" href="#id92" title="Link to this heading">#</a></h4>
 <p>Presence of the standard verification and safety analysis work products for
@@ -4608,7 +5218,7 @@ status have not yet been inspected.</p>
 <p>Open findings of the static analysis tools (SARIF), assigned to this component
 by its source files and classified as critical, high, medium or low.</p>
 <div class="score-static-analysis-report docutils container">
-<p>No static analysis data available for this module.</p>
+<p>No source files are assigned to this component, so no findings can be attributed to it.</p>
 </div>
 </section>
 <section id="id101">
@@ -4925,7 +5535,7 @@ status have not yet been inspected.</p>
 <p>Open findings of the static analysis tools (SARIF), assigned to this component
 by its source files and classified as critical, high, medium or low.</p>
 <div class="score-static-analysis-report docutils container">
-<p>No static analysis data available for this module.</p>
+<p>No source files are assigned to this component, so no findings can be attributed to it.</p>
 </div>
 </section>
 <section id="id110">
@@ -5117,9 +5727,79 @@ status have not yet been inspected.</p>
 <p>Open findings of the static analysis tools (SARIF), assigned to this component
 by its source files and classified as critical, high, medium or low.</p>
 <div class="score-static-analysis-report docutils container">
-<p>No static analysis data available for this module.</p>
+<p>34 open findings in 9/30 selected source files; 0 suppressed. Tools: ClangTidy, CodeQL 2.23.9, Ruff, clippy.</p>
+<div class="chart-legend"><span class="chart-legend-group"><span class="chart-legend-head">Findings</span><span title="security-severity of 9.0 or more (e.g. CodeQL security queries)"><span class="chart-legend-dot" style="background: #7a0000;"></span>critical</span><span title="MISRA mandatory, SARIF level error, security-severity 7.0 to 8.9, clang-tidy bugprone-, cert-, clang-analyzer-, concurrency- checks, or ruff S, B rules"><span class="chart-legend-dot" style="background: #ca2828;"></span>high</span><span title="MISRA required, SARIF level warning, security-severity 4.0 to 6.9, clang-tidy cppcoreguidelines-, misc-, performance-, hicpp-, clang-diagnostic- checks, ruff F, PL and other rules, or no classification available"><span class="chart-legend-dot" style="background: #f0a500;"></span>medium</span><span title="MISRA advisory, SARIF level note, security-severity below 4.0, clang-tidy modernize-, readability-, google-, portability- checks, or ruff E, W, I, N, D, UP, SIM, RUF rules"><span class="chart-legend-dot" style="background: #9bc3e6;"></span>low</span></span></div><details class="chart-legend-details"><summary>What the colours mean</summary><p><span class="chart-legend-dot" style="background: #7a0000;"></span><code>critical</code> — security-severity of 9.0 or more (e.g. CodeQL security queries)<br><span class="chart-legend-dot" style="background: #ca2828;"></span><code>high</code> — MISRA mandatory, SARIF level error, security-severity 7.0 to 8.9, clang-tidy bugprone-, cert-, clang-analyzer-, concurrency- checks, or ruff S, B rules<br><span class="chart-legend-dot" style="background: #f0a500;"></span><code>medium</code> — MISRA required, SARIF level warning, security-severity 4.0 to 6.9, clang-tidy cppcoreguidelines-, misc-, performance-, hicpp-, clang-diagnostic- checks, ruff F, PL and other rules, or no classification available<br><span class="chart-legend-dot" style="background: #9bc3e6;"></span><code>low</code> — MISRA advisory, SARIF level note, security-severity below 4.0, clang-tidy modernize-, readability-, google-, portability- checks, or ruff E, W, I, N, D, UP, SIM, RUF rules</p></details><img alt="FlatBuffers Static Analysis — Findings: critical 0, high 0, medium 18, low 16" class="score-report-bars" src="../../../../_images/score_static_analysis_bars_d3ae5ca104.svg" />
+<p>The following table lists the 10 most critical rules with open findings in the source files of this component, sorted by classification (critical first) and then by number of open findings. Open findings is the number of non-suppressed results of the rule in these files:</p>
 </div>
-</section>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Show most critical rules table</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="score-static-analysis-report docutils container">
+<div class="pst-scrollable-table-container"><table class="score-static-analysis-rules table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Rule</p></th>
+<th class="head"><p>Tool</p></th>
+<th class="head"><p>Classification</p></th>
+<th class="head"><p>Open findings</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>cpp/misra/no-signedness-change-from-promotion</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>10</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/no-character-numerical-value</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/enumeration-not-defined-with-an-explicit-underlying-type</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/function-pointer-conversion-context</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/improperly-provided-special-member-functions</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/no-memory-functions-from-c-string</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/unreachable-statement</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/unused-return-value-misra-cpp</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/private-and-public-data-members-mixed</p></td>
+<td><p>CodeQL</p></td>
+<td><p>low</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/implicit-declaration-of-copy-constructor</p></td>
+<td><p>CodeQL</p></td>
+<td><p>low</p></td>
+<td><p>2</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</details></section>
 <section id="id119">
 <h4>Verification &amp; Safety Analysis Documents<a class="headerlink" href="#id119" title="Link to this heading">#</a></h4>
 <p>Presence of the standard verification and safety analysis work products for
@@ -5315,9 +5995,79 @@ status have not yet been inspected.</p>
 <p>Open findings of the static analysis tools (SARIF), assigned to this component
 by its source files and classified as critical, high, medium or low.</p>
 <div class="score-static-analysis-report docutils container">
-<p>No static analysis data available for this module.</p>
+<p>261 open findings in 26/28 selected source files; 0 suppressed. Tools: ClangTidy, CodeQL 2.23.9, Ruff, clippy.</p>
+<div class="chart-legend"><span class="chart-legend-group"><span class="chart-legend-head">Findings</span><span title="security-severity of 9.0 or more (e.g. CodeQL security queries)"><span class="chart-legend-dot" style="background: #7a0000;"></span>critical</span><span title="MISRA mandatory, SARIF level error, security-severity 7.0 to 8.9, clang-tidy bugprone-, cert-, clang-analyzer-, concurrency- checks, or ruff S, B rules"><span class="chart-legend-dot" style="background: #ca2828;"></span>high</span><span title="MISRA required, SARIF level warning, security-severity 4.0 to 6.9, clang-tidy cppcoreguidelines-, misc-, performance-, hicpp-, clang-diagnostic- checks, ruff F, PL and other rules, or no classification available"><span class="chart-legend-dot" style="background: #f0a500;"></span>medium</span><span title="MISRA advisory, SARIF level note, security-severity below 4.0, clang-tidy modernize-, readability-, google-, portability- checks, or ruff E, W, I, N, D, UP, SIM, RUF rules"><span class="chart-legend-dot" style="background: #9bc3e6;"></span>low</span></span></div><details class="chart-legend-details"><summary>What the colours mean</summary><p><span class="chart-legend-dot" style="background: #7a0000;"></span><code>critical</code> — security-severity of 9.0 or more (e.g. CodeQL security queries)<br><span class="chart-legend-dot" style="background: #ca2828;"></span><code>high</code> — MISRA mandatory, SARIF level error, security-severity 7.0 to 8.9, clang-tidy bugprone-, cert-, clang-analyzer-, concurrency- checks, or ruff S, B rules<br><span class="chart-legend-dot" style="background: #f0a500;"></span><code>medium</code> — MISRA required, SARIF level warning, security-severity 4.0 to 6.9, clang-tidy cppcoreguidelines-, misc-, performance-, hicpp-, clang-diagnostic- checks, ruff F, PL and other rules, or no classification available<br><span class="chart-legend-dot" style="background: #9bc3e6;"></span><code>low</code> — MISRA advisory, SARIF level note, security-severity below 4.0, clang-tidy modernize-, readability-, google-, portability- checks, or ruff E, W, I, N, D, UP, SIM, RUF rules</p></details><img alt="Hash Library Static Analysis — Findings: critical 0, high 9, medium 135, low 117" class="score-report-bars" src="../../../../_images/score_static_analysis_bars_d537247478.svg" />
+<p>The following table lists the 10 most critical rules with open findings in the source files of this component, sorted by classification (critical first) and then by number of open findings. Open findings is the number of non-suppressed results of the rule in these files:</p>
 </div>
-</section>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Show most critical rules table</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="score-static-analysis-report docutils container">
+<div class="pst-scrollable-table-container"><table class="score-static-analysis-rules table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Rule</p></th>
+<th class="head"><p>Tool</p></th>
+<th class="head"><p>Classification</p></th>
+<th class="head"><p>Open findings</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>bugprone-exception-escape</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>high</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-odd"><td><p>bugprone-implicit-widening-of-multiplication-result</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>high</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-even"><td><p>cppcoreguidelines-avoid-magic-numbers</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>medium</p></td>
+<td><p>43</p></td>
+</tr>
+<tr class="row-odd"><td><p>cppcoreguidelines-pro-bounds-avoid-unchecked-container-access</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>medium</p></td>
+<td><p>32</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/type-aliases-declaration</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>19</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/no-signedness-change-from-promotion</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>17</p></td>
+</tr>
+<tr class="row-even"><td><p>cppcoreguidelines-use-default-member-init</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>medium</p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/inherited-overridable-member-function</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/reinterpret-cast-shall-not-be-used</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p>cppcoreguidelines-avoid-const-or-ref-data-members</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>medium</p></td>
+<td><p>2</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</details></section>
 <section id="id128">
 <h4>Verification &amp; Safety Analysis Documents<a class="headerlink" href="#id128" title="Link to this heading">#</a></h4>
 <p>Presence of the standard verification and safety analysis work products for
@@ -5535,9 +6285,44 @@ status have not yet been inspected.</p>
 <p>Open findings of the static analysis tools (SARIF), assigned to this component
 by its source files and classified as critical, high, medium or low.</p>
 <div class="score-static-analysis-report docutils container">
-<p>No static analysis data available for this module.</p>
+<p>67 open findings in 1/7 selected source files; 0 suppressed. Tools: ClangTidy, CodeQL 2.23.9, Ruff, clippy.</p>
+<div class="chart-legend"><span class="chart-legend-group"><span class="chart-legend-head">Findings</span><span title="security-severity of 9.0 or more (e.g. CodeQL security queries)"><span class="chart-legend-dot" style="background: #7a0000;"></span>critical</span><span title="MISRA mandatory, SARIF level error, security-severity 7.0 to 8.9, clang-tidy bugprone-, cert-, clang-analyzer-, concurrency- checks, or ruff S, B rules"><span class="chart-legend-dot" style="background: #ca2828;"></span>high</span><span title="MISRA required, SARIF level warning, security-severity 4.0 to 6.9, clang-tidy cppcoreguidelines-, misc-, performance-, hicpp-, clang-diagnostic- checks, ruff F, PL and other rules, or no classification available"><span class="chart-legend-dot" style="background: #f0a500;"></span>medium</span><span title="MISRA advisory, SARIF level note, security-severity below 4.0, clang-tidy modernize-, readability-, google-, portability- checks, or ruff E, W, I, N, D, UP, SIM, RUF rules"><span class="chart-legend-dot" style="background: #9bc3e6;"></span>low</span></span></div><details class="chart-legend-details"><summary>What the colours mean</summary><p><span class="chart-legend-dot" style="background: #7a0000;"></span><code>critical</code> — security-severity of 9.0 or more (e.g. CodeQL security queries)<br><span class="chart-legend-dot" style="background: #ca2828;"></span><code>high</code> — MISRA mandatory, SARIF level error, security-severity 7.0 to 8.9, clang-tidy bugprone-, cert-, clang-analyzer-, concurrency- checks, or ruff S, B rules<br><span class="chart-legend-dot" style="background: #f0a500;"></span><code>medium</code> — MISRA required, SARIF level warning, security-severity 4.0 to 6.9, clang-tidy cppcoreguidelines-, misc-, performance-, hicpp-, clang-diagnostic- checks, ruff F, PL and other rules, or no classification available<br><span class="chart-legend-dot" style="background: #9bc3e6;"></span><code>low</code> — MISRA advisory, SARIF level note, security-severity below 4.0, clang-tidy modernize-, readability-, google-, portability- checks, or ruff E, W, I, N, D, UP, SIM, RUF rules</p></details><img alt="Static Reflection with Serialization Static Analysis — Findings: critical 0, high 0, medium 2, low 65" class="score-report-bars" src="../../../../_images/score_static_analysis_bars_6aca6e6069.svg" />
+<p>The following table lists the 3 most critical rules with open findings in the source files of this component, sorted by classification (critical first) and then by number of open findings. Open findings is the number of non-suppressed results of the rule in these files:</p>
 </div>
-</section>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Show most critical rules table</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="score-static-analysis-report docutils container">
+<div class="pst-scrollable-table-container"><table class="score-static-analysis-rules table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Rule</p></th>
+<th class="head"><p>Tool</p></th>
+<th class="head"><p>Classification</p></th>
+<th class="head"><p>Open findings</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>cpp/misra/function-like-macros-defined</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/poorly-formed-identifier</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>cpp/misra/and-preprocessor-operators-should-not-be-used</p></td>
+<td><p>CodeQL</p></td>
+<td><p>low</p></td>
+<td><p>65</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</details></section>
 <section id="id137">
 <h4>Verification &amp; Safety Analysis Documents<a class="headerlink" href="#id137" title="Link to this heading">#</a></h4>
 <p>Presence of the standard verification and safety analysis work products for
@@ -5742,7 +6527,7 @@ status have not yet been inspected.</p>
 <p>Open findings of the static analysis tools (SARIF), assigned to this component
 by its source files and classified as critical, high, medium or low.</p>
 <div class="score-static-analysis-report docutils container">
-<p>No static analysis data available for this module.</p>
+<p>No source files are assigned to this component, so no findings can be attributed to it.</p>
 </div>
 </section>
 <section id="id146">
@@ -6113,9 +6898,79 @@ status have not yet been inspected.</p>
 <p>Open findings of the static analysis tools (SARIF), assigned to this component
 by its source files and classified as critical, high, medium or low.</p>
 <div class="score-static-analysis-report docutils container">
-<p>No static analysis data available for this module.</p>
+<p>489 open findings in 73/85 selected source files; 0 suppressed. Tools: ClangTidy, CodeQL 2.23.9, Ruff, clippy.</p>
+<div class="chart-legend"><span class="chart-legend-group"><span class="chart-legend-head">Findings</span><span title="security-severity of 9.0 or more (e.g. CodeQL security queries)"><span class="chart-legend-dot" style="background: #7a0000;"></span>critical</span><span title="MISRA mandatory, SARIF level error, security-severity 7.0 to 8.9, clang-tidy bugprone-, cert-, clang-analyzer-, concurrency- checks, or ruff S, B rules"><span class="chart-legend-dot" style="background: #ca2828;"></span>high</span><span title="MISRA required, SARIF level warning, security-severity 4.0 to 6.9, clang-tidy cppcoreguidelines-, misc-, performance-, hicpp-, clang-diagnostic- checks, ruff F, PL and other rules, or no classification available"><span class="chart-legend-dot" style="background: #f0a500;"></span>medium</span><span title="MISRA advisory, SARIF level note, security-severity below 4.0, clang-tidy modernize-, readability-, google-, portability- checks, or ruff E, W, I, N, D, UP, SIM, RUF rules"><span class="chart-legend-dot" style="background: #9bc3e6;"></span>low</span></span></div><details class="chart-legend-details"><summary>What the colours mean</summary><p><span class="chart-legend-dot" style="background: #7a0000;"></span><code>critical</code> — security-severity of 9.0 or more (e.g. CodeQL security queries)<br><span class="chart-legend-dot" style="background: #ca2828;"></span><code>high</code> — MISRA mandatory, SARIF level error, security-severity 7.0 to 8.9, clang-tidy bugprone-, cert-, clang-analyzer-, concurrency- checks, or ruff S, B rules<br><span class="chart-legend-dot" style="background: #f0a500;"></span><code>medium</code> — MISRA required, SARIF level warning, security-severity 4.0 to 6.9, clang-tidy cppcoreguidelines-, misc-, performance-, hicpp-, clang-diagnostic- checks, ruff F, PL and other rules, or no classification available<br><span class="chart-legend-dot" style="background: #9bc3e6;"></span><code>low</code> — MISRA advisory, SARIF level note, security-severity below 4.0, clang-tidy modernize-, readability-, google-, portability- checks, or ruff E, W, I, N, D, UP, SIM, RUF rules</p></details><img alt="Log Frontend Static Analysis — Findings: critical 0, high 42, medium 123, low 324" class="score-report-bars" src="../../../../_images/score_static_analysis_bars_0eacf06088.svg" />
+<p>The following table lists the 10 most critical rules with open findings in the source files of this component, sorted by classification (critical first) and then by number of open findings. Open findings is the number of non-suppressed results of the rule in these files:</p>
 </div>
-</section>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Show most critical rules table</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="score-static-analysis-report docutils container">
+<div class="pst-scrollable-table-container"><table class="score-static-analysis-rules table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Rule</p></th>
+<th class="head"><p>Tool</p></th>
+<th class="head"><p>Classification</p></th>
+<th class="head"><p>Open findings</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>bugprone-exception-escape</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>high</p></td>
+<td><p>38</p></td>
+</tr>
+<tr class="row-odd"><td><p>bugprone-throwing-static-initialization</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>high</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p>bugprone-branch-clone</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>high</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>bugprone-easily-swappable-parameters</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>high</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>cppcoreguidelines-pro-bounds-avoid-unchecked-container-access</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>medium</p></td>
+<td><p>24</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/type-aliases-declaration</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>9</p></td>
+</tr>
+<tr class="row-even"><td><p>misc-const-correctness</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>medium</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/no-signedness-change-from-promotion</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-even"><td><p>cppcoreguidelines-avoid-magic-numbers</p></td>
+<td><p>ClangTidy</p></td>
+<td><p>medium</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpp/misra/global-variable-used</p></td>
+<td><p>CodeQL</p></td>
+<td><p>medium</p></td>
+<td><p>6</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</details></section>
 <section id="id155">
 <h4>Verification &amp; Safety Analysis Documents<a class="headerlink" href="#id155" title="Link to this heading">#</a></h4>
 <p>Presence of the standard verification and safety analysis work products for
