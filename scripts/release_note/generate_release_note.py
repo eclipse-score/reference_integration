@@ -666,8 +666,8 @@ previous platform release ({origin}).
 
    Modules, components and images of the reference integration {release}.
 
-The maturity classification of the software modules (Release, Experimental,
-Preview) is explained in `DR-003-Strat: Module Maturity Classification <{DR_003_URL}>`__.
+The maturity classification of the software modules (Release, Preview,
+Experimental) is explained in `DR-003-Strat: Module Maturity Classification <{DR_003_URL}>`__.
 
 """,
         _heading("Disclaimer", "-"),
