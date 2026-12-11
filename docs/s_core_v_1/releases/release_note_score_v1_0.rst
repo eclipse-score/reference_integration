@@ -79,12 +79,37 @@ Module set
     cryptography (PQC) provider. ``reference_integration`` builds it for all
     images; running it is a follow-up
     (`#490 <https://github.com/eclipse-score/reference_integration/pull/490>`__).
-  - **Diagnostics** ``v0.4.0`` provides vehicle diagnostics based on Eclipse
-    OpenSOVD: the SOVD gateway offers the diagnostic services of the platform
-    and its applications, and the classic diagnostic adapter (CDA) connects
-    classic UDS-based ECUs. Both run in the Linux, EB corbos, AutoSD and QNX
-    images
-    (`#482 <https://github.com/eclipse-score/reference_integration/pull/482>`__).
+  - **Diagnostics** ``v0.6.1`` adds a prototype SOVD gateway and classic
+    diagnostic adapter for access to classic UDS-based ECUs.
+
+    It uses `OpenSOVD Core <https://github.com/eclipse-opensovd/opensovd-core/tree/feat/score-integration>`__
+    at `d5627fd <https://github.com/eclipse-opensovd/opensovd-core/tree/d5627fd163f66496ac0e89a4d0718dd94b78bcc7>`__
+    and the `Classic Diagnostic Adapter <https://github.com/eclipse-opensovd/classic-diagnostic-adapter>`__
+    at `14d7859 <https://github.com/eclipse-opensovd/classic-diagnostic-adapter/tree/14d785915032e4fffdd57918067ea02bf7b1e88f>`__.
+
+    The v1.0 Diagnostics scope gives a diagnostic client application a
+    prototype SOVD HTTP entry point to configured classic ECUs. Through the
+    gateway and classic diagnostic adapter (CDA), the client is intended to
+    discover ECUs, read and clear their diagnostic trouble codes, read
+    identification data, and start, observe and stop supported ECU routines.
+    The CDA translates requests to UDS over DoIP
+    (`platform scope <https://github.com/eclipse-score/score/blob/v0.7.9/docs/features/diagnostics/index.rst>`__).
+
+    The platform bundle includes the gateway, CDA and an example client in the
+    Linux, EB corbos, AutoSD and QNX images. It does not configure or start
+    them: integrators must provide ECU-specific configuration and databases,
+    networking, startup and security controls. The showcase uses development
+    credentials and is not a production security configuration. It checks
+    gateway-to-CDA discovery without a real ECU; it does not verify vehicle
+    communication or diagnostic operations
+    (`integration guide <https://github.com/eclipse-score/diagnostics/blob/v0.6.1/docs/module/platform_integration.rst>`__).
+
+    S-CORE v1.0 does not provide a supported facility for an S-CORE application
+    to publish its own faults and data through SOVD. The fault library and
+    fault manager are outside the v1.0 scope; the UDS data bridge is a
+    prototype, not part of the v1.0 delivery
+    (`score#3497 <https://github.com/eclipse-score/score/pull/3497>`__,
+    `bridge prototype <https://github.com/eclipse-score/diagnostics/blob/v0.6.1/docs/components/uds_data_bridge/index.rst>`__).
 
 - New infrastructure modules: ``score_openssl``, ``score_os_images`` and
   ``score_rules_imagefs``.
@@ -171,9 +196,9 @@ Showcases and platform integration tests
   (`#478 <https://github.com/eclipse-score/reference_integration/pull/478>`__).
 - Diagnostics Stack showcase: starts the classic diagnostic adapter with the
   ECU databases of the showcases and the OpenSOVD gateway in front of it, and
-  checks with the OpenSOVD client that the gateway forwards to the adapter;
-  ``//platform_integration_tests/diagnostics`` runs it
-  (`#482 <https://github.com/eclipse-score/reference_integration/pull/482>`__).
+  checks with the OpenSOVD client that the gateway forwards discovery to the
+  adapter; no ECU or diagnostic operation is tested.
+  ``//platform_integration_tests/diagnostics`` runs it.
 - New standalone showcases and platform integration tests for Baselibs,
   Lifecycle run-target switching and crash recovery, the Config Management
   daemon, and Logging via DLT and file
@@ -191,9 +216,11 @@ Platform scope
   Changes*
   (`score#3524 <https://github.com/eclipse-score/score/pull/3524>`__).
 - The v1.0 scope of Diagnostics follows the OpenSOVD MVP (SOVD gateway and
-  classic diagnostic adapter); 15 Diagnostics feature requirements, e.g. fault
-  management, moved to v2.0.0. The Orchestration feature requirements are part
-  of v1.0
+  classic diagnostic adapter). Fault management and other capabilities are
+  deferred until at least v2.0.0: 15 feature requirements moved, including
+  eight previously planned for v1.0.0 and seven for v1.5.0. The UDS data
+  bridge is a prototype, not part of the v1.0 delivery. The Orchestration
+  feature requirements are part of v1.0
   (`score#3497 <https://github.com/eclipse-score/score/pull/3497>`__,
   `score#3564 <https://github.com/eclipse-score/score/pull/3564>`__).
 
@@ -452,25 +479,29 @@ release.
      - ``v0.7.9``
      - `v0.7.5 <https://github.com/eclipse-score/score/releases/tag/v0.7.5>`__ · `v0.7.6 <https://github.com/eclipse-score/score/releases/tag/v0.7.6>`__ · `v0.7.7 <https://github.com/eclipse-score/score/releases/tag/v0.7.7>`__ · `v0.7.8 <https://github.com/eclipse-score/score/releases/tag/v0.7.8>`__ · `v0.7.9 <https://github.com/eclipse-score/score/releases/tag/v0.7.9>`__
      - ---
-   * - `Baselibs <https://github.com/eclipse-score/baselibs/tree/v0.2.22>`__
-     - ``v0.2.22``
-     - `v0.2.18 <https://github.com/eclipse-score/baselibs/releases/tag/v0.2.18>`__ · `v0.2.19 <https://github.com/eclipse-score/baselibs/releases/tag/v0.2.19>`__ · `v0.2.20 <https://github.com/eclipse-score/baselibs/releases/tag/v0.2.20>`__ · `v0.2.21 <https://github.com/eclipse-score/baselibs/releases/tag/v0.2.21>`__ · `v0.2.22 <https://github.com/eclipse-score/baselibs/releases/tag/v0.2.22>`__
+   * - `Baselibs <https://github.com/eclipse-score/baselibs/tree/v0.3.0>`__
+     - ``v0.3.0``
+     - `v0.2.18 <https://github.com/eclipse-score/baselibs/releases/tag/v0.2.18>`__ · `v0.2.19 <https://github.com/eclipse-score/baselibs/releases/tag/v0.2.19>`__ · `v0.2.20 <https://github.com/eclipse-score/baselibs/releases/tag/v0.2.20>`__ · `v0.2.21 <https://github.com/eclipse-score/baselibs/releases/tag/v0.2.21>`__ · `v0.2.22 <https://github.com/eclipse-score/baselibs/releases/tag/v0.2.22>`__ · `v0.3.0 <https://github.com/eclipse-score/baselibs/releases/tag/v0.3.0>`__
      - :doc:`Verification report </modules/functional_modules/score_baselibs/verification_report/module_verification_report>`
-   * - `Communication <https://github.com/eclipse-score/communication/tree/f9eeaa68b9e7b4db9092d0690f097cb4c7caf7c0>`__
-     - ``f9eeaa6 (unreleased)``
-     - ---
-     - ---
+   * - `Communication <https://github.com/eclipse-score/communication/tree/v0.7.0>`__
+     - ``v0.7.0``
+     - `v0.7.0 <https://github.com/eclipse-score/communication/releases/tag/v0.7.0>`__
+     - Dependable elements:
+
+       * `LoLa (mw::com) <https://eclipse-score.github.io/communication/v0.7.0/docs/sphinx/mw_com_index/index.html>`__
+       * `Message Passing <https://eclipse-score.github.io/communication/v0.7.0/docs/sphinx/dependable_element_message_passing_index/index.html>`__
+       * `Shared Memory <https://eclipse-score.github.io/communication/v0.7.0/docs/sphinx/dependable_element_memory_shared_index/index.html>`__
    * - `Persistency <https://github.com/eclipse-score/persistency/tree/v1.0.0>`__
      - ``v1.0.0``
      - `v0.4.1 <https://github.com/eclipse-score/persistency/releases/tag/v0.4.1>`__ · `v0.5.0 <https://github.com/eclipse-score/persistency/releases/tag/v0.5.0>`__ · `v0.6.0 <https://github.com/eclipse-score/persistency/releases/tag/v0.6.0>`__ · `v1.0.0 <https://github.com/eclipse-score/persistency/releases/tag/v1.0.0>`__
      - :doc:`Verification report </modules/functional_modules/score_persistency/verification_report/module_verification_report>`
-   * - `Kyron <https://github.com/eclipse-score/kyron/tree/v1.0.0>`__
-     - ``v1.0.0``
-     - `v0.2.0 <https://github.com/eclipse-score/kyron/releases/tag/v0.2.0>`__ · `v0.2.1 <https://github.com/eclipse-score/kyron/releases/tag/v0.2.1>`__ · `v1.0.0 <https://github.com/eclipse-score/kyron/releases/tag/v1.0.0>`__
+   * - `Kyron <https://github.com/eclipse-score/kyron/tree/v1.0.1>`__
+     - ``v1.0.1``
+     - `v0.2.0 <https://github.com/eclipse-score/kyron/releases/tag/v0.2.0>`__ · `v0.2.1 <https://github.com/eclipse-score/kyron/releases/tag/v0.2.1>`__ · `v1.0.0 <https://github.com/eclipse-score/kyron/releases/tag/v1.0.0>`__ · `v1.0.1 <https://github.com/eclipse-score/kyron/releases/tag/v1.0.1>`__
      - :doc:`Verification report </modules/functional_modules/score_kyron/verification_report/module_verification_report>`
-   * - `Lifecycle <https://github.com/eclipse-score/lifecycle/tree/v0.12.0>`__
-     - ``v0.12.0``
-     - `v0.10.1 <https://github.com/eclipse-score/lifecycle/releases/tag/v0.10.1>`__ · `v0.11.0 <https://github.com/eclipse-score/lifecycle/releases/tag/v0.11.0>`__ · `v0.12.0 <https://github.com/eclipse-score/lifecycle/releases/tag/v0.12.0>`__
+   * - `Lifecycle <https://github.com/eclipse-score/lifecycle/tree/v0.12.1>`__
+     - ``v0.12.1``
+     - `v0.10.1 <https://github.com/eclipse-score/lifecycle/releases/tag/v0.10.1>`__ · `v0.11.0 <https://github.com/eclipse-score/lifecycle/releases/tag/v0.11.0>`__ · `v0.12.0 <https://github.com/eclipse-score/lifecycle/releases/tag/v0.12.0>`__ · `v0.12.1 <https://github.com/eclipse-score/lifecycle/releases/tag/v0.12.1>`__
      - :doc:`Verification report </modules/functional_modules/score_lifecycle/verification_report/module_verification_report>`
    * - `Logging <https://github.com/eclipse-score/logging/tree/v0.2.10>`__
      - ``v0.2.10``
@@ -488,9 +519,9 @@ release.
      - ``v0.3.7``
      - `v0.3.2 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.2>`__ · `v0.3.4 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.4>`__ · `v0.3.5 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.5>`__ · `v0.3.6 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.6>`__ · `v0.3.7 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.7>`__
      - ---
-   * - `Diagnostics <https://github.com/eclipse-score/diagnostics/tree/v0.4.0>`__
-     - ``v0.4.0``
-     - `v0.4.0 <https://github.com/eclipse-score/diagnostics/releases/tag/v0.4.0>`__
+   * - `Diagnostics <https://github.com/eclipse-score/diagnostics/tree/v0.6.1>`__
+     - ``v0.6.1``
+     - `v0.6.1 <https://github.com/eclipse-score/diagnostics/releases/tag/v0.6.1>`__
      - ---
 
 🔧 Associated Infrastructure Modules
@@ -515,9 +546,12 @@ release.
    * - `Devcontainer <https://github.com/eclipse-score/devcontainer/tree/v1.15.0>`__
      - ``v1.15.0``
      - `v1.12.0 <https://github.com/eclipse-score/devcontainer/releases/tag/v1.12.0>`__ · `v1.13.0 <https://github.com/eclipse-score/devcontainer/releases/tag/v1.13.0>`__ · `v1.14.0 <https://github.com/eclipse-score/devcontainer/releases/tag/v1.14.0>`__ · `v1.15.0 <https://github.com/eclipse-score/devcontainer/releases/tag/v1.15.0>`__
-   * - `Tools <https://github.com/eclipse-score/tools/tree/v0.0.5>`__
-     - ``v0.0.5``
+   * - `Tools <https://github.com/eclipse-score/tools/tree/968417472bdb65dc38a47b2c012dbd5de14f0a81>`__
+     - ``9684174 (unreleased)``
      - `v0.0.5 <https://github.com/eclipse-score/tools/releases/tag/v0.0.5>`__
+   * - `Cpp Policies <https://github.com/eclipse-score/score_cpp_policies/tree/2d5f0600a654f62a7091696ef237706f6a3a6ede>`__
+     - ``2d5f060 (unreleased)``
+     - ---
    * - `Tooling <https://github.com/eclipse-score/tooling/tree/v3.2.1>`__
      - ``v3.2.1``
      - `v3.0.2 <https://github.com/eclipse-score/tooling/releases/tag/v3.0.2>`__ · `v3.1.0 <https://github.com/eclipse-score/tooling/releases/tag/v3.1.0>`__ · `v3.2.0 <https://github.com/eclipse-score/tooling/releases/tag/v3.2.0>`__ · `v3.2.1 <https://github.com/eclipse-score/tooling/releases/tag/v3.2.1>`__
@@ -533,9 +567,9 @@ release.
    * - `Test Scenarios <https://github.com/eclipse-score/testing_tools/tree/v0.5.0>`__
      - ``v0.5.0``
      - `v0.5.0 <https://github.com/eclipse-score/testing_tools/releases/tag/v0.5.0>`__
-   * - `Docs-as-code <https://github.com/eclipse-score/docs-as-code/tree/c00d9441436467c5c7bd47a9ad7786a3a8e1164a>`__
-     - ``c00d944 (unreleased)``
-     - `v8.7.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v8.7.0>`__ · `v9.0.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v9.0.0>`__ · `v9.1.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v9.1.0>`__ · `v9.1.1 <https://github.com/eclipse-score/docs-as-code/releases/tag/v9.1.1>`__ · `v9.2.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v9.2.0>`__
+   * - `Docs-as-code <https://github.com/eclipse-score/docs-as-code/tree/15afba91eb779bc9fa4d4515179dfb8bbb5a33f1>`__
+     - ``15afba9 (unreleased)``
+     - `v8.7.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v8.7.0>`__ · `v9.0.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v9.0.0>`__ · `v9.1.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v9.1.0>`__ · `v9.1.1 <https://github.com/eclipse-score/docs-as-code/releases/tag/v9.1.1>`__ · `v9.2.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v9.2.0>`__ · `v10.0.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v10.0.0>`__
    * - `Process description <https://github.com/eclipse-score/process_description/tree/v2.3.1>`__
      - ``v2.3.1``
      - `v2.2.3 <https://github.com/eclipse-score/process_description/releases/tag/v2.2.3>`__ · `v2.2.4 <https://github.com/eclipse-score/process_description/releases/tag/v2.2.4>`__ · `v2.2.5 <https://github.com/eclipse-score/process_description/releases/tag/v2.2.5>`__ · `v2.3.0 <https://github.com/eclipse-score/process_description/releases/tag/v2.3.0>`__ · `v2.3.1 <https://github.com/eclipse-score/process_description/releases/tag/v2.3.1>`__
