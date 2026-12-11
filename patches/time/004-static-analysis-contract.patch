@@ -1,0 +1,40 @@
+diff --git a/.bazelrc b/.bazelrc
+index cd1d66fc..9d58f8e4 100644
+--- a/.bazelrc
++++ b/.bazelrc
+@@ -130,3 +130,9 @@ test:tsan --build_tests_only
+ test:clang-tidy --aspects=//tools/lint:linters.bzl%clang_tidy_aspect
+ test:clang-tidy --output_groups=+rules_lint_report
+ test:clang-tidy --extra_toolchains=@llvm_toolchain//:cc-toolchain-x86_64-linux
++
++# Lint with the central S-CORE policies: bazel build --config=lint //...
++build:lint --aspects=//tools/lint:linters.bzl%clang_tidy_aspect
++build:lint --extra_toolchains=@llvm_toolchain//:cc-toolchain-x86_64-linux
++build:lint --features=-strict_warnings --features=-warnings_as_errors --features=-treat_warnings_as_errors
++build:lint --output_groups=+rules_lint_human
+diff --git a/quality/static_analysis/BUILD b/quality/static_analysis/BUILD
+new file mode 100644
+index 00000000..1ecdd772
+--- /dev/null
++++ b/quality/static_analysis/BUILD
+@@ -0,0 +1,20 @@
++# *******************************************************************************
++# Copyright (c) 2026 Contributors to the Eclipse Foundation
++#
++# See the NOTICE file(s) distributed with this work for additional
++# information regarding copyright ownership.
++#
++# This program and the accompanying materials are made available under the
++# terms of the Apache License Version 2.0 which is available at
++# https://www.apache.org/licenses/LICENSE-2.0
++#
++# SPDX-License-Identifier: Apache-2.0
++# *******************************************************************************
++load("@score_tools//codeql:defs.bzl", "codeql_analysis")
++
++# CodeQL MISRA C++ analysis of a traced build: bazel run //quality/static_analysis:codeql
++codeql_analysis(
++    name = "codeql",
++    targets = ["//score/..."],
++    keep_going = True,
++)

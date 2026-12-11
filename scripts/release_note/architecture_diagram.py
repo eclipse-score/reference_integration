@@ -43,7 +43,7 @@ FONT = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
 MONO = "'JetBrains Mono', Menlo, Consolas, monospace"
 
 # Module maturity (DR-003-Strat, eclipse-score/score), assessed by assess_maturity().
-MATURITY_COLORS = {"Release": "#1e7b34", "Experimental": "#b25e00", "Preview": "#6b7a90"}
+MATURITY_COLORS = {"Release": "#1e7b34", "Preview": "#b25e00", "Experimental": "#6b7a90"}
 
 # The v1.0 platform scope excludes these components, but their needs either
 # trace to an in-scope feature or do not declare a component release scope.
@@ -233,7 +233,7 @@ def assess_maturity(needs: dict[str, dict], entries: list[grn.Entry]) -> dict[st
         )
         reqs = [n for n in own if n["type"] == "comp_req"]
         complete = bool(reqs) and all(n.get("fully_verifies_back") and _inspected(n) for n in reqs)
-        result[e.key] = "Preview" if not has_report else "Release" if complete else "Experimental"
+        result[e.key] = "Experimental" if not has_report else "Release" if complete else "Preview"
     return result
 
 

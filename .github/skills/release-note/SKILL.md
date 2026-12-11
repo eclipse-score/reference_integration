@@ -160,14 +160,14 @@ Rendered by every note run and embedded in the Overview with `.. figure::`.
 
 Every software module gets one level of
 [DR-003-Strat](https://github.com/eclipse-score/score/blob/main/docs/design_decisions/strategy/DR-003-strat.md).
-`assess_maturity()` takes the `maturity` option (`preview`, `experimental`,
+`assess_maturity()` takes the `maturity` option (`experimental`, `preview`,
 `release`) of the module's `mod` need. Only if it is missing, the level is
 derived:
 
 | Level | Derived when |
 |---|---|
-| Preview | No verification report: no `mod_ver_report` need in `modules/<key>/` and no dependable elements (neither in the module's versioned docs nor published by `reference_integration` via `dependable_element_docs` in `known_good.json`) |
-| Experimental | A verification report exists and shows gaps (untested or uninspected requirements, missing safety analyses or checklists) |
+| Experimental | No verification report: no `mod_ver_report` need in `modules/<key>/` and no dependable elements (neither in the module's versioned docs nor published by `reference_integration` via `dependable_element_docs` in `known_good.json`) |
+| Preview | A verification report exists and shows gaps (untested or uninspected requirements, missing safety analyses or checklists) |
 | Release | Every component requirement is fully verified (`fully_verifies_back`) and inspected (`valid_inspected`; QM: `valid`) |
 
 - Never set a level by hand. A module declares its level in its own `mod`
@@ -178,7 +178,7 @@ derived:
   locally. Before a final note, check the module verification reports in the
   CI docs build of the release branch (`github-pages-<sha>` artifact of "Code
   Quality & Documentation") and report modules that would reach Release and
-  borderline Experimental ones (e.g. report without FMEA/DFA).
+  borderline Preview ones (e.g. report without FMEA/DFA).
 
 ## 4. Evidence (`collect_changes.py`)
 

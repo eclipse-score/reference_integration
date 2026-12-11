@@ -26,6 +26,7 @@ condenses it into one row per feature.
 
    Unit Tests Summary <unit_test_summary>
    Coverage Analysis Summary <coverage_summary>
+   Static Analysis Summary <static_analysis_summary>
 
 Verification Overview
 ---------------------
