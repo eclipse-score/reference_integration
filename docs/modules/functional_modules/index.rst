@@ -22,3 +22,5 @@ Functional Modules
 .. toctree::
    :titlesonly:
    :maxdepth: 1
+
+   score_platform/index

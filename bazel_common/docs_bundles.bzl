@@ -57,7 +57,7 @@ DOCS_BUNDLES = [
         "mount_at": "modules/process_methods_tools/score_itf",
     },
     {
-        "bundle": "@score_platform//:docs_bundle",
+        "bundle": "@score_platform//:platform_specification_bundle",
         "mount_at": "modules/functional_modules/score_platform",
     },
     {
