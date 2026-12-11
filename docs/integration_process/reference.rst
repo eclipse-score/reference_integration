@@ -81,8 +81,9 @@ declared in the workflows.
      - **yes**
      - fix title or description
    * - `codeql-multiple-repo-scan.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/codeql-multiple-repo-scan.yml>`_
-     - Multi-repository CodeQL MISRA C++ scan without a build across all
-       repositories pinned in ``known_good.json``.
+     - *Legacy:* multi-repository CodeQL MISRA C++ scan without a build across
+       all repositories pinned in ``known_good.json``; superseded by the
+       per-module CodeQL jobs of ``module_tests.yml``.
      - **yes**
      - none
    * - `test_and_docs.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/test_and_docs.yml>`_

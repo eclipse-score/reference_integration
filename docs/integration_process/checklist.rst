@@ -56,5 +56,4 @@ Use this as a final review before opening your pull request:
    * - 8 · Code quality
      - ``//quality/static_analysis:codeql`` (C++) and ``build:lint`` provided
        by the module and listed in ``metadata.static_analysis``; ``CodeQL`` and
-       ``Lint`` jobs green; formatting, copyright and the multi-repo CodeQL scan
-       pass.
+       ``Lint`` jobs green; formatting and copyright checks pass.

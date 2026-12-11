@@ -97,12 +97,14 @@ the per-module status table
 Further checks
 --------------
 
-* **CodeQL multi-repo scan** (C++) —
+* **CodeQL multi-repo scan** (C++, *legacy*) —
   `codeql-multiple-repo-scan.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/codeql-multiple-repo-scan.yml>`_
   checks out every repository pinned in ``known_good.json`` and runs CodeQL
   without a build (``build-mode: none``) with the **MISRA C++ coding
-  standards** pack across all of them. It needs nothing from your module. Its
-  SARIF (``codeql-sarif-results``) and HTML report (``codeql-html-report``) are
+  standards** pack across all of them. It is superseded by the per-module
+  ``codeql`` analysis above, which analyses a traced build and reports per
+  module; do not rely on it for a new module. Its SARIF
+  (``codeql-sarif-results``) and HTML report (``codeql-html-report``) are
   artifacts of the workflow run; the SARIF is also uploaded to GitHub code
   scanning.
 * **Formatting checks** (all languages) —
