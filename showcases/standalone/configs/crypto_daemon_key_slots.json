@@ -1,0 +1,38 @@
+{
+    "key_slot_config": {
+        "slot_entries": [
+            {
+                "slot_name": "showcase/hmac_rfc4231",
+                "algorithm": "HMAC-SHA256",
+                "provider_names": ["OPENSSL"],
+                "allowed_operations": "MAC",
+                "allowed_uids": [0],
+                "allowed_write_uids": [0],
+                "deployment_path": "/showcases/data/crypto/hmac_rfc4231.kv",
+                "deployment_format": "kv"
+            },
+            {
+                "slot_name": "showcase/hmac_rfc4231_sign_only",
+                "algorithm": "HMAC-SHA256",
+                "provider_names": ["OPENSSL"],
+                "allowed_operations": "SIGN",
+                "allowed_uids": [0],
+                "allowed_write_uids": [0],
+                "deployment_path": "/showcases/data/crypto/hmac_rfc4231.kv",
+                "deployment_format": "kv"
+            }
+        ],
+        "app_key_slot_mappings": [
+            {
+                "uid": 0,
+                "app_resource_id": "hmac_rfc4231",
+                "slot_name": "showcase/hmac_rfc4231"
+            },
+            {
+                "uid": 0,
+                "app_resource_id": "hmac_rfc4231_sign_only",
+                "slot_name": "showcase/hmac_rfc4231_sign_only"
+            }
+        ]
+    }
+}
