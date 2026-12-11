@@ -27,7 +27,6 @@ from module_tests import (
     override_rc,
     reached_pins,
     report,
-    static_analysis_tools,
 )
 
 
@@ -281,8 +280,8 @@ def test_baselibs_uses_shared_floating_point_exclusion_once():
     assert args.count(f"-{target}") == 1
 
 
-def _module(name, langs):
-    return SimpleNamespace(name=name, metadata=SimpleNamespace(langs=langs))
+def _module(name, static_analysis=()):
+    return SimpleNamespace(name=name, metadata=SimpleNamespace(static_analysis=list(static_analysis)))
 
 
 def _known_good(monkeypatch, *modules):
@@ -290,21 +289,13 @@ def _known_good(monkeypatch, *modules):
     monkeypatch.setattr("module_tests.load_known_good", lambda _path: SimpleNamespace(modules={"target_sw": target_sw}))
 
 
-def test_static_analysis_runs_codeql_only_for_listed_cpp_modules(monkeypatch):
-    monkeypatch.setattr("module_tests.STATIC_ANALYSIS_MODULES", {"score_time", "score_kyron"})
-    assert static_analysis_tools(_module("score_time", ["cpp"])) == ["codeql", "lint"]
-    assert static_analysis_tools(_module("score_kyron", ["rust"])) == ["lint"]
-    assert static_analysis_tools(_module("score_new", ["cpp"])) == []
-
-
 def test_list_static_analysis_modules_prints_the_job_matrices(monkeypatch, capsys):
-    monkeypatch.setattr("module_tests.STATIC_ANALYSIS_MODULES", {"score_time", "score_kyron"})
-    _known_good(monkeypatch, _module("score_time", ["cpp"]), _module("score_kyron", ["rust"]), _module("x", ["cpp"]))
+    _known_good(monkeypatch, _module("score_time", ["codeql", "lint"]), _module("score_kyron", ["lint"]), _module("x"))
     assert list_static_analysis_modules(SimpleNamespace()) == 0
     assert capsys.readouterr().out == 'codeql=["score_time"]\nlint=["score_kyron","score_time"]\n'
 
 
 def test_list_static_analysis_modules_prints_empty_matrices_without_analysable_modules(monkeypatch, capsys):
-    _known_good(monkeypatch, _module("score_time", ["cpp"]), _module("score_kyron", ["rust"]))
+    _known_good(monkeypatch, _module("score_time"), _module("score_kyron"))
     assert list_static_analysis_modules(SimpleNamespace()) == 0
     assert capsys.readouterr().out == "codeql=[]\nlint=[]\n"

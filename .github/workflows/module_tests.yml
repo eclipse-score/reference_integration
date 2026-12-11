@@ -12,7 +12,7 @@
 # *******************************************************************************
 # Runs every target_sw module's own unit tests against the dependency versions ref_int resolves
 # (known_good.json pins + Bazel MVS for everything else), with ref_int's unified bazelrc config, and
-# the CodeQL and lint analyses of the modules in STATIC_ANALYSIS_MODULES the same way.
+# the CodeQL and lint analyses of the modules whose known_good.json metadata lists them in static_analysis.
 # See scripts/module_tests.py. Called by test_and_docs.yml, which feeds the reports into the docs.
 name: Module Tests
 on:

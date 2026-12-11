@@ -452,27 +452,16 @@ def run(args: argparse.Namespace) -> int:
     return exit_code
 
 
-# Modules providing //quality/static_analysis:codeql (C++ only) and --config=lint. None yet: they get
-# them through the patches/<module>/*-static-analysis-contract.patch of release_candidate_1_0 (#502).
-STATIC_ANALYSIS_MODULES: set[str] = set()
-
-
-def static_analysis_tools(module) -> list[str]:
-    """The analyses ref_int runs for ``module``; CodeQL needs C++ code."""
-    if module.name not in STATIC_ANALYSIS_MODULES:
-        return []
-    return ["codeql", "lint"] if "cpp" in module.metadata.langs else ["lint"]
-
-
 def list_static_analysis_modules(_args: argparse.Namespace) -> int:
     """Print the codeql and lint job matrices as GitHub Actions step outputs.
 
-    When no module supports an analysis its list is empty (``[]``), never missing, so the workflow
-    still gets valid outputs and simply skips that job.
+    A module is in a tool's list when its known_good.json metadata names the tool in
+    ``static_analysis``. When no module does, the list is empty (``[]``), never missing, so the
+    workflow still gets valid outputs and simply skips that job.
     """
     modules = load_known_good(REF_INT / "known_good.json").modules["target_sw"].values()
     for tool in ("codeql", "lint"):
-        names = sorted(module.name for module in modules if tool in static_analysis_tools(module))
+        names = sorted(module.name for module in modules if tool in module.metadata.static_analysis)
         print(f"{tool}={json.dumps(names, separators=(',', ':'))}")
     return 0
 
