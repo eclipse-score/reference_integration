@@ -27,18 +27,20 @@ Step 7 — Add coverage and verification reports
 .. note::
 
    **No extra action is required here.** As already explained in
-   :doc:`Step 3 <step_3_unit_tests>`, the ``module_tests`` workflow already
-   executes your module's unit tests and collects its coverage. If your module
-   passes Step 3, it is automatically part of the reports described below —
-   this chapter only explains *how* that collection, aggregation and publishing
+   :doc:`Step 3 <step_3_unit_tests>` and :doc:`Step 8 <step_8_code_quality>`,
+   the ``module_tests`` workflow already executes your module's unit tests,
+   collects its coverage and runs its static analyses. If your module passes
+   these steps, it is automatically part of the reports described below — this
+   chapter only explains *how* that collection, aggregation and publishing
    happens.
 
-How unit-test results and coverage are collected
-------------------------------------------------
+How unit-test, coverage and static analysis results are collected
+-----------------------------------------------------------------
 
 ``scripts/module_tests.py run <module>`` (Step 3) leaves one report per module:
 the JUnit ``test.xml`` files of the run and, for the modules with coverage
-enabled, the coverage export. ``module_tests.yml`` uploads each report as an
+enabled, the coverage export. The ``codeql`` and ``lint`` commands of Step 8 add
+the SARIF files of the analyses. ``module_tests.yml`` uploads each report as an
 artifact; ``test_and_docs.yml`` downloads them all and runs:
 
 .. code-block:: bash
@@ -57,22 +59,27 @@ version with them is integrated.
 Where the results are exported
 ------------------------------
 
-``module_tests.py report`` **exports the results** in three forms:
+``module_tests.py report`` **exports the results** in four forms:
 
-* **Markdown summaries in the docs.** A unit-test execution table and a
-  coverage table are written to
+* **Markdown summaries in the docs.** A unit-test execution table, a coverage
+  table and a static analysis table are written to
   `docs/verification_report/unit_test_summary.md <https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/unit_test_summary.md>`_
-  (columns: module, status, passed, failed, skipped, total) and
+  (columns: module, status, passed, failed, skipped, total),
   `docs/verification_report/coverage_summary.md <https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/coverage_summary.md>`_
-  (columns: module, status, lines, functions, branches). These two files are
+  (columns: module, status, lines, functions, branches) and
+  `docs/verification_report/static_analysis_summary.md <https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/static_analysis_summary.md>`_
+  (columns: module, status, codeql, lint). These files are
   pulled into the published documentation by
   `docs/verification_report/platform_verification_report.rst <https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/platform_verification_report.rst>`_,
-  so every module's unit-test and coverage numbers appear in the
+  so every module's numbers appear in the
   **Platform Verification Report** on the docs site. A module without a report
   is listed as failed, not left out.
 * **Component coverage.** The modules' LCOV files are combined into
   ``coverage-report/coverage_report.dat`` for the documentation build, see
   below. Each module report also contains the detailed HTML coverage report.
+* **Static analysis findings.** The modules' SARIF files are copied to
+  ``static-analysis-report/<module>+/``, from which docs-as-code renders the
+  static analysis section of each module verification report.
 * **CI job summary.** Each module job and the ``report`` step append their
   summaries to the GitHub Actions **job summary** (``$GITHUB_STEP_SUMMARY``),
   so failed targets and the tables are visible directly on the workflow run.
@@ -111,20 +118,24 @@ To include coverage in a local documentation build:
 Verification & status reports
 -----------------------------
 
-Besides the unit-test and coverage summaries, your module shows up in these
-reports:
+Besides the unit-test, coverage and static analysis summaries, your module
+shows up in these reports:
 
 * **Platform Verification Report**
   (`docs/verification_report/platform_verification_report.rst <https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/platform_verification_report.rst>`_)
-  — rendered by the docs-as-code ``platform_verification_report`` template from
-  the needs of the documentation build. Your module's requirements,
-  architecture and inspections are included automatically once its
-  documentation is mounted (Step 2).
+  — starts with the verification overview, one row per feature with
+  requirement status, test coverage, line and branch coverage and work
+  products, followed by the detailed report of the docs-as-code
+  ``platform_verification_report`` template. Both are rendered from the needs
+  of the documentation build, so your module's requirements, architecture,
+  inspections and coverage are included automatically once its documentation is
+  mounted (Step 2).
 * **Module Verification Reports**
   (`docs/verification_report/modules/index.rst <https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/modules/index.rst>`_)
   — each module provides its own ``module_verification_report`` page in its
-  documentation; the integration only links it. **Add your module's report to
-  that index by hand**, with the path under which its documentation is
+  documentation; the integration only links it and fills in the coverage and
+  static analysis sections from the results above. **Add your module's report
+  to that index by hand**, with the path under which its documentation is
   mounted, e.g.
   ``/modules/functional_modules/score_my_module/verification_report/module_verification_report``.
 * **Integration status dashboard**

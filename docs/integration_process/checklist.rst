@@ -37,8 +37,8 @@ Use this as a final review before opening your pull request:
        ``metadata.test_notes``.
    * - 4 · Platforms (build & test)
      - module applications and daemons packaged under ``deploy/<module>``,
-       registered in ``//deploy:platform_bundle`` and listed in
-       ``deploy/README.md``; showcase applications only (``score_pkg_bundle``
+       registered in ``//deploy:platform_bundle``, listed in
+       ``deploy/README.md`` and in the product SBOM; showcase applications only (``score_pkg_bundle``
        + ``*.score.json``, registered in ``showcases/BUILD``); the image
        builds are green.
    * - 5 · Component tests
@@ -54,4 +54,7 @@ Use this as a final review before opening your pull request:
        ``COVERAGE_MODULES`` once its integrated version supports
        ``coverage_tool``.
    * - 8 · Code quality
-     - formatting, copyright and the CodeQL/MISRA C++ scan pass.
+     - ``//quality/static_analysis:codeql`` (C++) and ``build:lint`` provided
+       by the module and listed in ``metadata.static_analysis``; ``CodeQL`` and
+       ``Lint`` jobs green; formatting, copyright and the multi-repo CodeQL scan
+       pass.

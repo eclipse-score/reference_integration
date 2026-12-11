@@ -109,8 +109,16 @@ Field reference
    Labels of the module's dependable element documentation targets. Step 3
    builds them and the published documentation includes their HTML.
 
-``metadata.code_root_path`` and ``metadata.rust_coverage_config`` are still
-accepted but no longer used by the CI.
+``metadata.static_analysis``
+   The static analyses the integration runs on the module: ``codeql`` and/or
+   ``lint``; see Step 8.
+
+``metadata.code_root_path`` (default ``//score/...``)
+   Target pattern of the module's source root. It scopes the ``lint`` analysis
+   of Step 8.
+
+``metadata.rust_coverage_config`` is still accepted but no longer used by the
+CI.
 
 .. note::
 

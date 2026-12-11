@@ -138,9 +138,9 @@ applications it supervises stay in ``showcases/simple_lifecycle``.
    **Known deviations, to be aligned.** The repository does not follow this
    split everywhere yet:
 
-   * ``//showcases/standalone:crypto`` ships the module's ``crypto_daemon`` and
-     ``cryptoki_cdylib`` as a build-only bundle without a ``*.score.json``, so
-     that they get built for QNX. They belong to ``deploy/crypto``.
+   * ``//showcases/standalone:crypto`` ships the module's PKCS#11 library
+     ``cryptoki_cdylib`` next to its example program. It belongs to
+     ``deploy/crypto``, where the ``crypto_daemon`` already is.
    * ``//deploy/diagnostics`` also ships ``sovd-client``, an example client that
      only the diagnostics showcase uses. It belongs to ``showcases/diagnostics``.
    * ``//showcases/standalone:persistency`` ships the module's ``kvs_tool``, a
@@ -209,6 +209,15 @@ contract table in
 showcases may rely on exactly these locations and nothing else.
 `images/qnx_x86_64/build/BUILD <https://github.com/eclipse-score/reference_integration/blob/main/images/qnx_x86_64/build/BUILD>`_
 shows how an image consumes the bundle.
+
+**4. Add it to the product SBOM.** List the deployed target in ``targets`` of
+the ``sbom(name = "sbom")`` rule in the top-level
+`BUILD <https://github.com/eclipse-score/reference_integration/blob/main/BUILD>`_,
+and your module in ``sbom.tracked_modules`` of ``known_good.json`` and in
+`bazel_common/score_sbom.MODULE.bazel <https://github.com/eclipse-score/reference_integration/blob/main/bazel_common/score_sbom.MODULE.bazel>`_.
+The generator of Step 1 does not write that file yet, so keep both lists in
+sync by hand. ``//:sbom`` is built by ``build_and_test_linux.yml`` and attached
+to each release.
 
 .. _add_showcase:
 
