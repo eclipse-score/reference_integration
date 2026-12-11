@@ -140,15 +140,19 @@ score_pkg_bundle(
     package_dir = "standalone",
 )
 
-# Build-only bundle: it is part of the showcases solely to make sure cryptoki
-# gets built for QNX, which would otherwise not be verified in the integration.
-# The crypto daemon is deployed by //deploy/crypto and used by the drive replay
-# showcase.
+exports_files(["run_crypto_check.sh"])
+
 score_pkg_bundle(
     name = "crypto",
     bins = [
         "@score_crypto//score/cryptoki:cryptoki_cdylib",
+        "@score_crypto//examples:hashing_example",
+        "//showcases/standalone:run_crypto_check.sh",
     ],
+    config_data = ["//showcases/standalone:crypto.score.json"],
+    custom_layout = {
+        "//showcases/standalone/configs:crypto_daemon_minimal_bin": "crypto_daemon_minimal.bin",
+    },
     package_dir = "standalone",
 )
 
