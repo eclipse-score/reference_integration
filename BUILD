@@ -33,6 +33,7 @@ alias(
 # it sets '"docs": false' there. Change the module list in known_good.json, not here, and
 # regenerate with scripts/known_good/update_module_from_known_good.py.
 docs(
+    data = ["docs/duplicate_labels.py"],
     bundles = DOCS_BUNDLES,
     known_good = "known_good.json",
     source_dir = "docs",
