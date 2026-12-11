@@ -1,0 +1,19 @@
+{
+    "name": "Crypto Sequential Hashing",
+    "description": "Starts crypto_daemon and runs hashing_example twice to verify the daemon maintains clean session state between client connections.",
+    "apps": [
+        {
+            "path": "/showcases/bin/crypto_daemon",
+            "args": [],
+            "env": {
+                "CRYPTO_CONFIG_FILE": "/showcases/data/crypto/crypto_daemon_minimal.bin"
+            }
+        },
+        {
+            "path": "/showcases/bin/run_crypto_sequential.sh",
+            "args": [],
+            "env": {},
+            "delay": 3
+        }
+    ]
+}

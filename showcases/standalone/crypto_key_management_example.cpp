@@ -1,0 +1,180 @@
+/********************************************************************************
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation
+ *
+ * See the NOTICE file(s) distributed with this work for additional
+ * information regarding copyright ownership.
+ *
+ * This program and the accompanying materials are made available under the
+ * terms of the Apache License Version 2.0 which is available at
+ * https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ ********************************************************************************/
+
+// Exercises the key management of the crypto daemon and prints what the daemon
+// returned at each step. It judges nothing itself: the platform integration
+// test checks the printed values against the deployment it ships.
+
+#include "score/crypto/config/key_management_context_config.hpp"
+#include "score/crypto/config/key_operation_params.hpp"
+#include "score/crypto/config/mac_context_config.hpp"
+#include "score/crypto/contexts/i_key_management_context.hpp"
+#include "score/crypto/contexts/i_mac_context.hpp"
+#include "score/crypto/crypto_stack_factory.hpp"
+#include "score/crypto/i_crypto_context.hpp"
+#include "score/crypto/i_crypto_stack.hpp"
+#include "score/crypto/types/common.hpp"
+
+#include <array>
+#include <cstddef>
+#include <cstdint>
+#include <cstdio>
+#include <optional>
+#include <string_view>
+#include <utility>
+
+using namespace score::crypto;
+
+namespace
+{
+
+// RFC 4231 test case 1 data; the deployment provisions that test case's key.
+constexpr std::string_view kMessage{"Hi There"};
+
+using HmacSha256Tag = std::array<std::uint8_t, 32U>;
+
+MacContextConfig HmacSha256Config(const CryptoResourceId& key)
+{
+    MacContextConfig config;
+    config.SetAlgorithm("HMAC-SHA256").SetKey(key).SetProviderType(ProviderType::kSoftware);
+    return config;
+}
+
+std::optional<HmacSha256Tag> ComputeHmacSha256(ICryptoContext& ctx, const CryptoResourceId& key)
+{
+    auto mac_result = ctx.CreateMacContext(HmacSha256Config(key));
+    if (!mac_result.has_value())
+    {
+        return std::nullopt;
+    }
+    auto& mac = mac_result.value();
+    HmacSha256Tag tag{};
+    if (!mac->Init().has_value() ||
+        !mac->Update({reinterpret_cast<const std::uint8_t*>(kMessage.data()), kMessage.size()}).has_value() ||
+        !mac->Finalize({tag.data(), tag.size()}).has_value())
+    {
+        return std::nullopt;
+    }
+    return tag;
+}
+
+void PrintTag(const char* label, const HmacSha256Tag& tag)
+{
+    std::printf("%s: ", label);
+    for (const auto byte : tag)
+    {
+        std::printf("%02x", byte);
+    }
+    std::printf("\n");
+}
+
+template <typename Context>
+void PrintMacContextOutcome(const char* label, const score::Result<Context>& result)
+{
+    if (result.has_value())
+    {
+        std::printf("%s: created\n", label);
+        return;
+    }
+    std::printf("%s: refused with error 0x%08x\n", label, static_cast<unsigned int>(*result.error()));
+}
+
+int Fail(const char* step)
+{
+    std::printf("Error: %s\n", step);
+    return 1;
+}
+
+}  // namespace
+
+int main()
+{
+    auto stack_result = CreateCryptoStack();
+    if (!stack_result.has_value())
+    {
+        return Fail("Failed to create crypto stack");
+    }
+    auto stack = std::move(stack_result).value();
+
+    auto ctx_result = stack->CreateCryptoContext();
+    if (!ctx_result.has_value())
+    {
+        return Fail("Failed to create crypto context");
+    }
+    auto ctx = std::move(ctx_result).value();
+
+    KeyManagementContextConfig key_mgmt_config;
+    key_mgmt_config.SetProviderType(ProviderType::kSoftware);
+    auto key_mgmt_result = ctx->CreateKeyManagementContext(key_mgmt_config);
+    if (!key_mgmt_result.has_value())
+    {
+        return Fail("Failed to create key management context");
+    }
+    auto key_mgmt = std::move(key_mgmt_result).value();
+
+    // 1. A key the deployment provisioned into a slot, reached through this
+    //    application's resource name; the key material never enters the process.
+    auto slot = ctx->ResolveResource("hmac_rfc4231", ResourceType::kKeySlot);
+    if (!slot.has_value())
+    {
+        return Fail("Failed to resolve key slot 'hmac_rfc4231'");
+    }
+    auto provisioned_key = key_mgmt->LoadKey(slot.value());
+    if (!provisioned_key.has_value())
+    {
+        return Fail("Failed to load key from slot 'hmac_rfc4231'");
+    }
+    const auto provisioned_tag = ComputeHmacSha256(*ctx, provisioned_key.value());
+    if (!provisioned_tag.has_value())
+    {
+        return Fail("HMAC-SHA256 with the provisioned key failed");
+    }
+    PrintTag("Provisioned key HMAC-SHA256", provisioned_tag.value());
+
+    // 2. The same key material through a slot that only allows SIGN.
+    auto sign_only_slot = ctx->ResolveResource("hmac_rfc4231_sign_only", ResourceType::kKeySlot);
+    if (!sign_only_slot.has_value())
+    {
+        return Fail("Failed to resolve key slot 'hmac_rfc4231_sign_only'");
+    }
+    auto sign_only_key = key_mgmt->LoadKey(sign_only_slot.value());
+    if (!sign_only_key.has_value())
+    {
+        return Fail("Failed to load key from slot 'hmac_rfc4231_sign_only'");
+    }
+    PrintMacContextOutcome("Sign-only key MAC context",
+                           ctx->CreateMacContext(HmacSha256Config(sign_only_key.value())));
+
+    // 3. A generated key: used, released, then its handle no longer reaches a key.
+    GenerateKeyParams generate_params;
+    generate_params.SetAlgorithm("HMAC-SHA256").SetPermissions(KeyOperationPermission::kMac);
+    auto generated_key = key_mgmt->GenerateKey(generate_params);
+    if (!generated_key.has_value())
+    {
+        return Fail("Failed to generate an HMAC-SHA256 key");
+    }
+    const CryptoResourceId generated_id = generated_key.value().Id();
+    const auto generated_tag = ComputeHmacSha256(*ctx, generated_id);
+    if (!generated_tag.has_value())
+    {
+        return Fail("HMAC-SHA256 with the generated key failed");
+    }
+    PrintTag("Generated key HMAC-SHA256", generated_tag.value());
+
+    if (!generated_key.value().Release().has_value())
+    {
+        return Fail("Failed to release the generated key");
+    }
+    PrintMacContextOutcome("Released key MAC context", ctx->CreateMacContext(HmacSha256Config(generated_id)));
+    return 0;
+}
