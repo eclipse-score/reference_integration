@@ -10,6 +10,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
+import json
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -17,15 +18,22 @@ import pytest
 from module_tests import (
     STATUS_LINE,
     _collect_coverage,
+    _target_module,
+    codeql_command,
     combine_reports,
+    copy_lint_reports,
     count_testcases,
     coverage_args,
     graph_modules,
     lcov_percentages,
+    lint_command,
+    lint_query,
+    list_static_analysis_modules,
     normalize_lcov,
     override_rc,
     reached_pins,
     report,
+    sarif_findings,
 )
 
 
@@ -277,3 +285,90 @@ def test_baselibs_uses_shared_floating_point_exclusion_once():
     target = "//score/language/safecpp/safe_math/details:floating_point_environment_test"
     args = coverage_args(["--", "//..."], ["cpp"], [target], module="score_baselibs")
     assert args.count(f"-{target}") == 1
+
+
+def _module(name, static_analysis=()):
+    return SimpleNamespace(name=name, metadata=SimpleNamespace(static_analysis=list(static_analysis)))
+
+
+def _known_good(monkeypatch, *modules):
+    target_sw = {m.name: m for m in modules}
+    monkeypatch.setattr("module_tests.load_known_good", lambda _path: SimpleNamespace(modules={"target_sw": target_sw}))
+
+
+def test_list_static_analysis_modules_prints_the_job_matrices(monkeypatch, capsys):
+    _known_good(monkeypatch, _module("score_time", ["codeql", "lint"]), _module("score_kyron", ["lint"]), _module("x"))
+    assert list_static_analysis_modules(SimpleNamespace()) == 0
+    assert capsys.readouterr().out == 'codeql=["score_time"]\nlint=["score_kyron","score_time"]\n'
+
+
+def test_list_static_analysis_modules_prints_empty_matrices_without_analysable_modules(monkeypatch, capsys):
+    _known_good(monkeypatch, _module("score_time"), _module("score_kyron"))
+    assert list_static_analysis_modules(SimpleNamespace()) == 0
+    assert capsys.readouterr().out == "codeql=[]\nlint=[]\n"
+
+
+def _lint_module(**metadata):
+    defaults = {
+        "test_args": ["--config=x86_64-linux", "--config=asan_ubsan_lsan", "//score/..."],
+        "langs": ["cpp", "rust"],
+        "code_root_path": "//score/...",
+        "exclude_test_targets": ["//score/a:b_test"],
+    }
+    return SimpleNamespace(name="score_mod", metadata=SimpleNamespace(**(defaults | metadata)))
+
+
+def test_lint_query_selects_production_targets_of_all_languages_without_manual_ones():
+    query = lint_query(_lint_module())
+    selected = 'kind("^(cc|rust|py)_", //score/... - //score/a:b_test)'
+    manual = f'attr(tags, "[\\[ ]manual[,\\]]", {selected})'
+    assert query == f"{selected} except attr(testonly, 1, {selected}) except {manual}"
+
+
+def test_codeql_command_runs_the_module_target_with_ref_int_platform_and_llvm(tmp_path):
+    command = codeql_command(_lint_module(), Path("/w/bin/bazel"), tmp_path)
+    assert command[:5] == ["bazel", "run", "--lockfile_mode=update", "//quality/static_analysis:codeql", "--"]
+    assert [arg for arg in command if arg.startswith("--build-config=")] == [
+        "--build-config=x86_64-linux",
+        "--build-config=unified-base",
+        "--build-config=unified-rust",
+    ]
+    assert "--bazel=/w/bin/bazel" in command
+    assert "--bazel-arg=--extra_toolchains=@unified_llvm_toolchain//:cc-toolchain-x86_64-linux" in command
+    assert command[-2:] == [f"--output-dir={tmp_path}", "--output-prefix=score_mod"]
+
+
+def test_lint_command_uses_the_module_lint_config_with_sarif_flags(tmp_path):
+    command = lint_command(_lint_module(), tmp_path / "targets.txt")
+    assert command[:2] == ["bazel", "build"]
+    configs = [arg for arg in command if arg.startswith("--config=")]
+    assert configs == ["--config=x86_64-linux", "--config=lint"]
+    assert "--output_groups=rules_lint_machine" in command
+    assert "--@aspect_rules_lint//lint:fail_on_violation=false" in command
+    assert f"--target_pattern_file={tmp_path / 'targets.txt'}" in command
+
+
+def test_copy_lint_reports_keeps_their_paths_below_bazel_out(tmp_path):
+    reports = tmp_path / "bazel-out" / "k8-fastbuild" / "bin" / "score" / "a"
+    reports.mkdir(parents=True)
+    (reports / "a.AspectRulesLintClangTidy.report").write_text("{}")
+    (reports / "a.AspectRulesLintClangTidy.report.exit_code").write_text("0")
+    (reports / "a.o").write_text("")
+
+    assert copy_lint_reports(tmp_path / "bazel-out", tmp_path / "lint") == 1
+    assert [p.relative_to(tmp_path / "lint").as_posix() for p in (tmp_path / "lint").rglob("*") if p.is_file()] == [
+        "k8-fastbuild/bin/score/a/a.AspectRulesLintClangTidy.report"
+    ]
+
+
+def test_sarif_findings_counts_results_and_skips_empty_reports(tmp_path):
+    (tmp_path / "a.report").write_text(json.dumps({"runs": [{"results": [{}, {}]}, {"results": [{}]}]}))
+    (tmp_path / "b.report").write_text("")
+    assert sarif_findings(sorted(tmp_path.iterdir())) == 3
+
+
+def test_static_analysis_job_refuses_a_module_without_that_analysis(monkeypatch):
+    _known_good(monkeypatch, _module("score_kyron", ["lint"]))
+    assert _target_module(SimpleNamespace(module="score_kyron"), "lint")[1].name == "score_kyron"
+    with pytest.raises(SystemExit, match="score_kyron has no codeql"):
+        _target_module(SimpleNamespace(module="score_kyron"), "codeql")
