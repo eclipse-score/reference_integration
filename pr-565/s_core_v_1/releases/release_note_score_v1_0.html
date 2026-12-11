@@ -517,7 +517,7 @@
 2026-12-14). This note shows the current state of the integration and changes
 until the release is published.</p>
 </div>
-<div class="need_container docutils container" id="SNCB-1c8e31d1">
+<div class="need_container docutils container" id="SNCB-0cc4416b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__score_v10_release_note">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -581,6 +581,17 @@ previous platform release (v0.10.0).</p>
 </figure>
 <p>The maturity classification of the software modules (Release, Preview,
 Experimental) is explained in <a class="reference external" href="https://github.com/eclipse-score/score/blob/main/docs/design_decisions/strategy/DR-003-strat.md">DR-003-Strat: Module Maturity Classification</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Maturity level names swapped (Experimental ↔ Preview):</strong> In earlier
+releases and drafts, the two lower DR-003 maturity levels were named the
+wrong way round due to a bug/misunderstanding. With <code class="docutils literal notranslate"><span class="pre">v1.0.0</span></code>
+(<a class="reference external" href="https://github.com/eclipse-score/score/pull/3577">score#3577</a>), the
+names have been corrected so the progression is now <strong>Experimental → Preview
+→ Release</strong> (what was previously labelled <em>Preview</em> is now <em>Experimental</em>,
+and what was previously labelled <em>Experimental</em> is now <em>Preview</em>). The
+underlying criteria and each module’s actual maturity level did not change.</p>
+</div>
 <section id="disclaimer">
 <h3>📜 Disclaimer<a class="headerlink" href="#disclaimer" title="Link to this heading">#</a></h3>
 <p>This release note does not “release for production”, as it does not come with a
@@ -601,29 +612,33 @@ source organization, can not take over any liability for its content.</p>
 <ul>
 <li><p><strong>Crypto</strong> <code class="docutils literal notranslate"><span class="pre">v0.1.0</span></code> provides cryptographic services to applications: a
 crypto daemon, a PKCS#11 library (cryptoki) and a post-quantum
-cryptography (PQC) provider. <code class="docutils literal notranslate"><span class="pre">reference_integration</span></code> builds it for all
-images; running it is a follow-up
-(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/490">#490</a>).</p></li>
-<li><p><strong>Diagnostics</strong> <code class="docutils literal notranslate"><span class="pre">v0.4.0</span></code> provides vehicle diagnostics based on Eclipse
+cryptography (PQC) provider. <code class="docutils literal notranslate"><span class="pre">reference_integration</span></code> deploys the daemon
+via <code class="docutils literal notranslate"><span class="pre">//deploy/crypto</span></code> and runs it in the Crypto Hashing Demo and Drive
+Replay showcases
+(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/490">#490</a>,
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/559">#559</a>,
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/567">#567</a>).</p></li>
+<li><p><strong>Diagnostics</strong> <code class="docutils literal notranslate"><span class="pre">v0.6.0</span></code> provides vehicle diagnostics based on Eclipse
 OpenSOVD: the SOVD gateway offers the diagnostic services of the platform
 and its applications, and the classic diagnostic adapter (CDA) connects
 classic UDS-based ECUs. Both run in the Linux, EB corbos, AutoSD and QNX
 images
-(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/482">#482</a>).</p></li>
+(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/482">#482</a>,
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/558">#558</a>).</p></li>
 </ul>
 </li>
-<li><p>New infrastructure modules: <code class="docutils literal notranslate"><span class="pre">score_openssl</span></code>, <code class="docutils literal notranslate"><span class="pre">score_os_images</span></code> and
-<code class="docutils literal notranslate"><span class="pre">score_rules_imagefs</span></code>.</p></li>
-<li><p>First major releases: Kyron <code class="docutils literal notranslate"><span class="pre">v1.0.0</span></code>, Persistency <code class="docutils literal notranslate"><span class="pre">v1.0.0</span></code> (see
+<li><p>New infrastructure modules: <code class="docutils literal notranslate"><span class="pre">score_cpp_policies</span></code>, <code class="docutils literal notranslate"><span class="pre">score_openssl</span></code>,
+<code class="docutils literal notranslate"><span class="pre">score_os_images</span></code> and <code class="docutils literal notranslate"><span class="pre">score_rules_imagefs</span></code>.</p></li>
+<li><p>First major releases: Kyron <code class="docutils literal notranslate"><span class="pre">v1.0.1</span></code>, Persistency <code class="docutils literal notranslate"><span class="pre">v1.0.0</span></code> (see
 <em>Breaking Changes</em>) and ITF <code class="docutils literal notranslate"><span class="pre">v1.0.0</span></code>; Docs-as-code moves from <code class="docutils literal notranslate"><span class="pre">v8.6.0</span></code> to
-version 9.</p></li>
+<code class="docutils literal notranslate"><span class="pre">v10.0.0</span></code>.</p></li>
 </ul>
 </section>
 <section id="platform-and-showcases-as-separate-deliverables">
 <h4>Platform and showcases as separate deliverables<a class="headerlink" href="#platform-and-showcases-as-separate-deliverables" title="Link to this heading">#</a></h4>
 <p>The deployed platform (layer 2) is separated from the showcases that verify it
 (layer 3). The new package <code class="docutils literal notranslate"><span class="pre">//deploy</span></code> provides the platform daemons
-(lifecycle, logging, config management, platform info, diagnostics) as
+(lifecycle, logging, config management, crypto, platform info, diagnostics) as
 <code class="docutils literal notranslate"><span class="pre">//deploy:platform_bundle</span></code> and <code class="docutils literal notranslate"><span class="pre">//deploy:platform_tar</span></code>; every image consumes
 it. The contract between the layers is described in <code class="docutils literal notranslate"><span class="pre">deploy/README.md</span></code>.
 Releases carry both layers as separate archives per target, see <em>Images</em>
@@ -679,6 +694,13 @@ the software development plan requires this for all modules
 Rust coding rules is available
 (<a class="reference external" href="https://github.com/eclipse-score/score/pull/3137">score#3137</a>,
 <a class="reference external" href="https://github.com/eclipse-score/score/pull/3262">score#3262</a>).</p></li>
+<li><p><strong>Static analysis per module in verification reports:</strong>
+<code class="docutils literal notranslate"><span class="pre">reference_integration</span></code> runs CodeQL (MISRA C++) and linters
+(<code class="docutils literal notranslate"><span class="pre">clang-tidy</span></code>, Clippy, Ruff) per module via <code class="docutils literal notranslate"><span class="pre">scripts/module_tests.py</span></code> and
+includes the SARIF findings in each module’s verification report
+(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/502">#502</a>,
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/573">#573</a>,
+<a class="reference external" href="https://github.com/eclipse-score/docs-as-code/releases/tag/v10.0.0">docs-as-code v10.0.0</a>).</p></li>
 </ul>
 </section>
 <section id="showcases-and-platform-integration-tests">
@@ -689,21 +711,23 @@ Communication, Kyron and Time; Kyron with Logging) and
 <code class="docutils literal notranslate"><span class="pre">//platform_integration_tests/combined</span></code>
 (<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/452">#452</a>).</p></li>
 <li><p>Drive replay demo: a replayed highway lap feeds a forward collision warning
-under Launch Manager supervision with recovery; optional visualisation with
-Lichtblick
-(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/478">#478</a>).</p></li>
+under Launch Manager supervision with recovery, extended with Time, Config
+Management and Crypto; optional visualisation with Lichtblick
+(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/478">#478</a>,
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/559">#559</a>).</p></li>
 <li><p>Diagnostics Stack showcase: starts the classic diagnostic adapter with the
 ECU databases of the showcases and the OpenSOVD gateway in front of it, and
 checks with the OpenSOVD client that the gateway forwards to the adapter;
 <code class="docutils literal notranslate"><span class="pre">//platform_integration_tests/diagnostics</span></code> runs it
 (<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/482">#482</a>).</p></li>
 <li><p>New standalone showcases and platform integration tests for Baselibs,
-Lifecycle run-target switching and crash recovery, the Config Management
-daemon, and Logging via DLT and file
+Crypto (hashing demo), Lifecycle run-target switching and crash recovery, the
+Config Management daemon, and Logging via DLT and file
 (<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/411">#411</a>,
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/441">#441</a>,
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/484">#484</a>,
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/532">#532</a>).</p></li>
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/532">#532</a>,
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/567">#567</a>).</p></li>
 <li><p>New feature integration test for the Time clocks
 (<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/300">#300</a>).</p></li>
 </ul>
@@ -739,6 +763,11 @@ and Kyron are integrated
 (<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/535">#535</a>,
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/469">#469</a>,
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/534">#534</a>).</p></li>
+<li><p>A Verification Overview table summarizes requirement status, test coverage,
+code coverage and work products per feature at the top of the Platform
+Verification Report
+(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/541">#541</a>,
+<a class="reference external" href="https://github.com/eclipse-score/docs-as-code/releases/tag/v10.0.0">docs-as-code v10.0.0</a>).</p></li>
 </ul>
 </section>
 </section>
@@ -796,9 +825,8 @@ example <code class="docutils literal notranslate"><span class="pre">stkh_req__f
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Important for integrators: <code class="docutils literal notranslate"><span class="pre">reference_integration</span></code> uses platform
-<code class="docutils literal notranslate"><span class="pre">v0.7.9</span></code> and relinks the Baselibs and Logging
-documentation with patches (<code class="docutils literal notranslate"><span class="pre">patches/baselibs/005-platform-main-stakeholder-ids.patch</span></code>,
-<code class="docutils literal notranslate"><span class="pre">patches/logging/010-platform-main-stakeholder-ids.patch</span></code>) and its own
+<code class="docutils literal notranslate"><span class="pre">v0.8.0</span></code> and relinks the Logging documentation with a patch
+(<code class="docutils literal notranslate"><span class="pre">patches/logging/010-platform-main-stakeholder-ids.patch</span></code>) and its own
 platform integration tests
 (<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/557">#557</a>,
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/562">#562</a>).</p>
@@ -831,15 +859,20 @@ Communication and Kyron modules document them
 <ul class="simple">
 <li><p><strong>Stricter JSON parsing:</strong> <code class="docutils literal notranslate"><span class="pre">JsonParser</span></code> rejects duplicate object member
 names, numbers outside the RFC 8259 grammar (e.g. <code class="docutils literal notranslate"><span class="pre">01</span></code>, <code class="docutils literal notranslate"><span class="pre">+1</span></code>, <code class="docutils literal notranslate"><span class="pre">.5</span></code>), raw
-control characters in strings, nesting deeper than 64 levels, and in
+control characters in strings, leading/repeated/trailing/lone commas and
+missing array or object entries, nesting deeper than 64 levels, and in
 <code class="docutils literal notranslate"><span class="pre">FromFile</span></code> non-regular files and files larger than 64 MiB; error codes are
-more specific (<code class="docutils literal notranslate"><span class="pre">kIoError</span></code>, <code class="docutils literal notranslate"><span class="pre">kOutOfRange</span></code>, <code class="docutils literal notranslate"><span class="pre">kInvalidValue</span></code>). This
-applies to every module that reads JSON configuration with Baselibs
+more specific (<code class="docutils literal notranslate"><span class="pre">kIoError</span></code>, <code class="docutils literal notranslate"><span class="pre">kOutOfRange</span></code>, <code class="docutils literal notranslate"><span class="pre">kInvalidValue</span></code>).
+<code class="docutils literal notranslate"><span class="pre">FromJsonAny</span></code> now deserializes JSON <code class="docutils literal notranslate"><span class="pre">null</span></code> into an empty
+<code class="docutils literal notranslate"><span class="pre">std::optional&lt;T&gt;</span></code> (including <code class="docutils literal notranslate"><span class="pre">std::optional&lt;Any&gt;</span></code>). This applies to
+every module that reads JSON configuration with Baselibs
 (<a class="reference external" href="https://github.com/eclipse-score/baselibs/pull/785">baselibs#785</a>,
 <a class="reference external" href="https://github.com/eclipse-score/baselibs/pull/827">baselibs#827</a>,
 <a class="reference external" href="https://github.com/eclipse-score/baselibs/pull/809">baselibs#809</a>,
 <a class="reference external" href="https://github.com/eclipse-score/baselibs/pull/788">baselibs#788</a>,
-<a class="reference external" href="https://github.com/eclipse-score/baselibs/pull/854">baselibs#854</a>).</p></li>
+<a class="reference external" href="https://github.com/eclipse-score/baselibs/pull/854">baselibs#854</a>,
+<a class="reference external" href="https://github.com/eclipse-score/baselibs/pull/1136">baselibs#1136</a>,
+<a class="reference external" href="https://github.com/eclipse-score/baselibs/pull/1152">baselibs#1152</a>).</p></li>
 <li><p><strong>JSON headers:</strong> the data model headers are public under <code class="docutils literal notranslate"><span class="pre">score/json/</span></code>;
 <code class="docutils literal notranslate"><span class="pre">score/json/internal/model/*</span></code> was removed
 (<a class="reference external" href="https://github.com/eclipse-score/baselibs/pull/812">baselibs#812</a>,
@@ -855,8 +888,32 @@ applies to every module that reads JSON configuration with Baselibs
 (<a class="reference external" href="https://github.com/eclipse-score/baselibs/pull/836">baselibs#836</a>).</p></li>
 </ul>
 <p>Action required: make JSON configuration files valid RFC 8259 without
-duplicate keys; include <code class="docutils literal notranslate"><span class="pre">score/json/&lt;header&gt;.h</span></code>; remove the deleted flags
-from configurations; use another hash algorithm than SHA-1.</p>
+duplicate keys or trailing commas; include <code class="docutils literal notranslate"><span class="pre">score/json/&lt;header&gt;.h</span></code>; remove
+the deleted flags from configurations; use another hash algorithm than SHA-1.</p>
+</section>
+<section id="communication">
+<h4>Communication<a class="headerlink" href="#communication" title="Link to this heading">#</a></h4>
+<p>Communication <code class="docutils literal notranslate"><span class="pre">v0.7.0</span></code> removes deprecated public APIs and tightens handler
+registration
+(<a class="reference external" href="https://github.com/eclipse-score/communication/releases/tag/v0.7.0">v0.7.0</a>):</p>
+<ul class="simple">
+<li><p>Removed <code class="docutils literal notranslate"><span class="pre">InitializeRuntime(argc,</span> <span class="pre">argv)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">RuntimeConfiguration(argc,</span> <span class="pre">argv)</span></code>; use the span-based
+<code class="docutils literal notranslate"><span class="pre">safecpp::zstring_view</span></code> overloads
+(<a class="reference external" href="https://github.com/eclipse-score/communication/pull/1544">communication#1544</a>,
+<a class="reference external" href="https://github.com/eclipse-score/communication/pull/1392">communication#1392</a>).</p></li>
+<li><p>Removed the deprecated templated <code class="docutils literal notranslate"><span class="pre">InstanceSpecifier::Create</span></code> overload; pass
+a <code class="docutils literal notranslate"><span class="pre">std::string</span></code> rvalue to <code class="docutils literal notranslate"><span class="pre">Create(std::string&amp;&amp;)</span></code>
+(<a class="reference external" href="https://github.com/eclipse-score/communication/pull/1538">communication#1538</a>).</p></li>
+<li><p>Registering a method or field set handler while a service is offered now
+fails with <code class="docutils literal notranslate"><span class="pre">ComErrc::kRegisterHandlerNotAllowedWhileOffered</span></code>
+(<a class="reference external" href="https://github.com/eclipse-score/communication/pull/1620">communication#1620</a>,
+<a class="reference external" href="https://github.com/eclipse-score/communication/pull/1624">communication#1624</a>).</p></li>
+</ul>
+<p>Action required: migrate <code class="docutils literal notranslate"><span class="pre">InitializeRuntime</span></code>/<code class="docutils literal notranslate"><span class="pre">RuntimeConfiguration</span></code> callers
+to <code class="docutils literal notranslate"><span class="pre">safecpp::zstring_view</span></code> spans, pass <code class="docutils literal notranslate"><span class="pre">std::string&amp;&amp;</span></code> to
+<code class="docutils literal notranslate"><span class="pre">InstanceSpecifier::Create</span></code>, and stop service offers before registering
+method or field handlers.</p>
 </section>
 <section id="persistency">
 <h4>Persistency<a class="headerlink" href="#persistency" title="Link to this heading">#</a></h4>
@@ -937,6 +994,15 @@ removed
 (<a class="reference external" href="https://github.com/eclipse-score/logging/pull/439">logging#439</a>).</p>
 <p>Action required: datarouter clients use the new namespace and targets.</p>
 </section>
+<section id="docs-as-code">
+<h4>Docs-as-code<a class="headerlink" href="#docs-as-code" title="Link to this heading">#</a></h4>
+<p>Docs-as-code <code class="docutils literal notranslate"><span class="pre">v10.0.0</span></code> makes <code class="docutils literal notranslate"><span class="pre">:maturity:</span></code> mandatory on <code class="docutils literal notranslate"><span class="pre">mod</span></code> needs
+(<code class="docutils literal notranslate"><span class="pre">experimental</span></code>, <code class="docutils literal notranslate"><span class="pre">preview</span></code>, or <code class="docutils literal notranslate"><span class="pre">release</span></code>) and changes <code class="docutils literal notranslate"><span class="pre">plat_saf_dfa</span></code> to
+link to <code class="docutils literal notranslate"><span class="pre">feat</span></code> instead of <code class="docutils literal notranslate"><span class="pre">feat_arc_sta</span></code>
+(<a class="reference external" href="https://github.com/eclipse-score/docs-as-code/releases/tag/v10.0.0">v10.0.0</a>).</p>
+<p>Action required: declare <code class="docutils literal notranslate"><span class="pre">:maturity:</span></code> on every module’s <code class="docutils literal notranslate"><span class="pre">mod</span></code> need and
+update <code class="docutils literal notranslate"><span class="pre">plat_saf_dfa</span></code> links to target <code class="docutils literal notranslate"><span class="pre">feat</span></code>.</p>
+</section>
 </section>
 </section>
 <section id="reference-integration-scope">
@@ -967,34 +1033,40 @@ release.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/score/tree/v0.7.9">Platform</a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">v0.7.9</span></code></p></td>
-<td><p><a class="reference external" href="https://github.com/eclipse-score/score/releases/tag/v0.7.5">v0.7.5</a> · <a class="reference external" href="https://github.com/eclipse-score/score/releases/tag/v0.7.6">v0.7.6</a> · <a class="reference external" href="https://github.com/eclipse-score/score/releases/tag/v0.7.7">v0.7.7</a> · <a class="reference external" href="https://github.com/eclipse-score/score/releases/tag/v0.7.8">v0.7.8</a> · <a class="reference external" href="https://github.com/eclipse-score/score/releases/tag/v0.7.9">v0.7.9</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/score/tree/v0.8.0">Platform</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0.8.0</span></code></p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/releases/tag/v0.7.5">v0.7.5</a> · <a class="reference external" href="https://github.com/eclipse-score/score/releases/tag/v0.7.6">v0.7.6</a> · <a class="reference external" href="https://github.com/eclipse-score/score/releases/tag/v0.7.7">v0.7.7</a> · <a class="reference external" href="https://github.com/eclipse-score/score/releases/tag/v0.7.8">v0.7.8</a> · <a class="reference external" href="https://github.com/eclipse-score/score/releases/tag/v0.7.9">v0.7.9</a> · <a class="reference external" href="https://github.com/eclipse-score/score/releases/tag/v0.8.0">v0.8.0</a></p></td>
 <td><p>—</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/baselibs/tree/v0.2.22">Baselibs</a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">v0.2.22</span></code></p></td>
-<td><p><a class="reference external" href="https://github.com/eclipse-score/baselibs/releases/tag/v0.2.18">v0.2.18</a> · <a class="reference external" href="https://github.com/eclipse-score/baselibs/releases/tag/v0.2.19">v0.2.19</a> · <a class="reference external" href="https://github.com/eclipse-score/baselibs/releases/tag/v0.2.20">v0.2.20</a> · <a class="reference external" href="https://github.com/eclipse-score/baselibs/releases/tag/v0.2.21">v0.2.21</a> · <a class="reference external" href="https://github.com/eclipse-score/baselibs/releases/tag/v0.2.22">v0.2.22</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/baselibs/tree/v0.3.0">Baselibs</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0.3.0</span></code></p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/baselibs/releases/tag/v0.2.18">v0.2.18</a> · <a class="reference external" href="https://github.com/eclipse-score/baselibs/releases/tag/v0.2.19">v0.2.19</a> · <a class="reference external" href="https://github.com/eclipse-score/baselibs/releases/tag/v0.2.20">v0.2.20</a> · <a class="reference external" href="https://github.com/eclipse-score/baselibs/releases/tag/v0.2.21">v0.2.21</a> · <a class="reference external" href="https://github.com/eclipse-score/baselibs/releases/tag/v0.2.22">v0.2.22</a> · <a class="reference external" href="https://github.com/eclipse-score/baselibs/releases/tag/v0.3.0">v0.3.0</a></p></td>
 <td><p><a class="reference internal" href="../../modules/functional_modules/score_baselibs/verification_report/module_verification_report.html"><span class="doc">Verification report</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/communication/tree/f9eeaa68b9e7b4db9092d0690f097cb4c7caf7c0">Communication</a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">f9eeaa6</span> <span class="pre">(unreleased)</span></code></p></td>
-<td><p>—</p></td>
-<td><p>—</p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/communication/tree/v0.7.0">Communication</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0.7.0</span></code></p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/communication/releases/tag/v0.7.0">v0.7.0</a></p></td>
+<td><p>Dependable elements:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://eclipse-score.github.io/communication/v0.7.0/docs/sphinx/mw_com_index/index.html">LoLa (mw::com)</a></p></li>
+<li><p><a class="reference external" href="https://eclipse-score.github.io/communication/v0.7.0/docs/sphinx/dependable_element_message_passing_index/index.html">Message Passing</a></p></li>
+<li><p><a class="reference external" href="https://eclipse-score.github.io/communication/v0.7.0/docs/sphinx/dependable_element_memory_shared_index/index.html">Shared Memory</a></p></li>
+</ul>
+</td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/persistency/tree/v1.0.0">Persistency</a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">v1.0.0</span></code></p></td>
 <td><p><a class="reference external" href="https://github.com/eclipse-score/persistency/releases/tag/v0.4.1">v0.4.1</a> · <a class="reference external" href="https://github.com/eclipse-score/persistency/releases/tag/v0.5.0">v0.5.0</a> · <a class="reference external" href="https://github.com/eclipse-score/persistency/releases/tag/v0.6.0">v0.6.0</a> · <a class="reference external" href="https://github.com/eclipse-score/persistency/releases/tag/v1.0.0">v1.0.0</a></p></td>
 <td><p><a class="reference internal" href="../../modules/functional_modules/score_persistency/verification_report/module_verification_report.html"><span class="doc">Verification report</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/kyron/tree/v1.0.0">Kyron</a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">v1.0.0</span></code></p></td>
-<td><p><a class="reference external" href="https://github.com/eclipse-score/kyron/releases/tag/v0.2.0">v0.2.0</a> · <a class="reference external" href="https://github.com/eclipse-score/kyron/releases/tag/v0.2.1">v0.2.1</a> · <a class="reference external" href="https://github.com/eclipse-score/kyron/releases/tag/v1.0.0">v1.0.0</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/kyron/tree/v1.0.1">Kyron</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v1.0.1</span></code></p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/kyron/releases/tag/v0.2.0">v0.2.0</a> · <a class="reference external" href="https://github.com/eclipse-score/kyron/releases/tag/v0.2.1">v0.2.1</a> · <a class="reference external" href="https://github.com/eclipse-score/kyron/releases/tag/v1.0.0">v1.0.0</a> · <a class="reference external" href="https://github.com/eclipse-score/kyron/releases/tag/v1.0.1">v1.0.1</a></p></td>
 <td><p><a class="reference internal" href="../../modules/functional_modules/score_kyron/verification_report/module_verification_report.html"><span class="doc">Verification report</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/lifecycle/tree/v0.12.0">Lifecycle</a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">v0.12.0</span></code></p></td>
-<td><p><a class="reference external" href="https://github.com/eclipse-score/lifecycle/releases/tag/v0.10.1">v0.10.1</a> · <a class="reference external" href="https://github.com/eclipse-score/lifecycle/releases/tag/v0.11.0">v0.11.0</a> · <a class="reference external" href="https://github.com/eclipse-score/lifecycle/releases/tag/v0.12.0">v0.12.0</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/lifecycle/tree/v0.12.1">Lifecycle</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0.12.1</span></code></p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/lifecycle/releases/tag/v0.10.1">v0.10.1</a> · <a class="reference external" href="https://github.com/eclipse-score/lifecycle/releases/tag/v0.11.0">v0.11.0</a> · <a class="reference external" href="https://github.com/eclipse-score/lifecycle/releases/tag/v0.12.0">v0.12.0</a> · <a class="reference external" href="https://github.com/eclipse-score/lifecycle/releases/tag/v0.12.1">v0.12.1</a></p></td>
 <td><p><a class="reference internal" href="../../modules/functional_modules/score_lifecycle/verification_report/module_verification_report.html"><span class="doc">Verification report</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/logging/tree/v0.2.10">Logging</a></p></td>
@@ -1017,9 +1089,9 @@ release.</p>
 <td><p><a class="reference external" href="https://github.com/eclipse-score/config_management/releases/tag/v0.3.2">v0.3.2</a> · <a class="reference external" href="https://github.com/eclipse-score/config_management/releases/tag/v0.3.4">v0.3.4</a> · <a class="reference external" href="https://github.com/eclipse-score/config_management/releases/tag/v0.3.5">v0.3.5</a> · <a class="reference external" href="https://github.com/eclipse-score/config_management/releases/tag/v0.3.6">v0.3.6</a> · <a class="reference external" href="https://github.com/eclipse-score/config_management/releases/tag/v0.3.7">v0.3.7</a></p></td>
 <td><p>—</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/diagnostics/tree/v0.4.0">Diagnostics</a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">v0.4.0</span></code></p></td>
-<td><p><a class="reference external" href="https://github.com/eclipse-score/diagnostics/releases/tag/v0.4.0">v0.4.0</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/diagnostics/tree/v0.6.0">Diagnostics</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0.6.0</span></code></p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/diagnostics/releases/tag/v0.6.0">v0.6.0</a></p></td>
 <td><p>—</p></td>
 </tr>
 </tbody>
@@ -1057,39 +1129,43 @@ release.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">v1.15.0</span></code></p></td>
 <td><p><a class="reference external" href="https://github.com/eclipse-score/devcontainer/releases/tag/v1.12.0">v1.12.0</a> · <a class="reference external" href="https://github.com/eclipse-score/devcontainer/releases/tag/v1.13.0">v1.13.0</a> · <a class="reference external" href="https://github.com/eclipse-score/devcontainer/releases/tag/v1.14.0">v1.14.0</a> · <a class="reference external" href="https://github.com/eclipse-score/devcontainer/releases/tag/v1.15.0">v1.15.0</a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/tools/tree/v0.0.5">Tools</a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">v0.0.5</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/tools/tree/968417472bdb65dc38a47b2c012dbd5de14f0a81">Tools</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">9684174</span> <span class="pre">(unreleased)</span></code></p></td>
 <td><p><a class="reference external" href="https://github.com/eclipse-score/tools/releases/tag/v0.0.5">v0.0.5</a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/tooling/tree/v3.2.1">Tooling</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/score_cpp_policies/tree/2d5f0600a654f62a7091696ef237706f6a3a6ede">Cpp Policies</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2d5f060</span> <span class="pre">(unreleased)</span></code></p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/tooling/tree/v3.2.1">Tooling</a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">v3.2.1</span></code></p></td>
 <td><p><a class="reference external" href="https://github.com/eclipse-score/tooling/releases/tag/v3.0.2">v3.0.2</a> · <a class="reference external" href="https://github.com/eclipse-score/tooling/releases/tag/v3.1.0">v3.1.0</a> · <a class="reference external" href="https://github.com/eclipse-score/tooling/releases/tag/v3.2.0">v3.2.0</a> · <a class="reference external" href="https://github.com/eclipse-score/tooling/releases/tag/v3.2.1">v3.2.1</a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/os_images/tree/v0.0.6">Os Images</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/os_images/tree/v0.0.6">Os Images</a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">v0.0.6</span></code></p></td>
 <td><p><a class="reference external" href="https://github.com/eclipse-score/os_images/releases/tag/v0.0.6">v0.0.6</a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/rules_imagefs/tree/v0.2.1">Rules Imagefs</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/rules_imagefs/tree/v0.2.1">Rules Imagefs</a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">v0.2.1</span></code></p></td>
 <td><p><a class="reference external" href="https://github.com/eclipse-score/rules_imagefs/releases/tag/v0.2.1">v0.2.1</a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/bazel_platforms/tree/v1.3.0">Bazel Platforms</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/bazel_platforms/tree/v1.3.0">Bazel Platforms</a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">v1.3.0</span></code></p></td>
 <td><p><a class="reference external" href="https://github.com/eclipse-score/bazel_platforms/releases/tag/v1.2.0">v1.2.0</a> · <a class="reference external" href="https://github.com/eclipse-score/bazel_platforms/releases/tag/v1.3.0">v1.3.0</a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/testing_tools/tree/v0.5.0">Test Scenarios</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/testing_tools/tree/v0.5.0">Test Scenarios</a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">v0.5.0</span></code></p></td>
 <td><p><a class="reference external" href="https://github.com/eclipse-score/testing_tools/releases/tag/v0.5.0">v0.5.0</a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/docs-as-code/tree/c00d9441436467c5c7bd47a9ad7786a3a8e1164a">Docs-as-code</a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">c00d944</span> <span class="pre">(unreleased)</span></code></p></td>
-<td><p><a class="reference external" href="https://github.com/eclipse-score/docs-as-code/releases/tag/v8.7.0">v8.7.0</a> · <a class="reference external" href="https://github.com/eclipse-score/docs-as-code/releases/tag/v9.0.0">v9.0.0</a> · <a class="reference external" href="https://github.com/eclipse-score/docs-as-code/releases/tag/v9.1.0">v9.1.0</a> · <a class="reference external" href="https://github.com/eclipse-score/docs-as-code/releases/tag/v9.1.1">v9.1.1</a> · <a class="reference external" href="https://github.com/eclipse-score/docs-as-code/releases/tag/v9.2.0">v9.2.0</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/docs-as-code/tree/v10.0.0">Docs-as-code</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v10.0.0</span></code></p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/docs-as-code/releases/tag/v8.7.0">v8.7.0</a> · <a class="reference external" href="https://github.com/eclipse-score/docs-as-code/releases/tag/v9.0.0">v9.0.0</a> · <a class="reference external" href="https://github.com/eclipse-score/docs-as-code/releases/tag/v9.1.0">v9.1.0</a> · <a class="reference external" href="https://github.com/eclipse-score/docs-as-code/releases/tag/v9.1.1">v9.1.1</a> · <a class="reference external" href="https://github.com/eclipse-score/docs-as-code/releases/tag/v9.2.0">v9.2.0</a> · <a class="reference external" href="https://github.com/eclipse-score/docs-as-code/releases/tag/v10.0.0">v10.0.0</a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/process_description/tree/v2.3.1">Process description</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/process_description/tree/v2.3.1">Process description</a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">v2.3.1</span></code></p></td>
 <td><p><a class="reference external" href="https://github.com/eclipse-score/process_description/releases/tag/v2.2.3">v2.2.3</a> · <a class="reference external" href="https://github.com/eclipse-score/process_description/releases/tag/v2.2.4">v2.2.4</a> · <a class="reference external" href="https://github.com/eclipse-score/process_description/releases/tag/v2.2.5">v2.2.5</a> · <a class="reference external" href="https://github.com/eclipse-score/process_description/releases/tag/v2.3.0">v2.3.0</a> · <a class="reference external" href="https://github.com/eclipse-score/process_description/releases/tag/v2.3.1">v2.3.1</a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/bazel_cpp_toolchains/tree/v1.1.0">Bazel CPP Toolchain</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/bazel_cpp_toolchains/tree/v1.1.0">Bazel CPP Toolchain</a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">v1.1.0</span></code></p></td>
 <td><p><a class="reference external" href="https://github.com/eclipse-score/bazel_cpp_toolchains/releases/tag/v1.0.4">v1.0.4</a> · <a class="reference external" href="https://github.com/eclipse-score/bazel_cpp_toolchains/releases/tag/v1.0.5">v1.0.5</a> · <a class="reference external" href="https://github.com/eclipse-score/bazel_cpp_toolchains/releases/tag/v1.0.5-rc1">v1.0.5-rc1</a> · <a class="reference external" href="https://github.com/eclipse-score/bazel_cpp_toolchains/releases/tag/v1.0.6">v1.0.6</a> · <a class="reference external" href="https://github.com/eclipse-score/bazel_cpp_toolchains/releases/tag/v1.0.6-rc1">v1.0.6-rc1</a> · <a class="reference external" href="https://github.com/eclipse-score/bazel_cpp_toolchains/releases/tag/v1.0.6-rc2">v1.0.6-rc2</a> · <a class="reference external" href="https://github.com/eclipse-score/bazel_cpp_toolchains/releases/tag/v1.1.0">v1.1.0</a></p></td>
 </tr>
@@ -1258,9 +1334,11 @@ release.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#platform-stakeholder-requirement-ids-refined">Platform: stakeholder requirement IDs refined</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#platform-feature-and-architecture-ids-renamed-or-moved">Platform: feature and architecture IDs renamed or moved</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#baselibs">Baselibs</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#communication">Communication</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#persistency">Persistency</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#lifecycle">Lifecycle</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#logging">Logging</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#docs-as-code">Docs-as-code</a></li>
 </ul>
 </li>
 </ul>
