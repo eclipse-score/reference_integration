@@ -666,8 +666,8 @@ previous platform release ({origin}).
 
    Modules, components and images of the reference integration {release}.
 
-The maturity classification of the software modules (Release, Experimental,
-Preview) is explained in `DR-003-Strat: Module Maturity Classification <{DR_003_URL}>`__.
+The maturity classification of the software modules (Release, Preview,
+Experimental) is explained in `DR-003-Strat: Module Maturity Classification <{DR_003_URL}>`__.
 
 """,
         _heading("Disclaimer", "-"),
@@ -761,7 +761,7 @@ def write_diagram(args: argparse.Namespace, date: str, groups: dict[str, list[En
 
     software = [e for e in groups["target_sw"] if e.key != PLATFORM_MODULE]
     needs = architecture_diagram.read_needs(args.needs or build_needs())
-    components = architecture_diagram.load_components(needs, software)
+    components = architecture_diagram.load_components(needs, software, args.release)
     maturity = architecture_diagram.assess_maturity(needs, software)
     declared = architecture_diagram.declared_maturity(needs, software)
     print(

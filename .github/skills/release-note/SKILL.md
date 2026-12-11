@@ -131,15 +131,17 @@ Rendered by every note run and embedded in the Overview with `.. figure::`.
 | Area | Content |
 |---|---|
 | Header | Release, DRAFT/FINAL badge, release date, origin, key figures |
-| Left column | `score_platform` and group `tooling` |
-| Right | One tile per software module: version, origin version ("was ..."), components, maturity badge (3.7); below: target images (dashed = experimental) |
+| Left column | `score_platform` and group `tooling`; below: target images (dashed = experimental) |
+| Right | One tile per software module: on the left version, origin version ("was ..."), NEW and maturity badge (3.7); on the right its components. Modules with more than 5 components span the full width, the others share a row |
 | Colour bar | Green = release tag, orange = commit pin; NEW = not in the origin release |
 | Legend | Number of modules per maturity level |
 | Footer | Commit of the checkout |
 
 - **Components** come from `needs.json` of the checkout (`bazel build
   //:needs_json_file`): every `comp` need in `modules/<module key>/` plus the
-  `includes` of the module's `mod` need. None found: the tile shows "no
+  `includes` of the module's `mod` need. A component is left out if all
+  feature requirements its component requirements derive from are valid only
+  from a later release (`valid_from`). None found: the tile shows "no
   components documented"; report it, do not add components by hand.
 - **Bazel build fails:** fix it; never use another `needs.json` (`--needs` is
   only for reproducing an old diagram).
@@ -155,14 +157,14 @@ Rendered by every note run and embedded in the Overview with `.. figure::`.
 
 Every software module gets one level of
 [DR-003-Strat](https://github.com/eclipse-score/score/blob/main/docs/design_decisions/strategy/DR-003-strat.md).
-`assess_maturity()` takes the `maturity` option (`preview`, `experimental`,
+`assess_maturity()` takes the `maturity` option (`experimental`, `preview`,
 `release`) of the module's `mod` need. Only if it is missing, the level is
 derived:
 
 | Level | Derived when |
 |---|---|
-| Preview | No verification report: no `mod_ver_report` need in `modules/<key>/` and no dependable elements (neither in the module's versioned docs nor published by `reference_integration` via `dependable_element_docs` in `known_good.json`) |
-| Experimental | A verification report exists and shows gaps (untested or uninspected requirements, missing safety analyses or checklists) |
+| Experimental | No verification report: no `mod_ver_report` need in `modules/<key>/` and no dependable elements (neither in the module's versioned docs nor published by `reference_integration` via `dependable_element_docs` in `known_good.json`) |
+| Preview | A verification report exists and shows gaps (untested or uninspected requirements, missing safety analyses or checklists) |
 | Release | Every component requirement is fully verified (`fully_verifies_back`) and inspected (`valid_inspected`; QM: `valid`) |
 
 - Never set a level by hand. A module declares its level in its own `mod`
@@ -173,7 +175,7 @@ derived:
   locally. Before a final note, check the module verification reports in the
   CI docs build of the release branch (`github-pages-<sha>` artifact of "Code
   Quality & Documentation") and report modules that would reach Release and
-  borderline Experimental ones (e.g. report without FMEA/DFA).
+  borderline Preview ones (e.g. report without FMEA/DFA).
 
 ## 4. Evidence (`collect_changes.py`)
 
