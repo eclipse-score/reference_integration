@@ -463,29 +463,10 @@ def run(args: argparse.Namespace) -> int:
     return exit_code
 
 
-# Modules providing //quality/static_analysis:codeql (C++ only) and --config=lint, for now
-# through patches/<module>/*-static-analysis-contract.patch.
-STATIC_ANALYSIS_MODULES = {
-    "score_baselibs",
-    "score_communication",
-    "score_config_management",
-    "score_kyron",
-    "score_lifecycle",
-    "score_logging",
-    "score_persistency",
-    "score_time",
-}
 CODEQL_TARGET = "//quality/static_analysis:codeql"
 LINT_CONFIG = "lint"
 # The statically linked hermetic GCC cannot be traced by CodeQL, ref_int's LLVM toolchain can.
 LLVM_TOOLCHAIN = "--extra_toolchains=@unified_llvm_toolchain//:cc-toolchain-x86_64-linux"
-
-
-def static_analysis_tools(module) -> list[str]:
-    """The analyses ref_int runs for ``module``; CodeQL needs C++ code."""
-    if module.name not in STATIC_ANALYSIS_MODULES:
-        return []
-    return ["codeql", "lint"] if "cpp" in module.metadata.langs else ["lint"]
 
 
 def sarif_findings(reports: list[Path]) -> int:
@@ -574,8 +555,8 @@ def _target_module(args: argparse.Namespace, tool: str):
     module = known.modules["target_sw"].get(args.module)
     if module is None:
         sys.exit(f"{args.module} is not a target_sw module in known_good.json")
-    if tool not in static_analysis_tools(module):
-        sys.exit(f"{args.module} provides no {tool} analysis (see STATIC_ANALYSIS_MODULES)")
+    if tool not in module.metadata.static_analysis:
+        sys.exit(f"{args.module} has no {tool} in its static_analysis metadata in known_good.json")
     return known, module
 
 
@@ -665,11 +646,16 @@ def collect_static_analysis(reports: Path, modules: list[str], output: Path) -> 
             shutil.copytree(source, output, dirs_exist_ok=True)
 
 
-def static_analysis_modules(_args: argparse.Namespace) -> int:
-    """Print the codeql and lint job matrices as GitHub Actions step outputs."""
+def list_static_analysis_modules(_args: argparse.Namespace) -> int:
+    """Print the codeql and lint job matrices as GitHub Actions step outputs.
+
+    A module is in a tool's list when its known_good.json metadata names the tool in
+    ``static_analysis``. When no module does, the list is empty (``[]``), never missing, so the
+    workflow still gets valid outputs and simply skips that job.
+    """
     modules = load_known_good(REF_INT / "known_good.json").modules["target_sw"].values()
     for tool in ("codeql", "lint"):
-        names = sorted(module.name for module in modules if tool in static_analysis_tools(module))
+        names = sorted(module.name for module in modules if tool in module.metadata.static_analysis)
         print(f"{tool}={json.dumps(names, separators=(',', ':'))}")
     return 0
 
@@ -690,7 +676,7 @@ def report(args: argparse.Namespace) -> int:
         if module.name in COVERAGE_MODULES:
             numbers = lcov_percentages(lcov) if lcov.is_file() else {}
             coverage[module.name] = {**numbers, "exit_code": 0 if numbers.get("lines") else 1}
-        tools = static_analysis_tools(module)
+        tools = module.metadata.static_analysis
         static_analysis[module.name] = static_analysis_row(reports, tools) if tools else {"status": "skipped"}
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -720,7 +706,7 @@ def report(args: argparse.Namespace) -> int:
     )
     collect_static_analysis(
         args.reports_dir,
-        sorted(STATIC_ANALYSIS_MODULES & known.modules["target_sw"].keys()),
+        sorted(name for name, module in known.modules["target_sw"].items() if module.metadata.static_analysis),
         REF_INT / "static-analysis-report",
     )
     return 0
@@ -741,7 +727,7 @@ def main() -> int:
     lint_parser.add_argument("module")
     lint_parser.add_argument("--work-dir", type=Path, default=REF_INT / "_module_lint")
     lint_parser.set_defaults(func=lint)
-    sub.add_parser("list-static-analysis-modules").set_defaults(func=static_analysis_modules)
+    sub.add_parser("list-static-analysis-modules").set_defaults(func=list_static_analysis_modules)
     report_parser = sub.add_parser("report")
     report_parser.add_argument("reports_dir", type=Path, help="directory with one 'run' report per module")
     report_parser.add_argument("--out-dir", type=Path, default=REF_INT / "docs" / "verification_report")

@@ -18,6 +18,7 @@ import pytest
 from module_tests import (
     STATUS_LINE,
     _collect_coverage,
+    _target_module,
     codeql_command,
     combine_reports,
     copy_lint_reports,
@@ -27,13 +28,12 @@ from module_tests import (
     lcov_percentages,
     lint_command,
     lint_query,
+    list_static_analysis_modules,
     normalize_lcov,
     override_rc,
     reached_pins,
     report,
     sarif_findings,
-    static_analysis_modules,
-    static_analysis_tools,
 )
 
 
@@ -296,7 +296,7 @@ def test_modules_awaiting_coverage_tool_still_run_tests():
 def test_documentation_ignores_coverage_from_modules_awaiting_coverage_tool(tmp_path, monkeypatch):
     """Old artifacts must not bring an unsupported module back into the documentation report."""
     modules = {
-        name: SimpleNamespace(name=name, metadata=SimpleNamespace(langs=["cpp"]))
+        name: SimpleNamespace(name=name, metadata=SimpleNamespace(langs=["cpp"], static_analysis=[]))
         for name in ("score_persistency", "score_communication")
     }
     monkeypatch.setattr("module_tests.REF_INT", tmp_path)
@@ -343,23 +343,25 @@ def test_baselibs_uses_shared_floating_point_exclusion_once():
     assert args.count(f"-{target}") == 1
 
 
-def _module(name, langs):
-    return SimpleNamespace(name=name, metadata=SimpleNamespace(langs=langs))
+def _module(name, static_analysis=()):
+    return SimpleNamespace(name=name, metadata=SimpleNamespace(static_analysis=list(static_analysis)))
 
 
-def test_static_analysis_runs_codeql_only_for_listed_cpp_modules():
-    assert static_analysis_tools(_module("score_time", ["cpp"])) == ["codeql", "lint"]
-    assert static_analysis_tools(_module("score_kyron", ["rust"])) == ["lint"]
-    assert static_analysis_tools(_module("score_new", ["cpp"])) == []
+def _known_good(monkeypatch, *modules):
+    target_sw = {m.name: m for m in modules}
+    monkeypatch.setattr("module_tests.load_known_good", lambda _path: SimpleNamespace(modules={"target_sw": target_sw}))
 
 
-def test_static_analysis_modules_prints_the_job_matrices(monkeypatch, capsys):
-    modules = {
-        m.name: m for m in (_module("score_time", ["cpp"]), _module("score_kyron", ["rust"]), _module("x", ["cpp"]))
-    }
-    monkeypatch.setattr("module_tests.load_known_good", lambda _path: SimpleNamespace(modules={"target_sw": modules}))
-    assert static_analysis_modules(SimpleNamespace()) == 0
+def test_list_static_analysis_modules_prints_the_job_matrices(monkeypatch, capsys):
+    _known_good(monkeypatch, _module("score_time", ["codeql", "lint"]), _module("score_kyron", ["lint"]), _module("x"))
+    assert list_static_analysis_modules(SimpleNamespace()) == 0
     assert capsys.readouterr().out == 'codeql=["score_time"]\nlint=["score_kyron","score_time"]\n'
+
+
+def test_list_static_analysis_modules_prints_empty_matrices_without_analysable_modules(monkeypatch, capsys):
+    _known_good(monkeypatch, _module("score_time"), _module("score_kyron"))
+    assert list_static_analysis_modules(SimpleNamespace()) == 0
+    assert capsys.readouterr().out == "codeql=[]\nlint=[]\n"
 
 
 def test_sarif_findings_counts_results_and_skips_empty_reports(tmp_path):
@@ -369,11 +371,8 @@ def test_sarif_findings_counts_results_and_skips_empty_reports(tmp_path):
 
 
 def test_report_lists_static_analysis_and_hands_the_sarif_to_the_docs(tmp_path, monkeypatch):
-    modules = {
-        m.name: m for m in (_module("score_time", ["cpp"]), _module("score_kyron", ["rust"]), _module("x", ["cpp"]))
-    }
+    _known_good(monkeypatch, _module("score_time", ["codeql", "lint"]), _module("score_kyron", ["lint"]), _module("x"))
     monkeypatch.setattr("module_tests.REF_INT", tmp_path)
-    monkeypatch.setattr("module_tests.load_known_good", lambda _path: SimpleNamespace(modules={"target_sw": modules}))
     reports = tmp_path / "reports"
     (reports / "score_time").mkdir(parents=True)
     (reports / "score_time" / "codeql_result.json").write_text('{"exit_code": 0, "findings": 3}')
@@ -399,3 +398,10 @@ def test_report_lists_static_analysis_and_hands_the_sarif_to_the_docs(tmp_path, 
         "score_time+",
         "score_time+/codeql.sarif",
     ]
+
+
+def test_static_analysis_job_refuses_a_module_without_that_analysis(monkeypatch):
+    _known_good(monkeypatch, _module("score_kyron", ["lint"]))
+    assert _target_module(SimpleNamespace(module="score_kyron"), "lint")[1].name == "score_kyron"
+    with pytest.raises(SystemExit, match="score_kyron has no codeql"):
+        _target_module(SimpleNamespace(module="score_kyron"), "codeql")

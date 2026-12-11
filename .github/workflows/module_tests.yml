@@ -12,7 +12,7 @@
 # *******************************************************************************
 # Runs every target_sw module's own unit tests against the dependency versions ref_int resolves
 # (known_good.json pins + Bazel MVS for everything else), with ref_int's unified bazelrc config, and
-# the CodeQL and lint analyses of the modules in STATIC_ANALYSIS_MODULES the same way.
+# the CodeQL and lint analyses of the modules whose known_good.json metadata lists them in static_analysis.
 # See scripts/module_tests.py. Called by test_and_docs.yml, which feeds the reports into the docs.
 name: Module Tests
 on:
@@ -43,13 +43,7 @@ jobs:
         id: modules
         run: |
           echo "modules=$(jq -c '.modules.target_sw | keys' known_good.json)" >> "$GITHUB_OUTPUT"
-          # Branches without static-analysis support in module_tests.py skip the CodeQL and lint matrices.
-          if out=$(python3 scripts/module_tests.py list-static-analysis-modules 2>/dev/null); then
-            echo "$out" >> "$GITHUB_OUTPUT"
-          else
-            echo "codeql=[]" >> "$GITHUB_OUTPUT"
-            echo "lint=[]" >> "$GITHUB_OUTPUT"
-          fi
+          python3 scripts/module_tests.py list-static-analysis-modules >> "$GITHUB_OUTPUT"
   test:
     name: Test ${{ matrix.module }}
     needs: modules
