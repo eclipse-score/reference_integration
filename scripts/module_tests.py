@@ -13,6 +13,7 @@
 """Run a known_good module's own unit tests against the dependency set ref_int resolves.
 
   run <module>      test <module> at its known_good commit with those versions forced
+  list-static-analysis-modules  print the codeql and lint job matrices as GitHub Actions outputs
   report <dir>      write the verification report's unit test and coverage summaries
 
 Every module in the module's dependency graph that ref_int also resolves is pinned with
@@ -451,6 +452,27 @@ def run(args: argparse.Namespace) -> int:
     return exit_code
 
 
+# Modules providing //quality/static_analysis:codeql (C++ only) and --config=lint. None yet: they get
+# them through the patches/<module>/*-static-analysis-contract.patch of release_candidate_1_0 (#502).
+STATIC_ANALYSIS_MODULES: set[str] = set()
+
+
+def static_analysis_tools(module) -> list[str]:
+    """The analyses ref_int runs for ``module``; CodeQL needs C++ code."""
+    if module.name not in STATIC_ANALYSIS_MODULES:
+        return []
+    return ["codeql", "lint"] if "cpp" in module.metadata.langs else ["lint"]
+
+
+def list_static_analysis_modules(_args: argparse.Namespace) -> int:
+    """Print the codeql and lint job matrices as GitHub Actions step outputs; ``[]`` skips a job."""
+    modules = load_known_good(REF_INT / "known_good.json").modules["target_sw"].values()
+    for tool in ("codeql", "lint"):
+        names = sorted(module.name for module in modules if tool in static_analysis_tools(module))
+        print(f"{tool}={json.dumps(names, separators=(',', ':'))}")
+    return 0
+
+
 def report(args: argparse.Namespace) -> int:
     """Write the verification report's unit test and coverage summaries from the module reports.
 
@@ -497,6 +519,7 @@ def main() -> int:
     run_parser.add_argument("module")
     run_parser.add_argument("--work-dir", type=Path, default=REF_INT / "_module_tests")
     run_parser.set_defaults(func=run)
+    sub.add_parser("list-static-analysis-modules").set_defaults(func=list_static_analysis_modules)
     report_parser = sub.add_parser("report")
     report_parser.add_argument("reports_dir", type=Path, help="directory with one 'run' report per module")
     report_parser.add_argument("--out-dir", type=Path, default=REF_INT / "docs" / "verification_report")
