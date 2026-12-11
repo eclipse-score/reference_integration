@@ -35,6 +35,10 @@
                         "--config=score-linux-x86_64",
                         "--",
                         "//..."
+                    ],
+                    "static_analysis": [
+                        "codeql",
+                        "lint"
                     ]
                 },
                 "version": "0.2.22"
@@ -79,6 +83,10 @@
                         "--config=ci",
                         "--build_tests_only",
                         "//..."
+                    ],
+                    "static_analysis": [
+                        "codeql",
+                        "lint"
                     ]
                 }
             },
@@ -109,6 +117,10 @@
                     "test_args": [
                         "--config=score-linux-x86_64",
                         "//:unit_tests"
+                    ],
+                    "static_analysis": [
+                        "codeql",
+                        "lint"
                     ]
                 },
                 "version": "1.0.0"
@@ -136,6 +148,9 @@
                     "test_args": [
                         "--config=x86_64-linux",
                         "//src/..."
+                    ],
+                    "static_analysis": [
+                        "lint"
                     ]
                 }
             },
@@ -171,6 +186,10 @@
                     "test_args": [
                         "--config=x86_64-linux",
                         "//..."
+                    ],
+                    "static_analysis": [
+                        "codeql",
+                        "lint"
                     ]
                 },
                 "version": "0.12.0"
@@ -214,6 +233,10 @@
                         "--",
                         "//score/...",
                         "-//score/test/component/..."
+                    ],
+                    "static_analysis": [
+                        "codeql",
+                        "lint"
                     ]
                 },
                 "version": "0.2.10"
@@ -244,6 +267,10 @@
                         "--config=x86_64-linux",
                         "--keep_going",
                         "//score/..."
+                    ],
+                    "static_analysis": [
+                        "codeql",
+                        "lint"
                     ]
                 }
             },
@@ -304,6 +331,10 @@
                         "//score/config_management/config_provider/code/config_provider/factory:unit_tests_mw_com",
                         "//score/config_management/config_provider/code/proxies/details:unit_test_mw",
                         "//tests/cpp:cpp_test_main"
+                    ],
+                    "static_analysis": [
+                        "codeql",
+                        "lint"
                     ]
                 }
             },
@@ -356,6 +387,11 @@
                 "repo": "https://github.com/eclipse-score/tools.git",
                 "docs": false,
                 "hash": "968417472bdb65dc38a47b2c012dbd5de14f0a81"
+            },
+            "score_cpp_policies": {
+                "repo": "https://github.com/eclipse-score/score_cpp_policies.git",
+                "docs": false,
+                "hash": "2d5f0600a654f62a7091696ef237706f6a3a6ede"
             },
             "score_tooling": {
                 "repo": "https://github.com/eclipse-score/tooling.git",
