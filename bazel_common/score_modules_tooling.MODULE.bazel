@@ -71,11 +71,7 @@ single_version_override(
 bazel_dep(name = "score_platform")
 single_version_override(
     module_name = "score_platform",
-    patch_strip = 1,
-    patches = [
-        "//patches/platform:001-maturity-experimental.patch",
-    ],
-    version = "0.7.9",
+    version = "0.8.0",
 )
 
 bazel_dep(name = "score_rules_imagefs")
@@ -97,10 +93,9 @@ single_version_override(
 )
 
 bazel_dep(name = "score_docs_as_code")
-git_override(
+single_version_override(
     module_name = "score_docs_as_code",
-    commit = "15afba91eb779bc9fa4d4515179dfb8bbb5a33f1",
-    remote = "https://github.com/eclipse-score/docs-as-code.git",
+    version = "10.0.0",
 )
 
 bazel_dep(name = "score_process_description")

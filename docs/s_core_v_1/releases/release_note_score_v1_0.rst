@@ -52,6 +52,17 @@ previous platform release (v0.10.0).
 The maturity classification of the software modules (Release, Preview,
 Experimental) is explained in `DR-003-Strat: Module Maturity Classification <https://github.com/eclipse-score/score/blob/main/docs/design_decisions/strategy/DR-003-strat.md>`__.
 
+.. note::
+
+   **Maturity level names swapped (Experimental ↔ Preview):** In earlier
+   releases and drafts, the two lower DR-003 maturity levels were named the
+   wrong way round due to a bug/misunderstanding. With ``v1.0.0``
+   (`score#3577 <https://github.com/eclipse-score/score/pull/3577>`__), the
+   names have been corrected so the progression is now **Experimental → Preview
+   → Release** (what was previously labelled *Preview* is now *Experimental*,
+   and what was previously labelled *Experimental* is now *Preview*). The
+   underlying criteria and each module's actual maturity level did not change.
+
 
 📜 Disclaimer
 --------------
@@ -76,28 +87,32 @@ Module set
 
   - **Crypto** ``v0.1.0`` provides cryptographic services to applications: a
     crypto daemon, a PKCS#11 library (cryptoki) and a post-quantum
-    cryptography (PQC) provider. ``reference_integration`` builds it for all
-    images; running it is a follow-up
-    (`#490 <https://github.com/eclipse-score/reference_integration/pull/490>`__).
-  - **Diagnostics** ``v0.4.0`` provides vehicle diagnostics based on Eclipse
+    cryptography (PQC) provider. ``reference_integration`` deploys the daemon
+    via ``//deploy/crypto`` and runs it in the Crypto Hashing Demo and Drive
+    Replay showcases
+    (`#490 <https://github.com/eclipse-score/reference_integration/pull/490>`__,
+    `#559 <https://github.com/eclipse-score/reference_integration/pull/559>`__,
+    `#567 <https://github.com/eclipse-score/reference_integration/pull/567>`__).
+  - **Diagnostics** ``v0.6.0`` provides vehicle diagnostics based on Eclipse
     OpenSOVD: the SOVD gateway offers the diagnostic services of the platform
     and its applications, and the classic diagnostic adapter (CDA) connects
     classic UDS-based ECUs. Both run in the Linux, EB corbos, AutoSD and QNX
     images
-    (`#482 <https://github.com/eclipse-score/reference_integration/pull/482>`__).
+    (`#482 <https://github.com/eclipse-score/reference_integration/pull/482>`__,
+    `#558 <https://github.com/eclipse-score/reference_integration/pull/558>`__).
 
-- New infrastructure modules: ``score_openssl``, ``score_os_images`` and
-  ``score_rules_imagefs``.
-- First major releases: Kyron ``v1.0.0``, Persistency ``v1.0.0`` (see
+- New infrastructure modules: ``score_cpp_policies``, ``score_openssl``,
+  ``score_os_images`` and ``score_rules_imagefs``.
+- First major releases: Kyron ``v1.0.1``, Persistency ``v1.0.0`` (see
   *Breaking Changes*) and ITF ``v1.0.0``; Docs-as-code moves from ``v8.6.0`` to
-  version 9.
+  ``v10.0.0``.
 
 Platform and showcases as separate deliverables
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The deployed platform (layer 2) is separated from the showcases that verify it
 (layer 3). The new package ``//deploy`` provides the platform daemons
-(lifecycle, logging, config management, platform info, diagnostics) as
+(lifecycle, logging, config management, crypto, platform info, diagnostics) as
 ``//deploy:platform_bundle`` and ``//deploy:platform_tar``; every image consumes
 it. The contract between the layers is described in ``deploy/README.md``.
 Releases carry both layers as separate archives per target, see *Images*
@@ -157,6 +172,13 @@ the integration:
   Rust coding rules is available
   (`score#3137 <https://github.com/eclipse-score/score/pull/3137>`__,
   `score#3262 <https://github.com/eclipse-score/score/pull/3262>`__).
+- **Static analysis per module in verification reports:**
+  ``reference_integration`` runs CodeQL (MISRA C++) and linters
+  (``clang-tidy``, Clippy, Ruff) per module via ``scripts/module_tests.py`` and
+  includes the SARIF findings in each module's verification report
+  (`#502 <https://github.com/eclipse-score/reference_integration/pull/502>`__,
+  `#573 <https://github.com/eclipse-score/reference_integration/pull/573>`__,
+  `docs-as-code v10.0.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v10.0.0>`__).
 
 Showcases and platform integration tests
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -166,21 +188,23 @@ Showcases and platform integration tests
   ``//platform_integration_tests/combined``
   (`#452 <https://github.com/eclipse-score/reference_integration/pull/452>`__).
 - Drive replay demo: a replayed highway lap feeds a forward collision warning
-  under Launch Manager supervision with recovery; optional visualisation with
-  Lichtblick
-  (`#478 <https://github.com/eclipse-score/reference_integration/pull/478>`__).
+  under Launch Manager supervision with recovery, extended with Time, Config
+  Management and Crypto; optional visualisation with Lichtblick
+  (`#478 <https://github.com/eclipse-score/reference_integration/pull/478>`__,
+  `#559 <https://github.com/eclipse-score/reference_integration/pull/559>`__).
 - Diagnostics Stack showcase: starts the classic diagnostic adapter with the
   ECU databases of the showcases and the OpenSOVD gateway in front of it, and
   checks with the OpenSOVD client that the gateway forwards to the adapter;
   ``//platform_integration_tests/diagnostics`` runs it
   (`#482 <https://github.com/eclipse-score/reference_integration/pull/482>`__).
 - New standalone showcases and platform integration tests for Baselibs,
-  Lifecycle run-target switching and crash recovery, the Config Management
-  daemon, and Logging via DLT and file
+  Crypto (hashing demo), Lifecycle run-target switching and crash recovery, the
+  Config Management daemon, and Logging via DLT and file
   (`#411 <https://github.com/eclipse-score/reference_integration/pull/411>`__,
   `#441 <https://github.com/eclipse-score/reference_integration/pull/441>`__,
   `#484 <https://github.com/eclipse-score/reference_integration/pull/484>`__,
-  `#532 <https://github.com/eclipse-score/reference_integration/pull/532>`__).
+  `#532 <https://github.com/eclipse-score/reference_integration/pull/532>`__,
+  `#567 <https://github.com/eclipse-score/reference_integration/pull/567>`__).
 - New feature integration test for the Time clocks
   (`#300 <https://github.com/eclipse-score/reference_integration/pull/300>`__).
 
@@ -214,6 +238,11 @@ Documentation
   (`#535 <https://github.com/eclipse-score/reference_integration/pull/535>`__,
   `#469 <https://github.com/eclipse-score/reference_integration/pull/469>`__,
   `#534 <https://github.com/eclipse-score/reference_integration/pull/534>`__).
+- A Verification Overview table summarizes requirement status, test coverage,
+  code coverage and work products per feature at the top of the Platform
+  Verification Report
+  (`#541 <https://github.com/eclipse-score/reference_integration/pull/541>`__,
+  `docs-as-code v10.0.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v10.0.0>`__).
 
 💥 Breaking Changes
 --------------------
@@ -280,9 +309,8 @@ example ``stkh_req__functional_req__base_libraries`` became
 .. note::
 
    Important for integrators: ``reference_integration`` uses platform
-   ``v0.7.9`` and relinks the Baselibs and Logging
-   documentation with patches (``patches/baselibs/005-platform-main-stakeholder-ids.patch``,
-   ``patches/logging/010-platform-main-stakeholder-ids.patch``) and its own
+   ``v0.8.0`` and relinks the Logging documentation with a patch
+   (``patches/logging/010-platform-main-stakeholder-ids.patch``) and its own
    platform integration tests
    (`#557 <https://github.com/eclipse-score/reference_integration/pull/557>`__,
    `#562 <https://github.com/eclipse-score/reference_integration/pull/562>`__).
@@ -315,15 +343,20 @@ Baselibs
 
 - **Stricter JSON parsing:** ``JsonParser`` rejects duplicate object member
   names, numbers outside the RFC 8259 grammar (e.g. ``01``, ``+1``, ``.5``), raw
-  control characters in strings, nesting deeper than 64 levels, and in
+  control characters in strings, leading/repeated/trailing/lone commas and
+  missing array or object entries, nesting deeper than 64 levels, and in
   ``FromFile`` non-regular files and files larger than 64 MiB; error codes are
-  more specific (``kIoError``, ``kOutOfRange``, ``kInvalidValue``). This
-  applies to every module that reads JSON configuration with Baselibs
+  more specific (``kIoError``, ``kOutOfRange``, ``kInvalidValue``).
+  ``FromJsonAny`` now deserializes JSON ``null`` into an empty
+  ``std::optional<T>`` (including ``std::optional<Any>``). This applies to
+  every module that reads JSON configuration with Baselibs
   (`baselibs#785 <https://github.com/eclipse-score/baselibs/pull/785>`__,
   `baselibs#827 <https://github.com/eclipse-score/baselibs/pull/827>`__,
   `baselibs#809 <https://github.com/eclipse-score/baselibs/pull/809>`__,
   `baselibs#788 <https://github.com/eclipse-score/baselibs/pull/788>`__,
-  `baselibs#854 <https://github.com/eclipse-score/baselibs/pull/854>`__).
+  `baselibs#854 <https://github.com/eclipse-score/baselibs/pull/854>`__,
+  `baselibs#1136 <https://github.com/eclipse-score/baselibs/pull/1136>`__,
+  `baselibs#1152 <https://github.com/eclipse-score/baselibs/pull/1152>`__).
 - **JSON headers:** the data model headers are public under ``score/json/``;
   ``score/json/internal/model/*`` was removed
   (`baselibs#812 <https://github.com/eclipse-score/baselibs/pull/812>`__,
@@ -339,8 +372,33 @@ Baselibs
   (`baselibs#836 <https://github.com/eclipse-score/baselibs/pull/836>`__).
 
 Action required: make JSON configuration files valid RFC 8259 without
-duplicate keys; include ``score/json/<header>.h``; remove the deleted flags
-from configurations; use another hash algorithm than SHA-1.
+duplicate keys or trailing commas; include ``score/json/<header>.h``; remove
+the deleted flags from configurations; use another hash algorithm than SHA-1.
+
+Communication
+~~~~~~~~~~~~~
+
+Communication ``v0.7.0`` removes deprecated public APIs and tightens handler
+registration
+(`v0.7.0 <https://github.com/eclipse-score/communication/releases/tag/v0.7.0>`__):
+
+- Removed ``InitializeRuntime(argc, argv)`` and
+  ``RuntimeConfiguration(argc, argv)``; use the span-based
+  ``safecpp::zstring_view`` overloads
+  (`communication#1544 <https://github.com/eclipse-score/communication/pull/1544>`__,
+  `communication#1392 <https://github.com/eclipse-score/communication/pull/1392>`__).
+- Removed the deprecated templated ``InstanceSpecifier::Create`` overload; pass
+  a ``std::string`` rvalue to ``Create(std::string&&)``
+  (`communication#1538 <https://github.com/eclipse-score/communication/pull/1538>`__).
+- Registering a method or field set handler while a service is offered now
+  fails with ``ComErrc::kRegisterHandlerNotAllowedWhileOffered``
+  (`communication#1620 <https://github.com/eclipse-score/communication/pull/1620>`__,
+  `communication#1624 <https://github.com/eclipse-score/communication/pull/1624>`__).
+
+Action required: migrate ``InitializeRuntime``/``RuntimeConfiguration`` callers
+to ``safecpp::zstring_view`` spans, pass ``std::string&&`` to
+``InstanceSpecifier::Create``, and stop service offers before registering
+method or field handlers.
 
 Persistency
 ~~~~~~~~~~~
@@ -424,6 +482,17 @@ removed
 
 Action required: datarouter clients use the new namespace and targets.
 
+Docs-as-code
+~~~~~~~~~~~~
+
+Docs-as-code ``v10.0.0`` makes ``:maturity:`` mandatory on ``mod`` needs
+(``experimental``, ``preview``, or ``release``) and changes ``plat_saf_dfa`` to
+link to ``feat`` instead of ``feat_arc_sta``
+(`v10.0.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v10.0.0>`__).
+
+Action required: declare ``:maturity:`` on every module's ``mod`` need and
+update ``plat_saf_dfa`` links to target ``feat``.
+
 🎯 Reference Integration scope
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -448,29 +517,33 @@ release.
      - Version
      - Release notes
      - Module verification report
-   * - `Platform <https://github.com/eclipse-score/score/tree/v0.7.9>`__
-     - ``v0.7.9``
-     - `v0.7.5 <https://github.com/eclipse-score/score/releases/tag/v0.7.5>`__ · `v0.7.6 <https://github.com/eclipse-score/score/releases/tag/v0.7.6>`__ · `v0.7.7 <https://github.com/eclipse-score/score/releases/tag/v0.7.7>`__ · `v0.7.8 <https://github.com/eclipse-score/score/releases/tag/v0.7.8>`__ · `v0.7.9 <https://github.com/eclipse-score/score/releases/tag/v0.7.9>`__
+   * - `Platform <https://github.com/eclipse-score/score/tree/v0.8.0>`__
+     - ``v0.8.0``
+     - `v0.7.5 <https://github.com/eclipse-score/score/releases/tag/v0.7.5>`__ · `v0.7.6 <https://github.com/eclipse-score/score/releases/tag/v0.7.6>`__ · `v0.7.7 <https://github.com/eclipse-score/score/releases/tag/v0.7.7>`__ · `v0.7.8 <https://github.com/eclipse-score/score/releases/tag/v0.7.8>`__ · `v0.7.9 <https://github.com/eclipse-score/score/releases/tag/v0.7.9>`__ · `v0.8.0 <https://github.com/eclipse-score/score/releases/tag/v0.8.0>`__
      - ---
-   * - `Baselibs <https://github.com/eclipse-score/baselibs/tree/v0.2.22>`__
-     - ``v0.2.22``
-     - `v0.2.18 <https://github.com/eclipse-score/baselibs/releases/tag/v0.2.18>`__ · `v0.2.19 <https://github.com/eclipse-score/baselibs/releases/tag/v0.2.19>`__ · `v0.2.20 <https://github.com/eclipse-score/baselibs/releases/tag/v0.2.20>`__ · `v0.2.21 <https://github.com/eclipse-score/baselibs/releases/tag/v0.2.21>`__ · `v0.2.22 <https://github.com/eclipse-score/baselibs/releases/tag/v0.2.22>`__
+   * - `Baselibs <https://github.com/eclipse-score/baselibs/tree/v0.3.0>`__
+     - ``v0.3.0``
+     - `v0.2.18 <https://github.com/eclipse-score/baselibs/releases/tag/v0.2.18>`__ · `v0.2.19 <https://github.com/eclipse-score/baselibs/releases/tag/v0.2.19>`__ · `v0.2.20 <https://github.com/eclipse-score/baselibs/releases/tag/v0.2.20>`__ · `v0.2.21 <https://github.com/eclipse-score/baselibs/releases/tag/v0.2.21>`__ · `v0.2.22 <https://github.com/eclipse-score/baselibs/releases/tag/v0.2.22>`__ · `v0.3.0 <https://github.com/eclipse-score/baselibs/releases/tag/v0.3.0>`__
      - :doc:`Verification report </modules/functional_modules/score_baselibs/verification_report/module_verification_report>`
-   * - `Communication <https://github.com/eclipse-score/communication/tree/f9eeaa68b9e7b4db9092d0690f097cb4c7caf7c0>`__
-     - ``f9eeaa6 (unreleased)``
-     - ---
-     - ---
+   * - `Communication <https://github.com/eclipse-score/communication/tree/v0.7.0>`__
+     - ``v0.7.0``
+     - `v0.7.0 <https://github.com/eclipse-score/communication/releases/tag/v0.7.0>`__
+     - Dependable elements:
+
+       * `LoLa (mw::com) <https://eclipse-score.github.io/communication/v0.7.0/docs/sphinx/mw_com_index/index.html>`__
+       * `Message Passing <https://eclipse-score.github.io/communication/v0.7.0/docs/sphinx/dependable_element_message_passing_index/index.html>`__
+       * `Shared Memory <https://eclipse-score.github.io/communication/v0.7.0/docs/sphinx/dependable_element_memory_shared_index/index.html>`__
    * - `Persistency <https://github.com/eclipse-score/persistency/tree/v1.0.0>`__
      - ``v1.0.0``
      - `v0.4.1 <https://github.com/eclipse-score/persistency/releases/tag/v0.4.1>`__ · `v0.5.0 <https://github.com/eclipse-score/persistency/releases/tag/v0.5.0>`__ · `v0.6.0 <https://github.com/eclipse-score/persistency/releases/tag/v0.6.0>`__ · `v1.0.0 <https://github.com/eclipse-score/persistency/releases/tag/v1.0.0>`__
      - :doc:`Verification report </modules/functional_modules/score_persistency/verification_report/module_verification_report>`
-   * - `Kyron <https://github.com/eclipse-score/kyron/tree/v1.0.0>`__
-     - ``v1.0.0``
-     - `v0.2.0 <https://github.com/eclipse-score/kyron/releases/tag/v0.2.0>`__ · `v0.2.1 <https://github.com/eclipse-score/kyron/releases/tag/v0.2.1>`__ · `v1.0.0 <https://github.com/eclipse-score/kyron/releases/tag/v1.0.0>`__
+   * - `Kyron <https://github.com/eclipse-score/kyron/tree/v1.0.1>`__
+     - ``v1.0.1``
+     - `v0.2.0 <https://github.com/eclipse-score/kyron/releases/tag/v0.2.0>`__ · `v0.2.1 <https://github.com/eclipse-score/kyron/releases/tag/v0.2.1>`__ · `v1.0.0 <https://github.com/eclipse-score/kyron/releases/tag/v1.0.0>`__ · `v1.0.1 <https://github.com/eclipse-score/kyron/releases/tag/v1.0.1>`__
      - :doc:`Verification report </modules/functional_modules/score_kyron/verification_report/module_verification_report>`
-   * - `Lifecycle <https://github.com/eclipse-score/lifecycle/tree/v0.12.0>`__
-     - ``v0.12.0``
-     - `v0.10.1 <https://github.com/eclipse-score/lifecycle/releases/tag/v0.10.1>`__ · `v0.11.0 <https://github.com/eclipse-score/lifecycle/releases/tag/v0.11.0>`__ · `v0.12.0 <https://github.com/eclipse-score/lifecycle/releases/tag/v0.12.0>`__
+   * - `Lifecycle <https://github.com/eclipse-score/lifecycle/tree/v0.12.1>`__
+     - ``v0.12.1``
+     - `v0.10.1 <https://github.com/eclipse-score/lifecycle/releases/tag/v0.10.1>`__ · `v0.11.0 <https://github.com/eclipse-score/lifecycle/releases/tag/v0.11.0>`__ · `v0.12.0 <https://github.com/eclipse-score/lifecycle/releases/tag/v0.12.0>`__ · `v0.12.1 <https://github.com/eclipse-score/lifecycle/releases/tag/v0.12.1>`__
      - :doc:`Verification report </modules/functional_modules/score_lifecycle/verification_report/module_verification_report>`
    * - `Logging <https://github.com/eclipse-score/logging/tree/v0.2.10>`__
      - ``v0.2.10``
@@ -488,9 +561,9 @@ release.
      - ``v0.3.7``
      - `v0.3.2 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.2>`__ · `v0.3.4 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.4>`__ · `v0.3.5 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.5>`__ · `v0.3.6 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.6>`__ · `v0.3.7 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.7>`__
      - ---
-   * - `Diagnostics <https://github.com/eclipse-score/diagnostics/tree/v0.4.0>`__
-     - ``v0.4.0``
-     - `v0.4.0 <https://github.com/eclipse-score/diagnostics/releases/tag/v0.4.0>`__
+   * - `Diagnostics <https://github.com/eclipse-score/diagnostics/tree/v0.6.0>`__
+     - ``v0.6.0``
+     - `v0.6.0 <https://github.com/eclipse-score/diagnostics/releases/tag/v0.6.0>`__
      - ---
 
 🔧 Associated Infrastructure Modules
@@ -515,9 +588,12 @@ release.
    * - `Devcontainer <https://github.com/eclipse-score/devcontainer/tree/v1.15.0>`__
      - ``v1.15.0``
      - `v1.12.0 <https://github.com/eclipse-score/devcontainer/releases/tag/v1.12.0>`__ · `v1.13.0 <https://github.com/eclipse-score/devcontainer/releases/tag/v1.13.0>`__ · `v1.14.0 <https://github.com/eclipse-score/devcontainer/releases/tag/v1.14.0>`__ · `v1.15.0 <https://github.com/eclipse-score/devcontainer/releases/tag/v1.15.0>`__
-   * - `Tools <https://github.com/eclipse-score/tools/tree/v0.0.5>`__
-     - ``v0.0.5``
+   * - `Tools <https://github.com/eclipse-score/tools/tree/968417472bdb65dc38a47b2c012dbd5de14f0a81>`__
+     - ``9684174 (unreleased)``
      - `v0.0.5 <https://github.com/eclipse-score/tools/releases/tag/v0.0.5>`__
+   * - `Cpp Policies <https://github.com/eclipse-score/score_cpp_policies/tree/2d5f0600a654f62a7091696ef237706f6a3a6ede>`__
+     - ``2d5f060 (unreleased)``
+     - ---
    * - `Tooling <https://github.com/eclipse-score/tooling/tree/v3.2.1>`__
      - ``v3.2.1``
      - `v3.0.2 <https://github.com/eclipse-score/tooling/releases/tag/v3.0.2>`__ · `v3.1.0 <https://github.com/eclipse-score/tooling/releases/tag/v3.1.0>`__ · `v3.2.0 <https://github.com/eclipse-score/tooling/releases/tag/v3.2.0>`__ · `v3.2.1 <https://github.com/eclipse-score/tooling/releases/tag/v3.2.1>`__
@@ -533,9 +609,9 @@ release.
    * - `Test Scenarios <https://github.com/eclipse-score/testing_tools/tree/v0.5.0>`__
      - ``v0.5.0``
      - `v0.5.0 <https://github.com/eclipse-score/testing_tools/releases/tag/v0.5.0>`__
-   * - `Docs-as-code <https://github.com/eclipse-score/docs-as-code/tree/c00d9441436467c5c7bd47a9ad7786a3a8e1164a>`__
-     - ``c00d944 (unreleased)``
-     - `v8.7.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v8.7.0>`__ · `v9.0.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v9.0.0>`__ · `v9.1.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v9.1.0>`__ · `v9.1.1 <https://github.com/eclipse-score/docs-as-code/releases/tag/v9.1.1>`__ · `v9.2.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v9.2.0>`__
+   * - `Docs-as-code <https://github.com/eclipse-score/docs-as-code/tree/v10.0.0>`__
+     - ``v10.0.0``
+     - `v8.7.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v8.7.0>`__ · `v9.0.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v9.0.0>`__ · `v9.1.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v9.1.0>`__ · `v9.1.1 <https://github.com/eclipse-score/docs-as-code/releases/tag/v9.1.1>`__ · `v9.2.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v9.2.0>`__ · `v10.0.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v10.0.0>`__
    * - `Process description <https://github.com/eclipse-score/process_description/tree/v2.3.1>`__
      - ``v2.3.1``
      - `v2.2.3 <https://github.com/eclipse-score/process_description/releases/tag/v2.2.3>`__ · `v2.2.4 <https://github.com/eclipse-score/process_description/releases/tag/v2.2.4>`__ · `v2.2.5 <https://github.com/eclipse-score/process_description/releases/tag/v2.2.5>`__ · `v2.3.0 <https://github.com/eclipse-score/process_description/releases/tag/v2.3.0>`__ · `v2.3.1 <https://github.com/eclipse-score/process_description/releases/tag/v2.3.1>`__
