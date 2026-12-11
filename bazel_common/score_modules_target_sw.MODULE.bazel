@@ -29,16 +29,15 @@ single_version_override(
 )
 
 bazel_dep(name = "score_communication")
-git_override(
+single_version_override(
     module_name = "score_communication",
-    commit = "f9eeaa68b9e7b4db9092d0690f097cb4c7caf7c0",
     patch_strip = 1,
     patches = [
         "//patches/communication:001-expose-comm-examples.patch",
         "//patches/communication:002-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch",
         "//patches/communication:003-static-analysis-contract.patch",
     ],
-    remote = "https://github.com/eclipse-score/communication.git",
+    version = "0.7.0",
 )
 
 bazel_dep(name = "score_persistency")
