@@ -465,7 +465,11 @@ def static_analysis_tools(module) -> list[str]:
 
 
 def list_static_analysis_modules(_args: argparse.Namespace) -> int:
-    """Print the codeql and lint job matrices as GitHub Actions step outputs; ``[]`` skips a job."""
+    """Print the codeql and lint job matrices as GitHub Actions step outputs.
+
+    When no module supports an analysis its list is empty (``[]``), never missing, so the workflow
+    still gets valid outputs and simply skips that job.
+    """
     modules = load_known_good(REF_INT / "known_good.json").modules["target_sw"].values()
     for tool in ("codeql", "lint"):
         names = sorted(module.name for module in modules if tool in static_analysis_tools(module))
