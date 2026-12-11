@@ -2,7 +2,7 @@
 L.O.B.S.T.E.R. Traceability Report
 ##################################
 
-| Generated: 2026-11-30 11:17 UTC
+| Generated: 2026-12-11 15:25 UTC
 | LOBSTER Version: 1.0.4-dev
 
 .. rubric:: Tracing Policy
@@ -14,20 +14,20 @@ L.O.B.S.T.E.R. Traceability Report
       node [shape=box, style=filled, fontname="Helvetica", margin="0.3,0.1"];
       edge [arrowhead=open];
    
+      "Assumed System Requirements" [fillcolor="#2196F3", fontcolor="white"];
       "Feature Requirements" [fillcolor="#2196F3", fontcolor="white"];
       "Public API" [fillcolor="#2196F3", fontcolor="white"];
       "Failure Modes" [fillcolor="#2196F3", fontcolor="white"];
-      "Root Causes" [fillcolor="#FF9800", fontcolor="white"];
       "Component Requirements" [fillcolor="#2196F3", fontcolor="white"];
       "Unit Test" [fillcolor="#FF9800", fontcolor="white"];
       "Architecture" [fillcolor="#4CAF50", fontcolor="white"];
       "Root Cause Assessments" [fillcolor="#2196F3", fontcolor="white"];
+      "Feature Requirements" -> "Assumed System Requirements";
       "Failure Modes" -> "Public API";
-      "Root Causes" -> "Failure Modes";
       "Component Requirements" -> "Feature Requirements";
+      "Component Requirements" -> "Assumed System Requirements";
       "Unit Test" -> "Component Requirements";
       "Architecture" -> "Component Requirements";
-      "Root Cause Assessments" -> "Root Causes";
    }
 
 .. rubric:: Coverage Summary
@@ -40,22 +40,22 @@ L.O.B.S.T.E.R. Traceability Report
      - Coverage
      - OK Items
      - Total Items
+   * - :doc:`Assumed System Requirements <assumed_system_requirements>`
+     - 77.8%
+     - 7
+     - 9
    * - :doc:`Feature Requirements <feature_requirements>`
-     - 60.9%
+     - 100.0%
      - 14
-     - 23
+     - 14
    * - :doc:`Public API <public_api>`
-     - 0.0%
-     - 0
+     - 100.0%
+     - 31
      - 31
    * - :doc:`Failure Modes <failure_modes>`
-     - 0.0%
-     - 0
-     - 8
-   * - :doc:`Root Causes <root_causes>`
-     - 3.7%
-     - 1
-     - 27
+     - 100.0%
+     - 67
+     - 67
    * - :doc:`Component Requirements <component_requirements>`
      - 0.0%
      - 0
@@ -69,69 +69,12 @@ L.O.B.S.T.E.R. Traceability Report
      - 1
      - 1
    * - :doc:`Root Cause Assessments <root_cause_assessments>`
-     - 100.0%
-     - 1
-     - 1
+     - 0.0%
+     - 0
+     - 0
 
 .. rubric:: Issues
 
-* [PARTIAL — no trace to: Root Cause Assessments] :ref:`message\_passing\_fta.BE\_HandlerErrorUnpropagated <lobster-item-095de9eb511df91702c2524ac2ff12931ba85b14>`
-* [PARTIAL — no trace to: Root Cause Assessments] :ref:`message\_passing\_fta.BE\_HandlerNoReply <lobster-item-f02f700b6b1603ea5798e976332ae7cdb3725148>`
-* [PARTIAL — no trace to: Root Cause Assessments] :ref:`message\_passing\_fta.BE\_HandlerNotRegistered <lobster-item-72c8fb89bf6013f9430004ea85e9bf4ba107698a>`
-* [PARTIAL — no trace to: Root Cause Assessments] :ref:`message\_passing\_fta.BE\_MessageTooBig <lobster-item-890346f9d505f84f6f8553e262dfd0ed9a9e11d9>`
-* [PARTIAL — no trace to: Root Cause Assessments] :ref:`message\_passing\_fta.BE\_NotifyCallbackMissing <lobster-item-3ecb2c5d15f506cd5974fd3d278d7b24c8f05c2a>`
-* [PARTIAL — no trace to: Root Cause Assessments] :ref:`message\_passing\_fta.BE\_NotifyQueueExhausted <lobster-item-827904407188c844f53f13f19b2162ebd552b509>`
-* [PARTIAL — no trace to: Root Cause Assessments] :ref:`message\_passing\_fta.BE\_NotifyTooBig <lobster-item-5b19873810ecb37fa4cb6fedc524f2536a18ef0f>`
-* [PARTIAL — no trace to: Root Cause Assessments] :ref:`message\_passing\_fta.BE\_NotifyTransportFault <lobster-item-41c114329aa0db0de8507f33d08de158d73935c2>`
-* [PARTIAL — no trace to: Root Cause Assessments] :ref:`message\_passing\_fta.BE\_RequestDisconnectMisuse <lobster-item-907492534d1c8dcec551d4c71835d44456e4f2b5>`
-* [PARTIAL — no trace to: Root Cause Assessments] :ref:`message\_passing\_fta.BE\_SendQueueExhausted <lobster-item-72d1c711c7327193f907f794e2834d0de4372382>`
-* [PARTIAL — no trace to: Root Cause Assessments] :ref:`message\_passing\_fta.BE\_ServerQueueConfig <lobster-item-ac5fd87d6234bb7daebc13fba6b02359e8f5362c>`
-* [PARTIAL — no trace to: Root Cause Assessments] :ref:`message\_passing\_fta.BE\_SyncConnectDeadlock <lobster-item-cdf0a4ac8cda1f8a39625a83dcc94468a2d0d8eb>`
-* [PARTIAL — no trace to: Root Cause Assessments] :ref:`message\_passing\_fta.BE\_UnintendedDisconnect <lobster-item-b3d92bef776e453e80a72d88df2f85bc0444d2ea>`
-* [PARTIAL — no trace to: Root Cause Assessments] :ref:`message\_passing\_fta.CallFlowConformance <lobster-item-c6b6e6b0c66e7fc63e50a7c010063a5ff9fece8d>`
-* [PARTIAL — no trace to: Root Cause Assessments] :ref:`message\_passing\_fta.ClientIdentityIntegrityCheck <lobster-item-09c1b4bc3530f0709cb5c4d1a171384adfa85d37>`
-* [PARTIAL — no trace to: Root Cause Assessments] :ref:`message\_passing\_fta.ClientIdentityValidation <lobster-item-f44f5e81f5f4c49c1de66f785bafec2990c1c67a>`
-* [PARTIAL — no trace to: Root Cause Assessments] :ref:`message\_passing\_fta.ClientRetryPolicy <lobster-item-0611e923e99eb9ff389737a95e2b62ef90d22039>`
-* [PARTIAL — no trace to: Root Cause Assessments] :ref:`message\_passing\_fta.ConnectCallbackReturnValueValidation <lobster-item-965fafa83324775e47a74decdf70848010dc510b>`
-* [PARTIAL — no trace to: Root Cause Assessments] :ref:`message\_passing\_fta.ConnectCallbackValidation <lobster-item-5314f44ff328003388379d36ec02d05803e9fee2>`
-* [PARTIAL — no trace to: Root Cause Assessments] :ref:`message\_passing\_fta.LifecycleOrderEnforcement <lobster-item-a96d3508e3babec0d486889bced3595718e4b997>`
-* [PARTIAL — no trace to: Root Cause Assessments] :ref:`message\_passing\_fta.SendBufferArgumentValidation <lobster-item-aaf0e358f91785adaf5c4e16e3bb8c686cd29ee2>`
-* [PARTIAL — no trace to: Root Cause Assessments] :ref:`message\_passing\_fta.ServerHealthCheck <lobster-item-d3b24bf3a696968d6e977ab5a4ae630952bff20e>`
-* [PARTIAL — no trace to: Root Cause Assessments] :ref:`message\_passing\_fta.StartupArgumentValidation <lobster-item-61ff37a27e09a1756828da9297273073909a9086>`
-* [PARTIAL — no trace to: Root Cause Assessments] :ref:`message\_passing\_fta.StateMachineVerification <lobster-item-82fadfea4303663b5b439dec990faa0b9252ca98>`
-* [PARTIAL — no trace to: Root Cause Assessments] :ref:`message\_passing\_fta.TimingSupervision <lobster-item-2f7c51efb4b4cb552dd6bca7b130985f879f9628>`
-* [PARTIAL — no trace to: Root Cause Assessments] :ref:`message\_passing\_fta.UniqueServerNamePolicy <lobster-item-9bd275c64c3b8e46f1fab0b7e2ce881496633153>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_ClientFactory\_ClientFactory <lobster-item-e0b2c4167cbb602c9b115aaf7a5627a2be79bd51>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_ClientFactory\_GetEngine <lobster-item-6341890a07ded4817f59d9a74e4c4b4fed48f2c0>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_ConnectCallback\_operator\_call <lobster-item-8b2e1a29d85d20dd7cc76a0c6876d4d2457271c2>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_DisconnectCallback\_operator\_call <lobster-item-387bf5f31719078ccd2478301dc34423a0e6f078>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_Engine\_Engine <lobster-item-94f10e4ab45f7e782cb7a4a6f81945a6f050585a>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_GetState <lobster-item-84877f67d463a73843add93efcab07a1160e4779>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_GetStopReason <lobster-item-62e7de790d25b09c529ac436f899be66947c1f3d>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_NotifyCallback\_operator\_call <lobster-item-e53f87f70c9e7a997fb91ef9934430ba83d150b8>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_ReplyCallback\_operator\_call <lobster-item-e5a08530858419e8e5b29e82f3695ce5c1aec95a>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_Restart <lobster-item-2276b5f4be7f1f946de511e7d2a6b29137e3519f>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_Send <lobster-item-f8fea5773e051d3b6016daa9f4ac5e1c042224c4>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_SendWaitReply <lobster-item-5c27c1bb4cf6b8b6fcee078db932db1e34977c52>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_SendWithCallback <lobster-item-2a48c54e69b22cdea207732237dbac5bff911218>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_Start <lobster-item-db9eafc35082b8c9453202c75e8e34ebd5e40592>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_StateCallback\_operator\_call <lobster-item-46bedb6664e1e126a0d4a1d41ee853eca7b10860>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_Stop <lobster-item-63dcb0fd938aa38fcafc265435341b3404268995>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_IClientFactory\_Create <lobster-item-afe176ef5fb7f205154b7956f81f30ff447f9d54>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_IConnectionHandler\_OnDisconnect <lobster-item-7df166bfde82257b58d4d770ab23b090c2127882>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_IConnectionHandler\_OnMessageSent <lobster-item-116df5491108a3a5c2b50fc1093176569415be2a>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_IConnectionHandler\_OnMessageSentWithReply <lobster-item-b44bc24200eb3ac6d4eaf84ec59e4eeedcf89183>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_IServerConnection\_GetClientIdentity <lobster-item-33b78a37fce0034fc06f21dd302c4fde834e8b6c>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_IServerConnection\_GetUserData <lobster-item-dd6d6c73bc6643091f77b5728ed463d8c4077e65>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_IServerConnection\_Notify <lobster-item-42343393a07a8d451dc7bcd0c4e3f8e4f4dbb37a>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_IServerConnection\_Reply <lobster-item-0800b9a06563ad1fea80e48d37980063c62ef3f8>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_IServerConnection\_RequestDisconnect <lobster-item-0bd20b33dc3233018531d5b4d718d9e6d853f535>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_IServerFactory\_Create <lobster-item-bd5bbf5fac3a3d60421e82cff1a6e7c82a626945>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_IServer\_StartListening <lobster-item-bd76b573c3026af3f6dcc4c22976b702f346c0b6>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_IServer\_StopListening <lobster-item-a10488bdbde229d5799c2dcc4b63289f7b542d94>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_MessageCallback\_operator\_call <lobster-item-95dbcac1779e63fffcc2d9900280b69802c83c8d>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_ServerFactory\_GetEngine <lobster-item-a98429ee84c875e11277a41a6154b38a9281092d>`
-* [MISSING — no trace to: Failure Modes] :ref:`message\_passing\_api.score\_message\_passing\_ServerFactory\_ServerFactory <lobster-item-cbe636b2817c2e8eb7ef3e4b73441c81d875d139>`
 * [MISSING — no upward trace] :ref:`ClientConnectionTest:Constructed <lobster-item-1c1c62cf3299f61db2046b3bd3db4e42e995e794>`
 * [MISSING — no upward trace] :ref:`ClientConnectionTest:ConstructedStopDoesNothing <lobster-item-a0f5e89e39908062c65cffa2c09fedbd35111675>`
 * [MISSING — no upward trace] :ref:`ClientConnectionTest:TryingToConnectOnceStoppingWhileConnecting <lobster-item-11b900226e99a3527a1e3d8fd0e141f820cf0fd5>`
@@ -167,15 +110,8 @@ L.O.B.S.T.E.R. Traceability Report
 * [MISSING — no upward trace] :ref:`ClientConnectionTest:ConnectedReceivesNotifyInCallback <lobster-item-c0e960232e2c9a8e4e81f498983467fe5a62ad01>`
 * [MISSING — no upward trace] :ref:`ClientConnectionTest:ConnectedContinuesIfReceivesPingWithoutCallback <lobster-item-5d99d82392ba66006df167ae735d19c798721545>`
 * [MISSING — no upward trace] :ref:`ClientConnectionTest:ConnectedReceivesPingInCallback <lobster-item-8d07602a1d8199edf2eb6dc3309be01f828b28fb>`
-* [MISSING — no trace to: Component Requirements] :ref:`MessagePassing.ClientServerCommunicationModel <lobster-item-4168c01c2f55f9e1924d83d27db4bf27310ac057>`
-* [MISSING — no trace to: Component Requirements] :ref:`MessagePassing.PointToPointConnectionTopology <lobster-item-58b0efdffca67f54b6acc641108ae795b0737e2e>`
-* [MISSING — no trace to: Component Requirements] :ref:`MessagePassing.RequestReplyInteractionCapability <lobster-item-beb2b3817c0702230cbbbd19e9d30c2d6e291169>`
-* [MISSING — no trace to: Component Requirements] :ref:`MessagePassing.OneWayMessageDeliveryCapability <lobster-item-821bbf715ab3fe6dda53edb6b1673360d1177f11>`
-* [MISSING — no trace to: Component Requirements] :ref:`MessagePassing.RuntimeFailureDetectability <lobster-item-d396d14610ac1aacb08af3ce07d13f91f308bfdb>`
-* [MISSING — no trace to: Component Requirements] :ref:`MessagePassing.IntegrationMisconfigurationDetectability <lobster-item-2910c6875f1ba6a91c5fb1850570d0d618021940>`
-* [MISSING — no trace to: Component Requirements] :ref:`MessagePassing.PlatformAbstraction <lobster-item-6eeb63a428f9cb07e4c250588edd8b13f33cfdd2>`
-* [MISSING — no trace to: Component Requirements] :ref:`MessagePassing.QnxAsilBQualifiedImplementation <lobster-item-4eb24e3c7697c56c8f11d0ab8d6bede5be54ff49>`
-* [MISSING — no trace to: Component Requirements] :ref:`MessagePassing.PeerIdentityInformationForAccessControl <lobster-item-03ace2dfd61f0574cf3aa5ed5062b07a141953d6>`
+* [MISSING — no trace to: Component Requirements or Feature Requirements] :ref:`MessagePassing.RuntimeFailureDetectability <lobster-item-d396d14610ac1aacb08af3ce07d13f91f308bfdb>`
+* [MISSING — no trace to: Component Requirements or Feature Requirements] :ref:`MessagePassing.IntegrationMisconfigurationDetectability <lobster-item-2910c6875f1ba6a91c5fb1850570d0d618021940>`
 * [PARTIAL — no trace to: Unit Test] :ref:`MessagePassing.SafetyCertifiedTransportMechanismUnderQNX <lobster-item-c8b44191e832598cf3c4a9b4ec123d0c51a5830c>`
 * [PARTIAL — no trace to: Unit Test] :ref:`MessagePassing.TransportMechanismOnLinux <lobster-item-3ed3932e1617891c204fa9604d572b35dc411f5f>`
 * [PARTIAL — no trace to: Unit Test] :ref:`MessagePassing.OSProvidedClientIdentityPerConnection <lobster-item-28516872c9d516cc7e25ea0de3381a6dfb8e78e3>`
@@ -216,14 +152,6 @@ L.O.B.S.T.E.R. Traceability Report
 * [PARTIAL — no trace to: Unit Test] :ref:`MessagePassing.ClientConnectionSendWaitReplyFailsWhenStopped <lobster-item-c68576219af5b2d13cae61823a18d0ad0d3425cc>`
 * [PARTIAL — no trace to: Unit Test] :ref:`MessagePassing.ClientConnectionSendWithCallbackFailsWhenStopped <lobster-item-64eb4e6b36d587b042da259a2fc0aa57676f334c>`
 * [PARTIAL — no trace to: Unit Test] :ref:`MessagePassing.ClientConnectionStateCallbackInvocation <lobster-item-4f82140f2d70e45a9068394b471a0fef0390bfd7>`
-* [PARTIAL — no upward trace] :ref:`MessagePassing.IpcChannelUnavailable <lobster-item-cb6ddd1e01ee5546398fc5ebe7b25fcf93291d3e>`
-* [PARTIAL — no upward trace] :ref:`MessagePassing.MessageNotDeliveredCorrectly <lobster-item-de01c4a3fd82d4556192a3e7b4e03f2366194bf8>`
-* [PARTIAL — no upward trace] :ref:`MessagePassing.NotificationNotDelivered <lobster-item-9597dca612fd81b0459d1eff4dd03745a13bbd34>`
-* [PARTIAL — no upward trace] :ref:`MessagePassing.ServerMessageHandlingFailure <lobster-item-3d9c5a12ded556ec18472c4c8ad06beaa4946d08>`
-* [PARTIAL — no upward trace] :ref:`MessagePassing.MessageTimingViolated <lobster-item-f926890ad269978d3be0b4ed9697403a23bb7ad6>`
-* [PARTIAL — no upward trace] :ref:`MessagePassing.IpcApiMisuseOrLifecycleViolation <lobster-item-0d995153218ccca40ace645d69b98be9acf958db>`
-* [PARTIAL — no upward trace] :ref:`MessagePassing.ConnectionContextDataWrong <lobster-item-7829a9dc46fa849742fce40539969be56a91391b>`
-* [PARTIAL — no upward trace] :ref:`MessagePassing.StateMachineError <lobster-item-673d880a3d99bd7219539898df5ccdd016660114>`
 * [MISSING — version mismatch] :ref:`MessagePassing.OsIpcFaultHandling <lobster-item-a6d90a4f3f29bad1c3304acea059e30b50724844>`
 * [MISSING — version mismatch] :ref:`MessagePassing.SendBufferArgumentValidation <lobster-item-4ebf2ae9aa6f2ab21542db0ed11cb9e415a1e75c>`
 * [MISSING — version mismatch] :ref:`MessagePassing.SendBufferArgumentValidation <lobster-item-4ebf2ae9aa6f2ab21542db0ed11cb9e415a1e75c>`
@@ -259,6 +187,7 @@ L.O.B.S.T.E.R. Traceability Report
    :hidden:
 
    Overview <self>
+   assumed_system_requirements
    feature_requirements
    public_api
    failure_modes
@@ -277,6 +206,5 @@ L.O.B.S.T.E.R. Traceability Report
    :maxdepth: 1
    :hidden:
 
-   root_causes
    unit_test
 

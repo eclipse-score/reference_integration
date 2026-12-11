@@ -36,13 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/modern.css?v=c1bc121d" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=89f02737" />
   
   <!-- So that users can add custom icons -->
@@ -59,8 +58,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'integration_process/step_4_platforms';</script>
     <script>
@@ -642,9 +639,9 @@ applications it supervises stay in <code class="docutils literal notranslate"><s
 <p><strong>Known deviations, to be aligned.</strong> The repository does not follow this
 split everywhere yet:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">//showcases/standalone:crypto</span></code> ships the module’s <code class="docutils literal notranslate"><span class="pre">crypto_daemon</span></code> and
-<code class="docutils literal notranslate"><span class="pre">cryptoki_cdylib</span></code> as a build-only bundle without a <code class="docutils literal notranslate"><span class="pre">*.score.json</span></code>, so
-that they get built for QNX. They belong to <code class="docutils literal notranslate"><span class="pre">deploy/crypto</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">//showcases/standalone:crypto</span></code> ships the module’s PKCS#11 library
+<code class="docutils literal notranslate"><span class="pre">cryptoki_cdylib</span></code> next to its example program. It belongs to
+<code class="docutils literal notranslate"><span class="pre">deploy/crypto</span></code>, where the <code class="docutils literal notranslate"><span class="pre">crypto_daemon</span></code> already is.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">//deploy/diagnostics</span></code> also ships <code class="docutils literal notranslate"><span class="pre">sovd-client</span></code>, an example client that
 only the diagnostics showcase uses. It belongs to <code class="docutils literal notranslate"><span class="pre">showcases/diagnostics</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">//showcases/standalone:persistency</span></code> ships the module’s <code class="docutils literal notranslate"><span class="pre">kvs_tool</span></code>, a
@@ -706,6 +703,14 @@ contract table in
 showcases may rely on exactly these locations and nothing else.
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/images/qnx_x86_64/build/BUILD">images/qnx_x86_64/build/BUILD</a>
 shows how an image consumes the bundle.</p>
+<p><strong>4. Add it to the product SBOM.</strong> List the deployed target in <code class="docutils literal notranslate"><span class="pre">targets</span></code> of
+the <code class="docutils literal notranslate"><span class="pre">sbom(name</span> <span class="pre">=</span> <span class="pre">&quot;sbom&quot;)</span></code> rule in the top-level
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/BUILD">BUILD</a>,
+and your module in <code class="docutils literal notranslate"><span class="pre">sbom.tracked_modules</span></code> of <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> and in
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/bazel_common/score_sbom.MODULE.bazel">bazel_common/score_sbom.MODULE.bazel</a>.
+The generator of Step 1 does not write that file yet, so keep both lists in
+sync by hand. <code class="docutils literal notranslate"><span class="pre">//:sbom</span></code> is built by <code class="docutils literal notranslate"><span class="pre">build_and_test_linux.yml</span></code> and attached
+to each release.</p>
 </section>
 <section id="add-a-showcase-application">
 <span id="add-showcase"></span><h2><span class="section-number">4.4. </span>Add a showcase application<a class="headerlink" href="#add-a-showcase-application" title="Link to this heading">#</a></h2>

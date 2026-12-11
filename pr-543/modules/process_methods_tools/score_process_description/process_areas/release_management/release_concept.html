@@ -36,13 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../../../../../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/modern.css?v=c1bc121d" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/custom.css?v=89f02737" />
   
   <!-- So that users can add custom icons -->
@@ -59,8 +58,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../../../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../../../../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../../../../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../../../../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../../../../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'modules/process_methods_tools/score_process_description/process_areas/release_management/release_concept';</script>
     <script>
@@ -556,7 +553,7 @@
                   
   <section id="concept-description">
 <h1>Concept Description<a class="headerlink" href="#concept-description" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-a41bbf38">
+<div class="need_container docutils container" id="SNCB-d7adc379">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_doc_concept table" id="doc_concept__rel_process">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -658,6 +655,10 @@ but this is not the recommended configuration.</p>
 <li><p>Writes platform release notes</p></li>
 <li><p>Approves the platform release notes</p></li>
 <li><p>Adds and removes delivery containers to the platform</p></li>
+<li><p>Ensures that the release documentation clearly distinguishes the requirements and AoUs in the
+scope of the released version from those outside it (e.g. by valid_from / valid_until), and that
+traceability and verification coverage only consider the ones in scope
+(see <a class="reference internal" href="../requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_release_scope" title="gd_req__req_release_scope"><em class="xref need">Requirement release scope (gd_req__req_release_scope)</em></a>)</p></li>
 <li><p>Releases the platform</p></li>
 </ul>
 </li>
@@ -705,11 +706,12 @@ Only released software modules can be included into a platform release.</p>
 <p>Branches:</p>
 <ul class="simple">
 <li><p>main: for implementation and documentation in development phase.</p></li>
-<li><p>release/*: Branches for distinct releases, named release/&lt;version-number&gt;, no functional changes, only bugfixes, quality and documentation improvements.</p></li>
+<li><p>release/*: Branches for distinct releases, named as defined in the project’s configuration management plan
+(e.g. release/&lt;version-number&gt;), no functional changes, only bugfixes, quality and documentation improvements.</p></li>
 </ul>
 <p>Workflow:</p>
 <ol class="arabic simple">
-<li><p>When ready for a new release, create a branch release/&lt;version-number&gt; from main (if needed).</p></li>
+<li><p>When ready for a new release, create a release branch from main (if needed).</p></li>
 <li><p>Perform final testing and adjustments on the release branch (test results should be available continuously, but maybe not all).</p></li>
 <li><p>Tag the release in the release branch.</p></li>
 </ol>

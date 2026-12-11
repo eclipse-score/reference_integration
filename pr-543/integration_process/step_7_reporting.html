@@ -36,13 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/modern.css?v=c1bc121d" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=89f02737" />
   
   <!-- So that users can add custom icons -->
@@ -59,8 +58,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'integration_process/step_7_reporting';</script>
     <script>
@@ -522,17 +519,19 @@ docs — the evidence side of the integration.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p><strong>No extra action is required here.</strong> As already explained in
-<a class="reference internal" href="step_3_unit_tests.html"><span class="doc">Step 3</span></a>, the <code class="docutils literal notranslate"><span class="pre">module_tests</span></code> workflow already
-executes your module’s unit tests and collects its coverage. If your module
-passes Step 3, it is automatically part of the reports described below —
-this chapter only explains <em>how</em> that collection, aggregation and publishing
+<a class="reference internal" href="step_3_unit_tests.html"><span class="doc">Step 3</span></a> and <a class="reference internal" href="step_8_code_quality.html"><span class="doc">Step 8</span></a>,
+the <code class="docutils literal notranslate"><span class="pre">module_tests</span></code> workflow already executes your module’s unit tests,
+collects its coverage and runs its static analyses. If your module passes
+these steps, it is automatically part of the reports described below — this
+chapter only explains <em>how</em> that collection, aggregation and publishing
 happens.</p>
 </div>
-<section id="how-unit-test-results-and-coverage-are-collected">
-<h2><span class="section-number">7.1. </span>How unit-test results and coverage are collected<a class="headerlink" href="#how-unit-test-results-and-coverage-are-collected" title="Link to this heading">#</a></h2>
+<section id="how-unit-test-coverage-and-static-analysis-results-are-collected">
+<h2><span class="section-number">7.1. </span>How unit-test, coverage and static analysis results are collected<a class="headerlink" href="#how-unit-test-coverage-and-static-analysis-results-are-collected" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">scripts/module_tests.py</span> <span class="pre">run</span> <span class="pre">&lt;module&gt;</span></code> (Step 3) leaves one report per module:
 the JUnit <code class="docutils literal notranslate"><span class="pre">test.xml</span></code> files of the run and, for the modules with coverage
-enabled, the coverage export. <code class="docutils literal notranslate"><span class="pre">module_tests.yml</span></code> uploads each report as an
+enabled, the coverage export. The <code class="docutils literal notranslate"><span class="pre">codeql</span></code> and <code class="docutils literal notranslate"><span class="pre">lint</span></code> commands of Step 8 add
+the SARIF files of the analyses. <code class="docutils literal notranslate"><span class="pre">module_tests.yml</span></code> uploads each report as an
 artifact; <code class="docutils literal notranslate"><span class="pre">test_and_docs.yml</span></code> downloads them all and runs:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>scripts/module_tests.py<span class="w"> </span>report<span class="w"> </span>_module_reports
 </pre></div>
@@ -548,22 +547,27 @@ version with them is integrated.</p>
 </section>
 <section id="where-the-results-are-exported">
 <h2><span class="section-number">7.2. </span>Where the results are exported<a class="headerlink" href="#where-the-results-are-exported" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">module_tests.py</span> <span class="pre">report</span></code> <strong>exports the results</strong> in three forms:</p>
+<p><code class="docutils literal notranslate"><span class="pre">module_tests.py</span> <span class="pre">report</span></code> <strong>exports the results</strong> in four forms:</p>
 <ul class="simple">
-<li><p><strong>Markdown summaries in the docs.</strong> A unit-test execution table and a
-coverage table are written to
+<li><p><strong>Markdown summaries in the docs.</strong> A unit-test execution table, a coverage
+table and a static analysis table are written to
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/unit_test_summary.md">docs/verification_report/unit_test_summary.md</a>
-(columns: module, status, passed, failed, skipped, total) and
+(columns: module, status, passed, failed, skipped, total),
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/coverage_summary.md">docs/verification_report/coverage_summary.md</a>
-(columns: module, status, lines, functions, branches). These two files are
+(columns: module, status, lines, functions, branches) and
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/static_analysis_summary.md">docs/verification_report/static_analysis_summary.md</a>
+(columns: module, status, codeql, lint). These files are
 pulled into the published documentation by
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/platform_verification_report.rst">docs/verification_report/platform_verification_report.rst</a>,
-so every module’s unit-test and coverage numbers appear in the
+so every module’s numbers appear in the
 <strong>Platform Verification Report</strong> on the docs site. A module without a report
 is listed as failed, not left out.</p></li>
 <li><p><strong>Component coverage.</strong> The modules’ LCOV files are combined into
 <code class="docutils literal notranslate"><span class="pre">coverage-report/coverage_report.dat</span></code> for the documentation build, see
 below. Each module report also contains the detailed HTML coverage report.</p></li>
+<li><p><strong>Static analysis findings.</strong> The modules’ SARIF files are copied to
+<code class="docutils literal notranslate"><span class="pre">static-analysis-report/&lt;module&gt;+/</span></code>, from which docs-as-code renders the
+static analysis section of each module verification report.</p></li>
 <li><p><strong>CI job summary.</strong> Each module job and the <code class="docutils literal notranslate"><span class="pre">report</span></code> step append their
 summaries to the GitHub Actions <strong>job summary</strong> (<code class="docutils literal notranslate"><span class="pre">$GITHUB_STEP_SUMMARY</span></code>),
 so failed targets and the tables are visible directly on the workflow run.</p></li>
@@ -597,20 +601,24 @@ bazel<span class="w"> </span>run<span class="w"> </span>//:docs_shim
 </section>
 <section id="verification-status-reports">
 <h2><span class="section-number">7.4. </span>Verification &amp; status reports<a class="headerlink" href="#verification-status-reports" title="Link to this heading">#</a></h2>
-<p>Besides the unit-test and coverage summaries, your module shows up in these
-reports:</p>
+<p>Besides the unit-test, coverage and static analysis summaries, your module
+shows up in these reports:</p>
 <ul class="simple">
 <li><p><strong>Platform Verification Report</strong>
 (<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/platform_verification_report.rst">docs/verification_report/platform_verification_report.rst</a>)
-— rendered by the docs-as-code <code class="docutils literal notranslate"><span class="pre">platform_verification_report</span></code> template from
-the needs of the documentation build. Your module’s requirements,
-architecture and inspections are included automatically once its
-documentation is mounted (Step 2).</p></li>
+— starts with the verification overview, one row per feature with
+requirement status, test coverage, line and branch coverage and work
+products, followed by the detailed report of the docs-as-code
+<code class="docutils literal notranslate"><span class="pre">platform_verification_report</span></code> template. Both are rendered from the needs
+of the documentation build, so your module’s requirements, architecture,
+inspections and coverage are included automatically once its documentation is
+mounted (Step 2).</p></li>
 <li><p><strong>Module Verification Reports</strong>
 (<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/modules/index.rst">docs/verification_report/modules/index.rst</a>)
 — each module provides its own <code class="docutils literal notranslate"><span class="pre">module_verification_report</span></code> page in its
-documentation; the integration only links it. <strong>Add your module’s report to
-that index by hand</strong>, with the path under which its documentation is
+documentation; the integration only links it and fills in the coverage and
+static analysis sections from the results above. <strong>Add your module’s report
+to that index by hand</strong>, with the path under which its documentation is
 mounted, e.g.
 <code class="docutils literal notranslate"><span class="pre">/modules/functional_modules/score_my_module/verification_report/module_verification_report</span></code>.</p></li>
 <li><p><strong>Integration status dashboard</strong>
@@ -682,7 +690,7 @@ changed by integrating a module. The full catalogue of reports is under
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-unit-test-results-and-coverage-are-collected">7.1. How unit-test results and coverage are collected</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-unit-test-coverage-and-static-analysis-results-are-collected">7.1. How unit-test, coverage and static analysis results are collected</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-the-results-are-exported">7.2. Where the results are exported</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#component-coverage-in-the-documentation">7.3. Component coverage in the documentation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verification-status-reports">7.4. Verification &amp; status reports</a></li>

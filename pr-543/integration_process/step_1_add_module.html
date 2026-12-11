@@ -36,13 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/modern.css?v=c1bc121d" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=89f02737" />
   
   <!-- So that users can add custom icons -->
@@ -59,8 +58,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'integration_process/step_1_add_module';</script>
     <script>
@@ -589,9 +586,15 @@ JSON has no comments, so the reason goes here. Documentation only.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">metadata.dependable_element_docs</span></code></dt><dd><p>Labels of the module’s dependable element documentation targets. Step 3
 builds them and the published documentation includes their HTML.</p>
 </dd>
+<dt><code class="docutils literal notranslate"><span class="pre">metadata.static_analysis</span></code></dt><dd><p>The static analyses the integration runs on the module: <code class="docutils literal notranslate"><span class="pre">codeql</span></code> and/or
+<code class="docutils literal notranslate"><span class="pre">lint</span></code>; see Step 8.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">metadata.code_root_path</span></code> (default <code class="docutils literal notranslate"><span class="pre">//score/...</span></code>)</dt><dd><p>Target pattern of the module’s source root. It scopes the <code class="docutils literal notranslate"><span class="pre">lint</span></code> analysis
+of Step 8.</p>
+</dd>
 </dl>
-<p><code class="docutils literal notranslate"><span class="pre">metadata.code_root_path</span></code> and <code class="docutils literal notranslate"><span class="pre">metadata.rust_coverage_config</span></code> are still
-accepted but no longer used by the CI.</p>
+<p><code class="docutils literal notranslate"><span class="pre">metadata.rust_coverage_config</span></code> is still accepted but no longer used by the
+CI.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>To bump existing entries you can use

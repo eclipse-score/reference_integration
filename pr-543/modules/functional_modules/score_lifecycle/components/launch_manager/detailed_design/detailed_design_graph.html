@@ -36,13 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/modern.css?v=c1bc121d" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/custom.css?v=89f02737" />
   
   <!-- So that users can add custom icons -->
@@ -59,8 +58,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../../../../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../../../../../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../../../../../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../../../../../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../../../../../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'modules/functional_modules/score_lifecycle/components/launch_manager/detailed_design/detailed_design_graph';</script>
     <script>
@@ -443,9 +440,9 @@
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../../../../index.html">Functional Modules</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_baselibs/index.html">Base Libraries</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../score_persistency/index.html">Persistency Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_persistency/index.html">Persistency</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_kyron/index.html">Kyron</a></li>
-<li class="toctree-l2 current active has-children"><a class="reference internal" href="../../../index.html">Lifecycle Documentation</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../../../index.html">Lifecycle</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../../../features/index.html">Features</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../module/index.html">Lifecycle Module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../verification_report/module_verification_report.html">Verification Report</a></li>
@@ -458,11 +455,11 @@
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_logging/index.html">Logging</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../score_time/index.html">time_daemon Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_time/index.html">Time</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_crypto/index.html">Crypto Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../score_config_management/index.html">Config Management</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../score_diagnostics/index.html">Module Template Documentation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../score_platform/index.html">S-CORE Platform Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_diagnostics/index.html">Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../score_platform/index.html">S-CORE Platform</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../process_methods_tools/index.html">Process, Methods, and Tools</a></li>
@@ -513,7 +510,7 @@
     <li class="breadcrumb-item"><a href="../../../../index.html" class="nav-link">Functional Modules</a></li>
     
     
-    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Lifecycle Documentation</a></li>
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Lifecycle</a></li>
     
     
     <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Components</a></li>
@@ -561,7 +558,7 @@ The Launch Manager main thread runs a cyclic loop and the state of the graph
 state machine defines how events are processed.</p>
 <figure class="align-center">
 <p class="plantuml">
-<object data="../../../../../../_images/plantuml-f98a6db846d21c4ea8519fbd5562219769371412.svg" type="image/svg+xml" style="width:1368px;height:1081px;background:#FFFFFF;"></object></p>
+<object data="../../../../../../_images/plantuml-cd87b659438332ae192e89c0e829ac9d537e72cf.svg" type="image/svg+xml" style="width:2209px;height:1325px;background:#FFFFFF;"></object></p>
 </figure>
 </section>
 <section id="component-activation">
@@ -578,7 +575,7 @@ is only scheduled on a thread pool.</p>
 <p>The component activation sequence is executed synchronously on a worker thread.</p>
 <figure class="align-center">
 <p class="plantuml">
-<object data="../../../../../../_images/plantuml-caaa02a532c79d670d71ec9bb6337be503261d3c.svg" type="image/svg+xml" style="width:2948px;height:2439px;background:#FFFFFF;"></object></p>
+<object data="../../../../../../_images/plantuml-1386b0b781ffe22e7027b2c4069b88a21c50466b.svg" type="image/svg+xml" style="width:3414px;height:2714px;background:#FFFFFF;"></object></p>
 </figure>
 </section>
 <section id="component-deactivation">
@@ -609,9 +606,22 @@ so a component can always be activated again.</p></li>
 <li><p><strong>Terminating</strong>: the resource has been asked to stop and the component waits for its termination,
 first gracefully up to the shutdown timeout, then forcefully terminating it.</p></li>
 </ul>
+<p class="plantuml">
+<object data="../../../../../../_images/plantuml-354e8c28d427f6855d7a9fe0b3ed839e9c5a999c.svg" type="image/svg+xml" style="width:1562px;height:1090px;background:#FFFFFF;"></object></p>
+</section>
+<section id="component-recovery">
+<h3>Component Recovery<a class="headerlink" href="#component-recovery" title="Link to this heading">#</a></h3>
+<p>A component can be configured with a restart recovery action. If it terminates unexpectedly outside
+Run Target activation, the graph moves to kComponentRecovery and restarts only this component on the
+thread pool; its dependents keep running and the Run Target stays active. When the last recovery
+succeeds, the graph returns to kSuccess.</p>
+<p>If a restart fails, a component without a restart recovery action fails, a different Run Target is
+requested or the Launch Manager shuts down, the ongoing recoveries are stopped and the graph continues
+via kAborting to the pending or fallback Run Target. A switch Run Target recovery action currently
+always activates the fallback Run Target.</p>
 <figure class="align-center">
 <p class="plantuml">
-<object data="../../../../../../_images/plantuml-8a1d62c068cde63ff7ca78a63e96ee34f8087211.svg" type="image/svg+xml" style="width:1562px;height:1090px;background:#FFFFFF;"></object></p>
+<object data="../../../../../../_images/plantuml-fb7a14c0c60443c5eb5ff2df9150bc913b69262c.svg" type="image/svg+xml" style="width:1830px;height:1796px;background:#FFFFFF;"></object></p>
 </figure>
 </section>
 <section id="process-termination">
@@ -626,7 +636,7 @@ The latter is the focus of the diagram below.</p>
 </section>
 <section id="supervision-failure">
 <h3>Supervision Failure<a class="headerlink" href="#supervision-failure" title="Link to this heading">#</a></h3>
-<p>A component activates the alive supervision once the Running state is reached.
+<p>A component activates the alive supervision once its ready condition is fulfilled (see Component Activation).
 The supervision failure may be detected at any time and is reported to the component event queue.
 The graph forwards the failure to the affected component, which kills its process unless the failure
 is outdated (the component is no longer ready, component was restarted since, or the process has
@@ -634,7 +644,7 @@ already terminated). The resulting unexpected termination then triggers the fall
 described in Process Termination.</p>
 <figure class="align-center">
 <p class="plantuml">
-<object data="../../../../../../_images/plantuml-a66ab0c7ed02459d741e673a2f44b7751f1d82a7.svg" type="image/svg+xml" style="width:1872px;height:1080px;background:#FFFFFF;"></object></p>
+<object data="../../../../../../_images/plantuml-edc45766afa29d419a3dfda978411771809c36f6.svg" type="image/svg+xml" style="width:1872px;height:1157px;background:#FFFFFF;"></object></p>
 </figure>
 </section>
 <section id="run-target-transition">
@@ -756,6 +766,7 @@ This detailed design focuses on the central dependency graph logic and its inter
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#component-activation">Component Activation</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#component-deactivation">Component Deactivation</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#component-state-machine">Component State Machine</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#component-recovery">Component Recovery</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#process-termination">Process Termination</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#supervision-failure">Supervision Failure</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#run-target-transition">Run Target transition</a></li>

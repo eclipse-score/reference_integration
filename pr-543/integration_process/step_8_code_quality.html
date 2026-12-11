@@ -36,13 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/modern.css?v=c1bc121d" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=89f02737" />
   
   <!-- So that users can add custom icons -->
@@ -59,8 +58,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'integration_process/step_8_code_quality';</script>
     <script>
@@ -515,55 +512,101 @@
 <h1><span class="section-number">8. </span>Step 8 — Code quality<a class="headerlink" href="#step-8-code-quality" title="Link to this heading">#</a></h1>
 <div class="tip admonition">
 <p class="admonition-title">What it unlocks</p>
-<p><strong>Static analysis</strong> — Your module’s C++ source is <strong>statically analysed</strong>
-on every pull request, on top of the unit, component and integration tests of
-the previous steps.</p>
+<p><strong>Static analysis</strong> — Your module’s source is <strong>statically analysed</strong> —
+CodeQL MISRA C++ and the clang-tidy, Clippy and Ruff linters of the central
+S-CORE policies — against the integration’s dependency set, and the findings
+appear in your module verification report, on top of the unit, component and
+integration tests of the previous steps.</p>
 </div>
-<p>The CodeQL scan checks out every module pinned in <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code>, so it
-picks up your module automatically once it is listed there — there is nothing
-module-specific to wire in. The formatting and copyright checks cover the files
-of this repository, e.g. your showcase and tests.</p>
-<section id="what-runs-today">
-<h2><span class="section-number">8.1. </span>What runs today<a class="headerlink" href="#what-runs-today" title="Link to this heading">#</a></h2>
+<section id="static-analysis-per-module">
+<h2><span class="section-number">8.1. </span>Static analysis per module<a class="headerlink" href="#static-analysis-per-module" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">module_tests</span></code> workflow
+(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/module_tests.yml">module_tests.yml</a>)
+analyses every module that lists the analyses in <code class="docutils literal notranslate"><span class="pre">metadata.static_analysis</span></code>
+of <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code>. Like the unit tests of Step 3, each analysis runs in
+the module’s own workspace with the integration’s versions pinned, one job per
+module and analysis:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"static_analysis"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"codeql"</span><span class="p">,</span><span class="w"> </span><span class="s2">"lint"</span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">codeql</span></code> — job <code class="docutils literal notranslate"><span class="pre">CodeQL</span> <span class="pre">&lt;module&gt;</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">scripts/module_tests.py</span> <span class="pre">codeql</span> <span class="pre">&lt;module&gt;</span></code> runs the module’s
+<code class="docutils literal notranslate"><span class="pre">//quality/static_analysis:codeql</span></code> target: a traced CodeQL build with the
+MISRA C++ coding standards, defined with the <code class="docutils literal notranslate"><span class="pre">codeql_analysis</span></code> macro of
+<code class="docutils literal notranslate"><span class="pre">&#64;score_tools//codeql:defs.bzl</span></code>. The traced build uses the module’s own
+test configs plus the integration’s LLVM toolchain (the hermetic GCC cannot be
+traced). For C++ modules.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">lint</span></code> — job <code class="docutils literal notranslate"><span class="pre">Lint</span> <span class="pre">&lt;module&gt;</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">scripts/module_tests.py</span> <span class="pre">lint</span> <span class="pre">&lt;module&gt;</span></code> builds the module’s
+<code class="docutils literal notranslate"><span class="pre">--config=lint</span></code> with <code class="docutils literal notranslate"><span class="pre">--output_groups=rules_lint_machine</span></code> and collects the
+SARIF reports of its <code class="docutils literal notranslate"><span class="pre">rules_lint</span></code> aspects — clang-tidy from
+<code class="docutils literal notranslate"><span class="pre">score_cpp_policies</span></code>, Clippy from <code class="docutils literal notranslate"><span class="pre">score_rust_policies</span></code>, Ruff for Python.
+It covers the non-test, non-<code class="docutils literal notranslate"><span class="pre">manual</span></code> <code class="docutils literal notranslate"><span class="pre">cc_</span></code>, <code class="docutils literal notranslate"><span class="pre">rust_</span></code> and <code class="docutils literal notranslate"><span class="pre">py_</span></code> targets
+below <code class="docutils literal notranslate"><span class="pre">metadata.code_root_path</span></code> without <code class="docutils literal notranslate"><span class="pre">metadata.exclude_test_targets</span></code>.</p>
+</dd>
+</dl>
+<p>Your module provides the contract the two commands rely on:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># quality/static_analysis/BUILD</span>
+<span class="n">load</span><span class="p">(</span><span class="s2">"@score_tools//codeql:defs.bzl"</span><span class="p">,</span> <span class="s2">"codeql_analysis"</span><span class="p">)</span>
+
+<span class="n">codeql_analysis</span><span class="p">(</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"codeql"</span><span class="p">,</span>
+    <span class="n">targets</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"//score/..."</span><span class="p">],</span>
+    <span class="n">keep_going</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># .bazelrc
+build:lint --aspects=//tools/lint:linters.bzl%clang_tidy_aspect
+build:lint --output_groups=+rules_lint_human
+</pre></div>
+</div>
+<p>Findings do not fail the job (<code class="docutils literal notranslate"><span class="pre">fail_on_violation=false</span></code>); a job fails only
+when the analysis itself fails. <code class="docutils literal notranslate"><span class="pre">module_tests.py</span> <span class="pre">report</span></code> copies the SARIF
+files to <code class="docutils literal notranslate"><span class="pre">static-analysis-report/&lt;module&gt;+/</span></code>, from which docs-as-code renders
+the static analysis section of your <strong>module verification report</strong>, and writes
+the per-module status table
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/static_analysis_summary.md">docs/verification_report/static_analysis_summary.md</a>
+(see <a class="reference internal" href="step_7_reporting.html#reporting"><span class="std std-ref">Step 7 — Add coverage and verification reports</span></a>). Reproduce locally with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>scripts/module_tests.py<span class="w"> </span>codeql<span class="w"> </span>score_my_module
+python3<span class="w"> </span>scripts/module_tests.py<span class="w"> </span>lint<span class="w"> </span>score_my_module
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Most modules get the contract through a <code class="docutils literal notranslate"><span class="pre">*-static-analysis-contract.patch</span></code>
+in <code class="docutils literal notranslate"><span class="pre">patches/&lt;module&gt;/</span></code> today. Add the targets to your module itself instead,
+so the integration does not need a patch.</p>
+</div>
+</section>
+<section id="further-checks">
+<h2><span class="section-number">8.2. </span>Further checks<a class="headerlink" href="#further-checks" title="Link to this heading">#</a></h2>
 <ul class="simple">
+<li><p><strong>CodeQL multi-repo scan</strong> (C++, <em>legacy</em>) —
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/codeql-multiple-repo-scan.yml">codeql-multiple-repo-scan.yml</a>
+checks out every repository pinned in <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> and runs CodeQL
+without a build (<code class="docutils literal notranslate"><span class="pre">build-mode:</span> <span class="pre">none</span></code>) with the <strong>MISRA C++ coding
+standards</strong> pack across all of them. It is superseded by the per-module
+<code class="docutils literal notranslate"><span class="pre">codeql</span></code> analysis above, which analyses a traced build and reports per
+module; do not rely on it for a new module. Its SARIF
+(<code class="docutils literal notranslate"><span class="pre">codeql-sarif-results</span></code>) and HTML report (<code class="docutils literal notranslate"><span class="pre">codeql-html-report</span></code>) are
+artifacts of the workflow run; the SARIF is also uploaded to GitHub code
+scanning.</p></li>
 <li><p><strong>Formatting checks</strong> (all languages) —
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/format.yml">format.yml</a> runs the shared S-CORE
 formatter (a reusable workflow from
-<a class="reference external" href="https://github.com/eclipse-score/cicd-workflows">cicd-workflows</a>) and fails
-if any file is not formatted. Reproduce / fix locally by running the format
-targets before pushing.</p></li>
-<li><p><strong>Copyright check</strong> (all files of this repository) —
+<a class="reference external" href="https://github.com/eclipse-score/cicd-workflows">cicd-workflows</a>) on the
+files of this repository, e.g. your showcase and tests, and fails if any file
+is not formatted.</p></li>
+<li><p><strong>Copyright check</strong> —
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/copyright.yml">copyright.yml</a>
-runs <code class="docutils literal notranslate"><span class="pre">cr_checker</span></code> from <code class="docutils literal notranslate"><span class="pre">score_tooling</span></code> and fails on files without a
-copyright header. It checks this repository only, not the module sources.</p></li>
-<li><p><strong>CodeQL multi-repo scan</strong> (C++) —
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/codeql-multiple-repo-scan.yml">codeql-multiple-repo-scan.yml</a>
-checks out every module pinned in <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> and runs CodeQL with the
-<strong>MISRA C++ coding standards</strong> pack across all of them.</p></li>
+runs <code class="docutils literal notranslate"><span class="pre">cr_checker</span></code> from <code class="docutils literal notranslate"><span class="pre">score_tooling</span></code> and fails on files of this
+repository without a copyright header.</p></li>
 </ul>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p><strong>Missing — to be introduced.</strong> There is no <strong>clang-tidy</strong> stage for C++ and
-no <strong>Clippy</strong> stage for Rust in the integration yet. Until then, static
-analysis in the integration relies on the CodeQL scan only; Rust code is not
-statically analysed here, only in the modules’ own CI.</p>
-</div>
-</section>
-<section id="generated-reports">
-<h2><span class="section-number">8.2. </span>Generated reports<a class="headerlink" href="#generated-reports" title="Link to this heading">#</a></h2>
-<p>The CodeQL scan exports its findings as build artifacts on the workflow run:</p>
-<ul class="simple">
-<li><p>a <strong>SARIF</strong> result file (<code class="docutils literal notranslate"><span class="pre">sarif-results/cpp.sarif</span></code>), uploaded as the
-<code class="docutils literal notranslate"><span class="pre">codeql-sarif-results</span></code> artifact, and</p></li>
-<li><p>a human-readable <strong>HTML report</strong> (<code class="docutils literal notranslate"><span class="pre">codeql-report.html</span></code>), generated from the
-SARIF with <code class="docutils literal notranslate"><span class="pre">sarif-tools</span></code> and uploaded as the <code class="docutils literal notranslate"><span class="pre">codeql-html-report</span></code>
-artifact.</p></li>
-</ul>
-<p>Download these from the <em>Artifacts</em> section of the CodeQL workflow run to review
-the C++ findings. The SARIF is also uploaded to GitHub code scanning. The
-formatting and copyright checks do not produce a separate report — they pass or
-fail directly on the workflow run, with the offending files shown in the job
-log.</p>
+<p>The formatting and copyright checks pass or fail directly on the workflow run,
+with the offending files shown in the job log.</p>
 </section>
 </section>
 
@@ -614,8 +657,8 @@ log.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-runs-today">8.1. What runs today</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generated-reports">8.2. Generated reports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#static-analysis-per-module">8.1. Static analysis per module</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#further-checks">8.2. Further checks</a></li>
 </ul>
   </nav></div>
 

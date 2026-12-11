@@ -36,13 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/modern.css?v=c1bc121d" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=89f02737" />
   
   <!-- So that users can add custom icons -->
@@ -59,8 +58,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'integration_process/reference';</script>
     <script>
@@ -587,7 +584,9 @@ Builder and packages the AutoSD release archives.</p></td>
 <td><p>fix title or description</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/codeql-multiple-repo-scan.yml">codeql-multiple-repo-scan.yml</a></p></td>
-<td><p>Multi-repository CodeQL security scan across the integrated modules.</p></td>
+<td><p><em>Legacy:</em> multi-repository CodeQL MISRA C++ scan without a build across
+all repositories pinned in <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code>; superseded by the
+per-module CodeQL jobs of <code class="docutils literal notranslate"><span class="pre">module_tests.yml</span></code>.</p></td>
 <td><p><strong>yes</strong></p></td>
 <td><p>none</p></td>
 </tr>
@@ -600,9 +599,10 @@ and reports and publishes them to Pages.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/module_tests.yml">module_tests.yml</a></p></td>
 <td><p>One job per <code class="docutils literal notranslate"><span class="pre">target_sw</span></code> module: its own unit tests (and coverage)
-against the integration’s dependency set (Step 3).</p></td>
+against the integration’s dependency set (Step 3), plus the CodeQL and
+lint jobs of the modules listed in <code class="docutils literal notranslate"><span class="pre">metadata.static_analysis</span></code> (Step 8).</p></td>
 <td><p>via <code class="docutils literal notranslate"><span class="pre">test_and_docs.yml</span></code></p></td>
-<td><p>set <code class="docutils literal notranslate"><span class="pre">metadata.test_args</span></code></p></td>
+<td><p>set <code class="docutils literal notranslate"><span class="pre">metadata.test_args</span></code> and <code class="docutils literal notranslate"><span class="pre">metadata.static_analysis</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/check_release_approvals.yml">check_release_approvals.yml</a></p></td>
 <td><p>Enforces required approvals on PRs targeting <code class="docutils literal notranslate"><span class="pre">releases/*</span></code> branches.</p></td>
@@ -675,8 +675,9 @@ to surface warnings early; publishes nothing.</p></td>
 <td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/BUILD">BUILD</a> <code class="docutils literal notranslate"><span class="pre">docs(...)</span></code> → <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">run</span> <span class="pre">//:docs</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Platform verification report</p></td>
-<td><p>Requirements, architecture and inspection statistics of every feature in
-the build, plus the unit-test and coverage summaries.</p></td>
+<td><p>Verification overview (one row per feature), then requirements,
+architecture and inspection statistics of every feature in the build,
+plus the unit-test, coverage and static analysis summaries.</p></td>
 <td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/platform_verification_report.rst">docs/verification_report/platform_verification_report.rst</a></p></td>
 </tr>
 <tr class="row-even"><td><p>Module verification reports</p></td>
@@ -695,17 +696,23 @@ the build, plus the unit-test and coverage summaries.</p></td>
 <code class="docutils literal notranslate"><span class="pre">module_tests.py</span> <span class="pre">report</span></code>).</p></td>
 <td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/coverage_summary.md">docs/verification_report/coverage_summary.md</a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Component coverage</p></td>
+<tr class="row-odd"><td><p>Static analysis summary</p></td>
+<td><p>Per-module status of the CodeQL and lint analyses (generated at build
+time by <code class="docutils literal notranslate"><span class="pre">module_tests.py</span> <span class="pre">report</span></code>); the findings themselves are in the
+module verification reports.</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/static_analysis_summary.md">docs/verification_report/static_analysis_summary.md</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Component coverage</p></td>
 <td><p>Combined LCOV of the modules, rendered per component by docs-as-code;
 the detailed HTML report per module is in its <code class="docutils literal notranslate"><span class="pre">module_tests</span></code> artifact.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">coverage-report/coverage_report.dat</span></code> ←
 <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">scripts/module_tests.py</span> <span class="pre">report</span> <span class="pre">&lt;reports</span> <span class="pre">dir&gt;</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Release-wide progress overview</p></td>
+<tr class="row-odd"><td><p>Release-wide progress overview</p></td>
 <td><p>Per-release progress charts, current release split by module.</p></td>
 <td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/docs/s_core_v_1/releases/progress_overview.rst">docs/s_core_v_1/releases/progress_overview.rst</a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Integration status dashboard</p></td>
+<tr class="row-even"><td><p>Integration status dashboard</p></td>
 <td><p>Live build/health overview of the integration.</p></td>
 <td><p><a class="reference external" href="../status_dashboard.html">status_dashboard.html</a></p></td>
 </tr>
