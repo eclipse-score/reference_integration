@@ -43,7 +43,7 @@ jobs:
         id: modules
         run: |
           echo "modules=$(jq -c '.modules.target_sw | keys' known_good.json)" >> "$GITHUB_OUTPUT"
-          python3 scripts/module_tests.py static-analysis-modules >> "$GITHUB_OUTPUT"
+          python3 scripts/module_tests.py list-static-analysis-modules >> "$GITHUB_OUTPUT"
   test:
     name: Test ${{ matrix.module }}
     needs: modules
