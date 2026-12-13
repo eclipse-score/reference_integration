@@ -517,7 +517,7 @@
 2026-12-14). This note shows the current state of the integration and changes
 until the release is published.</p>
 </div>
-<div class="need_container docutils container" id="SNCB-79e7bca6">
+<div class="need_container docutils container" id="SNCB-487cbb9c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__score_v10_release_note">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -581,6 +581,19 @@ previous platform release (v0.10.0).</p>
 </figure>
 <p>The maturity classification of the software modules (Release, Preview,
 Experimental) is explained in <a class="reference external" href="https://github.com/eclipse-score/score/blob/main/docs/design_decisions/strategy/DR-003-strat.md">DR-003-Strat: Module Maturity Classification</a>.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>External ISO 26262 safety audit:</strong> The independent assessor exida audited
+the S-CORE processes against ISO 26262:2018, see the
+<a class="reference external" href="https://github.com/eclipse-score/process_description/blob/v2.3.1/process/release_notes/_assets/ECLIPSE-1902-152_2025-R087-Safety-Audit-Summary-SCORE-V4R0.pdf">exida Safety Audit Report, Intermediate Summary R087 V4R0 (PDF)</a>.
+The audit found no deviation (major finding) and no direct conflict with the
+objectives of ISO 26262. According to exida, the audited processes enable
+the development of safety-related software in the S-CORE open source
+development environment. This shows that a platform developed with the
+S-CORE processes and tools in open source can be brought to a qualifiable
+level. The open actions and recommendations are listed in the
+<a class="reference external" href="https://github.com/eclipse-score/process_description/blob/v2.3.1/process/release_notes/release_note_v_2_3_0.rst">process description release note v2.3.0</a>.</p>
+</div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p><strong>Maturity level names swapped (Experimental ↔ Preview):</strong> In earlier
@@ -634,26 +647,6 @@ images
 <code class="docutils literal notranslate"><span class="pre">v10.0.0</span></code>.</p></li>
 </ul>
 </section>
-<section id="platform-and-showcases-as-separate-deliverables">
-<h4>Platform and showcases as separate deliverables<a class="headerlink" href="#platform-and-showcases-as-separate-deliverables" title="Link to this heading">#</a></h4>
-<p>The deployed platform (layer 2) is separated from the showcases that verify it
-(layer 3). The new package <code class="docutils literal notranslate"><span class="pre">//deploy</span></code> provides the platform daemons
-(lifecycle, logging, config management, crypto, platform info, diagnostics) as
-<code class="docutils literal notranslate"><span class="pre">//deploy:platform_bundle</span></code> and <code class="docutils literal notranslate"><span class="pre">//deploy:platform_tar</span></code>; every image consumes
-it. The contract between the layers is described in <code class="docutils literal notranslate"><span class="pre">deploy/README.md</span></code>.
-Releases carry both layers as separate archives per target, see <em>Images</em>
-(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/401">#401</a>,
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/445">#445</a>).</p>
-</section>
-<section id="platform-info-service">
-<h4>Platform info service<a class="headerlink" href="#platform-info-service" title="Link to this heading">#</a></h4>
-<p><code class="docutils literal notranslate"><span class="pre">//deploy/platform_info</span></code> deploys <code class="docutils literal notranslate"><span class="pre">platform_info_service</span></code>, a mw::com service
-(<code class="docutils literal notranslate"><span class="pre">score/platform/info</span></code>) that reports the <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> timestamp and the
-module versions of the running platform, sealed with a CRC32. The showcase
-“Platform Version Check” and <code class="docutils literal notranslate"><span class="pre">//platform_integration_tests/platform_info</span></code>
-use it
-(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/446">#446</a>).</p>
-</section>
 <section id="s-core-platform-run">
 <h4>S-CORE Platform Run<a class="headerlink" href="#s-core-platform-run" title="Link to this heading">#</a></h4>
 <p>In <code class="docutils literal notranslate"><span class="pre">showcases/platform_run</span></code> the Launch Manager starts the platform daemons
@@ -706,6 +699,18 @@ includes the SARIF findings in each module’s verification report
 <section id="showcases-and-platform-integration-tests">
 <h4>Showcases and platform integration tests<a class="headerlink" href="#showcases-and-platform-integration-tests" title="Link to this heading">#</a></h4>
 <ul class="simple">
+<li><p>The showcases are separated from the platform they run on: <code class="docutils literal notranslate"><span class="pre">//deploy</span></code>
+provides the platform daemons (lifecycle, logging, config management, crypto,
+platform info, diagnostics) as <code class="docutils literal notranslate"><span class="pre">//deploy:platform_bundle</span></code> and
+<code class="docutils literal notranslate"><span class="pre">//deploy:platform_tar</span></code>, every image consumes it, and releases carry
+platform and showcases as separate archives per target, see <em>Images</em>
+(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/401">#401</a>,
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/445">#445</a>).</p></li>
+<li><p>Platform Version Check showcase: the platform info service
+(<code class="docutils literal notranslate"><span class="pre">//deploy/platform_info</span></code>) reports the <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> timestamp and
+the module versions of the running platform over mw::com;
+<code class="docutils literal notranslate"><span class="pre">//platform_integration_tests/platform_info</span></code> checks it
+(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/446">#446</a>).</p></li>
 <li><p>Combined multi-module showcases in <code class="docutils literal notranslate"><span class="pre">showcases/combined</span></code> (Lifecycle with
 Communication, Kyron and Time; Kyron with Logging) and
 <code class="docutils literal notranslate"><span class="pre">//platform_integration_tests/combined</span></code>
@@ -1316,8 +1321,6 @@ release.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changes-to-the-platform">🔄 Changes to the Platform</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#new-features">✨ New Features</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#module-set">Module set</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#platform-and-showcases-as-separate-deliverables">Platform and showcases as separate deliverables</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#platform-info-service">Platform info service</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#s-core-platform-run">S-CORE Platform Run</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#sbom-for-all-modules-attached-to-releases">SBOM for all modules, attached to releases</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#same-build-and-analysis-settings-in-all-modules">Same build and analysis settings in all modules</a></li>
