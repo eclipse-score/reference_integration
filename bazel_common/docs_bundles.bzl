@@ -58,7 +58,7 @@ DOCS_BUNDLES = [
     },
     {
         "bundle": "@score_platform//:docs_bundle",
-        "mount_at": "modules/functional_modules/score_platform",
+        "mount_at": "modules/platform/score_platform",
     },
     {
         "bundle": "@score_docs_as_code//:docs_bundle",
