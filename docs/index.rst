@@ -41,11 +41,11 @@ documentation set that downstream product distributions can build on.
 
       :doc:`S-CORE v1.x Target <s_core_v_1/roadmap/roadmap>`: module scope and qualifiable state.
 
-   .. grid-item-card:: ✅ Verification Reports
+   .. grid-item-card:: ✅ Reports
       :link: reports/index
       :link-type: doc
 
-      Platform and module verification reports including test coverage and code quality results.
+      Platform and module verification reports including test coverage and code quality results as well as quality progress.
 
    .. grid-item-card:: 🔗 Integration
 
