@@ -19,7 +19,7 @@ Release-wide Progress Overview
 
 .. important::
 
-   **Data collected on: 2026-12-01**
+   **Data collected on: 2026-12-13**
 
 This page shows how the S-CORE platform grew across releases. Each chart
 aggregates one metric over all tracked modules; every bar is split into colour
@@ -35,7 +35,7 @@ published.
 The charts cover the modules integrated as target software, i.e. the
 ``target_sw`` section of ``known_good.json``. Requirements and architecture
 elements whose ``valid_from`` names a release later than the last column
-(currently v1.0) are left out; elements without ``valid_from`` are always
+(currently v1.0.0) are left out; elements without ``valid_from`` are always
 counted.
 
 For the **current** state — per-module and per-component requirements,
