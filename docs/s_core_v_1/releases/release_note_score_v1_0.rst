@@ -52,6 +52,19 @@ previous platform release (v0.10.0).
 The maturity classification of the software modules (Release, Preview,
 Experimental) is explained in `DR-003-Strat: Module Maturity Classification <https://github.com/eclipse-score/score/blob/main/docs/design_decisions/strategy/DR-003-strat.md>`__.
 
+.. important::
+
+   **External ISO 26262 safety audit:** The independent assessor exida audited
+   the S-CORE processes against ISO 26262:2018, see the
+   `exida Safety Audit Report, Intermediate Summary R087 V4R0 (PDF) <https://github.com/eclipse-score/process_description/blob/v2.3.1/process/release_notes/_assets/ECLIPSE-1902-152_2025-R087-Safety-Audit-Summary-SCORE-V4R0.pdf>`__.
+   The audit found no deviation (major finding) and no direct conflict with the
+   objectives of ISO 26262. According to exida, the audited processes enable
+   the development of safety-related software in the S-CORE open source
+   development environment. This shows that a platform developed with the
+   S-CORE processes and tools in open source can be brought to a qualifiable
+   level. The open actions and recommendations are listed in the
+   `process description release note v2.3.0 <https://github.com/eclipse-score/process_description/blob/v2.3.1/process/release_notes/release_note_v_2_3_0.rst>`__.
+
 .. note::
 
    **Maturity level names swapped (Experimental ↔ Preview):** In earlier
@@ -107,28 +120,6 @@ Module set
   *Breaking Changes*) and ITF ``v1.0.0``; Docs-as-code moves from ``v8.6.0`` to
   ``v10.0.0``.
 
-Platform and showcases as separate deliverables
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The deployed platform (layer 2) is separated from the showcases that verify it
-(layer 3). The new package ``//deploy`` provides the platform daemons
-(lifecycle, logging, config management, crypto, platform info, diagnostics) as
-``//deploy:platform_bundle`` and ``//deploy:platform_tar``; every image consumes
-it. The contract between the layers is described in ``deploy/README.md``.
-Releases carry both layers as separate archives per target, see *Images*
-(`#401 <https://github.com/eclipse-score/reference_integration/pull/401>`__,
-`#445 <https://github.com/eclipse-score/reference_integration/pull/445>`__).
-
-Platform info service
-~~~~~~~~~~~~~~~~~~~~~
-
-``//deploy/platform_info`` deploys ``platform_info_service``, a mw::com service
-(``score/platform/info``) that reports the ``known_good.json`` timestamp and the
-module versions of the running platform, sealed with a CRC32. The showcase
-"Platform Version Check" and ``//platform_integration_tests/platform_info``
-use it
-(`#446 <https://github.com/eclipse-score/reference_integration/pull/446>`__).
-
 S-CORE Platform Run
 ~~~~~~~~~~~~~~~~~~~
 
@@ -183,6 +174,18 @@ the integration:
 Showcases and platform integration tests
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+- The showcases are separated from the platform they run on: ``//deploy``
+  provides the platform daemons (lifecycle, logging, config management, crypto,
+  platform info, diagnostics) as ``//deploy:platform_bundle`` and
+  ``//deploy:platform_tar``, every image consumes it, and releases carry
+  platform and showcases as separate archives per target, see *Images*
+  (`#401 <https://github.com/eclipse-score/reference_integration/pull/401>`__,
+  `#445 <https://github.com/eclipse-score/reference_integration/pull/445>`__).
+- Platform Version Check showcase: the platform info service
+  (``//deploy/platform_info``) reports the ``known_good.json`` timestamp and
+  the module versions of the running platform over mw::com;
+  ``//platform_integration_tests/platform_info`` checks it
+  (`#446 <https://github.com/eclipse-score/reference_integration/pull/446>`__).
 - Combined multi-module showcases in ``showcases/combined`` (Lifecycle with
   Communication, Kyron and Time; Kyron with Logging) and
   ``//platform_integration_tests/combined``
