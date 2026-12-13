@@ -19,6 +19,7 @@ Modules
    :titlesonly:
    :maxdepth: 2
 
+   platform/index
    functional_modules/index
    process_methods_tools/index
 
