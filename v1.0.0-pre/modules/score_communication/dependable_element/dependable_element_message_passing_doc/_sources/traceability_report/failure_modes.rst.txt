@@ -1,736 +1,7 @@
 Failure Modes
 =============
 
-**Coverage:** 59.1% (39 of 66 items OK)
-
-.. _lobster-item-7e3f68504768241537d7dd4788117986d6d213d4:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.ReplyCallbackNotInvokedForReplyOnMessage
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      A reply is received for a message that has been sent via SentWithCallback, but the related ReplyCallback is not invoked.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:370:27 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L370>`__
-
-.. _lobster-item-94b0013c576a4f43f464b3dbcaf4057fc871bb0f:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.ReplyCallbackInvokedForUnrelatedReply
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      A ReplyCallback is invoked although the reply is for a message that has not been sent with a ReplyCallback or with a different ReplyCallback.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:379:27 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L379>`__
-
-.. _lobster-item-a5a4237dbc09bf91ea7a5c0c1eb9e2344a305deb:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.ReplyCallbackReceivesWrongMessageContent
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      The ReplyCallback receives message content that does not match the message that was sent by the server.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:388:27 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L388>`__
-
-.. _lobster-item-4fc9621162779f1e1decbc1d7d70fbf21d053561:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.ErrorIsNotForwardedToReplyCallback
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      The message_passing framework does not report an error that occurred while receiving the reply to the callback.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:397:27 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L397>`__
-
-.. _lobster-item-0e15b083210671e0fa7cc5d1d01c68edb17215dc:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.ReplyCallbackIsInvokedOutOfSequence
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      The ReplyCallback is invoked in a way that violates the guaranteed sequencing.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:406:27 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L406>`__
-
-.. _lobster-item-1bb1c8a3180e45807a8ef9573bf15f197d1ee310:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.CallbackHasNotBeenRegistered
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      The provided callback has not been registered and later calls on it will not be reported to the user application.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:426:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L426>`__
-
-.. _lobster-item-2f936705ce304274cab8c417875d8cfcc31abd73:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.StateCallbackNotInvokedForStateChange
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      The registered StateCallback is not being invoked although a state change occurred for the related IClientConnection.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:445:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L445>`__
-
-.. _lobster-item-cab0c9fb0dfb618b6199d5cbfe73f615a62838ef:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.StateCallbackReceivesWrongStateOrStopReason
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      The StateCallback is invoked with a wrong state that does not match the actual state of the connection.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:454:27 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L454>`__
-
-.. _lobster-item-c3c505978c802563f948adea1ea37f96e78b22ee:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.ConnectionStateUpdateIsNotTriggerToSetToReady
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      Start was called and the connection could be established but the update that will set the connection state to 'kReady' at one point was not triggered. Future operations will imply that the connection is not ready and can be used.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:463:27 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L463>`__
-
-.. _lobster-item-21aff6b66f9a8203e4f3bfbfd66e1829f76edcd3:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.ConnectionErrorDoesNotTriggerStateUpdateToStopped
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      During the call of Start a connection error occurred but the trigger to update the connection state to 'kStopped' is not invoked.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:472:27 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L472>`__
-
-.. _lobster-item-a5d789635e0fc54fba8d6c8ed2c5a083946fe1e3:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.SuccessfulRestartDoesNotTriggerStateUpdateToReady
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      After a successful call of Restart the connection state update that will set the state to 'kReady' at one point has not been triggered and future operations will imply that the connection is not ready and can be used.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:481:27 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L481>`__
-
-.. _lobster-item-606b4b92e876461686ece6f85515b07d445a66ba:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.ConnectionErrorDuringRestartDoesNotTriggerStateUpdateToStopped
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      During the call of Start a connection error occurred but the connection state update that will set the state to 'kStopped' at one point is not triggered and the user does not know about the connection issue.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:490:27 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L490>`__
-
-.. _lobster-item-576e92a640a9884ebd5d80138e566f436b251819:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.SuccessfulStopDoesNotTriggerStateUpdateToStopped
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      After a successful call of Stop the connection state update that will set the state to 'kStopped' at one point is not triggered and will imply that the connection is still ready and can be used.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:499:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L499>`__
-
-.. _lobster-item-64b1d6e40d6baa1350ca61ddb5fe5f5a8ab21ba9:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.StateCallbackIsInvokedOutOfSequence
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      The StateCallback is invoked in a way that violates the guaranteed sequencing.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:508:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L508>`__
-
-.. _lobster-item-07c5a146f14910c6ec26432d8e69ac21b8c3930c:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.NotifyCallbackNotInvokedForNotificationEvent
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      The registered NotifyCallback is not being invoked although a notification is received for the related IClientConnection.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:526:27 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L526>`__
-
-.. _lobster-item-c77cd0a79a28a18949ac4b90b43ed7cbb720419f:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.NotifyCallbackReceivesWrongMessageContent
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      The NotifyCallback receives message content that does not match the notify message that was sent by the server.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:535:27 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L535>`__
-
-.. _lobster-item-5a6b1248f921dc7317ea64539dc0ec830ab63f4b:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.NotifyCallbackIsInvokedOutOfSequence
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      The NotifyCallback is invoked in a way that violates the guaranteed sequencing.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:544:28 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L544>`__
-
-.. _lobster-item-a1edf9c481531ab30d1c321919000115f29b1245:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.UserDataReturnValueIsNotRegistered
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      The user's ConnectCallback implementation is returning a UserData instance, but the return value is not registered by the message_passing framework.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:757:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L757>`__
-
-.. _lobster-item-7efae20243d97ff05c2d7e0ddb8e33ffa8e2fc83:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.UserErrorIsNotHandled
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      The user's ConnectCallback implementation is returning an error, but the error is not handled by the message_passing framework.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:766:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L766>`__
-
-.. _lobster-item-3e37568c1a938a64ddc4be63b838ed5af62b2671:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.ConnectCallbackIsNotInvoked
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      A connection event occurs for an IServer, but the related ConnectCallback is not invoked.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:775:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L775>`__
-
-.. _lobster-item-a073af4866da857fc0318fbdbb269d34ccdbb892:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.ConnectCallbackIsInvokedOutOfSequence
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      The ConnectCallback is invoked in a way that violates the guaranteed sequencing.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:784:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L784>`__
-
-.. _lobster-item-4fcff4b00ae4691f54f8c2ba0c6ba8cf2f372ca1:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.DisconnectCallbackIsNotInvoked
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      A disconnect event occurs for an IServerConnection and no IConnectionHandler is registered for this connection, but the related DisconnectCallback is not invoked.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:801:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L801>`__
-
-.. _lobster-item-1bcdb06c5b81401aeeff6dad00e526463e3301e6:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.DisconnectCallbackInvokedAlthoughConnectionHandlerRegistered
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      A disconnect event occurs for an IServerConnection and although an IConnectionHandler has been registered for this connection, the DisconnectCallback is invoked.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:810:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L810>`__
-
-.. _lobster-item-75672d848e6b757b2c5f4e3d2888cc5a944f8d30:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.DisconnectCallbackIsInvokedOutOfSequence
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      The DisconnectCallback is invoked in a way that violates the guaranteed sequencing.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:819:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L819>`__
-
-.. _lobster-item-58d18d8f7d2d8d385e014308136333d41270f379:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.MessageCallbackIsNotInvoked
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      A message is received on an IServerConnection and no IConnectionHandler is registered for this connection, but the related MessageCallback is not invoked.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:836:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L836>`__
-
-.. _lobster-item-34297e850f186fa42b9464d79ad6aaf58800a2e6:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.MessageCallbackInvokedAlthoughConnectionHandlerRegistered
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      A message is received on an IServerConnection and although an IConnectionHandler has been registered for this connection, the DisconnectCallback is invoked.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:845:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L845>`__
-
-.. _lobster-item-e59ecf0e4aee4745a279a7d5306b1656e9cf1878:
-
-.. dropdown:: [MISSING] TRLC Failuremode MessagePassing.MessageCallbackIsInvokedOutOfSequence
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      The MessageCallback is invoked in a way that violates the guaranteed sequencing.
-
-   .. raw:: html
-
-      <hr>
-
-   **Derived from:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing up reference
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:854:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L854>`__
+**Coverage:** 100.0% (67 of 67 items OK)
 
 .. _lobster-item-b5544516b0244bbb37402fc35fab377130616c2a:
 
@@ -798,8 +69,8 @@ Failure Modes
 
    **Derived from:**
 
-   * :ref:`message\_passing\_api.score\_message\_passing\_IServerFactory\_Create <lobster-item-bd5bbf5fac3a3d60421e82cff1a6e7c82a626945>`
-   * :ref:`message\_passing\_api.score\_message\_passing\_IClientFactory\_Create <lobster-item-afe176ef5fb7f205154b7956f81f30ff447f9d54>`
+   * :ref:`message\_passing\_api.score\_message\_passing\_ServerFactory\_ServerFactory <lobster-item-cbe636b2817c2e8eb7ef3e4b73441c81d875d139>`
+   * :ref:`message\_passing\_api.score\_message\_passing\_ClientFactory\_ClientFactory <lobster-item-e0b2c4167cbb602c9b115aaf7a5627a2be79bd51>`
 
    .. raw:: html
 
@@ -915,7 +186,7 @@ Failure Modes
 
    .. pull-quote::
 
-      Restart is called on a connection that is in the state 'kStopped' but the connection is not restarted and state is not changed to 'kReady'.
+      Restart is called on a connection that is in the state 'kStopped', but no new connection establishment attempt is initiated and the connection remains in the 'kStopped' state.
 
    .. raw:: html
 
@@ -1007,7 +278,7 @@ Failure Modes
 
    .. pull-quote::
 
-      The operation is accessing the message buffer after the call has finished and therefore the buffer can not be reused by the client application.
+      The operation continues to access a buffer supplied by the caller (the outgoing message buffer for Send/SendWaitReply/SendWithCallback, or the reply buffer written by SendWaitReply) after the call has returned, although the client application remains entitled to reuse or release that buffer at that point.
 
    .. raw:: html
 
@@ -1078,7 +349,7 @@ Failure Modes
 
    .. pull-quote::
 
-      The call of Send does not return directly but blocks longer than expected.
+      The call of Send does not return directly but blocks longer than expected, including in the documented configuration where this is guaranteed not to happen, e.g. an ASIL B client sending to a QM server with messages queued on the client side (ClientConfig::maxQueuedSends configured to be non-zero).
 
    .. raw:: html
 
@@ -1241,7 +512,7 @@ Failure Modes
 
    .. pull-quote::
 
-      SendWithCallback returns an error although the operation was successful.
+      SendWithCallback returns an error although the call was successfully accepted/armed.
 
    .. raw:: html
 
@@ -1264,7 +535,7 @@ Failure Modes
 
    .. pull-quote::
 
-      The callback provided with SendWithCallback is not called although the call was successful.
+      SendWithCallback was successfully accepted/armed and a terminal reply or error event for it has occurred, but the provided callback is not invoked.
 
    .. raw:: html
 
@@ -1310,7 +581,7 @@ Failure Modes
 
    .. pull-quote::
 
-      The call of SendWithCallback does not return directly but blocks longer than expected.
+      The call of SendWithCallback does not return directly but blocks longer than expected, including in the documented configuration where this is guaranteed not to happen, e.g. an ASIL B client sending to a QM server with messages queued on the client side (ClientConfig::maxQueuedSends configured to be non-zero).
 
    .. raw:: html
 
@@ -1325,6 +596,403 @@ Failure Modes
       <hr>
 
    **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:351:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L351>`__
+
+.. _lobster-item-7e3f68504768241537d7dd4788117986d6d213d4:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.ReplyCallbackNotInvokedForReplyOnMessage
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      A reply is received for a message that has been sent via SentWithCallback, but the related ReplyCallback is not invoked.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_ReplyCallback\_operator\_call <lobster-item-e5a08530858419e8e5b29e82f3695ce5c1aec95a>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:370:27 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L370>`__
+
+.. _lobster-item-94b0013c576a4f43f464b3dbcaf4057fc871bb0f:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.ReplyCallbackInvokedForUnrelatedReply
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      A ReplyCallback is invoked although the reply is for a message that has not been sent with a ReplyCallback or with a different ReplyCallback.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_ReplyCallback\_operator\_call <lobster-item-e5a08530858419e8e5b29e82f3695ce5c1aec95a>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:379:27 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L379>`__
+
+.. _lobster-item-a5a4237dbc09bf91ea7a5c0c1eb9e2344a305deb:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.ReplyCallbackReceivesWrongMessageContent
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      The ReplyCallback receives message content that does not match the message that was sent by the server.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_ReplyCallback\_operator\_call <lobster-item-e5a08530858419e8e5b29e82f3695ce5c1aec95a>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:388:27 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L388>`__
+
+.. _lobster-item-4fc9621162779f1e1decbc1d7d70fbf21d053561:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.ErrorIsNotForwardedToReplyCallback
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      The message_passing framework does not report an error that occurred while receiving the reply to the callback.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_ReplyCallback\_operator\_call <lobster-item-e5a08530858419e8e5b29e82f3695ce5c1aec95a>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:397:27 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L397>`__
+
+.. _lobster-item-0e15b083210671e0fa7cc5d1d01c68edb17215dc:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.ReplyCallbackIsInvokedOutOfSequence
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      The ReplyCallback is invoked in a way that violates the guaranteed sequencing.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_ReplyCallback\_operator\_call <lobster-item-e5a08530858419e8e5b29e82f3695ce5c1aec95a>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:406:27 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L406>`__
+
+.. _lobster-item-1bb1c8a3180e45807a8ef9573bf15f197d1ee310:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.CallbackHasNotBeenRegistered
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      The provided callback has not been registered and later calls on it will not be reported to the user application.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_IServer\_StartListening <lobster-item-bd76b573c3026af3f6dcc4c22976b702f346c0b6>`
+   * :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_Start <lobster-item-db9eafc35082b8c9453202c75e8e34ebd5e40592>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:426:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L426>`__
+
+.. _lobster-item-2f936705ce304274cab8c417875d8cfcc31abd73:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.StateCallbackNotInvokedForStateChange
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      The registered StateCallback is not being invoked although a state change occurred for the related IClientConnection.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_StateCallback\_operator\_call <lobster-item-46bedb6664e1e126a0d4a1d41ee853eca7b10860>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:445:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L445>`__
+
+.. _lobster-item-9e94983d086d5c35e31af5c53ef15dcf68b18726:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.StateCallbackReceivesWrongState
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      The StateCallback is invoked with a wrong state that does not match the actual state of the connection.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_StateCallback\_operator\_call <lobster-item-46bedb6664e1e126a0d4a1d41ee853eca7b10860>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:454:27 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L454>`__
+
+.. _lobster-item-c3c505978c802563f948adea1ea37f96e78b22ee:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.ConnectionStateUpdateIsNotTriggerToSetToReady
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      Start was called and the connection could be established but the connection's internal state is never transitioned to 'kReady'. Future operations will imply that the connection is not ready and cannot be used.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_GetState <lobster-item-84877f67d463a73843add93efcab07a1160e4779>`
+   * :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_Start <lobster-item-db9eafc35082b8c9453202c75e8e34ebd5e40592>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:463:27 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L463>`__
+
+.. _lobster-item-21aff6b66f9a8203e4f3bfbfd66e1829f76edcd3:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.ConnectionErrorDoesNotTriggerStateUpdateToStopped
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      During the call of Start a connection error occurred but the connection's internal state is never transitioned to 'kStopped'.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_GetState <lobster-item-84877f67d463a73843add93efcab07a1160e4779>`
+   * :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_Start <lobster-item-db9eafc35082b8c9453202c75e8e34ebd5e40592>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:472:27 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L472>`__
+
+.. _lobster-item-a5d789635e0fc54fba8d6c8ed2c5a083946fe1e3:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.SuccessfulRestartDoesNotTriggerStateUpdateToReady
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      After a successful call of Restart the connection's internal state is never transitioned to 'kReady' and future operations will imply that the connection is not ready and cannot be used.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_GetState <lobster-item-84877f67d463a73843add93efcab07a1160e4779>`
+   * :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_Restart <lobster-item-2276b5f4be7f1f946de511e7d2a6b29137e3519f>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:481:27 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L481>`__
+
+.. _lobster-item-606b4b92e876461686ece6f85515b07d445a66ba:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.ConnectionErrorDuringRestartDoesNotTriggerStateUpdateToStopped
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      During the call of Restart a connection error occurred but the connection's internal state is never transitioned to 'kStopped' and the user does not know about the connection issue.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_GetState <lobster-item-84877f67d463a73843add93efcab07a1160e4779>`
+   * :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_Restart <lobster-item-2276b5f4be7f1f946de511e7d2a6b29137e3519f>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:490:27 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L490>`__
+
+.. _lobster-item-576e92a640a9884ebd5d80138e566f436b251819:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.SuccessfulStopDoesNotTriggerStateUpdateToStopped
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      After a successful call of Stop the connection's internal state is never transitioned to 'kStopped' and will imply that the connection is still ready and can be used.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_GetState <lobster-item-84877f67d463a73843add93efcab07a1160e4779>`
+   * :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_Stop <lobster-item-63dcb0fd938aa38fcafc265435341b3404268995>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:499:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L499>`__
+
+.. _lobster-item-64b1d6e40d6baa1350ca61ddb5fe5f5a8ab21ba9:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.StateCallbackIsInvokedOutOfSequence
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      The StateCallback is invoked in a way that violates the guaranteed sequencing.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_StateCallback\_operator\_call <lobster-item-46bedb6664e1e126a0d4a1d41ee853eca7b10860>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:508:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L508>`__
+
+.. _lobster-item-07c5a146f14910c6ec26432d8e69ac21b8c3930c:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.NotifyCallbackNotInvokedForNotificationEvent
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      The registered NotifyCallback is not being invoked although a notification is received for the related IClientConnection.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_NotifyCallback\_operator\_call <lobster-item-e53f87f70c9e7a997fb91ef9934430ba83d150b8>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:526:27 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L526>`__
+
+.. _lobster-item-c77cd0a79a28a18949ac4b90b43ed7cbb720419f:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.NotifyCallbackReceivesWrongMessageContent
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      The NotifyCallback receives message content that does not match the notify message that was sent by the server.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_NotifyCallback\_operator\_call <lobster-item-e53f87f70c9e7a997fb91ef9934430ba83d150b8>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:535:27 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L535>`__
+
+.. _lobster-item-5a6b1248f921dc7317ea64539dc0ec830ab63f4b:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.NotifyCallbackIsInvokedOutOfSequence
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      The NotifyCallback is invoked in a way that violates the guaranteed sequencing.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_IClientConnection\_NotifyCallback\_operator\_call <lobster-item-e53f87f70c9e7a997fb91ef9934430ba83d150b8>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:544:28 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L544>`__
 
 .. _lobster-item-465780f732770b6a08d43446da6cc6fd348b89d6:
 
@@ -1379,7 +1047,7 @@ Failure Modes
 
    .. pull-quote::
 
-      After StopListening has been called, the previously registered callbacks are still accessed by the IServer or invoked for any future connection events.
+      After StopListening returns, the previously registered callbacks are still accessed by the IServer or invoked for any future connection events.
 
    .. raw:: html
 
@@ -1494,7 +1162,7 @@ Failure Modes
 
    .. pull-quote::
 
-      Reply is accessing the message buffer after the call has finished and therefore the buffer can not be reused by the server application.
+      Reply continues to access the provided message buffer after the call has returned, although the server application remains entitled to reuse or release that buffer at that point.
 
    .. raw:: html
 
@@ -1563,7 +1231,7 @@ Failure Modes
 
    .. pull-quote::
 
-      Notify is accessing the message buffer after the call has finished and therefore the buffer can not be reused by the server application.
+      Notify continues to access the provided message buffer after the call has returned, although the server application remains entitled to reuse or release that buffer at that point.
 
    .. raw:: html
 
@@ -1578,6 +1246,29 @@ Failure Modes
       <hr>
 
    **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:690:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L690>`__
+
+.. _lobster-item-02f48ad1a43f51d3c4a74a0a0bc5120bd6916a79:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.RequestDisconnectDoesNotDisconnectConnection
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      RequestDisconnect is called for an IServerConnection, but the connection is not actually terminated and remains active.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_IServerConnection\_RequestDisconnect <lobster-item-0bd20b33dc3233018531d5b4d718d9e6d853f535>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:706:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L706>`__
 
 .. _lobster-item-e2a95064ea1e7023c0fc65aafff02f95edd9eeef:
 
@@ -1594,6 +1285,7 @@ Failure Modes
 
    **Derived from:**
 
+   * :ref:`message\_passing\_api.score\_message\_passing\_IConnectionHandler\_OnDisconnect <lobster-item-7df166bfde82257b58d4d770ab23b090c2127882>`
    * :ref:`message\_passing\_api.score\_message\_passing\_IConnectionHandler\_OnMessageSentWithReply <lobster-item-b44bc24200eb3ac6d4eaf84ec59e4eeedcf89183>`
    * :ref:`message\_passing\_api.score\_message\_passing\_IConnectionHandler\_OnMessageSent <lobster-item-116df5491108a3a5c2b50fc1093176569415be2a>`
 
@@ -1601,7 +1293,7 @@ Failure Modes
 
       <hr>
 
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:706:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L706>`__
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:722:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L722>`__
 
 .. _lobster-item-52cac0d5a32d0a497b23a0593447f93ab0a486f2:
 
@@ -1618,6 +1310,7 @@ Failure Modes
 
    **Derived from:**
 
+   * :ref:`message\_passing\_api.score\_message\_passing\_MessageCallback\_operator\_call <lobster-item-95dbcac1779e63fffcc2d9900280b69802c83c8d>`
    * :ref:`message\_passing\_api.score\_message\_passing\_IConnectionHandler\_OnMessageSentWithReply <lobster-item-b44bc24200eb3ac6d4eaf84ec59e4eeedcf89183>`
    * :ref:`message\_passing\_api.score\_message\_passing\_IConnectionHandler\_OnMessageSent <lobster-item-116df5491108a3a5c2b50fc1093176569415be2a>`
 
@@ -1625,7 +1318,7 @@ Failure Modes
 
       <hr>
 
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:722:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L722>`__
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:738:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L738>`__
 
 .. _lobster-item-a123ff91977e945d0f397d52fc54a8b5948d2c84:
 
@@ -1634,7 +1327,7 @@ Failure Modes
 
    .. pull-quote::
 
-      OnMessageSent/OnMessageSentWithReply receives a different message content than actually sent by the client.
+      OnMessageSent/OnMessageSentWithReply, or the MessageCallback used as its fallback delivery path when no IConnectionHandler is registered, receives a different message content than actually sent by the client.
 
    .. raw:: html
 
@@ -1642,6 +1335,7 @@ Failure Modes
 
    **Derived from:**
 
+   * :ref:`message\_passing\_api.score\_message\_passing\_MessageCallback\_operator\_call <lobster-item-95dbcac1779e63fffcc2d9900280b69802c83c8d>`
    * :ref:`message\_passing\_api.score\_message\_passing\_IConnectionHandler\_OnMessageSentWithReply <lobster-item-b44bc24200eb3ac6d4eaf84ec59e4eeedcf89183>`
    * :ref:`message\_passing\_api.score\_message\_passing\_IConnectionHandler\_OnMessageSent <lobster-item-116df5491108a3a5c2b50fc1093176569415be2a>`
 
@@ -1649,5 +1343,235 @@ Failure Modes
 
       <hr>
 
-   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:739:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L739>`__
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:754:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L754>`__
+
+.. _lobster-item-a1edf9c481531ab30d1c321919000115f29b1245:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.UserDataReturnValueIsNotRegistered
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      The user's ConnectCallback implementation is returning a UserData instance, but the return value is not registered by the message_passing framework.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_ConnectCallback\_operator\_call <lobster-item-8b2e1a29d85d20dd7cc76a0c6876d4d2457271c2>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:772:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L772>`__
+
+.. _lobster-item-7efae20243d97ff05c2d7e0ddb8e33ffa8e2fc83:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.UserErrorIsNotHandled
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      The user's ConnectCallback implementation is returning an error, but the error is not handled by the message_passing framework.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_ConnectCallback\_operator\_call <lobster-item-8b2e1a29d85d20dd7cc76a0c6876d4d2457271c2>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:781:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L781>`__
+
+.. _lobster-item-3e37568c1a938a64ddc4be63b838ed5af62b2671:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.ConnectCallbackIsNotInvoked
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      A connection event occurs for an IServer, but the related ConnectCallback is not invoked.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_ConnectCallback\_operator\_call <lobster-item-8b2e1a29d85d20dd7cc76a0c6876d4d2457271c2>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:790:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L790>`__
+
+.. _lobster-item-a073af4866da857fc0318fbdbb269d34ccdbb892:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.ConnectCallbackIsInvokedOutOfSequence
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      The ConnectCallback is invoked in a way that violates the guaranteed sequencing.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_ConnectCallback\_operator\_call <lobster-item-8b2e1a29d85d20dd7cc76a0c6876d4d2457271c2>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:799:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L799>`__
+
+.. _lobster-item-4fcff4b00ae4691f54f8c2ba0c6ba8cf2f372ca1:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.DisconnectCallbackIsNotInvoked
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      A disconnect event occurs for an IServerConnection and no IConnectionHandler is registered for this connection, but the related DisconnectCallback is not invoked.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_DisconnectCallback\_operator\_call <lobster-item-387bf5f31719078ccd2478301dc34423a0e6f078>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:816:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L816>`__
+
+.. _lobster-item-1bcdb06c5b81401aeeff6dad00e526463e3301e6:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.DisconnectCallbackInvokedAlthoughConnectionHandlerRegistered
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      A disconnect event occurs for an IServerConnection and although an IConnectionHandler has been registered for this connection, the DisconnectCallback is invoked.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_DisconnectCallback\_operator\_call <lobster-item-387bf5f31719078ccd2478301dc34423a0e6f078>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:825:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L825>`__
+
+.. _lobster-item-75672d848e6b757b2c5f4e3d2888cc5a944f8d30:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.DisconnectCallbackIsInvokedOutOfSequence
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      The DisconnectCallback is invoked in a way that violates the guaranteed sequencing.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_DisconnectCallback\_operator\_call <lobster-item-387bf5f31719078ccd2478301dc34423a0e6f078>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:834:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L834>`__
+
+.. _lobster-item-58d18d8f7d2d8d385e014308136333d41270f379:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.MessageCallbackIsNotInvoked
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      A message is received on an IServerConnection and no IConnectionHandler is registered for this connection, but the related MessageCallback is not invoked.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_MessageCallback\_operator\_call <lobster-item-95dbcac1779e63fffcc2d9900280b69802c83c8d>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:851:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L851>`__
+
+.. _lobster-item-34297e850f186fa42b9464d79ad6aaf58800a2e6:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.MessageCallbackInvokedAlthoughConnectionHandlerRegistered
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      A message is received on an IServerConnection and although an IConnectionHandler has been registered for this connection, the MessageCallback is invoked.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_MessageCallback\_operator\_call <lobster-item-95dbcac1779e63fffcc2d9900280b69802c83c8d>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:860:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L860>`__
+
+.. _lobster-item-e59ecf0e4aee4745a279a7d5306b1656e9cf1878:
+
+.. dropdown:: [OK] TRLC Failuremode MessagePassing.MessageCallbackIsInvokedOutOfSequence
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      The MessageCallback is invoked in a way that violates the guaranteed sequencing.
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`message\_passing\_api.score\_message\_passing\_MessageCallback\_operator\_call <lobster-item-95dbcac1779e63fffcc2d9900280b69802c83c8d>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/message\_passing/dependability/safety\_analysis/failure\_modes.trlc:869:26 <../../../../../score/message_passing/dependability/safety_analysis/failure_modes.trlc#L869>`__
 
