@@ -559,16 +559,20 @@ with a <code class="docutils literal notranslate"><span class="pre">single_versi
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">docs</span></code> (optional)</dt><dd><p>How the module’s documentation is mounted; see Step 2.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">pin_version</span></code> (optional, default <code class="docutils literal notranslate"><span class="pre">false</span></code>)</dt><dd><p>When <code class="docutils literal notranslate"><span class="pre">true</span></code>, the automatic “update to latest HEAD” script leaves this
-module untouched.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">pin_version</span></code> (optional, default <code class="docutils literal notranslate"><span class="pre">false</span></code>)</dt><dd><p>Meant to exclude the module from automatic bumps. No working CI script reads
+it at the moment: <code class="docutils literal notranslate"><span class="pre">update_module_latest_release.py</span></code> ignores it.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">metadata.langs</span></code> (default <code class="docutils literal notranslate"><span class="pre">[&quot;cpp&quot;,</span> <span class="pre">&quot;rust&quot;]</span></code>)</dt><dd><p>Languages used by the module. <code class="docutils literal notranslate"><span class="pre">rust</span></code> adds the integration’s Rust toolchain
 configuration to the unit-test run of Step 3.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">metadata.test_args</span></code></dt><dd><p>The module’s own unit-test arguments — configs, filters and target patterns,
 as in the module’s own CI (e.g. <code class="docutils literal notranslate"><span class="pre">[&quot;--config=x86_64-linux&quot;,</span> <span class="pre">&quot;//score/...&quot;]</span></code>).
-Step 3 runs exactly these in the module’s workspace. Without them no unit
-test runs.</p>
+Step 3 uses them as the base of the run in the module’s workspace and adapts
+them: it adds the integration’s unified configuration, appends
+<code class="docutils literal notranslate"><span class="pre">exclude_test_targets</span></code> as negative patterns and, for modules with coverage
+enabled, drops <code class="docutils literal notranslate"><span class="pre">--config=x86_64-linux</span></code>, <code class="docutils literal notranslate"><span class="pre">--config=score-linux-x86_64</span></code> and
+<code class="docutils literal notranslate"><span class="pre">--config=asan_ubsan_lsan</span></code>. Without <code class="docutils literal notranslate"><span class="pre">test_args</span></code> no test runs and the
+module’s <code class="docutils literal notranslate"><span class="pre">Test</span></code> job fails.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">metadata.extra_test_config</span></code></dt><dd><p>Extra build settings, written without the leading <code class="docutils literal notranslate"><span class="pre">--</span></code> (e.g.
 <code class="docutils literal notranslate"><span class="pre">&#64;score_my_module//flags:feature=False</span></code>), added to the unit-test run.</p>
@@ -597,10 +601,9 @@ of Step 8.</p>
 CI.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>To bump existing entries you can use
-<code class="docutils literal notranslate"><span class="pre">scripts/known_good/update_module_latest_release.py</span> <span class="pre">--apply</span></code> (latest
-registry release) or <code class="docutils literal notranslate"><span class="pre">scripts/known_good/update_module_latest.py</span></code> (latest
-commit of the tracked branch) instead of editing by hand. The first
+<p>To bump existing entries to their latest registry release you can use
+<code class="docutils literal notranslate"><span class="pre">scripts/known_good/update_module_latest_release.py</span> <span class="pre">--apply</span></code> instead of
+editing by hand; it pins by <code class="docutils literal notranslate"><span class="pre">version</span></code> where a release exists. The first
 integration, however, is added manually.</p>
 </div>
 </section>

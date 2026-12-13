@@ -516,9 +516,12 @@ shows up once it is wired in via the steps above. The supported target platforms
 and their images are listed in <a class="reference internal" href="step_4_platforms.html#supported-platforms"><span class="std std-ref">Supported target platforms</span></a> (Step 4).</p>
 <section id="ci-checks">
 <span id="id1"></span><h2><span class="section-number">10.1. </span>CI checks<a class="headerlink" href="#ci-checks" title="Link to this heading">#</a></h2>
-<p>The pipelines live under <a class="reference external" href="https://github.com/eclipse-score/reference_integration/tree/main/.github/workflows">.github/workflows</a>. Most
-operate on <code class="docutils literal notranslate"><span class="pre">//...</span></code> and pick up your module without changes; the table says
-what each check verifies and whether you typically need to touch anything.</p>
+<p>The pipelines live under <a class="reference external" href="https://github.com/eclipse-score/reference_integration/tree/main/.github/workflows">.github/workflows</a>. They
+build or test explicit aggregate targets (<code class="docutils literal notranslate"><span class="pre">//images/&lt;platform&gt;:image</span></code>,
+<code class="docutils literal notranslate"><span class="pre">//platform_integration_tests:pit</span></code>, …) or run scripts over all modules in
+<code class="docutils literal notranslate"><span class="pre">known_good.json</span></code>, so most of them pick up your module without changes; the
+table says what each check verifies and whether you typically need to touch
+anything.</p>
 <p><strong>Gating</strong> marks the checks that run in the merge queue
 (<code class="docutils literal notranslate"><span class="pre">merge_group</span></code>) and must therefore be green before a pull request can be
 merged. The remaining checks are informational, run only on <code class="docutils literal notranslate"><span class="pre">push</span></code>/schedule,
@@ -548,8 +551,10 @@ builds the QNX aarch64 IFS.</p></td>
 <td><p>none (graph-wide)</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_autosd.yml">build_and_test_autosd.yml</a></p></td>
-<td><p>Builds the AutoSD OCI images (x86_64, aarch64) with the Automotive Image
-Builder and packages the AutoSD release archives.</p></td>
+<td><p>Builds the AutoSD bootc OCI images (<code class="docutils literal notranslate"><span class="pre">//images/autosd:bootc_qemu</span></code>,
+x86_64 and aarch64), switches an eclipse-autosd QEMU image to them with
+<code class="docutils literal notranslate"><span class="pre">bootc</span> <span class="pre">switch</span></code> and runs the showcases in it. On <code class="docutils literal notranslate"><span class="pre">release</span></code> events it
+also packages the AutoSD release archives.</p></td>
 <td><p><strong>yes</strong></p></td>
 <td><p>none (graph-wide)</p></td>
 </tr>
