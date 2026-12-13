@@ -421,7 +421,7 @@ def next_release(last_tag):
     return min(later, key=version_key)
 
 
-def release_pins(cache):
+def release_pins(cache, release=None):
     """Return [(label, {module: (repo, sha)})] oldest first, release in progress last.
 
     The pseudo-entries ``__score__`` and ``__ri__`` carry the platform and
@@ -440,7 +440,10 @@ def release_pins(cache):
     # Once the release is tagged, the working tree equals the tag and needs no column of its own.
     if local != columns[-1][3]:
         head = git(REF_INT, cache, "rev-parse", "HEAD").stdout.decode().strip()
-        columns.append((next_release(columns[-1][0]), None, head, local))
+        label = release or next_release(columns[-1][0])
+        # Pre-releases of the release in progress are superseded by its column.
+        columns = [c for c in columns if version_key(c[0])[:3] != version_key(label)[:3]]
+        columns.append((label, None, head, local))
 
     out = []
     for tag, date, ri_sha, flat in columns:
@@ -481,7 +484,12 @@ def main() -> None:
     parser.add_argument("--cache", type=Path, default=Path("/tmp/progress_overview_repos"))
     parser.add_argument("--out", type=Path, default=DATA_FILE)
     parser.add_argument("--collected", default=None, help="data collection date, default today")
+    parser.add_argument(
+        "--release", default=None, help="label of the release in progress, e.g. v1.0.0; default: next milestone"
+    )
     args = parser.parse_args()
+    if args.release and not VERSION.match(args.release):
+        parser.error(f"--release must look like v<major>.<minor>[.<patch>], got {args.release}")
     args.cache.mkdir(parents=True, exist_ok=True)
 
     for repo, _, _ in MODULES.values():
@@ -489,7 +497,7 @@ def main() -> None:
             ensure_clone(repo, args.cache)
     ensure_clone(SCORE_REPO, args.cache)
 
-    pins = release_pins(args.cache)
+    pins = release_pins(args.cache, args.release)
     scope_label = pins[-1][0]
     scope = version_key(scope_label)[:3]
     per_release = []

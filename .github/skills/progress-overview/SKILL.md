@@ -80,7 +80,10 @@ pre-release such as `v0.5.0-beta` before its final release, `v0.10.0` after
   [eclipse-score/score](https://github.com/eclipse-score/score/milestones): the
   lowest `v<major>.<minor>` milestone after the latest release tag. Never
   hard-code it; if the milestone is missing the collector stops, create the
-  milestone instead. The column is left out when the working tree's
+  milestone instead. `--release v1.0.0` overrides the label, e.g. to show the
+  release branch as the final state of the release before it is tagged.
+  Pre-release tags of that release (e.g. `v1.0.0-pre`) get no column of their
+  own; the release-in-progress column supersedes them. The column is left out when the working tree's
   `known_good.json` equals the one of the latest release tag (the release is
   published and has its own column); there is no forecast for later releases.
 
