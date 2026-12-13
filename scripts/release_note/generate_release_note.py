@@ -62,7 +62,7 @@ SECTIONS = {
 }
 
 # Module verification reports are linked from the current docs tree (same convention as the platform report).
-VERIFICATION_INDEX = "docs/verification_report/modules/index.rst"
+VERIFICATION_INDEX = "docs/reports/modules/index.rst"
 # Docs sections the modules are mounted in, see DOCS_SECTION_BY_GROUP in update_module_from_known_good.py.
 MODULE_DOC_SECTIONS = ("modules/functional_modules", "modules/process_methods_tools")
 # Modules that publish their verification evidence as dependable elements (with L.O.B.S.T.E.R. traceability

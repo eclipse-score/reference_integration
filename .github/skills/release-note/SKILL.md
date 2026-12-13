@@ -87,7 +87,7 @@ Draft is the default; use `--final` only when the user says the note is final.
 | Name | Link to the repository at the pinned tag or commit |
 | Version | `version` pin: its release tag (`v<ver>` or `<ver>`). `hash` pin: `<sha7> (unreleased)`, also if a tag points at the commit; report it and propose a `version` pin. |
 | Release notes | One link per module release of the release range (4.2), oldest first; unchanged module: its current release |
-| Module verification report (software modules only) | `:doc:` link from `docs/verification_report/modules/index.rst`; modules in `MODULE_DOCS`: one link per dependable element |
+| Module verification report (software modules only) | `:doc:` link from `docs/reports/modules/index.rst`; modules in `MODULE_DOCS`: one link per dependable element |
 
 - Empty cell: `---`, with a warning if a link is missing.
 - `MODULE_DOCS` modules publish dependable elements (L.O.B.S.T.E.R. reports)
