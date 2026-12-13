@@ -130,15 +130,15 @@ The consolidated outputs published by the integration. They are built by
    * - Platform verification report
      - Per-release requirements/architecture verification, safety analyses and
        per-test-case results.
-     - `docs/verification_report/platform_verification_report.rst <https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/platform_verification_report.rst>`_
+     - `docs/reports/platform_verification_report.rst <https://github.com/eclipse-score/reference_integration/blob/main/docs/reports/platform_verification_report.rst>`_
    * - Unit test summary
      - Per-module unit-test execution table (generated at build time by
        ``quality_runners.py``).
-     - `docs/verification_report/unit_test_summary.md <https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/unit_test_summary.md>`_
+     - `docs/reports/unit_test_summary.md <https://github.com/eclipse-score/reference_integration/blob/main/docs/reports/unit_test_summary.md>`_
    * - Coverage summary
      - Per-module C++ and Rust coverage table (generated at build time by
        ``quality_runners.py``).
-     - `docs/verification_report/coverage_summary.md <https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/coverage_summary.md>`_
+     - `docs/reports/coverage_summary.md <https://github.com/eclipse-score/reference_integration/blob/main/docs/reports/coverage_summary.md>`_
    * - C++ coverage (per module)
      - lcov/genhtml line/function/branch report for modules declaring ``cpp``.
      - `scripts/quality_runners.py <https://github.com/eclipse-score/reference_integration/blob/main/scripts/quality_runners.py>`_ →
@@ -149,7 +149,7 @@ The consolidated outputs published by the integration. They are built by
        ``bazel run //rust_coverage:rust_coverage_<module>``
    * - Release-wide progress overview
      - Per-release progress charts, current release split by module.
-     - `docs/s_core_v_1/releases/progress_overview.rst <https://github.com/eclipse-score/reference_integration/blob/main/docs/s_core_v_1/releases/progress_overview.rst>`_
+     - `docs/reports/progress/index.rst <https://github.com/eclipse-score/reference_integration/blob/main/docs/reports/progress/index.rst>`_
    * - Integration status dashboard
      - Live build/health overview of the integration.
      - `status_dashboard.html <../status_dashboard.html>`_

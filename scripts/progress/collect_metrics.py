@@ -23,7 +23,7 @@ Only the modules of the ``target_sw`` section of the working tree's
 later than the last column.
 
 Requires ``GITHUB_PAT`` for the tag/pin lookups. Writes
-``progress_overview_data.json``; run ``generate_progress_charts.py`` afterwards.
+``progress_data.json``; run ``generate_progress_charts.py`` afterwards.
 """
 
 import argparse
@@ -39,7 +39,7 @@ from collections import Counter
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DATA_FILE = REPO_ROOT / "docs" / "s_core_v_1" / "releases" / "progress_overview_data.json"
+DATA_FILE = REPO_ROOT / "docs" / "reports" / "progress" / "progress_data.json"
 API = "https://api.github.com"
 REF_INT = "eclipse-score/reference_integration"
 
@@ -478,7 +478,7 @@ def nice_axis(peak):
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cache", type=Path, default=Path("/tmp/progress_overview_repos"))
+    parser.add_argument("--cache", type=Path, default=Path("/tmp/progress_repos"))
     parser.add_argument("--out", type=Path, default=DATA_FILE)
     parser.add_argument("--collected", default=None, help="data collection date, default today")
     args = parser.parse_args()
@@ -554,7 +554,7 @@ def main() -> None:
 
     args.out.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     print(f"\nwrote {args.out}")
-    print("now run scripts/progress_overview/generate_progress_charts.py")
+    print("now run scripts/progress/generate_progress_charts.py")
 
 
 if __name__ == "__main__":

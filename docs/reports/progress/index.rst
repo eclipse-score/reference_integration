@@ -12,10 +12,9 @@
    # SPDX-License-Identifier: Apache-2.0
    # *******************************************************************************
 
-:hide-toc:
 
-Release-wide Progress Overview
-==============================
+Progress Overview
+=================
 
 .. important::
 
@@ -43,9 +42,9 @@ architecture, traceability, coverage and work-product status — use the
 verification reports, which are generated from the needs data of this
 documentation build:
 
-* :doc:`Platform Verification Report </verification_report/platform_verification_report>`
+* :doc:`Platform Verification Report </reports/platform_verification_report>`
   — feature-level requirements, architecture and inspection statistics.
-* :doc:`Module Verification Reports </verification_report/modules/index>`
+* :doc:`Module Verification Reports </reports/modules/index>`
   — per module: components, component requirements, architectural elements,
   requirements traceability, test coverage and verification work products.
 
@@ -57,7 +56,7 @@ documentation build:
    parameterised CI runs. Treat the numbers as indicative; the verification
    reports are the authoritative source.
 
-.. _progress_overview_requirements:
+.. _progress_requirements:
 
 Requirements
 ------------
@@ -82,7 +81,7 @@ Requirements
    Component requirements, including assumptions of use, across the tracked
    modules per release.
 
-.. _progress_overview_architecture:
+.. _progress_architecture:
 
 Architecture
 ------------
@@ -101,7 +100,7 @@ Architecture
    Component architecture elements, including real interfaces, across the
    tracked modules per release.
 
-.. _progress_overview_implementation:
+.. _progress_implementation:
 
 Implementation
 --------------
@@ -120,7 +119,7 @@ Implementation
    Share of C++ and Rust in the code of each module, for the last column of
    the charts above. Other languages, such as Python, are left out.
 
-.. _progress_overview_verification:
+.. _progress_verification:
 
 Verification
 ------------

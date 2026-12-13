@@ -12,10 +12,10 @@
    # SPDX-License-Identifier: Apache-2.0
    # *******************************************************************************
 
-Verification Reports
-=====================
+Reports
+=======
 
-This page provides an overview of the available verification reports.
+This page provides an overview of the available quality and verification reports.
 
 Platform Verification Report
 -----------------------------
@@ -27,9 +27,15 @@ Module Verification Reports
 
 * :doc:`Modules <modules/index>`
 
+Progress Overview
+-----------------
+
+* :doc:`Progress Overview <progress/index>`
+
 .. toctree::
    :titlesonly:
    :hidden:
 
    Platform Verification Report <platform_verification_report>
    Modules <modules/index>
+   Progress Overview <progress/index>
