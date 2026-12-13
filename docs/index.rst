@@ -62,9 +62,10 @@ documentation set that downstream product distributions can build on.
 .. toctree::
    :hidden:
 
+   Releases <s_core_v_1/releases/releases>
    Modules <modules/index>
-   Verification Reports <verification_report/index>
+   Reports <verification_report/index>
    Integration Status <status_dashboard>
    S-CORE v1.x <s_core_v_1/roadmap/roadmap>
-   Releases <s_core_v_1/releases/releases>
+   
    Integration Process <integration_process/integration_process>

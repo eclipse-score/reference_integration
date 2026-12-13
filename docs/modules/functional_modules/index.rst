@@ -15,7 +15,7 @@
 Functional Modules
 ==================
 
-.. The target_sw modules from known_good.json (plus score_platform) are mounted below this page
+.. The target_sw modules from known_good.json are mounted below this page
    and wired into its toctree at build time by the `bundles` of the `docs()` macro in the root
    BUILD file.
 
