@@ -75,8 +75,8 @@ Field reference
    How the module's documentation is mounted; see Step 2.
 
 ``pin_version`` (optional, default ``false``)
-   When ``true``, the automatic "update to latest HEAD" script leaves this
-   module untouched.
+   Meant to exclude the module from automatic bumps. No working CI script reads
+   it at the moment: ``update_module_latest_release.py`` ignores it.
 
 ``metadata.langs`` (default ``["cpp", "rust"]``)
    Languages used by the module. ``rust`` adds the integration's Rust toolchain
@@ -85,8 +85,12 @@ Field reference
 ``metadata.test_args``
    The module's own unit-test arguments — configs, filters and target patterns,
    as in the module's own CI (e.g. ``["--config=x86_64-linux", "//score/..."]``).
-   Step 3 runs exactly these in the module's workspace. Without them no unit
-   test runs.
+   Step 3 uses them as the base of the run in the module's workspace and adapts
+   them: it adds the integration's unified configuration, appends
+   ``exclude_test_targets`` as negative patterns and, for modules with coverage
+   enabled, drops ``--config=x86_64-linux``, ``--config=score-linux-x86_64`` and
+   ``--config=asan_ubsan_lsan``. Without ``test_args`` no test runs and the
+   module's ``Test`` job fails.
 
 ``metadata.extra_test_config``
    Extra build settings, written without the leading ``--`` (e.g.
@@ -122,10 +126,9 @@ CI.
 
 .. note::
 
-   To bump existing entries you can use
-   ``scripts/known_good/update_module_latest_release.py --apply`` (latest
-   registry release) or ``scripts/known_good/update_module_latest.py`` (latest
-   commit of the tracked branch) instead of editing by hand. The first
+   To bump existing entries to their latest registry release you can use
+   ``scripts/known_good/update_module_latest_release.py --apply`` instead of
+   editing by hand; it pins by ``version`` where a release exists. The first
    integration, however, is added manually.
 
 

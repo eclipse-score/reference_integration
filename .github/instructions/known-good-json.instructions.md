@@ -40,9 +40,9 @@ lockfile update re-resolves against the newly generated `bazel_dep`/override ent
 
 - Manual edit: change `hash` (git-pinned modules) or `version` (registry modules) in
   the module's entry, then run the regenerate command above.
-- Automated bump to latest HEAD of the tracked branch:
-  `python3 scripts/known_good/update_module_latest.py` (skips modules with
-  `"pin_version": true`).
+- Automated bump to the latest Bazel registry release of every module:
+  `python3 scripts/known_good/update_module_latest_release.py --apply` (pins by
+  `version`; keeps a pin that is newer than the latest release).
 - To override a repo's commit programmatically before regenerating, use
   `scripts/known_good/override_known_good_repo.py` first.
 - `hash` and `version` are mutually exclusive per module entry.

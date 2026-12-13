@@ -101,11 +101,13 @@ can try your module on the real target without hardware:
    bazel run --config=autosd-x86_64 //images/autosd:run
    bazel run --config=eb-aarch64 //images/ebclfsa_aarch64:run
 
-The QNX and aarch64 images boot under QEMU, which needs a one-time host setup
-(TUN device, bridge helper, libvirt network). Follow the QEMU runner how-to in
+The QNX x86_64 image boots under QEMU with a bridged network (``virbr0``), which
+needs a one-time host setup (TUN device, bridge helper, libvirt network). Follow
+the QEMU runner how-to in
 `runners/qemu_x86_64/README.md <https://github.com/eclipse-score/reference_integration/blob/main/runners/qemu_x86_64/README.md>`_ before the
-first run. The release archives for stock Linux distributions are installed and
-run as described in
+first run. The aarch64 images (QNX, EB corbos Linux) use QEMU user-mode
+networking with port forwarding and need no host setup. The release archives
+for stock Linux distributions are installed and run as described in
 `deploy/README.md <https://github.com/eclipse-score/reference_integration/blob/main/deploy/README.md>`_.
 
 Getting your module onto the images
@@ -119,10 +121,23 @@ The image content is split into three layers:
 * **Showcases** (``showcases/``) — applications that demonstrate and verify the
   platform, removable without touching the two layers below.
 
-Your module's applications, daemons and their configuration always go into the
+Your module's deployable binaries — daemons and services — go into the
 **platform**: package them under ``deploy/<module>`` and add them to
 ``//deploy:platform_bundle``, which every image consumes (see
-:ref:`add_directly`). This is done once and reaches every image.
+:ref:`add_directly`). This is done once and reaches every image. Modules that
+ship only libraries (for example communication or persistency) have nothing to
+deploy and get no package there.
+
+Configuration follows the contract in
+`deploy/README.md <https://github.com/eclipse-score/reference_integration/blob/main/deploy/README.md>`_:
+only configuration the platform itself needs (for example the datarouter's) is
+deployed under ``deploy/<module>/etc/``. Application configuration belongs to
+the application, and configuration that describes a particular demo belongs to
+the showcase — the launch manager configuration lives in
+``//showcases/simple_lifecycle``, the configuration the demos pass to the
+deployed ``config_daemon`` and ``crypto_daemon`` in
+``showcases/standalone/configs``, and the CDA configuration and ECU databases
+in ``//showcases/diagnostics``.
 
 **Showcases** are only for showcase applications: small programs that
 demonstrate or exercise the deployed platform, are started from the
@@ -225,9 +240,9 @@ Add a showcase application
 --------------------------
 
 A *showcase* demonstrates or verifies the deployed platform at runtime: you
-bundle a small runnable program, and the aggregate ``//showcases`` package is
-deployed into **every** image automatically and offered in the interactive CLI.
-You do this once — there is no per-platform work. The showcase uses your
+bundle a small runnable program, register it in the two showcase aggregates
+(step 3 below) and it is deployed into every image and offered in the
+interactive CLI. There is no per-image work. The showcase uses your
 module's platform components from their deployed locations; it does not bring
 its own copy.
 
@@ -270,9 +285,17 @@ offers it in the interactive menu, so **no code change to the CLI is required**:
        ]
    }
 
-**3. Register the bundle in the top-level showcase package.** Add your bundle to
-the aggregate ``score_pkg_bundle`` in
-`showcases/BUILD <https://github.com/eclipse-score/reference_integration/blob/main/showcases/BUILD>`_ so it is packaged into the images:
+**3. Register the bundle in both showcase aggregates.**
+`showcases/BUILD <https://github.com/eclipse-score/reference_integration/blob/main/showcases/BUILD>`_
+holds two lists that are maintained by hand:
+
+* the ``score_pkg_bundle`` ``showcases``, whose ``showcases_pkg_tar`` goes into
+  the Linux, AutoSD and EB corbos Linux images and the Linux release archive;
+* the ``pkg_filegroup`` ``showcases_bundle``, which the QNX images consume.
+  Its ``:showcases_pkg_files`` entry only carries the CLI, because
+  ``other_package_files`` go into the tar only.
+
+Add your bundle to both, otherwise it is missing from the QNX images:
 
 .. code-block:: python
 
@@ -287,12 +310,24 @@ the aggregate ``score_pkg_bundle`` in
        package_dir = "showcases",
    )
 
-Once your bundle is part of ``//showcases``, it is reachable from
-``//images/<platform>:image`` and is therefore **built by every platform CI
-job** automatically.
+   pkg_filegroup(
+       name = "showcases_bundle",
+       srcs = [
+           ":showcases_pkg_files",
+           # ...
+           "//showcases/standalone:my_module_pkg_files",
+       ],
+       prefix = "showcases",
+       visibility = ["//visibility:public"],
+   )
+
+Once your bundle is part of both aggregates, it is reachable from every image
+target (``//images/<platform>:image``, and ``//images/autosd:bootc_qemu`` for
+AutoSD) and is therefore **built by every platform CI job** automatically.
 
 If your module simply cannot run on a given platform, mark the affected targets
-with ``target_compatible_with`` in your module, or keep the showcase out of that
-platform's bundle (``//showcases:showcases_bundle`` for QNX leaves out
-``drive_replay`` this way). ``metadata.exclude_test_targets`` only affects the
-unit-test run of Step 3, not the images.
+with ``target_compatible_with`` in your module, or do not add the showcase to
+that platform's aggregate: ``//showcases:showcases_bundle`` is an opt-in list,
+and ``drive_replay`` is not on it, so it is not deployed to QNX.
+``metadata.exclude_test_targets`` only affects the unit-test run of Step 3,
+not the images.

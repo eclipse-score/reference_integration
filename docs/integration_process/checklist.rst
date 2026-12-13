@@ -36,11 +36,13 @@ Use this as a final review before opening your pull request:
        (``Test <module>`` job of ``module_tests``); exclusions documented in
        ``metadata.test_notes``.
    * - 4 · Platforms (build & test)
-     - module applications and daemons packaged under ``deploy/<module>``,
+     - module daemons and services packaged under ``deploy/<module>``,
        registered in ``//deploy:platform_bundle``, listed in
-       ``deploy/README.md`` and in the product SBOM; showcase applications only (``score_pkg_bundle``
-       + ``*.score.json``, registered in ``showcases/BUILD``); the image
-       builds are green.
+       ``deploy/README.md`` and in the product SBOM; configuration placed as
+       ``deploy/README.md`` defines; showcase applications only
+       (``score_pkg_bundle`` + ``*.score.json``, registered in both
+       ``showcases`` and ``showcases_bundle`` of ``showcases/BUILD``); the
+       image builds are green.
    * - 5 · Component tests
      - *no own stage yet;* module component/integration suites declared in
        ``metadata.integration_test_targets`` if available.

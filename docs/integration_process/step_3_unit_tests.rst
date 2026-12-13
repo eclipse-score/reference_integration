@@ -51,8 +51,12 @@ integration's dependency set:
    over your module's ``.bazelrc`` and uses the integration's Bazel version.
 #. It runs ``bazel test`` — or ``bazel coverage`` for the modules with coverage
    enabled, see :ref:`reporting` — with your ``metadata.test_args``, adding the
-   unified configuration (``--config=unified``, or ``--config=unified-base``
-   with ``--config=llvm_cov`` for coverage) before any ``--``.
+   unified configuration before any ``--``: ``--config=unified``, or for
+   coverage ``--config=unified-base`` with ``--build_tests_only`` and
+   ``--config=llvm_cov``, plus ``--config=unified-rust`` for Rust modules. For
+   coverage it drops ``--config=x86_64-linux``, ``--config=score-linux-x86_64``
+   and ``--config=asan_ubsan_lsan`` from your arguments, since they conflict
+   with your module's ``llvm_cov`` config.
 
 What you can tune from ``known_good.json``
 ------------------------------------------

@@ -26,9 +26,12 @@ and their images are listed in :ref:`supported_platforms` (Step 4).
 CI checks
 ---------
 
-The pipelines live under `.github/workflows <https://github.com/eclipse-score/reference_integration/tree/main/.github/workflows>`_. Most
-operate on ``//...`` and pick up your module without changes; the table says
-what each check verifies and whether you typically need to touch anything.
+The pipelines live under `.github/workflows <https://github.com/eclipse-score/reference_integration/tree/main/.github/workflows>`_. They
+build or test explicit aggregate targets (``//images/<platform>:image``,
+``//platform_integration_tests:pit``, ...) or run scripts over all modules in
+``known_good.json``, so most of them pick up your module without changes; the
+table says what each check verifies and whether you typically need to touch
+anything.
 
 **Gating** marks the checks that run in the merge queue
 (``merge_group``) and must therefore be green before a pull request can be
@@ -52,8 +55,10 @@ declared in the workflows.
      - **yes**
      - none (graph-wide)
    * - `build_and_test_autosd.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_autosd.yml>`_
-     - Builds the AutoSD OCI images (x86_64, aarch64) with the Automotive Image
-       Builder and packages the AutoSD release archives.
+     - Builds the AutoSD bootc OCI images (``//images/autosd:bootc_qemu``,
+       x86_64 and aarch64), switches an eclipse-autosd QEMU image to them with
+       ``bootc switch`` and runs the showcases in it. On ``release`` events it
+       also packages the AutoSD release archives.
      - **yes**
      - none (graph-wide)
    * - `build_and_test_ebclfsa.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_ebclfsa.yml>`_
