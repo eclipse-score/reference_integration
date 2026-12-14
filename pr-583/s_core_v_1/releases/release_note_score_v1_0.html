@@ -516,7 +516,7 @@
 <p><strong>FINAL.</strong> This is the release note of release
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration/releases/tag/v1.0.0">v1.0.0</a> (2026-12-14).</p>
 </div>
-<div class="need_container docutils container" id="SNCB-d4ba75a0">
+<div class="need_container docutils container" id="SNCB-8b316d81">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__score_v10_release_note">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -886,39 +886,27 @@ Communication and Kyron modules document them
 <section id="baselibs">
 <h4>Baselibs<a class="headerlink" href="#baselibs" title="Link to this heading">#</a></h4>
 <ul class="simple">
-<li><p><strong>Stricter JSON parsing:</strong> <code class="docutils literal notranslate"><span class="pre">JsonParser</span></code> rejects duplicate object member
-names, numbers outside the RFC 8259 grammar (e.g. <code class="docutils literal notranslate"><span class="pre">01</span></code>, <code class="docutils literal notranslate"><span class="pre">+1</span></code>, <code class="docutils literal notranslate"><span class="pre">.5</span></code>), raw
-control characters in strings, leading/repeated/trailing/lone commas and
-missing array or object entries, nesting deeper than 64 levels, and in
-<code class="docutils literal notranslate"><span class="pre">FromFile</span></code> non-regular files and files larger than 64 MiB; error codes are
-more specific (<code class="docutils literal notranslate"><span class="pre">kIoError</span></code>, <code class="docutils literal notranslate"><span class="pre">kOutOfRange</span></code>, <code class="docutils literal notranslate"><span class="pre">kInvalidValue</span></code>).
-<code class="docutils literal notranslate"><span class="pre">FromJsonAny</span></code> now deserializes JSON <code class="docutils literal notranslate"><span class="pre">null</span></code> into an empty
-<code class="docutils literal notranslate"><span class="pre">std::optional&lt;T&gt;</span></code> (including <code class="docutils literal notranslate"><span class="pre">std::optional&lt;Any&gt;</span></code>). This applies to
-every module that reads JSON configuration with Baselibs
-(<a class="reference external" href="https://github.com/eclipse-score/baselibs/pull/785">baselibs#785</a>,
-<a class="reference external" href="https://github.com/eclipse-score/baselibs/pull/827">baselibs#827</a>,
-<a class="reference external" href="https://github.com/eclipse-score/baselibs/pull/809">baselibs#809</a>,
-<a class="reference external" href="https://github.com/eclipse-score/baselibs/pull/788">baselibs#788</a>,
-<a class="reference external" href="https://github.com/eclipse-score/baselibs/pull/854">baselibs#854</a>,
-<a class="reference external" href="https://github.com/eclipse-score/baselibs/pull/1136">baselibs#1136</a>,
-<a class="reference external" href="https://github.com/eclipse-score/baselibs/pull/1152">baselibs#1152</a>).</p></li>
-<li><p><strong>JSON headers:</strong> the data model headers are public under <code class="docutils literal notranslate"><span class="pre">score/json/</span></code>;
-<code class="docutils literal notranslate"><span class="pre">score/json/internal/model/*</span></code> was removed
-(<a class="reference external" href="https://github.com/eclipse-score/baselibs/pull/812">baselibs#812</a>,
-<a class="reference external" href="https://github.com/eclipse-score/baselibs/pull/902">baselibs#902</a>).</p></li>
-<li><p><strong>Removed flags:</strong> <code class="docutils literal notranslate"><span class="pre">//score/json:base_library</span></code> and the logging flags
-<code class="docutils literal notranslate"><span class="pre">//score/mw/log/detail/flags:KFile_Logging</span></code> and <code class="docutils literal notranslate"><span class="pre">:config_KFile_Logging</span></code>
-(now in Logging)
-(<a class="reference external" href="https://github.com/eclipse-score/baselibs/pull/904">baselibs#904</a>,
-<a class="reference external" href="https://github.com/eclipse-score/baselibs/pull/861">baselibs#861</a>).</p></li>
-<li><p><strong>SHA-1 removed</strong> from <code class="docutils literal notranslate"><span class="pre">score/hash</span></code>
-(<a class="reference external" href="https://github.com/eclipse-score/baselibs/pull/765">baselibs#765</a>).</p></li>
-<li><p><strong>Rust log examples moved</strong> to <code class="docutils literal notranslate"><span class="pre">examples/integration</span></code>
-(<a class="reference external" href="https://github.com/eclipse-score/baselibs/pull/836">baselibs#836</a>).</p></li>
+<li><p><strong>Stricter JSON parsing and error reporting:</strong> <code class="docutils literal notranslate"><span class="pre">JsonParser</span></code> now enforces
+stricter RFC 8259 syntax (rejecting duplicate keys, malformed numbers, raw
+control characters, invalid or trailing commas, and nesting deeper than 64
+levels; hexadecimal integers remain supported), restricts <code class="docutils literal notranslate"><span class="pre">FromFile</span></code> to
+regular files up to 64 MiB, and reports more specific <code class="docutils literal notranslate"><span class="pre">score::json::Error</span></code>
+codes across parsing, writing, and numeric conversions. <code class="docutils literal notranslate"><span class="pre">FromJsonAny</span></code> now
+deserializes JSON <code class="docutils literal notranslate"><span class="pre">null</span></code> into an empty <code class="docutils literal notranslate"><span class="pre">std::optional&lt;T&gt;</span></code>.</p></li>
+<li><p><strong>JSON headers and literal:</strong> the data model headers moved to public
+<code class="docutils literal notranslate"><span class="pre">score/json/</span></code> paths (<code class="docutils literal notranslate"><span class="pre">score/json/internal/model/*</span></code> was removed), and
+<code class="docutils literal notranslate"><span class="pre">score::json::operator&quot;&quot;_json</span></code> is deprecated in favor of
+<code class="docutils literal notranslate"><span class="pre">//score/json:json_literals</span></code>.</p></li>
+<li><p><strong>Removed build flags:</strong> <code class="docutils literal notranslate"><span class="pre">//score/json:base_library</span></code> and the logging flag
+<code class="docutils literal notranslate"><span class="pre">//score/mw/log/detail/flags:KFile_Logging</span></code> (now in Logging) were removed.</p></li>
+<li><p><strong>Hash:</strong> SHA-1 support was removed from <code class="docutils literal notranslate"><span class="pre">score/hash</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">TypedHash::FromAny</span></code> now returns <code class="docutils literal notranslate"><span class="pre">Error::kWrongType</span></code> for non-string JSON
+values.</p></li>
+<li><p><strong>Other API and layout changes:</strong> <code class="docutils literal notranslate"><span class="pre">StaticDestructionGuard</span></code> is now
+non-copyable and non-movable, <code class="docutils literal notranslate"><span class="pre">score/serialization</span></code> limits nested struct
+traversal to 16 levels, and the logging examples moved to
+<code class="docutils literal notranslate"><span class="pre">examples/integration</span></code>.</p></li>
 </ul>
-<p>Action required: make JSON configuration files valid RFC 8259 without
-duplicate keys or trailing commas; include <code class="docutils literal notranslate"><span class="pre">score/json/&lt;header&gt;.h</span></code>; remove
-the deleted flags from configurations; use another hash algorithm than SHA-1.</p>
 </section>
 <section id="communication">
 <h4>Communication<a class="headerlink" href="#communication" title="Link to this heading">#</a></h4>
@@ -1095,9 +1083,9 @@ release.</p>
 <td><p><a class="reference external" href="https://github.com/eclipse-score/crypto/releases/tag/v0.1.0">v0.1.0</a></p></td>
 <td><p><a class="reference internal" href="../../modules/functional_modules/score_crypto/docs/verification_report/module_verification_report.html"><span class="doc">Verification report</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/config_management/tree/v0.3.7">Configuration Management</a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">v0.3.7</span></code></p></td>
-<td><p><a class="reference external" href="https://github.com/eclipse-score/config_management/releases/tag/v0.3.2">v0.3.2</a> · <a class="reference external" href="https://github.com/eclipse-score/config_management/releases/tag/v0.3.4">v0.3.4</a> · <a class="reference external" href="https://github.com/eclipse-score/config_management/releases/tag/v0.3.5">v0.3.5</a> · <a class="reference external" href="https://github.com/eclipse-score/config_management/releases/tag/v0.3.6">v0.3.6</a> · <a class="reference external" href="https://github.com/eclipse-score/config_management/releases/tag/v0.3.7">v0.3.7</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/config_management/tree/v0.3.8">Configuration Management</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0.3.8</span></code></p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/config_management/releases/tag/v0.3.2">v0.3.2</a> · <a class="reference external" href="https://github.com/eclipse-score/config_management/releases/tag/v0.3.4">v0.3.4</a> · <a class="reference external" href="https://github.com/eclipse-score/config_management/releases/tag/v0.3.5">v0.3.5</a> · <a class="reference external" href="https://github.com/eclipse-score/config_management/releases/tag/v0.3.6">v0.3.6</a> · <a class="reference external" href="https://github.com/eclipse-score/config_management/releases/tag/v0.3.7">v0.3.7</a> · <a class="reference external" href="https://github.com/eclipse-score/config_management/releases/tag/v0.3.8">v0.3.8</a></p></td>
 <td><p>—</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/diagnostics/tree/v0.6.1">Diagnostics</a></p></td>
