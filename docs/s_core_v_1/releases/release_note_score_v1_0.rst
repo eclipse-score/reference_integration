@@ -644,6 +644,11 @@ release.
        | `score-platform-autosd-x86_64.tar.gz <https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/score-platform-autosd-x86_64.tar.gz>`__
        | `score-showcases-autosd-x86_64.tar.gz <https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/score-showcases-autosd-x86_64.tar.gz>`__
      - QEMU image (qcow2) with the showcases, and the platform and showcases archives built for AutoSD. How-to: `Operating system integrations <https://github.com/eclipse-score/reference_integration/blob/v1.0.0/README.md#operating-system-integrations>`__.
+   * - Red Hat AutoSD aarch64 (Experimental)
+     - | `eclipse-autosd-bootc-qemu-aarch64.qcow2.xz <https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/eclipse-autosd-bootc-qemu-aarch64.qcow2.xz>`__
+       | `score-platform-autosd-aarch64.tar.gz <https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/score-platform-autosd-aarch64.tar.gz>`__
+       | `score-showcases-autosd-aarch64.tar.gz <https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/score-showcases-autosd-aarch64.tar.gz>`__
+     - QEMU image (qcow2) with the showcases, and the platform and showcases archives built for AutoSD. How-to: `Operating system integrations <https://github.com/eclipse-score/reference_integration/blob/v1.0.0/README.md#operating-system-integrations>`__.
    * - EB corbos Linux aarch64 (Experimental)
      - | `score-platform-eb-aarch64.tar.gz <https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/score-platform-eb-aarch64.tar.gz>`__
        | `score-showcases-eb-aarch64.tar.gz <https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/score-showcases-eb-aarch64.tar.gz>`__
