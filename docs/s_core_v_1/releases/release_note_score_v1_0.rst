@@ -381,27 +381,9 @@ the deleted flags from configurations; use another hash algorithm than SHA-1.
 Communication
 ~~~~~~~~~~~~~
 
-Communication ``v0.7.0`` removes deprecated public APIs and tightens handler
-registration
-(`v0.7.0 <https://github.com/eclipse-score/communication/releases/tag/v0.7.0>`__):
-
-- Removed ``InitializeRuntime(argc, argv)`` and
-  ``RuntimeConfiguration(argc, argv)``; use the span-based
-  ``safecpp::zstring_view`` overloads
-  (`communication#1544 <https://github.com/eclipse-score/communication/pull/1544>`__,
-  `communication#1392 <https://github.com/eclipse-score/communication/pull/1392>`__).
-- Removed the deprecated templated ``InstanceSpecifier::Create`` overload; pass
-  a ``std::string`` rvalue to ``Create(std::string&&)``
-  (`communication#1538 <https://github.com/eclipse-score/communication/pull/1538>`__).
-- Registering a method or field set handler while a service is offered now
-  fails with ``ComErrc::kRegisterHandlerNotAllowedWhileOffered``
-  (`communication#1620 <https://github.com/eclipse-score/communication/pull/1620>`__,
-  `communication#1624 <https://github.com/eclipse-score/communication/pull/1624>`__).
-
-Action required: migrate ``InitializeRuntime``/``RuntimeConfiguration`` callers
-to ``safecpp::zstring_view`` spans, pass ``std::string&&`` to
-``InstanceSpecifier::Create``, and stop service offers before registering
-method or field handlers.
+Please see the release notes of the module for details and a list of mandatory
+migration steps:
+`v0.7.0 <https://github.com/eclipse-score/communication/releases/tag/v0.7.0>`__
 
 Persistency
 ~~~~~~~~~~~
