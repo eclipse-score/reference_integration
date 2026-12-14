@@ -106,13 +106,36 @@ Module set
     (`#490 <https://github.com/eclipse-score/reference_integration/pull/490>`__,
     `#559 <https://github.com/eclipse-score/reference_integration/pull/559>`__,
     `#567 <https://github.com/eclipse-score/reference_integration/pull/567>`__).
-  - **Diagnostics** ``v0.6.0`` provides vehicle diagnostics based on Eclipse
+  - **Diagnostics** ``v0.6.1`` provides vehicle diagnostics based on Eclipse
     OpenSOVD: the SOVD gateway offers the diagnostic services of the platform
     and its applications, and the classic diagnostic adapter (CDA) connects
     classic UDS-based ECUs. Both run in the Linux, EB corbos, AutoSD and QNX
-    images
+    images. The components are prototypes; the showcase uses development
+    credentials, not production authentication
     (`#482 <https://github.com/eclipse-score/reference_integration/pull/482>`__,
-    `#558 <https://github.com/eclipse-score/reference_integration/pull/558>`__).
+    `#558 <https://github.com/eclipse-score/reference_integration/pull/558>`__,
+    `integration guide <https://github.com/eclipse-score/diagnostics/blob/v0.6.1/docs/module/platform_integration.rst>`__).
+    The v1.0 Diagnostics scope gives a diagnostic client application a
+    prototype SOVD HTTP entry point to configured classic ECUs. Through the
+    gateway and classic diagnostic adapter (CDA), the client is intended to
+    discover ECUs, read and clear their diagnostic trouble codes, read
+    identification data, and start, observe and stop supported ECU routines.
+    The CDA translates requests to UDS over DoIP
+    (`platform scope <https://github.com/eclipse-score/score/blob/v0.7.9/docs/features/diagnostics/index.rst>`__).
+
+    The platform bundle includes the gateway, CDA and an example client in the
+    Linux, EB corbos, AutoSD and QNX images. It does not configure or start
+    them: integrators must provide ECU-specific configuration and databases,
+    networking, startup and security controls. The showcase checks
+    gateway-to-CDA discovery without a real ECU; it does not verify vehicle
+    communication or diagnostic operations.
+
+    S-CORE v1.0 does not provide a supported facility for an S-CORE application
+    to publish its own faults and data through SOVD. The fault library and
+    fault manager are outside the v1.0 scope; the UDS data bridge is a
+    prototype, not part of the v1.0 delivery
+    (`score#3497 <https://github.com/eclipse-score/score/pull/3497>`__,
+    `bridge prototype <https://github.com/eclipse-score/diagnostics/blob/v0.6.1/docs/components/uds_data_bridge/index.rst>`__).
 
 - New infrastructure modules: ``score_cpp_policies``, ``score_openssl``,
   ``score_os_images`` and ``score_rules_imagefs``.
@@ -197,7 +220,8 @@ Showcases and platform integration tests
   `#559 <https://github.com/eclipse-score/reference_integration/pull/559>`__).
 - Diagnostics Stack showcase: starts the classic diagnostic adapter with the
   ECU databases of the showcases and the OpenSOVD gateway in front of it, and
-  checks with the OpenSOVD client that the gateway forwards to the adapter;
+  checks with the OpenSOVD client that the gateway forwards discovery to the
+  adapter; no ECU or diagnostic operation is tested.
   ``//platform_integration_tests/diagnostics`` runs it
   (`#482 <https://github.com/eclipse-score/reference_integration/pull/482>`__).
 - New standalone showcases and platform integration tests for Baselibs,
@@ -218,9 +242,11 @@ Platform scope
   Changes*
   (`score#3524 <https://github.com/eclipse-score/score/pull/3524>`__).
 - The v1.0 scope of Diagnostics follows the OpenSOVD MVP (SOVD gateway and
-  classic diagnostic adapter); 15 Diagnostics feature requirements, e.g. fault
-  management, moved to v2.0.0. The Orchestration feature requirements are part
-  of v1.0
+  classic diagnostic adapter). Fault management and other capabilities are
+  deferred until at least v2.0.0: 15 feature requirements moved, including
+  eight previously planned for v1.0.0 and seven for v1.5.0. The UDS data
+  bridge is a prototype, not part of the v1.0 delivery. The Orchestration
+  feature requirements are part of v1.0
   (`score#3497 <https://github.com/eclipse-score/score/pull/3497>`__,
   `score#3564 <https://github.com/eclipse-score/score/pull/3564>`__).
 
@@ -546,9 +572,9 @@ release.
      - ``v0.3.7``
      - `v0.3.2 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.2>`__ · `v0.3.4 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.4>`__ · `v0.3.5 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.5>`__ · `v0.3.6 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.6>`__ · `v0.3.7 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.7>`__
      - ---
-   * - `Diagnostics <https://github.com/eclipse-score/diagnostics/tree/v0.6.0>`__
-     - ``v0.6.0``
-     - `v0.6.0 <https://github.com/eclipse-score/diagnostics/releases/tag/v0.6.0>`__
+   * - `Diagnostics <https://github.com/eclipse-score/diagnostics/tree/v0.6.1>`__
+     - ``v0.6.1``
+     - `v0.6.1 <https://github.com/eclipse-score/diagnostics/releases/tag/v0.6.1>`__
      - ---
 
 🔧 Associated Infrastructure Modules

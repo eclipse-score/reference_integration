@@ -143,6 +143,9 @@ Rendered by every note run and embedded in the Overview with `.. figure::`.
   feature requirements its component requirements derive from are valid only
   from a later release (`valid_from`). None found: the tile shows "no
   components documented"; report it, do not add components by hand.
+  The generator also records explicit release-scope exclusions where the needs
+  do not express the platform's agreed scope: for v1.0, Diagnostics excludes
+  the fault library, fault manager and UDS data bridge.
 - **Bazel build fails:** fix it; never use another `needs.json` (`--needs` is
   only for reproducing an old diagram).
 - **Size:** `:width:` is `DIAGRAM_WIDTH`, a percentage so it scales with the
