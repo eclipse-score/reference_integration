@@ -186,7 +186,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../s_core_v_1/roadmap/roadmap.html">
-    S-CORE v1.x
+    S-CORE v1.0
   </a>
 </li>
 
@@ -338,7 +338,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../s_core_v_1/roadmap/roadmap.html">
-    S-CORE v1.x
+    S-CORE v1.0
   </a>
 </li>
 
@@ -519,26 +519,32 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>1 · Add module (register, regenerate, patches)</p></td>
-<td><p>module entry added under <code class="docutils literal notranslate"><span class="pre">modules.target_sw</span></code> with <code class="docutils literal notranslate"><span class="pre">repo</span></code> + <code class="docutils literal notranslate"><span class="pre">hash</span></code>;
-<code class="docutils literal notranslate"><span class="pre">update_module_from_known_good.py</span></code> ran and generated files committed;
-patches referenced if needed; <code class="docutils literal notranslate"><span class="pre">known_good_correct</span></code> and <code class="docutils literal notranslate"><span class="pre">bzlmod-lock</span></code>
-checks green.</p></td>
+<td><p>module entry added under <code class="docutils literal notranslate"><span class="pre">modules.target_sw</span></code> with <code class="docutils literal notranslate"><span class="pre">repo</span></code> +
+<code class="docutils literal notranslate"><span class="pre">version</span></code> (or <code class="docutils literal notranslate"><span class="pre">hash</span></code>); <code class="docutils literal notranslate"><span class="pre">update_module_from_known_good.py</span></code> ran,
+<code class="docutils literal notranslate"><span class="pre">MODULE.bazel.lock</span></code> refreshed and both committed; patches referenced if
+needed; <code class="docutils literal notranslate"><span class="pre">known_good_correct</span></code> and <code class="docutils literal notranslate"><span class="pre">bzlmod-lock</span></code> checks green.</p></td>
 </tr>
 <tr class="row-odd"><td><p>2 · Documentation</p></td>
 <td><p>mounted automatically from <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> (no <code class="docutils literal notranslate"><span class="pre">&quot;docs&quot;:</span> <span class="pre">false</span></code>);
 <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">run</span> <span class="pre">//:docs</span></code> shows the module in its section.</p></td>
 </tr>
 <tr class="row-even"><td><p>3 · Unit tests (default platform)</p></td>
-<td><p>module compiles and unit tests pass on <code class="docutils literal notranslate"><span class="pre">--config=linux-x86_64</span></code> via
-<code class="docutils literal notranslate"><span class="pre">quality_runners.py</span></code>; <code class="docutils literal notranslate"><span class="pre">metadata</span></code> tuned if needed.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">metadata.test_args</span></code> set; <code class="docutils literal notranslate"><span class="pre">module_tests.py</span> <span class="pre">run</span> <span class="pre">&lt;module&gt;</span></code> passes
+(<code class="docutils literal notranslate"><span class="pre">Test</span> <span class="pre">&lt;module&gt;</span></code> job of <code class="docutils literal notranslate"><span class="pre">module_tests</span></code>); exclusions documented in
+<code class="docutils literal notranslate"><span class="pre">metadata.test_notes</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p>4 · Platforms (build &amp; test)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">score_pkg_bundle</span></code> + <code class="docutils literal notranslate"><span class="pre">*.score.json</span></code> added and registered in
-<code class="docutils literal notranslate"><span class="pre">showcases/BUILD</span></code> (ships into every image); <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">test</span>
-<span class="pre">&#64;score_my_module//...</span></code> passes.</p></td>
+<td><p>module daemons and services packaged under <code class="docutils literal notranslate"><span class="pre">deploy/&lt;module&gt;</span></code>,
+registered in <code class="docutils literal notranslate"><span class="pre">//deploy:platform_bundle</span></code>, listed in
+<code class="docutils literal notranslate"><span class="pre">deploy/README.md</span></code> and in the product SBOM; configuration placed as
+<code class="docutils literal notranslate"><span class="pre">deploy/README.md</span></code> defines; showcase applications only
+(<code class="docutils literal notranslate"><span class="pre">score_pkg_bundle</span></code> + <code class="docutils literal notranslate"><span class="pre">*.score.json</span></code>, registered in both
+<code class="docutils literal notranslate"><span class="pre">showcases</span></code> and <code class="docutils literal notranslate"><span class="pre">showcases_bundle</span></code> of <code class="docutils literal notranslate"><span class="pre">showcases/BUILD</span></code>); the
+image builds are green.</p></td>
 </tr>
 <tr class="row-even"><td><p>5 · Component tests</p></td>
-<td><p><em>not available yet — to be introduced.</em></p></td>
+<td><p><em>no own stage yet;</em> module component/integration suites declared in
+<code class="docutils literal notranslate"><span class="pre">metadata.integration_test_targets</span></code> if available.</p></td>
 </tr>
 <tr class="row-odd"><td><p>6 · Integration tests</p></td>
 <td><p>platform integration test for the showcase under
@@ -546,10 +552,15 @@ checks green.</p></td>
 integration tests under <code class="docutils literal notranslate"><span class="pre">feature_integration_tests</span></code> where needed.</p></td>
 </tr>
 <tr class="row-even"><td><p>7 · Reporting</p></td>
-<td><p>Rust coverage generated; verification/status tables updated.</p></td>
+<td><p>module listed in the unit-test summary; its module verification report
+linked in <code class="docutils literal notranslate"><span class="pre">docs/verification_report/modules/index.rst</span></code>; added to
+<code class="docutils literal notranslate"><span class="pre">COVERAGE_MODULES</span></code> once its integrated version supports
+<code class="docutils literal notranslate"><span class="pre">coverage_tool</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p>8 · Code quality</p></td>
-<td><p>formatting, Bazel Clippy (Rust) and the CodeQL/MISRA C++ scan pass.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">//quality/static_analysis:codeql</span></code> (C++) and <code class="docutils literal notranslate"><span class="pre">build:lint</span></code> provided
+by the module and listed in <code class="docutils literal notranslate"><span class="pre">metadata.static_analysis</span></code>; <code class="docutils literal notranslate"><span class="pre">CodeQL</span></code> and
+<code class="docutils literal notranslate"><span class="pre">Lint</span></code> jobs green; formatting and copyright checks pass.</p></td>
 </tr>
 </tbody>
 </table>

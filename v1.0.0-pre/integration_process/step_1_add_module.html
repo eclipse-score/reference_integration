@@ -186,7 +186,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../s_core_v_1/roadmap/roadmap.html">
-    S-CORE v1.x
+    S-CORE v1.0
   </a>
 </li>
 
@@ -342,7 +342,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../s_core_v_1/roadmap/roadmap.html">
-    S-CORE v1.x
+    S-CORE v1.0
   </a>
 </li>
 
@@ -513,7 +513,7 @@
 <div class="tip admonition">
 <p class="admonition-title">What it unlocks</p>
 <p><strong>Module in the graph</strong> — Your module becomes a <em>known</em> part of the
-integration, pinned at an exact commit, enters the <strong>Bazel module graph</strong> and
+integration, pinned at an exact version or commit, enters the <strong>Bazel module graph</strong> and
 builds cleanly against every other module. This is the foundation every later
 step builds on — afterwards <code class="docutils literal notranslate"><span class="pre">&#64;score_my_module//...</span></code> resolves and any other
 target can depend on your module.</p>
@@ -521,7 +521,7 @@ target can depend on your module.</p>
 <section id="register-the-module-in-known-good-json">
 <h2><span class="section-number">1.1. </span>1.1 Register the module in <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code><a class="headerlink" href="#register-the-module-in-known-good-json" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> is the single source of truth for which modules — and at
-which commit — are part of the integration. Every other generated file is
+which version or commit — are part of the integration. Every other generated file is
 derived from it, so this is always the first change.</p>
 <p>Open <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/known_good.json">known_good.json</a>. It has two top-level groups
 under <code class="docutils literal notranslate"><span class="pre">modules</span></code>:</p>
@@ -533,13 +533,12 @@ under <code class="docutils literal notranslate"><span class="pre">modules</span
 <p>Add an entry for your module under <code class="docutils literal notranslate"><span class="pre">modules.target_sw</span></code>:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"score_my_module"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"repo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.com/eclipse-score/my_module.git"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0000000000000000000000000000000000000000"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.2.0"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"code_root_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"//src/..."</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"langs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"rust"</span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"langs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"cpp"</span><span class="p">,</span><span class="w"> </span><span class="s2">"rust"</span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"test_args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"--config=x86_64-linux"</span><span class="p">,</span><span class="w"> </span><span class="s2">"//score/..."</span><span class="p">],</span>
 <span class="w">        </span><span class="nt">"extra_test_config"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">        </span><span class="nt">"exclude_test_targets"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">        </span><span class="nt">"rust_coverage_config"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ferrocene-coverage"</span>
+<span class="w">        </span><span class="nt">"exclude_test_targets"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
@@ -549,37 +548,63 @@ under <code class="docutils literal notranslate"><span class="pre">modules</span
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">repo</span></code> (required)</dt><dd><p>HTTPS clone URL of the module repository.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">hash</span></code> (required, mutually exclusive with <code class="docutils literal notranslate"><span class="pre">version</span></code>)</dt><dd><p>Exact commit to pin. Use <code class="docutils literal notranslate"><span class="pre">version</span></code> instead if the module is published to a
-Bazel registry (this emits a <code class="docutils literal notranslate"><span class="pre">single_version_override</span></code> rather than a
-<code class="docutils literal notranslate"><span class="pre">git_override</span></code>).</p>
+<dt><code class="docutils literal notranslate"><span class="pre">version</span></code> (preferred, mutually exclusive with <code class="docutils literal notranslate"><span class="pre">hash</span></code>)</dt><dd><p>Release of the module in the S-CORE Bazel registry. Emits a <code class="docutils literal notranslate"><span class="pre">bazel_dep</span></code>
+with a <code class="docutils literal notranslate"><span class="pre">single_version_override</span></code>.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">bazel_patches</span></code> (optional)</dt><dd><p>List of patch labels applied on top of the checked-out commit (see
+<dt><code class="docutils literal notranslate"><span class="pre">hash</span></code> (mutually exclusive with <code class="docutils literal notranslate"><span class="pre">version</span></code>)</dt><dd><p>Exact commit to pin, for a module that has no suitable release yet. Emits a
+<code class="docutils literal notranslate"><span class="pre">bazel_dep</span></code> with a <code class="docutils literal notranslate"><span class="pre">git_override</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">bazel_patches</span></code> (optional)</dt><dd><p>List of patch labels applied on top of the pinned version or commit (see
 <a class="reference internal" href="#patches"><span class="std std-ref">1.3 (optional) Add Bazel patches</span></a>).</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">metadata.code_root_path</span></code> (default <code class="docutils literal notranslate"><span class="pre">//score/...</span></code>)</dt><dd><p>Bazel target pattern that points at the module’s source root. Used to scope
-test discovery and Rust coverage queries (e.g. <code class="docutils literal notranslate"><span class="pre">//src/...</span></code>).</p>
+<dt><code class="docutils literal notranslate"><span class="pre">docs</span></code> (optional)</dt><dd><p>How the module’s documentation is mounted; see Step 2.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">metadata.langs</span></code> (default <code class="docutils literal notranslate"><span class="pre">[&quot;cpp&quot;,</span> <span class="pre">&quot;rust&quot;]</span></code>)</dt><dd><p>Languages used by the module. <code class="docutils literal notranslate"><span class="pre">rust</span></code> enables a generated Rust coverage
-report (see <a class="reference internal" href="step_7_reporting.html#reporting"><span class="std std-ref">Step 7 — Add coverage and verification reports</span></a>).</p>
+<dt><code class="docutils literal notranslate"><span class="pre">pin_version</span></code> (optional, default <code class="docutils literal notranslate"><span class="pre">false</span></code>)</dt><dd><p>Meant to exclude the module from automatic bumps. No working CI script reads
+it at the moment: <code class="docutils literal notranslate"><span class="pre">update_module_latest_release.py</span></code> ignores it.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">metadata.extra_test_config</span></code></dt><dd><p>Extra <code class="docutils literal notranslate"><span class="pre">--//flag=value</span></code> build settings injected when building/testing this
-module (feature flags, config selections, …).</p>
+<dt><code class="docutils literal notranslate"><span class="pre">metadata.langs</span></code> (default <code class="docutils literal notranslate"><span class="pre">[&quot;cpp&quot;,</span> <span class="pre">&quot;rust&quot;]</span></code>)</dt><dd><p>Languages used by the module. <code class="docutils literal notranslate"><span class="pre">rust</span></code> adds the integration’s Rust toolchain
+configuration to the unit-test run of Step 3.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">metadata.test_args</span></code></dt><dd><p>The module’s own unit-test arguments — configs, filters and target patterns,
+as in the module’s own CI (e.g. <code class="docutils literal notranslate"><span class="pre">[&quot;--config=x86_64-linux&quot;,</span> <span class="pre">&quot;//score/...&quot;]</span></code>).
+Step 3 uses them as the base of the run in the module’s workspace and adapts
+them: it adds the integration’s unified configuration, appends
+<code class="docutils literal notranslate"><span class="pre">exclude_test_targets</span></code> as negative patterns and, for modules with coverage
+enabled, drops <code class="docutils literal notranslate"><span class="pre">--config=x86_64-linux</span></code>, <code class="docutils literal notranslate"><span class="pre">--config=score-linux-x86_64</span></code> and
+<code class="docutils literal notranslate"><span class="pre">--config=asan_ubsan_lsan</span></code>. Without <code class="docutils literal notranslate"><span class="pre">test_args</span></code> no test runs and the
+module’s <code class="docutils literal notranslate"><span class="pre">Test</span></code> job fails.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">metadata.extra_test_config</span></code></dt><dd><p>Extra build settings, written without the leading <code class="docutils literal notranslate"><span class="pre">--</span></code> (e.g.
+<code class="docutils literal notranslate"><span class="pre">&#64;score_my_module//flags:feature=False</span></code>), added to the unit-test run.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">metadata.exclude_test_targets</span></code></dt><dd><p>Test targets that must <strong>not</strong> run in the integration (flaky, environment
-specific, or not meaningful out-of-tree). Supports wildcards such as
-<code class="docutils literal notranslate"><span class="pre">//score/json/examples:*</span></code>.</p>
+specific, or not meaningful out-of-tree), as module-relative labels. Supports
+wildcards such as <code class="docutils literal notranslate"><span class="pre">//score/json/examples:*</span></code>.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">metadata.rust_coverage_config</span></code> (default <code class="docutils literal notranslate"><span class="pre">ferrocene-coverage</span></code>)</dt><dd><p>The Bazel coverage config to use for the generated Rust coverage report.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">metadata.test_notes</span></code></dt><dd><p>Why a target is excluded or a flag is added, keyed by that target or flag.
+JSON has no comments, so the reason goes here. Documentation only.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">pin_version</span></code> (optional, default <code class="docutils literal notranslate"><span class="pre">false</span></code>)</dt><dd><p>When <code class="docutils literal notranslate"><span class="pre">true</span></code>, the automatic “update to latest HEAD” scripts will leave this
-module’s hash untouched.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">metadata.integration_test_targets</span></code> / <code class="docutils literal notranslate"><span class="pre">metadata.integration_test_config</span></code></dt><dd><p>The module’s own integration or component test suites and the extra flags
+(without <code class="docutils literal notranslate"><span class="pre">--</span></code>) for running them from the integration; see Step 6.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">metadata.dependable_element_docs</span></code></dt><dd><p>Labels of the module’s dependable element documentation targets. Step 3
+builds them and the published documentation includes their HTML.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">metadata.static_analysis</span></code></dt><dd><p>The static analyses the integration runs on the module: <code class="docutils literal notranslate"><span class="pre">codeql</span></code> and/or
+<code class="docutils literal notranslate"><span class="pre">lint</span></code>; see Step 8.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">metadata.code_root_path</span></code> (default <code class="docutils literal notranslate"><span class="pre">//score/...</span></code>)</dt><dd><p>Target pattern of the module’s source root. It scopes the <code class="docutils literal notranslate"><span class="pre">lint</span></code> analysis
+of Step 8.</p>
 </dd>
 </dl>
+<p><code class="docutils literal notranslate"><span class="pre">metadata.rust_coverage_config</span></code> is still accepted but no longer used by the
+CI.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>To bump an existing entry to the latest commit on a branch you can use
-<code class="docutils literal notranslate"><span class="pre">scripts/known_good/update_module_latest.py</span></code> instead of editing the hash by
-hand. The first integration, however, is added manually.</p>
+<p>To bump existing entries to their latest registry release you can use
+<code class="docutils literal notranslate"><span class="pre">scripts/known_good/update_module_latest_release.py</span> <span class="pre">--apply</span></code> instead of
+editing by hand; it pins by <code class="docutils literal notranslate"><span class="pre">version</span></code> where a release exists. The first
+integration, however, is added manually.</p>
 </div>
 </section>
 </section>
@@ -588,8 +613,7 @@ hand. The first integration, however, is added manually.</p>
 <blockquote>
 <div><p>Your module now enters the <strong>Bazel module graph</strong>. From now on
 <code class="docutils literal notranslate"><span class="pre">&#64;score_my_module//...</span></code> resolves and any other target — showcases, docs,
-other modules — can depend on it. (If it declares <code class="docutils literal notranslate"><span class="pre">rust</span></code>, its Rust coverage
-target is generated here too.)</p>
+other modules — can depend on it.</p>
 </div></blockquote>
 <p>The Bazel files are <strong>generated</strong> from <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> — never edit them by
 hand. After editing the JSON, regenerate them:</p>
@@ -599,12 +623,13 @@ hand. After editing the JSON, regenerate them:</p>
 <p>This (re)writes:</p>
 <ul class="simple">
 <li><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/bazel_common/score_modules_target_sw.MODULE.bazel">bazel_common/score_modules_target_sw.MODULE.bazel</a>
-— a <code class="docutils literal notranslate"><span class="pre">bazel_dep</span></code> + <code class="docutils literal notranslate"><span class="pre">git_override</span></code> block for your module. This file is
-pulled into the build via <code class="docutils literal notranslate"><span class="pre">include(...)</span></code> in
+(and <code class="docutils literal notranslate"><span class="pre">score_modules_tooling.MODULE.bazel</span></code> for the <code class="docutils literal notranslate"><span class="pre">tooling</span></code> group) — a
+<code class="docutils literal notranslate"><span class="pre">bazel_dep</span></code> plus <code class="docutils literal notranslate"><span class="pre">single_version_override</span></code> (<code class="docutils literal notranslate"><span class="pre">version</span></code>) or
+<code class="docutils literal notranslate"><span class="pre">git_override</span></code> (<code class="docutils literal notranslate"><span class="pre">hash</span></code>) for your module, including its patches. These
+files are pulled into the build via <code class="docutils literal notranslate"><span class="pre">include(...)</span></code> in
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/MODULE.bazel">MODULE.bazel</a>.</p></li>
-<li><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/rust_coverage/BUILD">rust_coverage/BUILD</a> — a
-<code class="docutils literal notranslate"><span class="pre">rust_coverage_report</span></code> target for every module that declares <code class="docutils literal notranslate"><span class="pre">rust</span></code> in its
-<code class="docutils literal notranslate"><span class="pre">langs</span></code> (skipped for C++-only modules).</p></li>
+<li><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/bazel_common/docs_bundles.bzl">bazel_common/docs_bundles.bzl</a>
+— the documentation mount of your module (see Step 2).</p></li>
 </ul>
 <p>Next, refresh the Bazel lockfile so it reflects the updated module graph:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bazel<span class="w"> </span>mod<span class="w"> </span>deps<span class="w"> </span>--lockfile_mode<span class="o">=</span>update
@@ -625,10 +650,12 @@ will fail.</p>
 <section id="optional-add-bazel-patches">
 <span id="patches"></span><h2><span class="section-number">1.3. </span>1.3 (optional) Add Bazel patches<a class="headerlink" href="#optional-add-bazel-patches" title="Link to this heading">#</a></h2>
 <p>If the module does not build cleanly out-of-tree (e.g. label visibility issues),
-add patch files under <code class="docutils literal notranslate"><span class="pre">patches/&lt;module&gt;/</span></code> and reference them from the
-<code class="docutils literal notranslate"><span class="pre">bazel_patches</span></code> list of the module entry in <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code>. See
+add patch files under <code class="docutils literal notranslate"><span class="pre">patches/&lt;module&gt;/</span></code> (named <code class="docutils literal notranslate"><span class="pre">NNN-&lt;what-it-fixes&gt;.patch</span></code>)
+and reference them from the <code class="docutils literal notranslate"><span class="pre">bazel_patches</span></code> list of the module entry in
+<code class="docutils literal notranslate"><span class="pre">known_good.json</span></code>. See
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration/tree/main/patches/communication">patches/communication</a> for a worked example. The
-generator emits <code class="docutils literal notranslate"><span class="pre">patches</span> <span class="pre">=</span> <span class="pre">[...]</span></code> with <code class="docutils literal notranslate"><span class="pre">patch_strip</span> <span class="pre">=</span> <span class="pre">1</span></code> automatically.</p>
+generator emits <code class="docutils literal notranslate"><span class="pre">patches</span> <span class="pre">=</span> <span class="pre">[...]</span></code> with <code class="docutils literal notranslate"><span class="pre">patch_strip</span> <span class="pre">=</span> <span class="pre">1</span></code> automatically. The
+patches also apply to the module’s unit-test run in Step 3.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Patching a module should be the <strong>exception, not the rule</strong>. A patch keeps a
@@ -659,9 +686,8 @@ check that the generated metadata is in sync with <code class="docutils literal 
 <tr class="row-even"><td><p>Known Good Matches Bazel
 (<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/known_good_correct.yml">known_good_correct.yml</a>)</p></td>
 <td><p>Re-runs <code class="docutils literal notranslate"><span class="pre">update_module_from_known_good.py</span></code> and fails if the generated
-Bazel fragments differ from what you committed — i.e. <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code>
-and the generated <code class="docutils literal notranslate"><span class="pre">*.MODULE.bazel</span></code> / <code class="docutils literal notranslate"><span class="pre">rust_coverage/BUILD</span></code> are out of
-sync.</p></td>
+files differ from what you committed — i.e. <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> and the
+generated <code class="docutils literal notranslate"><span class="pre">*.MODULE.bazel</span></code> / <code class="docutils literal notranslate"><span class="pre">docs_bundles.bzl</span></code> are out of sync.</p></td>
 <td><p>re-run step 1.2 and commit the regenerated files</p></td>
 </tr>
 <tr class="row-odd"><td><p>Bzlmod Lockfile Check

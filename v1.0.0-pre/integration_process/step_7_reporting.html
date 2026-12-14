@@ -186,7 +186,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../s_core_v_1/roadmap/roadmap.html">
-    S-CORE v1.x
+    S-CORE v1.0
   </a>
 </li>
 
@@ -342,7 +342,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../s_core_v_1/roadmap/roadmap.html">
-    S-CORE v1.x
+    S-CORE v1.0
   </a>
 </li>
 
@@ -519,102 +519,67 @@ docs — the evidence side of the integration.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p><strong>No extra action is required here.</strong> As already explained in
-<a class="reference internal" href="step_3_unit_tests.html"><span class="doc">Step 3</span></a>, the <code class="docutils literal notranslate"><span class="pre">test_and_docs</span></code> workflow already
-executes your module’s unit tests and gathers and publishes the code-coverage
-data. If your module passes Step 3, it is automatically part of the reports
-described below — this chapter only explains <em>how</em> that collection,
-aggregation and publishing happens.</p>
+<a class="reference internal" href="step_3_unit_tests.html"><span class="doc">Step 3</span></a> and <a class="reference internal" href="step_8_code_quality.html"><span class="doc">Step 8</span></a>,
+the <code class="docutils literal notranslate"><span class="pre">module_tests</span></code> workflow already executes your module’s unit tests,
+collects its coverage and runs its static analyses. If your module passes
+these steps, it is automatically part of the reports described below — this
+chapter only explains <em>how</em> that collection, aggregation and publishing
+happens.</p>
 </div>
-<section id="how-coverage-is-collected">
-<h2><span class="section-number">7.1. </span>How coverage is collected<a class="headerlink" href="#how-coverage-is-collected" title="Link to this heading">#</a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">test_and_docs</span></code> workflow runs
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/scripts/quality_runners.py">scripts/quality_runners.py</a>, which iterates
-over <strong>every</strong> module under <code class="docutils literal notranslate"><span class="pre">modules.target_sw</span></code> in <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> and, per
-module, runs its unit tests with coverage (<code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">coverage</span></code>) and then extracts
-a per-language summary. The driver is the module’s <code class="docutils literal notranslate"><span class="pre">metadata.langs</span></code>:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;cpp&quot;</span></code> → a C++ (lcov/genhtml) coverage run.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;rust&quot;</span></code> → a Rust coverage run.</p></li>
-</ul>
-<p>Both write into the two consolidated reports
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/unit_test_summary.md">docs/verification_report/unit_test_summary.md</a>
-and
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/coverage_summary.md">docs/verification_report/coverage_summary.md</a>.
-The same scoping metadata applies to both languages:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">metadata.code_root_path</span></code> — the target pattern that is instrumented and
-tested (<code class="docutils literal notranslate"><span class="pre">&#64;score_my_module&lt;code_root_path&gt;</span></code>).</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">metadata.extra_test_config</span></code> — extra <code class="docutils literal notranslate"><span class="pre">--flag</span></code> settings for the coverage run.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">metadata.exclude_test_targets</span></code> — targets excluded from the run.</p></li>
-</ul>
-<p>So for most modules <strong>no extra wiring is needed</strong> — declaring the language in
-<code class="docutils literal notranslate"><span class="pre">metadata.langs</span></code> (Step 1) is what enrolls the module into coverage.</p>
+<section id="how-unit-test-coverage-and-static-analysis-results-are-collected">
+<h2><span class="section-number">7.1. </span>How unit-test, coverage and static analysis results are collected<a class="headerlink" href="#how-unit-test-coverage-and-static-analysis-results-are-collected" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">scripts/module_tests.py</span> <span class="pre">run</span> <span class="pre">&lt;module&gt;</span></code> (Step 3) leaves one report per module:
+the JUnit <code class="docutils literal notranslate"><span class="pre">test.xml</span></code> files of the run and, for the modules with coverage
+enabled, the coverage export. The <code class="docutils literal notranslate"><span class="pre">codeql</span></code> and <code class="docutils literal notranslate"><span class="pre">lint</span></code> commands of Step 8 add
+the SARIF files of the analyses. <code class="docutils literal notranslate"><span class="pre">module_tests.yml</span></code> uploads each report as an
+artifact; <code class="docutils literal notranslate"><span class="pre">test_and_docs.yml</span></code> downloads them all and runs:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>scripts/module_tests.py<span class="w"> </span>report<span class="w"> </span>_module_reports
+</pre></div>
+</div>
+<p>Coverage is measured only for the modules listed in <code class="docutils literal notranslate"><span class="pre">COVERAGE_MODULES</span></code> in
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/scripts/module_tests.py">scripts/module_tests.py</a>,
+i.e. modules whose integrated version uses <code class="docutils literal notranslate"><span class="pre">coverage_tool</span></code>
+(<code class="docutils literal notranslate"><span class="pre">&#64;score_coverage</span></code>). For them the test run is a <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">coverage</span></code> with the
+module’s <code class="docutils literal notranslate"><span class="pre">llvm_cov</span></code> configuration; the others run <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">test</span></code> and appear in
+the unit-test table only. To enrol your module, provide an <code class="docutils literal notranslate"><span class="pre">llvm_cov</span></code> config
+and <code class="docutils literal notranslate"><span class="pre">coverage_tool</span></code> in your module and add it to <code class="docutils literal notranslate"><span class="pre">COVERAGE_MODULES</span></code> once a
+version with them is integrated.</p>
 </section>
 <section id="where-the-results-are-exported">
 <h2><span class="section-number">7.2. </span>Where the results are exported<a class="headerlink" href="#where-the-results-are-exported" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">quality_runners.py</span></code> does not only run the tests and coverage — it parses the
-output per module and <strong>exports the results</strong> in three forms:</p>
+<p><code class="docutils literal notranslate"><span class="pre">module_tests.py</span> <span class="pre">report</span></code> <strong>exports the results</strong> in four forms:</p>
 <ul class="simple">
-<li><p><strong>Markdown summaries committed into the docs.</strong> A unit-test execution table
-and a coverage table are written to
+<li><p><strong>Markdown summaries in the docs.</strong> A unit-test execution table, a coverage
+table and a static analysis table are written to
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/unit_test_summary.md">docs/verification_report/unit_test_summary.md</a>
-(columns: module, passed, failed, skipped, total) and
+(columns: module, status, passed, failed, skipped, total),
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/coverage_summary.md">docs/verification_report/coverage_summary.md</a>
-(columns: module, lines, functions, branches). These two files are pulled into
-the published documentation by
+(columns: module, status, lines, functions, branches) and
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/static_analysis_summary.md">docs/verification_report/static_analysis_summary.md</a>
+(columns: module, status, codeql, lint). These files are
+pulled into the published documentation by
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/platform_verification_report.rst">docs/verification_report/platform_verification_report.rst</a>,
-so every module’s unit-test and coverage numbers appear in the
-<strong>Platform Verification Report</strong> on the docs site.</p></li>
-<li><p><strong>Detailed HTML coverage reports.</strong> The per-module <code class="docutils literal notranslate"><span class="pre">genhtml</span></code> / Rust coverage
-HTML is written under the coverage output directory
-(<code class="docutils literal notranslate"><span class="pre">artifacts/coverage/cpp/&lt;module&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">artifacts/coverage/rust/&lt;module&gt;</span></code>
-by default; override with <code class="docutils literal notranslate"><span class="pre">--coverage-output-dir</span></code>).</p></li>
-<li><p><strong>CI job summary.</strong> In CI the <code class="docutils literal notranslate"><span class="pre">test_and_docs</span></code> workflow additionally appends
-the two markdown summaries to the GitHub Actions <strong>job summary</strong>
-(<code class="docutils literal notranslate"><span class="pre">$GITHUB_STEP_SUMMARY</span></code>), so the pass/fail and coverage tables are visible
-directly on the workflow run.</p></li>
+so every module’s numbers appear in the
+<strong>Platform Verification Report</strong> on the docs site. A module without a report
+is listed as failed, not left out.</p></li>
+<li><p><strong>Component coverage.</strong> The modules’ LCOV files are combined into
+<code class="docutils literal notranslate"><span class="pre">coverage-report/coverage_report.dat</span></code> for the documentation build, see
+below. Each module report also contains the detailed HTML coverage report.</p></li>
+<li><p><strong>Static analysis findings.</strong> The modules’ SARIF files are copied to
+<code class="docutils literal notranslate"><span class="pre">static-analysis-report/&lt;module&gt;+/</span></code>, from which docs-as-code renders the
+static analysis section of each module verification report.</p></li>
+<li><p><strong>CI job summary.</strong> Each module job and the <code class="docutils literal notranslate"><span class="pre">report</span></code> step append their
+summaries to the GitHub Actions <strong>job summary</strong> (<code class="docutils literal notranslate"><span class="pre">$GITHUB_STEP_SUMMARY</span></code>),
+so failed targets and the tables are visible directly on the workflow run.</p></li>
 </ul>
 </section>
-<section id="c-coverage">
-<h2><span class="section-number">7.3. </span>C++ coverage<a class="headerlink" href="#c-coverage" title="Link to this heading">#</a></h2>
-<p>If your module declares <code class="docutils literal notranslate"><span class="pre">cpp</span></code> in <code class="docutils literal notranslate"><span class="pre">metadata.langs</span></code>, <code class="docutils literal notranslate"><span class="pre">quality_runners.py</span></code>
-runs <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">coverage</span></code> over <code class="docutils literal notranslate"><span class="pre">&#64;score_my_module&lt;code_root_path&gt;</span></code> and produces an
-HTML/lcov report via <code class="docutils literal notranslate"><span class="pre">genhtml</span></code> (the <code class="docutils literal notranslate"><span class="pre">lcov</span></code> package must be present — CI
-installs it; locally <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt-get</span> <span class="pre">install</span> <span class="pre">-y</span> <span class="pre">lcov</span></code>). The line/function/branch
-numbers land in <code class="docutils literal notranslate"><span class="pre">coverage_summary.md</span></code>. To make your module’s C++ coverage
-meaningful:</p>
-<ol class="arabic">
-<li><p>Ensure <code class="docutils literal notranslate"><span class="pre">metadata.langs</span></code> contains <code class="docutils literal notranslate"><span class="pre">&quot;cpp&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">metadata.code_root_path</span></code>
-points at the instrumented source root.</p></li>
-<li><p>Use <code class="docutils literal notranslate"><span class="pre">metadata.exclude_test_targets</span></code> to drop tests that should not count
-(e.g. examples, flaky or environment-specific targets).</p></li>
-<li><p>Reproduce a single module’s run locally with:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>scripts/quality_runners.py<span class="w"> </span>--modules-to-test<span class="w"> </span>score_my_module
-</pre></div>
-</div>
-</li>
-</ol>
-</section>
-<section id="rust-coverage">
-<h2><span class="section-number">7.4. </span>Rust coverage<a class="headerlink" href="#rust-coverage" title="Link to this heading">#</a></h2>
-<p>If your module declares <code class="docutils literal notranslate"><span class="pre">rust</span></code> in <code class="docutils literal notranslate"><span class="pre">metadata.langs</span></code>, the
-<code class="docutils literal notranslate"><span class="pre">rust_coverage_report</span></code> target is generated automatically into
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/rust_coverage/BUILD">rust_coverage/BUILD</a> by step 1.2 — no manual action
-is needed. Tune <code class="docutils literal notranslate"><span class="pre">metadata.exclude_test_targets</span></code> and
-<code class="docutils literal notranslate"><span class="pre">metadata.rust_coverage_config</span></code> in <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> to control what is
-measured. Build a single module’s report with:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bazel<span class="w"> </span>run<span class="w"> </span>//rust_coverage:rust_coverage_score_my_module
-</pre></div>
-</div>
-</section>
 <section id="component-coverage-in-the-documentation">
-<h2><span class="section-number">7.5. </span>Component coverage in the documentation<a class="headerlink" href="#component-coverage-in-the-documentation" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">scripts/module_tests.py</span></code> uses <code class="docutils literal notranslate"><span class="pre">--config=llvm_cov</span></code> and exports reports through
-<code class="docutils literal notranslate"><span class="pre">&#64;score_coverage//:generate_coverage_html</span></code> for the integrated Baselibs,
-Persistency, Logging, Kyron, Lifecycle and Time versions. Communication and Config
-Management run their unit tests without coverage until a version using
-<code class="docutils literal notranslate"><span class="pre">coverage_tool</span></code> is integrated; the
-activation points are commented in <code class="docutils literal notranslate"><span class="pre">COVERAGE_MODULES</span></code> in the script.</p>
+<h2><span class="section-number">7.3. </span>Component coverage in the documentation<a class="headerlink" href="#component-coverage-in-the-documentation" title="Link to this heading">#</a></h2>
+<p>For every module in <code class="docutils literal notranslate"><span class="pre">COVERAGE_MODULES</span></code>, <code class="docutils literal notranslate"><span class="pre">scripts/module_tests.py</span></code> uses
+<code class="docutils literal notranslate"><span class="pre">--config=llvm_cov</span></code> and exports the report through
+<code class="docutils literal notranslate"><span class="pre">&#64;score_coverage//:generate_coverage_html</span></code>. The other modules run their unit
+tests without coverage until a version using <code class="docutils literal notranslate"><span class="pre">coverage_tool</span></code> is integrated;
+the script lists them as comments in <code class="docutils literal notranslate"><span class="pre">COVERAGE_MODULES</span></code>, ready to be enabled.</p>
 <p>The export uses <code class="docutils literal notranslate"><span class="pre">COVERAGE_THRESHOLD=0</span></code> to collect evidence without adding a
 percentage gate. It contains plain LCOV at <code class="docutils literal notranslate"><span class="pre">coverage/coverage_report.dat</span></code> and
 the detailed HTML report. Source paths are translated to the reference
@@ -635,18 +600,46 @@ bazel<span class="w"> </span>run<span class="w"> </span>//:docs_shim
 </div>
 </section>
 <section id="verification-status-reports">
-<h2><span class="section-number">7.6. </span>Verification &amp; status reports<a class="headerlink" href="#verification-status-reports" title="Link to this heading">#</a></h2>
-<p>The consolidated reports live under
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/tree/main/docs/verification_report">docs/verification_report</a>, the S-CORE v1.x target under
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/tree/main/docs/s_core_v_1/roadmap">docs/s_core_v_1/roadmap</a>
-and the release-wide progress overview next to the release notes under
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/tree/main/docs/s_core_v_1/releases">docs/s_core_v_1/releases</a>.
-Your module appears in the platform and module
-verification reports as soon as its documentation is part of the build. Once it
-is listed in the <code class="docutils literal notranslate"><span class="pre">target_sw</span></code> section of <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> it also gets a
-colour slot in the per-release progress charts of
-<code class="docutils literal notranslate"><span class="pre">docs/s_core_v_1/releases/progress_overview.rst</span></code> with the next refresh.
-The full catalogue of reports is under <a class="reference internal" href="reference.html#reports"><span class="std std-ref">Reports</span></a>.</p>
+<h2><span class="section-number">7.4. </span>Verification &amp; status reports<a class="headerlink" href="#verification-status-reports" title="Link to this heading">#</a></h2>
+<p>Besides the unit-test, coverage and static analysis summaries, your module
+shows up in these reports:</p>
+<ul class="simple">
+<li><p><strong>Platform Verification Report</strong>
+(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/platform_verification_report.rst">docs/verification_report/platform_verification_report.rst</a>)
+— starts with the verification overview, one row per feature with
+requirement status, test coverage, line and branch coverage and work
+products, followed by the detailed report of the docs-as-code
+<code class="docutils literal notranslate"><span class="pre">platform_verification_report</span></code> template. Both are rendered from the needs
+of the documentation build, so your module’s requirements, architecture,
+inspections and coverage are included automatically once its documentation is
+mounted (Step 2).</p></li>
+<li><p><strong>Module Verification Reports</strong>
+(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/modules/index.rst">docs/verification_report/modules/index.rst</a>)
+— each module provides its own <code class="docutils literal notranslate"><span class="pre">module_verification_report</span></code> page in its
+documentation; the integration only links it and fills in the coverage and
+static analysis sections from the results above. <strong>Add your module’s report
+to that index by hand</strong>, with the path under which its documentation is
+mounted, e.g.
+<code class="docutils literal notranslate"><span class="pre">/modules/functional_modules/score_my_module/verification_report/module_verification_report</span></code>.</p></li>
+<li><p><strong>Integration status dashboard</strong>
+(<a class="reference external" href="../status_dashboard.html">status_dashboard.html</a>) — generated by
+<code class="docutils literal notranslate"><span class="pre">test_and_docs.yml</span></code> from <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code>; every listed module appears
+automatically.</p></li>
+<li><p><strong>Release-wide progress overview</strong>
+(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/docs/s_core_v_1/releases/progress_overview.rst">docs/s_core_v_1/releases/progress_overview.rst</a>)
+— per-release trend charts. The module list is derived from the
+<code class="docutils literal notranslate"><span class="pre">target_sw</span></code> section of <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code>, but the charts are only
+updated when someone refreshes them with <code class="docutils literal notranslate"><span class="pre">scripts/progress_overview/</span></code>.</p></li>
+<li><p><strong>Release notes</strong>
+(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/tree/main/docs/s_core_v_1/releases">docs/s_core_v_1/releases</a>)
+— the module tables of the next release note are generated from
+<code class="docutils literal notranslate"><span class="pre">known_good.json</span></code>.</p></li>
+</ul>
+<p>The S-CORE v1.0 target
+(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/docs/s_core_v_1/roadmap/roadmap.rst">docs/s_core_v_1/roadmap/roadmap.rst</a>)
+lists the modules in scope for S-CORE v1.0. It is maintained by hand and is not
+changed by integrating a module. The full catalogue of reports is under
+<a class="reference internal" href="reference.html#reports"><span class="std std-ref">Reports</span></a>.</p>
 </section>
 </section>
 
@@ -697,12 +690,10 @@ The full catalogue of reports is under <a class="reference internal" href="refer
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-coverage-is-collected">7.1. How coverage is collected</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-unit-test-coverage-and-static-analysis-results-are-collected">7.1. How unit-test, coverage and static analysis results are collected</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-the-results-are-exported">7.2. Where the results are exported</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-coverage">7.3. C++ coverage</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rust-coverage">7.4. Rust coverage</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#component-coverage-in-the-documentation">7.5. Component coverage in the documentation</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verification-status-reports">7.6. Verification &amp; status reports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#component-coverage-in-the-documentation">7.3. Component coverage in the documentation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verification-status-reports">7.4. Verification &amp; status reports</a></li>
 </ul>
   </nav></div>
 

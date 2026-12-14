@@ -186,7 +186,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../s_core_v_1/roadmap/roadmap.html">
-    S-CORE v1.x
+    S-CORE v1.0
   </a>
 </li>
 
@@ -342,7 +342,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../s_core_v_1/roadmap/roadmap.html">
-    S-CORE v1.x
+    S-CORE v1.0
   </a>
 </li>
 
@@ -527,6 +527,8 @@ starts and runs end to end, and verify stakeholder requirements.</p></li>
 White-box tests against the module APIs. They check specific behaviour in
 depth and verify feature requirements.</p></li>
 </ul>
+<p>In addition, a module’s own integration test suites can run from the
+integration, see <a class="reference internal" href="#module-integration-tests"><span class="std std-ref">Module integration tests</span></a>.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 20.0%" />
@@ -612,11 +614,34 @@ the feature requirement it verifies with <code class="docutils literal notransla
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bazel<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--config<span class="o">=</span>linux-x86_64<span class="w"> </span>//feature_integration_tests/test_cases:fit
 </pre></div>
 </div>
+</section>
+<section id="module-integration-tests">
+<span id="id3"></span><h2><span class="section-number">6.4. </span>Module integration tests<a class="headerlink" href="#module-integration-tests" title="Link to this heading">#</a></h2>
+<p>A module that has its own integration or component test suites can have them
+run from the integration, against the integration’s dependency set. Declare them
+in <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"integration_test_targets"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"//tests/integration/..."</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"integration_test_config"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"flaky_test_attempts=3"</span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">test_and_docs.yml</span></code> runs them on the Linux host for every module that declares
+them:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>scripts/quality_runners.py<span class="w"> </span>--integration-tests
+<span class="c1"># per module:</span>
+<span class="c1"># bazel test --config=linux-x86_64 --&lt;integration_test_config&gt; @score_my_module&lt;target&gt;</span>
+</pre></div>
+</div>
+<p>The targets and flags come from <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> and not from the workflow
+YAML, so a pull request that bumps a module can adjust them in the same change.
+Tests that link requirements this way also show up in the documentation, as the
+step runs before the docs build.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><strong>Planned consolidation.</strong> The FITs run only on the Linux host and the PITs
-only on the Linux x86_64 and QNX x86_64 images. Both should run against <strong>all
-four target images</strong> (Linux x86_64, QNX, AutoSD, EBcLfSA aarch64).</p>
+<p><strong>Planned consolidation.</strong> The FITs and the module integration tests run only
+on the Linux host and the PITs only on the Linux x86_64 and QNX x86_64 images.
+They should run against <strong>all target images</strong>.</p>
 </div>
 </section>
 </section>
@@ -671,6 +696,7 @@ four target images</strong> (Linux x86_64, QNX, AutoSD, EBcLfSA aarch64).</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-levels-of-integration-tests">6.1. Two levels of integration tests</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">6.2. Platform integration tests</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">6.3. Feature integration tests</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-integration-tests">6.4. Module integration tests</a></li>
 </ul>
   </nav></div>
 
