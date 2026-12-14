@@ -63,6 +63,16 @@ Experimental) is explained in `DR-003-Strat: Module Maturity Classification <htt
    open actions and recommendations are listed in the
    `process description release note v2.3.0 <https://github.com/eclipse-score/process_description/blob/v2.3.1/process/release_notes/release_note_v_2_3_0.rst>`__.
 
+.. important::
+
+   **Quality statement:** This platform release is approved with known quality
+   deviations. Quality spot checks identified inconsistencies and gaps; the
+   release is therefore not fully conformant with the defined quality process.
+   The findings must be documented, assessed and addressed.
+
+   This approval does not imply that all quality checks have been completed
+   or passed.
+
 .. note::
 
    **Maturity level names swapped (Experimental ↔ Preview):** In earlier
