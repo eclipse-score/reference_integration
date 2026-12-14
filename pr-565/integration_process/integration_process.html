@@ -518,8 +518,9 @@ reporting (documentation, coverage and verification reports).</p>
 <section id="what-integration-means-here">
 <h2>What “integration” means here<a class="headerlink" href="#what-integration-means-here" title="Link to this heading">#</a></h2>
 <p>The Reference Integration is a single <a class="reference external" href="https://bazel.build/external/overview#bzlmod">Bazel (bzlmod)</a>
-build that pulls every S-CORE module together at a defined commit, builds them
-against each other and runs their tests, showcases and reports.</p>
+build that pulls every S-CORE module together at a defined release version or
+commit, builds them against each other and runs their tests, showcases and
+reports.</p>
 <p>Integrating a module is <strong>incremental</strong>: each step below builds on the previous
 one and <em>extends the reach</em> of your module a little further into the
 integration. You climb the ladder only as far as your module needs — a pure
@@ -539,14 +540,14 @@ organization and is a <strong>bzlmod module</strong>, i.e. it has a top-level
 <li><p>The module name follows the <code class="docutils literal notranslate"><span class="pre">score_&lt;name&gt;</span></code> convention (e.g.
 <code class="docutils literal notranslate"><span class="pre">score_communication</span></code>). The same name is used as the Bazel
 <code class="docutils literal notranslate"><span class="pre">bazel_dep</span></code> / repository name (<code class="docutils literal notranslate"><span class="pre">&#64;score_&lt;name&gt;//...</span></code>).</p></li>
-<li><p>Your module is registered in the
-<a class="reference external" href="https://github.com/eclipse-score/bazel_registry">S-CORE Bazel registry</a> so
-that it can be resolved as a <code class="docutils literal notranslate"><span class="pre">bazel_dep</span></code> during the integration.</p></li>
-<li><p>The module builds and tests pass standalone on all four currently supported
-target platforms: Linux <code class="docutils literal notranslate"><span class="pre">x86_64</span></code>, QNX 8 <code class="docutils literal notranslate"><span class="pre">x86_64</span></code>, Red Hat AutoSD
-<code class="docutils literal notranslate"><span class="pre">x86_64</span></code> and EB corbos Linux (Safety Apps) <code class="docutils literal notranslate"><span class="pre">aarch64</span></code>.</p></li>
-<li><p>You know the commit hash you want to pin (the integration always pins an exact
-commit, never a floating branch).</p></li>
+<li><p>Your module is released to the
+<a class="reference external" href="https://github.com/eclipse-score/bazel_registry">S-CORE Bazel registry</a>, so
+that the integration can pin it by <code class="docutils literal notranslate"><span class="pre">version</span></code>. Until its first release it can
+be pinned to an exact commit (<code class="docutils literal notranslate"><span class="pre">hash</span></code>) instead.</p></li>
+<li><p>The module builds and its unit tests pass standalone on Linux <code class="docutils literal notranslate"><span class="pre">x86_64</span></code>, and
+it builds for the target platforms listed in <a class="reference internal" href="step_4_platforms.html#supported-platforms"><span class="std std-ref">Supported target platforms</span></a>.</p></li>
+<li><p>You know the release version (preferred) or the commit hash you want to pin.
+The integration never follows a floating branch.</p></li>
 </ul>
 </section>
 <section id="the-integration-steps">
@@ -568,13 +569,14 @@ little further into the integration:</p>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="step_3_unit_tests.html">3. Step 3 — Get compiled and unit-tested on the default platform</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="step_3_unit_tests.html#what-you-can-tune-from-known-good-json">3.1. What you can tune from <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="step_3_unit_tests.html#reproduce-locally">3.2. Reproduce locally</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="step_4_platforms.html">4. Step 4 — Get built and tested on the target platforms</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="step_4_platforms.html#run-any-image-locally-in-qemu">4.1. Run any image locally in QEMU</a></li>
-<li class="toctree-l2"><a class="reference internal" href="step_4_platforms.html#two-ways-to-get-your-module-onto-the-images">4.2. Two ways to get your module onto the images</a></li>
-<li class="toctree-l2"><a class="reference internal" href="step_4_platforms.html#add-a-runtime-showcase">4.3. Add a runtime showcase</a></li>
-<li class="toctree-l2"><a class="reference internal" href="step_4_platforms.html#deploy-a-component-as-part-of-the-platform">4.4. Deploy a component as part of the platform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step_4_platforms.html#run-any-image-locally">4.1. Run any image locally</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step_4_platforms.html#getting-your-module-onto-the-images">4.2. Getting your module onto the images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step_4_platforms.html#deploy-your-module-as-part-of-the-platform">4.3. Deploy your module as part of the platform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step_4_platforms.html#add-a-showcase-application">4.4. Add a showcase application</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="step_5_component_tests.html">5. Step 5 — Add component tests</a></li>
@@ -582,20 +584,19 @@ little further into the integration:</p>
 <li class="toctree-l2"><a class="reference internal" href="step_6_integration_tests.html#two-levels-of-integration-tests">6.1. Two levels of integration tests</a></li>
 <li class="toctree-l2"><a class="reference internal" href="step_6_integration_tests.html#id1">6.2. Platform integration tests</a></li>
 <li class="toctree-l2"><a class="reference internal" href="step_6_integration_tests.html#id2">6.3. Feature integration tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step_6_integration_tests.html#module-integration-tests">6.4. Module integration tests</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="step_7_reporting.html">7. Step 7 — Add coverage and verification reports</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="step_7_reporting.html#how-coverage-is-collected">7.1. How coverage is collected</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step_7_reporting.html#how-unit-test-coverage-and-static-analysis-results-are-collected">7.1. How unit-test, coverage and static analysis results are collected</a></li>
 <li class="toctree-l2"><a class="reference internal" href="step_7_reporting.html#where-the-results-are-exported">7.2. Where the results are exported</a></li>
-<li class="toctree-l2"><a class="reference internal" href="step_7_reporting.html#c-coverage">7.3. C++ coverage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="step_7_reporting.html#rust-coverage">7.4. Rust coverage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="step_7_reporting.html#component-coverage-in-the-documentation">7.5. Component coverage in the documentation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="step_7_reporting.html#verification-status-reports">7.6. Verification &amp; status reports</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step_7_reporting.html#component-coverage-in-the-documentation">7.3. Component coverage in the documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step_7_reporting.html#verification-status-reports">7.4. Verification &amp; status reports</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="step_8_code_quality.html">8. Step 8 — Code quality</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="step_8_code_quality.html#what-runs-today">8.1. What runs today</a></li>
-<li class="toctree-l2"><a class="reference internal" href="step_8_code_quality.html#generated-reports">8.2. Generated reports</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step_8_code_quality.html#static-analysis-per-module">8.1. Static analysis per module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step_8_code_quality.html#further-checks">8.2. Further checks</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="checklist.html">9. Checklist</a></li>
