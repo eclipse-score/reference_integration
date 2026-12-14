@@ -43,7 +43,7 @@ This document provides an overview of the changes, improvements, and bug fixes
 included in the software platform release version v1.0.0 as compared to the
 previous platform release (v0.10.0).
 
-.. figure:: /s_core_v_1/releases/_assets/architecture_v1_0.svg
+.. figure:: /releases/_assets/architecture_v1_0.svg
    :width: 50%
    :alt: S-CORE v1.0 reference integration architecture
 
