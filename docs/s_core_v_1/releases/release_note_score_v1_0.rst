@@ -370,39 +370,26 @@ Action required: update links to the renamed or removed IDs.
 Baselibs
 ~~~~~~~~
 
-- **Stricter JSON parsing:** ``JsonParser`` rejects duplicate object member
-  names, numbers outside the RFC 8259 grammar (e.g. ``01``, ``+1``, ``.5``), raw
-  control characters in strings, leading/repeated/trailing/lone commas and
-  missing array or object entries, nesting deeper than 64 levels, and in
-  ``FromFile`` non-regular files and files larger than 64 MiB; error codes are
-  more specific (``kIoError``, ``kOutOfRange``, ``kInvalidValue``).
-  ``FromJsonAny`` now deserializes JSON ``null`` into an empty
-  ``std::optional<T>`` (including ``std::optional<Any>``). This applies to
-  every module that reads JSON configuration with Baselibs
-  (`baselibs#785 <https://github.com/eclipse-score/baselibs/pull/785>`__,
-  `baselibs#827 <https://github.com/eclipse-score/baselibs/pull/827>`__,
-  `baselibs#809 <https://github.com/eclipse-score/baselibs/pull/809>`__,
-  `baselibs#788 <https://github.com/eclipse-score/baselibs/pull/788>`__,
-  `baselibs#854 <https://github.com/eclipse-score/baselibs/pull/854>`__,
-  `baselibs#1136 <https://github.com/eclipse-score/baselibs/pull/1136>`__,
-  `baselibs#1152 <https://github.com/eclipse-score/baselibs/pull/1152>`__).
-- **JSON headers:** the data model headers are public under ``score/json/``;
-  ``score/json/internal/model/*`` was removed
-  (`baselibs#812 <https://github.com/eclipse-score/baselibs/pull/812>`__,
-  `baselibs#902 <https://github.com/eclipse-score/baselibs/pull/902>`__).
-- **Removed flags:** ``//score/json:base_library`` and the logging flags
-  ``//score/mw/log/detail/flags:KFile_Logging`` and ``:config_KFile_Logging``
-  (now in Logging)
-  (`baselibs#904 <https://github.com/eclipse-score/baselibs/pull/904>`__,
-  `baselibs#861 <https://github.com/eclipse-score/baselibs/pull/861>`__).
-- **SHA-1 removed** from ``score/hash``
-  (`baselibs#765 <https://github.com/eclipse-score/baselibs/pull/765>`__).
-- **Rust log examples moved** to ``examples/integration``
-  (`baselibs#836 <https://github.com/eclipse-score/baselibs/pull/836>`__).
-
-Action required: make JSON configuration files valid RFC 8259 without
-duplicate keys or trailing commas; include ``score/json/<header>.h``; remove
-the deleted flags from configurations; use another hash algorithm than SHA-1.
+- **Stricter JSON parsing and error reporting:** ``JsonParser`` now enforces
+  stricter RFC 8259 syntax (rejecting duplicate keys, malformed numbers, raw
+  control characters, invalid or trailing commas, and nesting deeper than 64
+  levels; hexadecimal integers remain supported), restricts ``FromFile`` to
+  regular files up to 64 MiB, and reports more specific ``score::json::Error``
+  codes across parsing, writing, and numeric conversions. ``FromJsonAny`` now
+  deserializes JSON ``null`` into an empty ``std::optional<T>``.
+- **JSON headers and literal:** the data model headers moved to public
+  ``score/json/`` paths (``score/json/internal/model/*`` was removed), and
+  ``score::json::operator""_json`` is deprecated in favor of
+  ``//score/json:json_literals``.
+- **Removed build flags:** ``//score/json:base_library`` and the logging flag
+  ``//score/mw/log/detail/flags:KFile_Logging`` (now in Logging) were removed.
+- **Hash:** SHA-1 support was removed from ``score/hash``, and
+  ``TypedHash::FromAny`` now returns ``Error::kWrongType`` for non-string JSON
+  values.
+- **Other API and layout changes:** ``StaticDestructionGuard`` is now
+  non-copyable and non-movable, ``score/serialization`` limits nested struct
+  traversal to 16 levels, and the logging examples moved to
+  ``examples/integration``.
 
 Communication
 ~~~~~~~~~~~~~
