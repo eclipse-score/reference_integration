@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Contracts &#8212; REF_INT  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/score.css?v=5737673c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/score_needs.css?v=6a6a7ab0" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/score_design.css?v=f381fa98" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/modern.css?v=c1bc121d" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=89f02737" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
+    <script src="../../../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
+    <script src="../../../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'modules/process_methods_tools/score_itf/reference/contracts';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://eclipse-score.github.io/reference_integration/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Bazel Macros and Rules" href="bazel_macros.html" />
+    <link rel="prev" title="Reference" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/Eclipse-S-CORE-colour-horizontal.png" class="logo__image only-light" alt="Eclipse S-CORE documentation - Home"/>
+    <img src="../../../../_static/Eclipse-S-CORE-dark.png" class="logo__image only-dark pst-js-only" alt="Eclipse S-CORE documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../index.html">
+    Modules
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../verification_report/index.html">
+    Verification Reports
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../status_dashboard.html">
+    Integration Status
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../s_core_v_1/roadmap/roadmap.html">
+    S-CORE v1.x
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../s_core_v_1/releases/releases.html">
+    Releases
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../integration_process/integration_process.html">
+    Integration Process
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/eclipse-score" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../index.html">
+    Modules
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../verification_report/index.html">
+    Verification Reports
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../status_dashboard.html">
+    Integration Status
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../s_core_v_1/roadmap/roadmap.html">
+    S-CORE v1.x
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../s_core_v_1/releases/releases.html">
+    Releases
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../integration_process/integration_process.html">
+    Integration Process
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/eclipse-score" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../functional_modules/index.html">Functional Modules</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../index.html">Process, Methods, and Tools</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../index.html">Score ITF</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../how-to/start_here.html">Start here</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/tutorial.html">Tutorial</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/index.html">How To</a></li>
+<li class="toctree-l3 current active has-children"><a class="reference internal" href="index.html">Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4 current active"><a aria-current="page" class="current reference internal" href="#">Contracts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bazel_macros.html">Bazel Macros and Rules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="plugins.html">Packs</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/index.html">Concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../decisions/index.html">Decisions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual/index.html">Manual</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release/index.html">Release Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../safety_mgt/index.html">Safety Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../security_mgt/index.html">Security Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../verification_report/index.html">Verification Report</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../score_docs_as_code/index.html">Docs-As-Code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../score_process_description/index.html">Process description</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Modules</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Process, Methods, and Tools</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Score ITF</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Contracts</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <!--
+*******************************************************************************
+Copyright (c) 2026 Contributors to the Eclipse Foundation
+See the NOTICE file(s) distributed with this work for additional
+information regarding copyright ownership.
+This program and the accompanying materials are made available under the
+terms of the Apache License Version 2.0 which is available at
+https://www.apache.org/licenses/LICENSE-2.0
+SPDX-License-Identifier: Apache-2.0
+*******************************************************************************
+-->
+<section id="contracts">
+<h1>Contracts<a class="headerlink" href="#contracts" title="Link to this heading">#</a></h1>
+<p>This page is generated from the supported contract definitions (<code class="docutils literal notranslate"><span class="pre">score/itf/packs/*/contracts/*.yaml</span></code>) and the
+packs’ code. Do not edit it by hand: run
+<code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">run</span> <span class="pre">//score/itf/cli:itf</span> <span class="pre">--</span> <span class="pre">contracts</span> <span class="pre">reference</span> <span class="pre">--output</span> <span class="pre">docs/reference/contracts.md</span></code>.</p>
+<p>ITF knows no contracts: a contract is a name two parts agree on. These are the ones the ITF team maintains for
+its own packs, as a supported set and not as a standard. A <strong>capability contract</strong> is fulfilled by a capability
+factory (<code class="docutils literal notranslate"><span class="pre">&#64;capability</span></code>) and used in a test through a role; a <strong>state contract</strong> is made true by an action
+(<code class="docutils literal notranslate"><span class="pre">&#64;state</span></code>) and listed under <code class="docutils literal notranslate"><span class="pre">goals:</span></code>. A definition adds meaning, a version, members, a suggested role, a
+stability and a conformance suite. <code class="docutils literal notranslate"><span class="pre">itf</span> <span class="pre">contracts</span> <span class="pre">map</span></code> shows every contract in use, with its disagreements.</p>
+<section id="index">
+<h2>Index<a class="headerlink" href="#index" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Contract</p></th>
+<th class="head"><p>Kind</p></th>
+<th class="head"><p>Stability</p></th>
+<th class="head"><p>Summary</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">application.running</span></code></p></td>
+<td><p>state</p></td>
+<td><p>stable</p></td>
+<td><p>The application under test is running on the target.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">capture.running</span></code></p></td>
+<td><p>state</p></td>
+<td><p>stable</p></td>
+<td><p>A packet capture is running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">console.open</span></code></p></td>
+<td><p>state</p></td>
+<td><p>stable</p></td>
+<td><p>A console is open and recording.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">descriptor.credentials</span></code></p></td>
+<td><p>capability</p></td>
+<td><p>stable</p></td>
+<td><p>How to log in: a user and a password or a key file.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">descriptor.endpoint</span></code></p></td>
+<td><p>capability</p></td>
+<td><p>stable</p></td>
+<td><p>Where a service listens: a host and a TCP port.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">diagnostics.core_dump</span></code></p></td>
+<td><p>capability</p></td>
+<td><p>stable</p></td>
+<td><p>Copy the target’s core files to the host, when the test or a policy decides to.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">exec.command</span></code></p></td>
+<td><p>capability</p></td>
+<td><p>stable</p></td>
+<td><p>Run one shell command and get its exit code and output.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">exec.console</span></code></p></td>
+<td><p>capability</p></td>
+<td><p>stable</p></td>
+<td><p>A console (UART, emulator serial port) whose output is recorded from the moment it opens.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">exec.process</span></code></p></td>
+<td><p>capability</p></td>
+<td><p>stable</p></td>
+<td><p>Start a program asynchronously and control it through a handle.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">exec.shell</span></code></p></td>
+<td><p>capability</p></td>
+<td><p>stable</p></td>
+<td><p>An open shell session with ITF’s original <code class="docutils literal notranslate"><span class="pre">Ssh</span></code> command API.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">files.transfer</span></code></p></td>
+<td><p>capability</p></td>
+<td><p>stable</p></td>
+<td><p>Copy files between the test host and the target.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">image.present</span></code></p></td>
+<td><p>state</p></td>
+<td><p>stable</p></td>
+<td><p>The software image under test is installed on the platform.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">logs.active</span></code></p></td>
+<td><p>state</p></td>
+<td><p>stable</p></td>
+<td><p>The session is subscribed to the target’s log stream.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">logs.on_target</span></code></p></td>
+<td><p>capability</p></td>
+<td><p>stable</p></td>
+<td><p>dlt-receive run on the target itself, started and stopped by the test.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">net.ping</span></code></p></td>
+<td><p>capability</p></td>
+<td><p>stable</p></td>
+<td><p>Ask whether a target answers ICMP echo, and wait for it to come up or go down.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">network.reachable</span></code></p></td>
+<td><p>state</p></td>
+<td><p>stable</p></td>
+<td><p>The target’s endpoint accepts connections from the test host.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">observe.capture</span></code></p></td>
+<td><p>capability</p></td>
+<td><p>stable</p></td>
+<td><p>A packet capture the test can start, stop and read.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">observe.logs</span></code></p></td>
+<td><p>capability</p></td>
+<td><p>stable</p></td>
+<td><p>Log messages the session receives from the target (DLT), searchable by the test.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">platform.instance</span></code></p></td>
+<td><p>capability</p></td>
+<td><p>stable</p></td>
+<td><p>The platform a target runs on, with a lifecycle the planner can bring up and observe.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">platform.up</span></code></p></td>
+<td><p>state</p></td>
+<td><p>stable</p></td>
+<td><p>The platform exists and is running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">shell.open</span></code></p></td>
+<td><p>state</p></td>
+<td><p>stable</p></td>
+<td><p>A shell session is connected and can run commands.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="application-running">
+<h2><code class="docutils literal notranslate"><span class="pre">application.running</span></code><a class="headerlink" href="#application-running" title="Link to this heading">#</a></h2>
+<p>State contract, version 1, stable. The application under test is running on the target.</p>
+<ul class="simple">
+<li><p>Defined in: <code class="docutils literal notranslate"><span class="pre">score.itf.contracts.definitions:</span> <span class="pre">application.running.yaml</span></code></p></li>
+</ul>
+<p>A project-level state: the pack set does not ship an action for it, a project or product pack delivers it (start the application, wait until it answers). A target file lists it as a goal and relates it to the platform and image states.</p>
+<section id="what-holding-means">
+<h3>What holding means<a class="headerlink" href="#what-holding-means" title="Link to this heading">#</a></h3>
+<p>Something the project defines, typically a health query on the application.</p>
+</section>
+<section id="see-also">
+<h3>See also<a class="headerlink" href="#see-also" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">platform.up</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">image.present</span></code></p></li>
+</ul>
+</section>
+<section id="actions-that-make-it-true">
+<h3>Actions that make it true<a class="headerlink" href="#actions-that-make-it-true" title="Link to this heading">#</a></h3>
+<p>None in the supported packs.</p>
+</section>
+<section id="conformance-checks">
+<h3>Conformance checks<a class="headerlink" href="#conformance-checks" title="Link to this heading">#</a></h3>
+<p>No checks defined.</p>
+</section>
+</section>
+<section id="capture-running">
+<h2><code class="docutils literal notranslate"><span class="pre">capture.running</span></code><a class="headerlink" href="#capture-running" title="Link to this heading">#</a></h2>
+<p>State contract, version 1, stable. A packet capture is running.</p>
+<ul class="simple">
+<li><p>Defined in: <code class="docutils literal notranslate"><span class="pre">score.itf.contracts.definitions:</span> <span class="pre">capture.running.yaml</span></code></p></li>
+</ul>
+<p>Delivered by the capture action of a pack (on the host or on a platform interface). Anything that sends the traffic under test should require it so the first packets are not lost.</p>
+<section id="id1">
+<span id="what-holding-means-1"></span><h3>What holding means<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<p>The capture process is alive.</p>
+</section>
+<section id="id2">
+<span id="see-also-1"></span><h3>See also<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">observe.capture</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">platform.up</span></code></p></li>
+</ul>
+</section>
+<section id="id3">
+<span id="actions-that-make-it-true-1"></span><h3>Actions that make it true<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pcap.start</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pcap.start_on_host</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sim.capture_start</span></code></p></li>
+</ul>
+</section>
+<section id="id4">
+<span id="conformance-checks-1"></span><h3>Conformance checks<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p>No checks defined.</p>
+</section>
+</section>
+<section id="console-open">
+<h2><code class="docutils literal notranslate"><span class="pre">console.open</span></code><a class="headerlink" href="#console-open" title="Link to this heading">#</a></h2>
+<p>State contract, version 1, stable. A console is open and recording.</p>
+<ul class="simple">
+<li><p>Defined in: <code class="docutils literal notranslate"><span class="pre">score.itf.contracts.definitions:</span> <span class="pre">console.open.yaml</span></code></p></li>
+</ul>
+<p>Delivered by the action that opens an exec.console node. From then on everything the console prints is recorded. Tests that read boot output rely on this state being reached before the target boots.</p>
+<section id="id5">
+<span id="what-holding-means-2"></span><h3>What holding means<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<p>The console reports it is open and its reader thread is alive.</p>
+</section>
+<section id="id6">
+<span id="see-also-2"></span><h3>See also<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">exec.console</span></code></p></li>
+</ul>
+</section>
+<section id="id7">
+<span id="actions-that-make-it-true-2"></span><h3>Actions that make it true<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">qemu.open_console</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">serial.open</span></code></p></li>
+</ul>
+</section>
+<section id="id8">
+<span id="conformance-checks-2"></span><h3>Conformance checks<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<p>No checks defined.</p>
+</section>
+</section>
+<section id="descriptor-credentials">
+<h2><code class="docutils literal notranslate"><span class="pre">descriptor.credentials</span></code><a class="headerlink" href="#descriptor-credentials" title="Link to this heading">#</a></h2>
+<p>Capability contract, version 1, stable. How to log in: a user and a password or a key file.</p>
+<ul class="simple">
+<li><p>Suggested role: <code class="docutils literal notranslate"><span class="pre">credentials</span></code></p></li>
+<li><p>Defined in: <code class="docutils literal notranslate"><span class="pre">score.itf.contracts.definitions:</span> <span class="pre">descriptor.credentials.yaml</span></code></p></li>
+</ul>
+<p>Data, not behaviour. Secrets are never printed: password and key_path are marked sensitive in config and redacted from plans. An empty password is a valid login on some development images.</p>
+<section id="members">
+<h3>Members<a class="headerlink" href="#members" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">user:</span> <span class="pre">str</span></code> (required): Account name.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">password:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code> (required): Password, or None when a key is used.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">key_path:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code> (required): Path of a private key file, or None when a password is used.</p></li>
+</ul>
+</section>
+<section id="guarantees">
+<h3>Guarantees<a class="headerlink" href="#guarantees" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>user is a non-empty string.</p></li>
+</ul>
+</section>
+<section id="id9">
+<span id="see-also-3"></span><h3>See also<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">descriptor.endpoint</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">exec.shell</span></code></p></li>
+</ul>
+</section>
+<section id="capability-factories-that-fulfil-it">
+<h3>Capability factories that fulfil it<a class="headerlink" href="#capability-factories-that-fulfil-it" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">net.key</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">net.password</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">qemu.credentials</span></code></p></li>
+</ul>
+</section>
+<section id="id10">
+<span id="conformance-checks-3"></span><h3>Conformance checks<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">user_is_a_nonempty_string</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">a_secret_is_a_string_or_none</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="descriptor-endpoint">
+<h2><code class="docutils literal notranslate"><span class="pre">descriptor.endpoint</span></code><a class="headerlink" href="#descriptor-endpoint" title="Link to this heading">#</a></h2>
+<p>Capability contract, version 1, stable. Where a service listens: a host and a TCP port.</p>
+<ul class="simple">
+<li><p>Suggested role: <code class="docutils literal notranslate"><span class="pre">endpoint</span></code></p></li>
+<li><p>Defined in: <code class="docutils literal notranslate"><span class="pre">score.itf.contracts.definitions:</span> <span class="pre">descriptor.endpoint.yaml</span></code></p></li>
+</ul>
+<p>Data, not behaviour. Clients (SSH, DLT, ping) take an endpoint and connect to it. Factories may take it from configuration (static), from a container’s address or published port, or from a virtual machine’s port forwarding, so a client never knows which.</p>
+<section id="id11">
+<span id="members-1"></span><h3>Members<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">host:</span> <span class="pre">str</span></code> (required): Address or name reachable from the test host.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">port:</span> <span class="pre">int</span></code> (required): TCP port, 1 to 65535.</p></li>
+</ul>
+</section>
+<section id="id12">
+<span id="guarantees-1"></span><h3>Guarantees<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>host is a non-empty string and port an integer in 1..65535.</p></li>
+</ul>
+</section>
+<section id="id13">
+<span id="see-also-4"></span><h3>See also<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">descriptor.credentials</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">net.ping</span></code></p></li>
+</ul>
+</section>
+<section id="id14">
+<span id="capability-factories-that-fulfil-it-1"></span><h3>Capability factories that fulfil it<a class="headerlink" href="#id14" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">docker.endpoint</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">net.endpoint</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">qemu.endpoint</span></code></p></li>
+</ul>
+</section>
+<section id="id15">
+<span id="conformance-checks-4"></span><h3>Conformance checks<a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">host_is_a_nonempty_string</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">port_is_a_valid_tcp_port</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="diagnostics-core-dump">
+<h2><code class="docutils literal notranslate"><span class="pre">diagnostics.core_dump</span></code><a class="headerlink" href="#diagnostics-core-dump" title="Link to this heading">#</a></h2>
+<p>Capability contract, version 1, stable. Copy the target’s core files to the host, when the test or a policy decides to.</p>
+<ul class="simple">
+<li><p>Suggested role: <code class="docutils literal notranslate"><span class="pre">core_dumps</span></code></p></li>
+<li><p>Defined in: <code class="docutils literal notranslate"><span class="pre">score.itf.contracts.definitions:</span> <span class="pre">diagnostics.core_dump.yaml</span></code></p></li>
+</ul>
+<p>Looks in the usual core file places of Linux and QNX targets with a command and copies each file found through file transfer, mirroring its target path. Collecting is explicit: the consumer chooses when.</p>
+<section id="id16">
+<span id="members-2"></span><h3>Members<a class="headerlink" href="#id16" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">collect(output_dir:</span> <span class="pre">str)</span> <span class="pre">-&gt;</span> <span class="pre">list[str]</span></code> (required): Copies the core files that are new or changed since the last collect into output_dir and returns their local paths; remote files are kept.</p></li>
+</ul>
+</section>
+<section id="id17">
+<span id="guarantees-2"></span><h3>Guarantees<a class="headerlink" href="#id17" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>A file is never written outside output_dir.</p></li>
+<li><p>A core file that has not changed is not copied twice.</p></li>
+</ul>
+</section>
+<section id="id18">
+<span id="see-also-5"></span><h3>See also<a class="headerlink" href="#id18" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">exec.command</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">files.transfer</span></code></p></li>
+</ul>
+</section>
+<section id="id19">
+<span id="capability-factories-that-fulfil-it-2"></span><h3>Capability factories that fulfil it<a class="headerlink" href="#id19" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">core_dump.collector</span></code></p></li>
+</ul>
+</section>
+<section id="id20">
+<span id="conformance-checks-5"></span><h3>Conformance checks<a class="headerlink" href="#id20" title="Link to this heading">#</a></h3>
+<p>No checks defined.</p>
+</section>
+</section>
+<section id="exec-command">
+<h2><code class="docutils literal notranslate"><span class="pre">exec.command</span></code><a class="headerlink" href="#exec-command" title="Link to this heading">#</a></h2>
+<p>Capability contract, version 1, stable. Run one shell command and get its exit code and output.</p>
+<ul class="simple">
+<li><p>Suggested role: <code class="docutils literal notranslate"><span class="pre">command</span></code></p></li>
+<li><p>Defined in: <code class="docutils literal notranslate"><span class="pre">score.itf.contracts.definitions:</span> <span class="pre">exec.command.yaml</span></code></p></li>
+</ul>
+<p>The simplest way to act on a target: hand over a command line, get back what happened. Where the command runs depends on the factory (the host, a container, over SSH, on a serial console). Do not rely on state persisting between calls: a factory may start a fresh shell each time, while a console keeps one session. Prefer a child shell (<code class="docutils literal notranslate"><span class="pre">sh</span> <span class="pre">-c</span> <span class="pre">'...'</span></code>) when a command must not affect the session.</p>
+<section id="id21">
+<span id="members-3"></span><h3>Members<a class="headerlink" href="#id21" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">exec(command:</span> <span class="pre">str,</span> <span class="pre">timeout:</span> <span class="pre">float</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">30.0)</span> <span class="pre">-&gt;</span> <span class="pre">tuple[int,</span> <span class="pre">bytes]</span></code> (required): Returns the exit code and the output as bytes, stdout followed by stderr. A nonzero exit is returned, never raised. Passing None removes the execution time limit; connection or command startup may still have a separate timeout. Timeout enforcement is factory-specific: implementations that can cancel a running command raise TimeoutError when the requested limit expires; callers must not rely on portable timeout enforcement.</p></li>
+</ul>
+</section>
+<section id="id22">
+<span id="guarantees-3"></span><h3>Guarantees<a class="headerlink" href="#id22" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>A nonzero exit code is returned, not raised.</p></li>
+<li><p>The output contains what the command wrote to stdout and to stderr.</p></li>
+</ul>
+</section>
+<section id="id23">
+<span id="see-also-6"></span><h3>See also<a class="headerlink" href="#id23" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">exec.shell</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">exec.process</span></code></p></li>
+</ul>
+</section>
+<section id="id24">
+<span id="capability-factories-that-fulfil-it-3"></span><h3>Capability factories that fulfil it<a class="headerlink" href="#id24" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">docker.exec</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">localhost.exec</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">serial.exec</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sim.exec</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ssh.exec</span></code></p></li>
+</ul>
+</section>
+<section id="id25">
+<span id="conformance-checks-6"></span><h3>Conformance checks<a class="headerlink" href="#id25" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">output_and_exit_code_are_returned</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">a_failing_command_reports_its_exit_code_without_raising</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stderr_is_part_of_the_output</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="exec-console">
+<h2><code class="docutils literal notranslate"><span class="pre">exec.console</span></code><a class="headerlink" href="#exec-console" title="Link to this heading">#</a></h2>
+<p>Capability contract, version 1, stable. A console (UART, emulator serial port) whose output is recorded from the moment it opens.</p>
+<ul class="simple">
+<li><p>Suggested role: <code class="docutils literal notranslate"><span class="pre">console</span></code></p></li>
+<li><p>Defined in: <code class="docutils literal notranslate"><span class="pre">score.itf.contracts.definitions:</span> <span class="pre">exec.console.yaml</span></code></p></li>
+</ul>
+<p>Everything the console prints is kept in a bounded buffer from the moment it opens, including boot messages, so a test can read what happened before it started. <code class="docutils literal notranslate"><span class="pre">mark</span></code> gives a cursor and <code class="docutils literal notranslate"><span class="pre">lines</span></code> / <code class="docutils literal notranslate"><span class="pre">wait_for</span></code> look only at lines received after it. <code class="docutils literal notranslate"><span class="pre">run</span></code> types a command and returns its exit code and output without the echo. The console is opened by the state <code class="docutils literal notranslate"><span class="pre">console.open</span></code>.</p>
+<section id="id26">
+<span id="members-4"></span><h3>Members<a class="headerlink" href="#id26" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">open()</span> <span class="pre">-&gt;</span> <span class="pre">None</span></code> (required): Opens the console and starts recording; normally done by the state, not by tests.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">is_open()</span> <span class="pre">-&gt;</span> <span class="pre">bool</span></code> (required): True while the console is open and its reader is healthy.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">close()</span> <span class="pre">-&gt;</span> <span class="pre">None</span></code> (required): Stops recording and releases the device; called at teardown.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">write(text:</span> <span class="pre">str)</span> <span class="pre">-&gt;</span> <span class="pre">None</span></code> (required): Sends one line of text (a newline is appended). Raises RuntimeError when not open.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mark()</span> <span class="pre">-&gt;</span> <span class="pre">int</span></code> (required): A cursor for lines() and wait_for(); only lines received after this call count.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lines(since:</span> <span class="pre">int</span> <span class="pre">=</span> <span class="pre">0)</span> <span class="pre">-&gt;</span> <span class="pre">list[str]</span></code> (required): The recorded lines, from the cursor <code class="docutils literal notranslate"><span class="pre">since</span></code> (default: everything still buffered).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wait_for(pattern:</span> <span class="pre">str,</span> <span class="pre">timeout:</span> <span class="pre">float</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">30.0,</span> <span class="pre">*,</span> <span class="pre">since:</span> <span class="pre">int</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">regex:</span> <span class="pre">bool</span> <span class="pre">=</span> <span class="pre">False)</span> <span class="pre">-&gt;</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code> (required): The first matching line after <code class="docutils literal notranslate"><span class="pre">since</span></code> (default now), or None on timeout or close. None timeout waits without a deadline.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">run(command:</span> <span class="pre">str,</span> <span class="pre">timeout:</span> <span class="pre">float</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">30.0)</span> <span class="pre">-&gt;</span> <span class="pre">tuple[int,</span> <span class="pre">str]</span></code> (required): Runs a shell command on the console; returns exit code and output without echo or marker. None timeout waits without a deadline.</p></li>
+</ul>
+</section>
+<section id="id27">
+<span id="guarantees-4"></span><h3>Guarantees<a class="headerlink" href="#id27" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Output printed since the console opened is recorded, not only output after the first read.</p></li>
+<li><p>lines(since=mark) returns only lines received after the mark was taken.</p></li>
+<li><p>run reports the exit code of the command.</p></li>
+</ul>
+</section>
+<section id="id28">
+<span id="see-also-7"></span><h3>See also<a class="headerlink" href="#id28" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">exec.command</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">console.open</span></code></p></li>
+</ul>
+</section>
+<section id="id29">
+<span id="capability-factories-that-fulfil-it-4"></span><h3>Capability factories that fulfil it<a class="headerlink" href="#id29" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">qemu.console</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">serial.console</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">serial.pty_console</span></code></p></li>
+</ul>
+</section>
+<section id="id30">
+<span id="conformance-checks-7"></span><h3>Conformance checks<a class="headerlink" href="#id30" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">the_console_is_open</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">the_console_recorded_output_since_it_opened</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">run_reports_the_exit_code_and_the_output</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">written_text_is_seen_after_a_mark</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="exec-process">
+<h2><code class="docutils literal notranslate"><span class="pre">exec.process</span></code><a class="headerlink" href="#exec-process" title="Link to this heading">#</a></h2>
+<p>Capability contract, version 1, stable. Start a program asynchronously and control it through a handle.</p>
+<ul class="simple">
+<li><p>Suggested role: <code class="docutils literal notranslate"><span class="pre">process</span></code></p></li>
+<li><p>Defined in: <code class="docutils literal notranslate"><span class="pre">score.itf.contracts.definitions:</span> <span class="pre">exec.process.yaml</span></code></p></li>
+</ul>
+<p>For anything that must keep running while the test does something else: servers, load generators, long jobs. <code class="docutils literal notranslate"><span class="pre">spawn</span></code> returns at once with a process handle that reports its pid, whether it still runs, waits for it, stops it and returns what it printed. The handle is also what <code class="docutils literal notranslate"><span class="pre">score.itf.core.process.WrappedProcess</span></code> wraps, so processes from any factory coordinate the same way.</p>
+<section id="id31">
+<span id="members-5"></span><h3>Members<a class="headerlink" href="#id31" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">spawn(binary_path:</span> <span class="pre">str,</span> <span class="pre">args:</span> <span class="pre">list[str]</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">cwd:</span> <span class="pre">str</span> <span class="pre">=</span> <span class="pre">'/')</span> <span class="pre">-&gt;</span> <span class="pre">AsyncProcess</span></code> (required): Starts the program (a plain command line is accepted as the first argument) in <code class="docutils literal notranslate"><span class="pre">cwd</span></code> and returns without waiting. The handle offers pid(), is_running(), wait(timeout_s), stop(), get_exit_code() and get_output().</p></li>
+</ul>
+</section>
+<section id="id32">
+<span id="guarantees-5"></span><h3>Guarantees<a class="headerlink" href="#id32" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>spawn returns before the program ends.</p></li>
+<li><p>wait returns the program’s exit code, and the handle then reports it is no longer running.</p></li>
+<li><p>stop ends a running program (exit code 143 or 137) and the handle then reports it is not running.</p></li>
+<li><p>get_output returns what the program wrote to stdout and stderr.</p></li>
+<li><p>The program starts in the requested working directory.</p></li>
+</ul>
+</section>
+<section id="id33">
+<span id="see-also-8"></span><h3>See also<a class="headerlink" href="#id33" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">exec.command</span></code></p></li>
+</ul>
+</section>
+<section id="id34">
+<span id="capability-factories-that-fulfil-it-5"></span><h3>Capability factories that fulfil it<a class="headerlink" href="#id34" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">docker.process</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">localhost.process</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ssh.process</span></code></p></li>
+</ul>
+</section>
+<section id="id35">
+<span id="conformance-checks-8"></span><h3>Conformance checks<a class="headerlink" href="#id35" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">a_process_reports_pid_running_and_exit_code</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stop_terminates_a_long_running_process</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">output_is_captured</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cwd_is_honoured</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="exec-shell">
+<h2><code class="docutils literal notranslate"><span class="pre">exec.shell</span></code><a class="headerlink" href="#exec-shell" title="Link to this heading">#</a></h2>
+<p>Capability contract, version 1, stable. An open shell session with ITF’s original <code class="docutils literal notranslate"><span class="pre">Ssh</span></code> command API.</p>
+<ul class="simple">
+<li><p>Suggested role: <code class="docutils literal notranslate"><span class="pre">shell</span></code></p></li>
+<li><p>Defined in: <code class="docutils literal notranslate"><span class="pre">score.itf.contracts.definitions:</span> <span class="pre">exec.shell.yaml</span></code></p></li>
+</ul>
+<p>A connected session (for example SSH) offering the original <code class="docutils literal notranslate"><span class="pre">Ssh</span></code> methods: output split into lines, stdout and stderr kept apart or merged, a bound on how long a command may run (exit code -1 when the command exceeds max_exec_time). Other capabilities (command, process, files) are built on top of one shell. The session is opened by the state <code class="docutils literal notranslate"><span class="pre">shell.open</span></code>.</p>
+<section id="id36">
+<span id="members-6"></span><h3>Members<a class="headerlink" href="#id36" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">execute_command_output(cmd:</span> <span class="pre">str,</span> <span class="pre">timeout:</span> <span class="pre">float</span> <span class="pre">=</span> <span class="pre">30,</span> <span class="pre">max_exec_time:</span> <span class="pre">float</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">180,</span> <span class="pre">logger_in=None,</span> <span class="pre">verbose:</span> <span class="pre">bool</span> <span class="pre">=</span> <span class="pre">True,</span> <span class="pre">separate_stderr:</span> <span class="pre">bool</span> <span class="pre">=</span> <span class="pre">True)</span> <span class="pre">-&gt;</span> <span class="pre">tuple[int,</span> <span class="pre">list[str],</span> <span class="pre">list[str]]</span></code> (required): Returns the exit code, the stdout lines and the stderr lines, each line keeping its newline; stderr is merged into stdout unless separate_stderr. The exit code is -1 when the command exceeds max_exec_time. None removes the execution limit; timeout still bounds command startup.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">execute_command(cmd:</span> <span class="pre">str,</span> <span class="pre">timeout:</span> <span class="pre">float</span> <span class="pre">=</span> <span class="pre">30,</span> <span class="pre">max_exec_time:</span> <span class="pre">float</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">180,</span> <span class="pre">logger_in=None,</span> <span class="pre">verbose:</span> <span class="pre">bool</span> <span class="pre">=</span> <span class="pre">True)</span> <span class="pre">-&gt;</span> <span class="pre">int</span></code> (required): Returns the exit code; never raises on a nonzero exit.</p></li>
+</ul>
+</section>
+<section id="id37">
+<span id="guarantees-6"></span><h3>Guarantees<a class="headerlink" href="#id37" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Line splitting preserves each newline.</p></li>
+<li><p>A command exceeding max_exec_time reports exit code -1.</p></li>
+</ul>
+</section>
+<section id="id38">
+<span id="see-also-9"></span><h3>See also<a class="headerlink" href="#id38" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">exec.command</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">shell.open</span></code></p></li>
+</ul>
+</section>
+<section id="id39">
+<span id="capability-factories-that-fulfil-it-6"></span><h3>Capability factories that fulfil it<a class="headerlink" href="#id39" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">sim.shell</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ssh.shell</span></code></p></li>
+</ul>
+</section>
+<section id="id40">
+<span id="conformance-checks-9"></span><h3>Conformance checks<a class="headerlink" href="#id40" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">execute_command_returns_the_exit_code</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stdout_and_stderr_can_be_kept_apart_or_merged</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">line_splitting_is_preserved</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">a_command_running_too_long_reports_minus_one</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="files-transfer">
+<h2><code class="docutils literal notranslate"><span class="pre">files.transfer</span></code><a class="headerlink" href="#files-transfer" title="Link to this heading">#</a></h2>
+<p>Capability contract, version 1, stable. Copy files between the test host and the target.</p>
+<ul class="simple">
+<li><p>Suggested role: <code class="docutils literal notranslate"><span class="pre">files</span></code></p></li>
+<li><p>Defined in: <code class="docutils literal notranslate"><span class="pre">score.itf.contracts.definitions:</span> <span class="pre">files.transfer.yaml</span></code></p></li>
+</ul>
+<p>Upload and download single files, creating missing directories on the destination. Direct calls and context-managed use are both supported. Factories add management members (exists, remove, listdir, upload_dir, download_dir) where the transport supports them; a test that needs them declares its own Protocol with <code class="docutils literal notranslate"><span class="pre">&#64;itf.requires(role,</span> <span class="pre">shape=FileAPI)</span></code>.</p>
+<section id="id41">
+<span id="members-7"></span><h3>Members<a class="headerlink" href="#id41" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">__enter__()</span> <span class="pre">-&gt;</span> <span class="pre">object</span></code> (required): Returns this provider, acquiring transfer-scoped resources if needed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">__exit__(exc_type,</span> <span class="pre">exc_val,</span> <span class="pre">exc_tb)</span> <span class="pre">-&gt;</span> <span class="pre">bool</span> <span class="pre">|</span> <span class="pre">None</span></code> (required): Releases transfer-scoped resources without suppressing exceptions or closing the owning platform or shared shell. The provider remains usable after exit.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">upload(local_path:</span> <span class="pre">str,</span> <span class="pre">remote_path:</span> <span class="pre">str)</span> <span class="pre">-&gt;</span> <span class="pre">None</span></code> (required): Copies a host file to the target, creating the destination directory. Raises FileNotFoundError when the local file does not exist.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">download(remote_path:</span> <span class="pre">str,</span> <span class="pre">local_path:</span> <span class="pre">str)</span> <span class="pre">-&gt;</span> <span class="pre">None</span></code> (required): Copies a target file to the host, creating the destination directory.</p></li>
+</ul>
+</section>
+<section id="id42">
+<span id="guarantees-7"></span><h3>Guarantees<a class="headerlink" href="#id42" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>A file uploaded and downloaded again has the same content.</p></li>
+<li><p>Missing destination directories are created.</p></li>
+<li><p>The target sees the uploaded file at the remote path (a command can read it).</p></li>
+<li><p>Entering a context returns the provider itself; successful and exceptional exits leave it reusable.</p></li>
+<li><p>Context exit never suppresses exceptions or takes ownership of the platform or shared shell.</p></li>
+</ul>
+</section>
+<section id="id43">
+<span id="see-also-10"></span><h3>See also<a class="headerlink" href="#id43" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">exec.command</span></code></p></li>
+</ul>
+</section>
+<section id="id44">
+<span id="capability-factories-that-fulfil-it-7"></span><h3>Capability factories that fulfil it<a class="headerlink" href="#id44" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">docker.files</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">localhost.files</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ssh.files</span></code></p></li>
+</ul>
+</section>
+<section id="id45">
+<span id="conformance-checks-10"></span><h3>Conformance checks<a class="headerlink" href="#id45" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">upload_then_download_round_trips</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">downloading_creates_the_local_directory</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">uploading_a_missing_source_raises_file_not_found</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">contexts_preserve_identity_errors_and_reusability</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">remote_file_management</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="image-present">
+<h2><code class="docutils literal notranslate"><span class="pre">image.present</span></code><a class="headerlink" href="#image-present" title="Link to this heading">#</a></h2>
+<p>State contract, version 1, stable. The software image under test is installed on the platform.</p>
+<ul class="simple">
+<li><p>Defined in: <code class="docutils literal notranslate"><span class="pre">score.itf.contracts.definitions:</span> <span class="pre">image.present.yaml</span></code></p></li>
+</ul>
+<p>A project-level state for setups that flash or load an image before the platform boots. The pack set ships no action for it; a project delivers it and relates platform.up to it.</p>
+<section id="id46">
+<span id="what-holding-means-3"></span><h3>What holding means<a class="headerlink" href="#id46" title="Link to this heading">#</a></h3>
+<p>Something the project defines, for example the image checksum on the device.</p>
+</section>
+<section id="id47">
+<span id="see-also-11"></span><h3>See also<a class="headerlink" href="#id47" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">platform.up</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">application.running</span></code></p></li>
+</ul>
+</section>
+<section id="id48">
+<span id="actions-that-make-it-true-3"></span><h3>Actions that make it true<a class="headerlink" href="#id48" title="Link to this heading">#</a></h3>
+<p>None in the supported packs.</p>
+</section>
+<section id="id49">
+<span id="conformance-checks-11"></span><h3>Conformance checks<a class="headerlink" href="#id49" title="Link to this heading">#</a></h3>
+<p>No checks defined.</p>
+</section>
+</section>
+<section id="logs-active">
+<h2><code class="docutils literal notranslate"><span class="pre">logs.active</span></code><a class="headerlink" href="#logs-active" title="Link to this heading">#</a></h2>
+<p>State contract, version 1, stable. The session is subscribed to the target’s log stream.</p>
+<ul class="simple">
+<li><p>Defined in: <code class="docutils literal notranslate"><span class="pre">score.itf.contracts.definitions:</span> <span class="pre">logs.active.yaml</span></code></p></li>
+</ul>
+<p>Delivered by the action that connects the observe.logs node; requires the platform to be up (the daemon lives there). Reaching it again after a restart resubscribes.</p>
+<section id="id50">
+<span id="what-holding-means-4"></span><h3>What holding means<a class="headerlink" href="#id50" title="Link to this heading">#</a></h3>
+<p>The stream’s reader is alive.</p>
+</section>
+<section id="id51">
+<span id="see-also-12"></span><h3>See also<a class="headerlink" href="#id51" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">observe.logs</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">platform.up</span></code></p></li>
+</ul>
+</section>
+<section id="id52">
+<span id="actions-that-make-it-true-4"></span><h3>Actions that make it true<a class="headerlink" href="#id52" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dlt.start_receive</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sim.subscribe</span></code></p></li>
+</ul>
+</section>
+<section id="id53">
+<span id="conformance-checks-12"></span><h3>Conformance checks<a class="headerlink" href="#id53" title="Link to this heading">#</a></h3>
+<p>No checks defined.</p>
+</section>
+</section>
+<section id="logs-on-target">
+<h2><code class="docutils literal notranslate"><span class="pre">logs.on_target</span></code><a class="headerlink" href="#logs-on-target" title="Link to this heading">#</a></h2>
+<p>Capability contract, version 1, stable. dlt-receive run on the target itself, started and stopped by the test.</p>
+<ul class="simple">
+<li><p>Suggested role: <code class="docutils literal notranslate"><span class="pre">dlt_on_target</span></code></p></li>
+<li><p>Defined in: <code class="docutils literal notranslate"><span class="pre">score.itf.contracts.definitions:</span> <span class="pre">logs.on_target.yaml</span></code></p></li>
+</ul>
+<p>Receives DLT where the target’s own network sees it (multicast inside the target, a target-local TCP daemon). The provider puts the receiver binary on the target on the first start, through the target’s files and process roles; each start runs one receiver that records to a file on the target.</p>
+<section id="id54">
+<span id="members-8"></span><h3>Members<a class="headerlink" href="#id54" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">start(transport,</span> <span class="pre">host_ip='127.0.0.1',</span> <span class="pre">target_ip='127.0.0.1',</span> <span class="pre">multicast_ips=None,</span> <span class="pre">print_to_stdout=True,</span> <span class="pre">output_file=None)</span> <span class="pre">-&gt;</span> <span class="pre">ContextManager[DltReceiver]</span></code> (required): Runs one receiver over transport (“tcp”, “udp” or Protocol) and stops it when the block ends; the receiver has the process API plus dlt_file, the target path it records to.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">close()</span> <span class="pre">-&gt;</span> <span class="pre">None</span></code> (required): Stops every receiver still running; called when the role is torn down.</p></li>
+</ul>
+</section>
+<section id="id55">
+<span id="guarantees-8"></span><h3>Guarantees<a class="headerlink" href="#id55" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Constructing the role touches nothing on the target.</p></li>
+<li><p>No receiver started through the role outlives it.</p></li>
+</ul>
+</section>
+<section id="id56">
+<span id="see-also-13"></span><h3>See also<a class="headerlink" href="#id56" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">observe.logs</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">files.transfer</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">exec.process</span></code></p></li>
+</ul>
+</section>
+<section id="id57">
+<span id="capability-factories-that-fulfil-it-8"></span><h3>Capability factories that fulfil it<a class="headerlink" href="#id57" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dlt.on_target</span></code></p></li>
+</ul>
+</section>
+<section id="id58">
+<span id="conformance-checks-13"></span><h3>Conformance checks<a class="headerlink" href="#id58" title="Link to this heading">#</a></h3>
+<p>No checks defined.</p>
+</section>
+</section>
+<section id="net-ping">
+<h2><code class="docutils literal notranslate"><span class="pre">net.ping</span></code><a class="headerlink" href="#net-ping" title="Link to this heading">#</a></h2>
+<p>Capability contract, version 1, stable. Ask whether a target answers ICMP echo, and wait for it to come up or go down.</p>
+<ul class="simple">
+<li><p>Suggested role: <code class="docutils literal notranslate"><span class="pre">ping</span></code></p></li>
+<li><p>Defined in: <code class="docutils literal notranslate"><span class="pre">score.itf.contracts.definitions:</span> <span class="pre">net.ping.yaml</span></code></p></li>
+</ul>
+<p>The host pings an endpoint. Used as a boot detector (the target is up when it answers) and to wait for a restart to take effect.</p>
+<section id="id59">
+<span id="members-9"></span><h3>Members<a class="headerlink" href="#id59" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">host:</span> <span class="pre">str</span></code> (required): The address being pinged.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ping()</span> <span class="pre">-&gt;</span> <span class="pre">bool</span></code> (required): One echo request; True when a reply arrives in time.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wait_up(timeout:</span> <span class="pre">float</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None)</span> <span class="pre">-&gt;</span> <span class="pre">bool</span></code> (required): Polls until the target answers; False on timeout.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wait_down(timeout:</span> <span class="pre">float</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None)</span> <span class="pre">-&gt;</span> <span class="pre">bool</span></code> (required): Polls until the target stops answering; False on timeout.</p></li>
+</ul>
+</section>
+<section id="id60">
+<span id="guarantees-9"></span><h3>Guarantees<a class="headerlink" href="#id60" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>ping returns a boolean and never raises for an unreachable target.</p></li>
+</ul>
+</section>
+<section id="id61">
+<span id="see-also-14"></span><h3>See also<a class="headerlink" href="#id61" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">descriptor.endpoint</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">network.reachable</span></code></p></li>
+</ul>
+</section>
+<section id="id62">
+<span id="capability-factories-that-fulfil-it-9"></span><h3>Capability factories that fulfil it<a class="headerlink" href="#id62" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ping.ping</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ping.pinger</span></code></p></li>
+</ul>
+</section>
+<section id="id63">
+<span id="conformance-checks-14"></span><h3>Conformance checks<a class="headerlink" href="#id63" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">host_is_a_nonempty_string</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ping_returns_a_boolean</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="network-reachable">
+<h2><code class="docutils literal notranslate"><span class="pre">network.reachable</span></code><a class="headerlink" href="#network-reachable" title="Link to this heading">#</a></h2>
+<p>State contract, version 1, stable. The target’s endpoint accepts connections from the test host.</p>
+<ul class="simple">
+<li><p>Defined in: <code class="docutils literal notranslate"><span class="pre">score.itf.contracts.definitions:</span> <span class="pre">network.reachable.yaml</span></code></p></li>
+</ul>
+<p>Delivered alongside shell.open by the SSH pack, or by a network pack that waits for the endpoint. Routing and forwarding problems show up here instead of as a confusing timeout in a later test.</p>
+<section id="id64">
+<span id="what-holding-means-5"></span><h3>What holding means<a class="headerlink" href="#id64" title="Link to this heading">#</a></h3>
+<p>A TCP connection to the endpoint succeeds.</p>
+</section>
+<section id="id65">
+<span id="see-also-15"></span><h3>See also<a class="headerlink" href="#id65" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">descriptor.endpoint</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">shell.open</span></code></p></li>
+</ul>
+</section>
+<section id="id66">
+<span id="actions-that-make-it-true-5"></span><h3>Actions that make it true<a class="headerlink" href="#id66" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">sim.open</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ssh.open</span></code></p></li>
+</ul>
+</section>
+<section id="id67">
+<span id="conformance-checks-15"></span><h3>Conformance checks<a class="headerlink" href="#id67" title="Link to this heading">#</a></h3>
+<p>No checks defined.</p>
+</section>
+</section>
+<section id="observe-capture">
+<h2><code class="docutils literal notranslate"><span class="pre">observe.capture</span></code><a class="headerlink" href="#observe-capture" title="Link to this heading">#</a></h2>
+<p>Capability contract, version 1, stable. A packet capture the test can start, stop and read.</p>
+<ul class="simple">
+<li><p>Suggested role: <code class="docutils literal notranslate"><span class="pre">capture</span></code></p></li>
+<li><p>Defined in: <code class="docutils literal notranslate"><span class="pre">score.itf.contracts.definitions:</span> <span class="pre">observe.capture.yaml</span></code></p></li>
+</ul>
+<p>A capture of network traffic written to a file. It is started by the state <code class="docutils literal notranslate"><span class="pre">capture.running</span></code> (so it is on before the traffic of interest) and stopped at teardown. Factories may add <code class="docutils literal notranslate"><span class="pre">path</span></code> (the capture file) and <code class="docutils literal notranslate"><span class="pre">window</span></code> (capture one block of a test into its own file); neither is required: gate on them with <code class="docutils literal notranslate"><span class="pre">shape=</span></code>.</p>
+<section id="id68">
+<span id="members-10"></span><h3>Members<a class="headerlink" href="#id68" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">start()</span> <span class="pre">-&gt;</span> <span class="pre">None</span></code> (required): Starts capturing; normally done by the state, not by tests.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stop()</span> <span class="pre">-&gt;</span> <span class="pre">None</span></code> (required): Stops capturing and finalises the file; idempotent.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">running()</span> <span class="pre">-&gt;</span> <span class="pre">bool</span></code> (required): True while the capture process is alive.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pathPath</span> <span class="pre">(a</span> <span class="pre">property)</span></code> (optional): The capture file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">window(name:</span> <span class="pre">str,</span> <span class="pre">ready_timeout:</span> <span class="pre">float</span> <span class="pre">=</span> <span class="pre">5.0)</span> <span class="pre">-&gt;</span> <span class="pre">ContextManager[Path]</span></code> (optional): Captures one block of a test into its own file, named after <code class="docutils literal notranslate"><span class="pre">name</span></code>, and yields its path.</p></li>
+</ul>
+</section>
+<section id="id69">
+<span id="guarantees-10"></span><h3>Guarantees<a class="headerlink" href="#id69" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>running() is true while a capture is on.</p></li>
+</ul>
+</section>
+<section id="id70">
+<span id="see-also-16"></span><h3>See also<a class="headerlink" href="#id70" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">capture.running</span></code></p></li>
+</ul>
+</section>
+<section id="id71">
+<span id="capability-factories-that-fulfil-it-10"></span><h3>Capability factories that fulfil it<a class="headerlink" href="#id71" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pcap.capture</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sim.capture</span></code></p></li>
+</ul>
+</section>
+<section id="id72">
+<span id="conformance-checks-16"></span><h3>Conformance checks<a class="headerlink" href="#id72" title="Link to this heading">#</a></h3>
+<p>No checks defined.</p>
+</section>
+</section>
+<section id="observe-logs">
+<h2><code class="docutils literal notranslate"><span class="pre">observe.logs</span></code><a class="headerlink" href="#observe-logs" title="Link to this heading">#</a></h2>
+<p>Capability contract, version 1, stable. Log messages the session receives from the target (DLT), searchable by the test.</p>
+<ul class="simple">
+<li><p>Suggested role: <code class="docutils literal notranslate"><span class="pre">logs</span></code></p></li>
+<li><p>Defined in: <code class="docutils literal notranslate"><span class="pre">score.itf.contracts.definitions:</span> <span class="pre">observe.logs.yaml</span></code></p></li>
+</ul>
+<p>The session subscribes to the target’s log stream and keeps a bounded buffer of decoded messages. Tests read them after the target did something. Factories may add <code class="docutils literal notranslate"><span class="pre">filter</span></code> (by application and context id), which is not required: gate on it with <code class="docutils literal notranslate"><span class="pre">shape=</span></code>. The subscription is made by the state <code class="docutils literal notranslate"><span class="pre">logs.active</span></code>.</p>
+<section id="id73">
+<span id="members-11"></span><h3>Members<a class="headerlink" href="#id73" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">is_active()</span> <span class="pre">-&gt;</span> <span class="pre">bool</span></code> (required): True while the stream delivers messages; the probe of the state <code class="docutils literal notranslate"><span class="pre">logs.active</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lines()</span> <span class="pre">-&gt;</span> <span class="pre">list[DltMessage]</span></code> (required): Every buffered message in arrival order; raises RuntimeError when the stream is dead.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">filter(apid:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">ctid:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None)</span> <span class="pre">-&gt;</span> <span class="pre">list[DltMessage]</span></code> (optional): The buffered messages of one application id and context id, in arrival order.</p></li>
+</ul>
+</section>
+<section id="id74">
+<span id="guarantees-11"></span><h3>Guarantees<a class="headerlink" href="#id74" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>A message sent on the target arrives in lines() within seconds.</p></li>
+<li><p>Where filter is offered, ids that no message has give an empty list.</p></li>
+</ul>
+</section>
+<section id="id75">
+<span id="see-also-17"></span><h3>See also<a class="headerlink" href="#id75" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">logs.active</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">descriptor.endpoint</span></code></p></li>
+</ul>
+</section>
+<section id="id76">
+<span id="capability-factories-that-fulfil-it-11"></span><h3>Capability factories that fulfil it<a class="headerlink" href="#id76" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dlt.receive</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dlt.receive_tcp</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sim.logs</span></code></p></li>
+</ul>
+</section>
+<section id="id77">
+<span id="conformance-checks-17"></span><h3>Conformance checks<a class="headerlink" href="#id77" title="Link to this heading">#</a></h3>
+<p>No checks defined.</p>
+</section>
+</section>
+<section id="platform-instance">
+<h2><code class="docutils literal notranslate"><span class="pre">platform.instance</span></code><a class="headerlink" href="#platform-instance" title="Link to this heading">#</a></h2>
+<p>Capability contract, version 1, stable. The platform a target runs on, with a lifecycle the planner can bring up and observe.</p>
+<ul class="simple">
+<li><p>Suggested role: <code class="docutils literal notranslate"><span class="pre">platform</span></code></p></li>
+<li><p>Defined in: <code class="docutils literal notranslate"><span class="pre">score.itf.contracts.definitions:</span> <span class="pre">platform.instance.yaml</span></code></p></li>
+</ul>
+<p>Constructing the object creates nothing: the action delivering <code class="docutils literal notranslate"><span class="pre">platform.up</span></code> starts it and the teardown stops it. Other nodes (command, process, files, console, endpoint) take a platform as input and use what it exposes. <code class="docutils literal notranslate"><span class="pre">restart</span></code> simulates a reboot; after it, <code class="docutils literal notranslate"><span class="pre">target.reach()</span></code> brings every goal back.</p>
+<section id="id78">
+<span id="members-12"></span><h3>Members<a class="headerlink" href="#id78" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">start()</span> <span class="pre">-&gt;</span> <span class="pre">None</span></code> (required): Brings the platform up; called by the action for platform.up, not by tests.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">running()</span> <span class="pre">-&gt;</span> <span class="pre">bool</span></code> (required): True while the platform is up; the probe of platform.up.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">restart()</span> <span class="pre">-&gt;</span> <span class="pre">None</span></code> (required): Restarts the platform. Anything connected to it (SSH sessions) is dropped.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stop()</span> <span class="pre">-&gt;</span> <span class="pre">None</span></code> (required): Takes the platform down and releases what it created; idempotent.</p></li>
+</ul>
+</section>
+<section id="id79">
+<span id="guarantees-12"></span><h3>Guarantees<a class="headerlink" href="#id79" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>running() is true once the platform is up.</p></li>
+<li><p>After restart() the platform is running again within a bounded time.</p></li>
+<li><p>stop() can be called more than once.</p></li>
+</ul>
+</section>
+<section id="id80">
+<span id="see-also-18"></span><h3>See also<a class="headerlink" href="#id80" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">platform.up</span></code></p></li>
+</ul>
+</section>
+<section id="id81">
+<span id="capability-factories-that-fulfil-it-12"></span><h3>Capability factories that fulfil it<a class="headerlink" href="#id81" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">docker.platform</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">localhost.platform</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">qemu.platform</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sim.platform</span></code></p></li>
+</ul>
+</section>
+<section id="id82">
+<span id="conformance-checks-18"></span><h3>Conformance checks<a class="headerlink" href="#id82" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">the_platform_is_running_once_up</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">a_restart_leaves_a_running_platform</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="platform-up">
+<h2><code class="docutils literal notranslate"><span class="pre">platform.up</span></code><a class="headerlink" href="#platform-up" title="Link to this heading">#</a></h2>
+<p>State contract, version 1, stable. The platform exists and is running.</p>
+<ul class="simple">
+<li><p>Defined in: <code class="docutils literal notranslate"><span class="pre">score.itf.contracts.definitions:</span> <span class="pre">platform.up.yaml</span></code></p></li>
+</ul>
+<p>The root of most plans: command, process, file, console and shell actions require it. Delivered by the start action of the platform’s pack (host directory, container, virtual machine) or by waiting for a machine that boots on its own (ICMP). Invalidated by restart.</p>
+<section id="id83">
+<span id="what-holding-means-6"></span><h3>What holding means<a class="headerlink" href="#id83" title="Link to this heading">#</a></h3>
+<p>The platform reports running().</p>
+</section>
+<section id="id84">
+<span id="see-also-19"></span><h3>See also<a class="headerlink" href="#id84" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">platform.instance</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">shell.open</span></code></p></li>
+</ul>
+</section>
+<section id="id85">
+<span id="actions-that-make-it-true-6"></span><h3>Actions that make it true<a class="headerlink" href="#id85" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">docker.start</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">localhost.start</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ping.await_boot</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">qemu.start</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sim.start</span></code></p></li>
+</ul>
+</section>
+<section id="id86">
+<span id="conformance-checks-19"></span><h3>Conformance checks<a class="headerlink" href="#id86" title="Link to this heading">#</a></h3>
+<p>No checks defined.</p>
+</section>
+</section>
+<section id="shell-open">
+<h2><code class="docutils literal notranslate"><span class="pre">shell.open</span></code><a class="headerlink" href="#shell-open" title="Link to this heading">#</a></h2>
+<p>State contract, version 1, stable. A shell session is connected and can run commands.</p>
+<ul class="simple">
+<li><p>Defined in: <code class="docutils literal notranslate"><span class="pre">score.itf.contracts.definitions:</span> <span class="pre">shell.open.yaml</span></code></p></li>
+</ul>
+<p>Delivered by the action that connects an exec.shell node (SSH). It requires the platform to be up and is invalidated by anything that drops the connection, such as a restart. Reaching it again after a restart reconnects.</p>
+<section id="id87">
+<span id="what-holding-means-7"></span><h3>What holding means<a class="headerlink" href="#id87" title="Link to this heading">#</a></h3>
+<p>The session reports it is connected.</p>
+</section>
+<section id="id88">
+<span id="see-also-20"></span><h3>See also<a class="headerlink" href="#id88" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">exec.shell</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">platform.up</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">network.reachable</span></code></p></li>
+</ul>
+</section>
+<section id="id89">
+<span id="actions-that-make-it-true-7"></span><h3>Actions that make it true<a class="headerlink" href="#id89" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">sim.open</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ssh.open</span></code></p></li>
+</ul>
+</section>
+<section id="id90">
+<span id="conformance-checks-20"></span><h3>Conformance checks<a class="headerlink" href="#id90" title="Link to this heading">#</a></h3>
+<p>No checks defined.</p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Reference</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="bazel_macros.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Bazel Macros and Rules</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#index">Index</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#application-running"><code class="docutils literal notranslate"><span class="pre">application.running</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-holding-means">What holding means</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See also</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#actions-that-make-it-true">Actions that make it true</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conformance-checks">Conformance checks</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#capture-running"><code class="docutils literal notranslate"><span class="pre">capture.running</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">What holding means</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">See also</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Actions that make it true</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Conformance checks</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#console-open"><code class="docutils literal notranslate"><span class="pre">console.open</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">What holding means</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">See also</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Actions that make it true</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Conformance checks</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#descriptor-credentials"><code class="docutils literal notranslate"><span class="pre">descriptor.credentials</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#members">Members</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#guarantees">Guarantees</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">See also</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#capability-factories-that-fulfil-it">Capability factories that fulfil it</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">Conformance checks</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#descriptor-endpoint"><code class="docutils literal notranslate"><span class="pre">descriptor.endpoint</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">Members</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">Guarantees</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">See also</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">Capability factories that fulfil it</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">Conformance checks</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diagnostics-core-dump"><code class="docutils literal notranslate"><span class="pre">diagnostics.core_dump</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">Members</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">Guarantees</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">See also</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">Capability factories that fulfil it</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">Conformance checks</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exec-command"><code class="docutils literal notranslate"><span class="pre">exec.command</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">Members</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">Guarantees</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">See also</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">Capability factories that fulfil it</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">Conformance checks</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exec-console"><code class="docutils literal notranslate"><span class="pre">exec.console</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">Members</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">Guarantees</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">See also</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id29">Capability factories that fulfil it</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id30">Conformance checks</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exec-process"><code class="docutils literal notranslate"><span class="pre">exec.process</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id31">Members</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id32">Guarantees</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id33">See also</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id34">Capability factories that fulfil it</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id35">Conformance checks</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exec-shell"><code class="docutils literal notranslate"><span class="pre">exec.shell</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id36">Members</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id37">Guarantees</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id38">See also</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id39">Capability factories that fulfil it</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id40">Conformance checks</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#files-transfer"><code class="docutils literal notranslate"><span class="pre">files.transfer</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id41">Members</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id42">Guarantees</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id43">See also</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id44">Capability factories that fulfil it</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id45">Conformance checks</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#image-present"><code class="docutils literal notranslate"><span class="pre">image.present</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id46">What holding means</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id47">See also</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id48">Actions that make it true</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id49">Conformance checks</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#logs-active"><code class="docutils literal notranslate"><span class="pre">logs.active</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id50">What holding means</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id51">See also</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id52">Actions that make it true</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id53">Conformance checks</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#logs-on-target"><code class="docutils literal notranslate"><span class="pre">logs.on_target</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id54">Members</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id55">Guarantees</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id56">See also</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id57">Capability factories that fulfil it</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id58">Conformance checks</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#net-ping"><code class="docutils literal notranslate"><span class="pre">net.ping</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id59">Members</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id60">Guarantees</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id61">See also</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id62">Capability factories that fulfil it</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id63">Conformance checks</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#network-reachable"><code class="docutils literal notranslate"><span class="pre">network.reachable</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id64">What holding means</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id65">See also</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id66">Actions that make it true</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id67">Conformance checks</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#observe-capture"><code class="docutils literal notranslate"><span class="pre">observe.capture</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id68">Members</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id69">Guarantees</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id70">See also</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id71">Capability factories that fulfil it</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id72">Conformance checks</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#observe-logs"><code class="docutils literal notranslate"><span class="pre">observe.logs</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id73">Members</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id74">Guarantees</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id75">See also</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id76">Capability factories that fulfil it</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id77">Conformance checks</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#platform-instance"><code class="docutils literal notranslate"><span class="pre">platform.instance</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id78">Members</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id79">Guarantees</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id80">See also</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id81">Capability factories that fulfil it</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id82">Conformance checks</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#platform-up"><code class="docutils literal notranslate"><span class="pre">platform.up</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id83">What holding means</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id84">See also</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id85">Actions that make it true</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id86">Conformance checks</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shell-open"><code class="docutils literal notranslate"><span class="pre">shell.open</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id87">What holding means</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id88">See also</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id89">Actions that make it true</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id90">Conformance checks</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
