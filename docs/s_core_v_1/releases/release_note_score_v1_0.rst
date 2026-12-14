@@ -151,17 +151,6 @@ Module set
   *Breaking Changes*) and ITF ``v1.0.0``; Docs-as-code moves from ``v8.6.0`` to
   ``v10.0.0``.
 
-S-CORE Platform Run
-~~~~~~~~~~~~~~~~~~~
-
-In ``showcases/platform_run`` the Launch Manager starts the platform daemons
-(datarouter, platform info service, config daemon) and then the test
-applications in sequence and checks their exit codes;
-``//platform_integration_tests/platform_run`` analyses the DLT output (Linux
-x86_64)
-(`#462 <https://github.com/eclipse-score/reference_integration/pull/462>`__,
-`#484 <https://github.com/eclipse-score/reference_integration/pull/484>`__).
-
 SBOM for all modules, attached to releases
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -217,6 +206,13 @@ Showcases and platform integration tests
   the module versions of the running platform over mw::com;
   ``//platform_integration_tests/platform_info`` checks it
   (`#446 <https://github.com/eclipse-score/reference_integration/pull/446>`__).
+- S-CORE Platform Run: in ``showcases/platform_run`` the Launch Manager starts
+  the platform daemons (datarouter, platform info service, config daemon) and
+  then the test applications in sequence and checks their exit codes;
+  ``//platform_integration_tests/platform_run`` analyses the DLT output (Linux
+  x86_64)
+  (`#462 <https://github.com/eclipse-score/reference_integration/pull/462>`__,
+  `#484 <https://github.com/eclipse-score/reference_integration/pull/484>`__).
 - Combined multi-module showcases in ``showcases/combined`` (Lifecycle with
   Communication, Kyron and Time; Kyron with Logging) and
   ``//platform_integration_tests/combined``
@@ -275,10 +271,17 @@ Documentation
   (`#535 <https://github.com/eclipse-score/reference_integration/pull/535>`__,
   `#469 <https://github.com/eclipse-score/reference_integration/pull/469>`__,
   `#534 <https://github.com/eclipse-score/reference_integration/pull/534>`__).
-- A Verification Overview table summarizes requirement status, test coverage,
-  code coverage and work products per feature at the top of the Platform
-  Verification Report
+- A :need:`Verification Overview <doc__verification_overview>` table
+  summarizes requirement status, test coverage, code coverage and work
+  products per feature at the top of the Platform Verification Report
   (`#541 <https://github.com/eclipse-score/reference_integration/pull/541>`__,
+  `docs-as-code v10.0.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v10.0.0>`__).
+- The :doc:`Module Verification Reports </verification_report/modules/index>`
+  summarize the verification status of every module with a report (Baselibs,
+  Crypto, Kyron, Lifecycle, Logging, Persistency and Time) per component:
+  component requirements, component architecture, code coverage, open static
+  analysis findings and the verification and safety analysis documents
+  (`#502 <https://github.com/eclipse-score/reference_integration/pull/502>`__,
   `docs-as-code v10.0.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v10.0.0>`__).
 
 💥 Breaking Changes
