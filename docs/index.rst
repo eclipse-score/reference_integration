@@ -35,12 +35,6 @@ documentation set that downstream product distributions can build on.
 .. grid:: 1 1 2 2
    :gutter: 3
 
-   .. grid-item-card:: 🎯 S-CORE v1.x Target
-      :link: s_core_v_1/roadmap/roadmap
-      :link-type: doc
-
-      :doc:`S-CORE v1.x Target <s_core_v_1/roadmap/roadmap>`: module scope and qualifiable state.
-
    .. grid-item-card:: ✅ Reports
       :link: reports/index
       :link-type: doc
@@ -54,7 +48,7 @@ documentation set that downstream product distributions can build on.
       `Integration Status <status_dashboard.html>`_.
 
    .. grid-item-card:: 📝 Release Notes
-      :link: s_core_v_1/releases/releases
+      :link: releases/index
       :link-type: doc
 
       Overview of published S-CORE releases and their release notes.
@@ -62,10 +56,9 @@ documentation set that downstream product distributions can build on.
 .. toctree::
    :hidden:
 
-   Releases <s_core_v_1/releases/releases>
+   Releases <releases/index>
    Modules <modules/index>
    Reports <reports/index>
-   Integration Status <status_dashboard>
-   S-CORE v1.x <s_core_v_1/roadmap/roadmap>
-   
    Integration Process <integration_process/integration_process>
+   Integration Status <status_dashboard>
+   

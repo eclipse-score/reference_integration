@@ -29,9 +29,9 @@ Numbers in parentheses refer to sections of this skill.
 | `scripts/release_note/generate_release_note.py` | Generator: note, tables, `--changes` table |
 | `scripts/release_note/architecture_diagram.py` | Diagram and DR-003 maturity (called by the generator) |
 | `scripts/release_note/collect_changes.py` | Evidence for the narrative |
-| `docs/s_core_v_1/releases/release_note_score_v<major>_<minor>.rst` | The note |
-| `docs/s_core_v_1/releases/_assets/architecture_v<major>_<minor>.svg` | The diagram |
-| `docs/s_core_v_1/releases/releases.rst` | Release-note `toctree` (explicit list in release order) |
+| `docs/releases/release_note_score_v<major>_<minor>.rst` | The note |
+| `docs/releases/_assets/architecture_v<major>_<minor>.svg` | The diagram |
+| `docs/releases/index.rst` | Release-note `toctree` (explicit list in release order) |
 
 ## 3. Generated content
 
@@ -40,7 +40,7 @@ Numbers in parentheses refer to sections of this skill.
 ```bash
 # Note with tables, diagram and AI-FILL markers; add --final only for the final note (3.3)
 python3 scripts/release_note/generate_release_note.py --release vX.Y.0 --origin vX.W.0 \
-    --output docs/s_core_v_1/releases/release_note_score_vX_Y.rst
+    --output docs/releases/release_note_score_vX_Y.rst
 
 # Module version changes origin -> release (input for the narrative)
 python3 scripts/release_note/generate_release_note.py --release vX.Y.0 --origin vX.W.0 --changes
@@ -209,7 +209,7 @@ The module releases between the origin pin and the pin. The module tables
 | Section | Content |
 |---|---|
 | reference_integration | Merged PRs and closed issues, origin tag → release branch |
-| Commits without PR | Direct commits on the release branch with their files (commits that only touch `docs/s_core_v_1/releases/` are left out) |
+| Commits without PR | Direct commits on the release branch with their files (commits that only touch `docs/releases/` are left out) |
 | Removed or renamed files | Per directory, without `docs/` and `patches/` |
 | Per changed module | Compare link origin pin → pin, then the parts below per release of the range |
 

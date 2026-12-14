@@ -154,10 +154,7 @@ Verification & status reports
 -----------------------------
 
 The consolidated reports live under
-`docs/reports <https://github.com/eclipse-score/reference_integration/tree/main/docs/reports>`_, the S-CORE v1.x target under
-`docs/s_core_v_1/roadmap <https://github.com/eclipse-score/reference_integration/tree/main/docs/s_core_v_1/roadmap>`_
-and the release-wide progress overview next to the release notes under
-`docs/s_core_v_1/releases <https://github.com/eclipse-score/reference_integration/tree/main/docs/s_core_v_1/releases>`_.
+`docs/reports <https://github.com/eclipse-score/reference_integration/tree/main/docs/reports>`_.
 Your module appears in the platform and module
 verification reports as soon as its documentation is part of the build. Once it
 is listed in the ``target_sw`` section of ``known_good.json`` it also gets a
