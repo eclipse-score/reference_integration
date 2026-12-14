@@ -12,19 +12,18 @@
    # SPDX-License-Identifier: Apache-2.0
    # *******************************************************************************
 
-S-CORE Platform v1.0 release note (DRAFT)
-===========================================
+S-CORE Platform v1.0 release note
+===================================
 
-.. warning::
+.. note::
 
-   **DRAFT - release in progress.** v1.0.0 is not released yet (planned for
-   2026-12-14). This note shows the current state of the integration and changes
-   until the release is published.
+   **FINAL.** This is the release note of release
+   `v1.0.0 <https://github.com/eclipse-score/reference_integration/releases/tag/v1.0.0>`__ (2026-12-14).
 
 
 .. document:: S-CORE v1.0 release note
    :id: doc__score_v10_release_note
-   :status: draft
+   :status: valid
    :safety: QM
    :security: YES
    :realizes: wp__platform_sw_release_note
