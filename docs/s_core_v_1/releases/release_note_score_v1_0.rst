@@ -568,9 +568,9 @@ release.
      - ``v0.1.0``
      - `v0.1.0 <https://github.com/eclipse-score/crypto/releases/tag/v0.1.0>`__
      - :doc:`Verification report </modules/functional_modules/score_crypto/docs/verification_report/module_verification_report>`
-   * - `Configuration Management <https://github.com/eclipse-score/config_management/tree/v0.3.7>`__
-     - ``v0.3.7``
-     - `v0.3.2 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.2>`__ · `v0.3.4 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.4>`__ · `v0.3.5 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.5>`__ · `v0.3.6 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.6>`__ · `v0.3.7 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.7>`__
+   * - `Configuration Management <https://github.com/eclipse-score/config_management/tree/v0.3.8>`__
+     - ``v0.3.8``
+     - `v0.3.2 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.2>`__ · `v0.3.4 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.4>`__ · `v0.3.5 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.5>`__ · `v0.3.6 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.6>`__ · `v0.3.7 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.7>`__ · `v0.3.8 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.8>`__
      - ---
    * - `Diagnostics <https://github.com/eclipse-score/diagnostics/tree/v0.6.1>`__
      - ``v0.6.1``
@@ -601,7 +601,7 @@ release.
      - `v1.12.0 <https://github.com/eclipse-score/devcontainer/releases/tag/v1.12.0>`__ · `v1.13.0 <https://github.com/eclipse-score/devcontainer/releases/tag/v1.13.0>`__ · `v1.14.0 <https://github.com/eclipse-score/devcontainer/releases/tag/v1.14.0>`__ · `v1.15.0 <https://github.com/eclipse-score/devcontainer/releases/tag/v1.15.0>`__
    * - `Tools <https://github.com/eclipse-score/tools/tree/968417472bdb65dc38a47b2c012dbd5de14f0a81>`__
      - ``9684174 (unreleased)``
-     - `v0.0.5 <https://github.com/eclipse-score/tools/releases/tag/v0.0.5>`__
+     - `v0.0.5 <https://github.com/eclipse-score/tools/releases/tag/v0.0.5>`__ · `v0.0.6 <https://github.com/eclipse-score/tools/releases/tag/v0.0.6>`__
    * - `Cpp Policies <https://github.com/eclipse-score/score_cpp_policies/tree/2d5f0600a654f62a7091696ef237706f6a3a6ede>`__
      - ``2d5f060 (unreleased)``
      - ---
