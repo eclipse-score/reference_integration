@@ -45,3 +45,18 @@ def test_other_components_follow_feature_scope():
 
     assert not in_scope(needs, component, "v1.0.0")
     assert in_scope(needs, component, "v2.0.0")
+
+
+def test_unversioned_feature_requirement_keeps_component_in_scope():
+    component = {"id": "comp__other", "docname": "modules/other/index"}
+    needs = {
+        "unversioned": {"type": "feat_req"},
+        "later": {"type": "feat_req", "valid_from": "v2.0.0"},
+        "requirement": {
+            "type": "comp_req",
+            "docname": "modules/other/requirements/index",
+            "derived_from": ["unversioned", "later"],
+        },
+    }
+
+    assert in_scope(needs, component, "v1.0.0")
