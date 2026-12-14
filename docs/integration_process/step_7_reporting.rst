@@ -152,8 +152,8 @@ shows up in these reports:
   — the module tables of the next release note are generated from
   ``known_good.json``.
 
-The S-CORE v1.x target
+The S-CORE v1.0 target
 (`docs/s_core_v_1/roadmap/roadmap.rst <https://github.com/eclipse-score/reference_integration/blob/main/docs/s_core_v_1/roadmap/roadmap.rst>`_)
-lists the modules in scope for S-CORE v1.x. It is maintained by hand and is not
+lists the modules in scope for S-CORE v1.0. It is maintained by hand and is not
 changed by integrating a module. The full catalogue of reports is under
 :ref:`reports`.

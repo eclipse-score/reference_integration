@@ -12,19 +12,18 @@
    # SPDX-License-Identifier: Apache-2.0
    # *******************************************************************************
 
-S-CORE Platform v1.0 release note (DRAFT)
-===========================================
+S-CORE Platform v1.0 release note
+===================================
 
-.. warning::
+.. note::
 
-   **DRAFT - release in progress.** v1.0.0 is not released yet (planned for
-   2026-12-14). This note shows the current state of the integration and changes
-   until the release is published.
+   **FINAL.** This is the release note of release
+   `v1.0.0 <https://github.com/eclipse-score/reference_integration/releases/tag/v1.0.0>`__ (2026-12-14).
 
 
 .. document:: S-CORE v1.0 release note
    :id: doc__score_v10_release_note
-   :status: draft
+   :status: valid
    :safety: QM
    :security: YES
    :realizes: wp__platform_sw_release_note
@@ -586,12 +585,12 @@ release.
    * - `Devcontainer <https://github.com/eclipse-score/devcontainer/tree/v1.15.0>`__
      - ``v1.15.0``
      - `v1.12.0 <https://github.com/eclipse-score/devcontainer/releases/tag/v1.12.0>`__ · `v1.13.0 <https://github.com/eclipse-score/devcontainer/releases/tag/v1.13.0>`__ · `v1.14.0 <https://github.com/eclipse-score/devcontainer/releases/tag/v1.14.0>`__ · `v1.15.0 <https://github.com/eclipse-score/devcontainer/releases/tag/v1.15.0>`__
-   * - `Tools <https://github.com/eclipse-score/tools/tree/968417472bdb65dc38a47b2c012dbd5de14f0a81>`__
-     - ``9684174 (unreleased)``
+   * - `Tools <https://github.com/eclipse-score/tools/tree/v0.0.6>`__
+     - ``v0.0.6``
      - `v0.0.5 <https://github.com/eclipse-score/tools/releases/tag/v0.0.5>`__ · `v0.0.6 <https://github.com/eclipse-score/tools/releases/tag/v0.0.6>`__
-   * - `Cpp Policies <https://github.com/eclipse-score/score_cpp_policies/tree/2d5f0600a654f62a7091696ef237706f6a3a6ede>`__
-     - ``2d5f060 (unreleased)``
-     - ---
+   * - `Cpp Policies <https://github.com/eclipse-score/score_cpp_policies/tree/v0.1.4>`__
+     - ``v0.1.4``
+     - `v0.1.4 <https://github.com/eclipse-score/score_cpp_policies/releases/tag/v0.1.4>`__
    * - `Tooling <https://github.com/eclipse-score/tooling/tree/v3.2.1>`__
      - ``v3.2.1``
      - `v3.0.2 <https://github.com/eclipse-score/tooling/releases/tag/v3.0.2>`__ · `v3.1.0 <https://github.com/eclipse-score/tooling/releases/tag/v3.1.0>`__ · `v3.2.0 <https://github.com/eclipse-score/tooling/releases/tag/v3.2.0>`__ · `v3.2.1 <https://github.com/eclipse-score/tooling/releases/tag/v3.2.1>`__
@@ -661,7 +660,6 @@ release.
 ------------------------
 
 - Increase to the newest Bazel registry versions: https://eclipse-score.github.io/bazel_registry_ui
-- Modules shown as *(unreleased)* are pinned to a commit and have no registry version; use the commit from ``known_good.json``.
 - The module versions of this release are listed in `known_good.json <https://github.com/eclipse-score/reference_integration/blob/v1.0.0/known_good.json>`__.
 
 
