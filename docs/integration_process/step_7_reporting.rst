@@ -46,9 +46,9 @@ a per-language summary. The driver is the module's ``metadata.langs``:
 * ``"rust"`` → a Rust coverage run.
 
 Both write into the two consolidated reports
-`docs/verification_report/unit_test_summary.md <https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/unit_test_summary.md>`_
+`docs/reports/unit_test_summary.md <https://github.com/eclipse-score/reference_integration/blob/main/docs/reports/unit_test_summary.md>`_
 and
-`docs/verification_report/coverage_summary.md <https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/coverage_summary.md>`_.
+`docs/reports/coverage_summary.md <https://github.com/eclipse-score/reference_integration/blob/main/docs/reports/coverage_summary.md>`_.
 The same scoping metadata applies to both languages:
 
 * ``metadata.code_root_path`` — the target pattern that is instrumented and
@@ -67,12 +67,12 @@ output per module and **exports the results** in three forms:
 
 * **Markdown summaries committed into the docs.** A unit-test execution table
   and a coverage table are written to
-  `docs/verification_report/unit_test_summary.md <https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/unit_test_summary.md>`_
+  `docs/reports/unit_test_summary.md <https://github.com/eclipse-score/reference_integration/blob/main/docs/reports/unit_test_summary.md>`_
   (columns: module, passed, failed, skipped, total) and
-  `docs/verification_report/coverage_summary.md <https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/coverage_summary.md>`_
+  `docs/reports/coverage_summary.md <https://github.com/eclipse-score/reference_integration/blob/main/docs/reports/coverage_summary.md>`_
   (columns: module, lines, functions, branches). These two files are pulled into
   the published documentation by
-  `docs/verification_report/platform_verification_report.rst <https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/platform_verification_report.rst>`_,
+  `docs/reportsrification_report.rst <https://github.com/eclipse-score/reference_integration/blob/main/docs/reports/platform_verification_report.rst>`_,
   so every module's unit-test and coverage numbers appear in the
   **Platform Verification Report** on the docs site.
 * **Detailed HTML coverage reports.** The per-module ``genhtml`` / Rust coverage
@@ -154,7 +154,7 @@ Verification & status reports
 -----------------------------
 
 The consolidated reports live under
-`docs/verification_report <https://github.com/eclipse-score/reference_integration/tree/main/docs/verification_report>`_, the S-CORE v1.x target under
+`docs/reports <https://github.com/eclipse-score/reference_integration/tree/main/docs/reports>`_, the S-CORE v1.x target under
 `docs/s_core_v_1/roadmap <https://github.com/eclipse-score/reference_integration/tree/main/docs/s_core_v_1/roadmap>`_
 and the release-wide progress overview next to the release notes under
 `docs/s_core_v_1/releases <https://github.com/eclipse-score/reference_integration/tree/main/docs/s_core_v_1/releases>`_.
@@ -162,5 +162,5 @@ Your module appears in the platform and module
 verification reports as soon as its documentation is part of the build. Once it
 is listed in the ``target_sw`` section of ``known_good.json`` it also gets a
 colour slot in the per-release progress charts of
-``docs/s_core_v_1/releases/progress_overview.rst`` with the next refresh.
+``docs/reports/progress/index.rst`` with the next refresh.
 The full catalogue of reports is under :ref:`reports`.

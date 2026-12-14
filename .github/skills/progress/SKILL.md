@@ -1,17 +1,17 @@
 ---
-name: progress-overview
-description: "How-to reference for the Release-wide Progress Overview (docs/s_core_v_1/releases/progress_overview.rst): per-release progress charts next to the release notes. Explains the two scripts (collect_metrics.py, generate_progress_charts.py), the counting model, the release-in-progress column and the module/colour mapping. Use when refreshing the progress overview after a release, a known_good.json ref bump, or when adding a module. The progress-overview agent orchestrates the run; this skill holds the 'how'."
+name: progress
+description: "How-to reference for the Release-wide Progress Overview (docs/reporsts/progress/index.rst): per-release progress charts next to the release notes. Explains the two scripts (collect_metrics.py, generate_progress_charts.py), the counting model, the release-in-progress column and the module/colour mapping. Use when refreshing the progress overview after a release, a known_good.json ref bump, or when adding a module. The progress-overview agent orchestrates the run; this skill holds the 'how'."
 argument-hint: "optional: release name, e.g. v1.0"
 ---
 
-# Release-wide Progress Overview — the "how"
+# Progress Overview — the "how"
 
-`docs/s_core_v_1/releases/progress_overview.rst` is a **thin page** in the
+`docs/reports/progress/index.rst` is a **thin page** in the
 Releases section, next to the release notes: an intro, eleven
 `figure::` directives and links to the verification reports. It carries no
 per-module tables — those were replaced by the **Platform Verification Report**
 and the per-module **Module Verification Reports**
-(`docs/verification_report/`), which are generated from the needs data of the
+(`docs/reports/`), which are generated from the needs data of the
 documentation build and are the authoritative source for the *current* state.
 
 The only thing this page owns is the **multi-release trend**. Refreshing it is
@@ -21,11 +21,11 @@ two commands.
 
 | File | Role |
 |---|---|
-| `scripts/progress_overview/collect_metrics.py` | counts every release from the module sources, writes the data file |
-| `docs/s_core_v_1/releases/progress_overview_data.json` | generated data; safe to hand-tune, but a re-collect overwrites it |
-| `scripts/progress_overview/generate_progress_charts.py` | renders the SVGs; never hand-edit the SVGs |
+| `scripts/progress/collect_metrics.py` | counts every release from the module sources, writes the data file |
+| `docs/reports/progress/progress_data.json` | generated data; safe to hand-tune, but a re-collect overwrites it |
+| `scripts/progress/generate_progress_charts.py` | renders the SVGs; never hand-edit the SVGs |
 | `docs/_assets/pa{1,2,3,4,5}_*.svg` | generated output |
-| `docs/s_core_v_1/releases/progress_overview.rst` | only the *data collection date* changes on a refresh |
+| `docs/reports/progress/index.rst` | only the *data collection date* changes on a refresh |
 
 ## Charts
 
@@ -53,16 +53,16 @@ latest release), split by `LANGUAGES`. Modules without code are left out.
 
 ```bash
 export GITHUB_PAT=...                                      # for tag / pin lookups
-python3 scripts/progress_overview/collect_metrics.py       # ~5 min, clones to /tmp
-python3 scripts/progress_overview/generate_progress_charts.py
+python3 scripts/progress/collect_metrics.py       # ~5 min, clones to /tmp
+python3 scripts/progress/generate_progress_charts.py
 ```
 
-Then bump the date in the `.. important::` admonition of `progress_overview.rst`
+Then bump the date in the `.. important::` admonition of `progress.rst`
 to the `data_collected` value, and verify with
-`python3 scripts/progress_overview/generate_progress_charts.py --check`.
+`python3 scripts/progress/generate_progress_charts.py --check`.
 
 The first run clones the module repositories as bare repositories into
-`/tmp/progress_overview_repos`; later runs only fetch. Use `--cache` to relocate.
+`/tmp/progress_repos`; later runs only fetch. Use `--cache` to relocate.
 
 ## How the columns are built
 
@@ -148,9 +148,9 @@ growth, not validation maturity. `chklst_*.rst` files are excluded.
 
 ## Rules
 
-- Keep the cross-reference labels `progress_overview_requirements`,
-  `progress_overview_architecture`, `progress_overview_implementation` and
-  `progress_overview_verification` — `pi1.rst`, `pi2.rst` and `pi3.rst` link to them.
+- Keep the cross-reference labels `progress_requirements`,
+  `progress_architecture`, `progress_implementation` and
+  `progress_verification` — `pi1.rst`, `pi2.rst` and `pi3.rst` link to them.
 - The page is listed first in the toctree of `releases.rst`, before the release
   notes (explicit list in release order, no glob).
 - Never hand-edit an SVG; regenerate it.
@@ -161,7 +161,7 @@ growth, not validation maturity. `chklst_*.rst` files are excluded.
   score-repo paths, test directories or former `known_good` keys differ from
   its id, and extend `PALETTE` if there are more modules than colours.
 - Adding a chart means one entry in `CHARTS`, the metric in `measure()` (or
-  `ri_integration_tests()`), and a `figure::` in `progress_overview.rst`. Delete
+  `ri_integration_tests()`), and a `figure::` in `progress.rst`. Delete
   the SVG of a chart you remove; `--check` does not notice orphaned files.
 - These numbers are source-derived and will **not** match CI dashboards. Test
   counts are test definitions, not parameterised CI runs; expect the CI unit
