@@ -541,9 +541,9 @@ release.
      - ``v0.12.1``
      - `v0.10.1 <https://github.com/eclipse-score/lifecycle/releases/tag/v0.10.1>`__ · `v0.11.0 <https://github.com/eclipse-score/lifecycle/releases/tag/v0.11.0>`__ · `v0.12.0 <https://github.com/eclipse-score/lifecycle/releases/tag/v0.12.0>`__ · `v0.12.1 <https://github.com/eclipse-score/lifecycle/releases/tag/v0.12.1>`__
      - :doc:`Verification report </modules/functional_modules/score_lifecycle/verification_report/module_verification_report>`
-   * - `Logging <https://github.com/eclipse-score/logging/tree/v0.2.10>`__
-     - ``v0.2.10``
-     - `v0.2.7 <https://github.com/eclipse-score/logging/releases/tag/v0.2.7>`__ · `v0.2.8 <https://github.com/eclipse-score/logging/releases/tag/v0.2.8>`__ · `v0.2.9 <https://github.com/eclipse-score/logging/releases/tag/v0.2.9>`__ · `v0.2.10 <https://github.com/eclipse-score/logging/releases/tag/v0.2.10>`__
+   * - `Logging <https://github.com/eclipse-score/logging/tree/v0.2.11>`__
+     - ``v0.2.11``
+     - `v0.2.7 <https://github.com/eclipse-score/logging/releases/tag/v0.2.7>`__ · `v0.2.8 <https://github.com/eclipse-score/logging/releases/tag/v0.2.8>`__ · `v0.2.9 <https://github.com/eclipse-score/logging/releases/tag/v0.2.9>`__ · `v0.2.10 <https://github.com/eclipse-score/logging/releases/tag/v0.2.10>`__ · `v0.2.11 <https://github.com/eclipse-score/logging/releases/tag/v0.2.11>`__
      - :doc:`Verification report </modules/functional_modules/score_logging/verification_report/module_verification_report>`
    * - `Time <https://github.com/eclipse-score/time/tree/v0.5.1>`__
      - ``v0.5.1``
