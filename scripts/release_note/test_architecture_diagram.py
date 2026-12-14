@@ -10,41 +10,38 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
-import unittest
+import pytest
 
 from architecture_diagram import in_scope
 
 
-class ReleaseScopeTest(unittest.TestCase):
-    def test_diagnostics_scope_excludes_prototypes_with_in_scope_requirements(self):
-        needs = {
-            "feature": {"type": "feat_req", "valid_from": "v1.0.0"},
-            "requirement": {
-                "type": "comp_req",
-                "docname": "modules/diagnostics/component/requirements/index",
-                "derived_from": ["feature"],
-            },
-        }
-        for component_id in ("comp__fault_lib", "comp__fault_manager", "comp__uds_data_bridge"):
-            with self.subTest(component_id=component_id):
-                component = {"id": component_id, "docname": "modules/diagnostics/component/index"}
-                self.assertFalse(in_scope(needs, component, "v1.0.0"))
-                self.assertFalse(in_scope(needs, component, "v1.0.1"))
-                self.assertTrue(in_scope(needs, component, "v2.0.0"))
+@pytest.mark.parametrize("component_id", ["comp__fault_lib", "comp__fault_manager", "comp__uds_data_bridge"])
+def test_diagnostics_scope_excludes_prototypes_with_in_scope_requirements(component_id):
+    needs = {
+        "feature": {"type": "feat_req", "valid_from": "v1.0.0"},
+        "requirement": {
+            "type": "comp_req",
+            "docname": "modules/diagnostics/component/requirements/index",
+            "derived_from": ["feature"],
+        },
+    }
+    component = {"id": component_id, "docname": "modules/diagnostics/component/index"}
 
-    def test_other_components_follow_feature_scope(self):
-        component = {"id": "comp__other", "docname": "modules/other/index"}
-        needs = {
-            "feature": {"type": "feat_req", "valid_from": "v2.0.0"},
-            "requirement": {
-                "type": "comp_req",
-                "docname": "modules/other/requirements/index",
-                "derived_from": ["feature"],
-            },
-        }
-        self.assertFalse(in_scope(needs, component, "v1.0.0"))
-        self.assertTrue(in_scope(needs, component, "v2.0.0"))
+    assert not in_scope(needs, component, "v1.0.0")
+    assert not in_scope(needs, component, "v1.0.1")
+    assert in_scope(needs, component, "v2.0.0")
 
 
-if __name__ == "__main__":
-    unittest.main()
+def test_other_components_follow_feature_scope():
+    component = {"id": "comp__other", "docname": "modules/other/index"}
+    needs = {
+        "feature": {"type": "feat_req", "valid_from": "v2.0.0"},
+        "requirement": {
+            "type": "comp_req",
+            "docname": "modules/other/requirements/index",
+            "derived_from": ["feature"],
+        },
+    }
+
+    assert not in_scope(needs, component, "v1.0.0")
+    assert in_scope(needs, component, "v2.0.0")

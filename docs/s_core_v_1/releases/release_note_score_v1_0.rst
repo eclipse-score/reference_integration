@@ -136,6 +136,7 @@ Module set
     prototype, not part of the v1.0 delivery
     (`score#3497 <https://github.com/eclipse-score/score/pull/3497>`__,
     `bridge prototype <https://github.com/eclipse-score/diagnostics/blob/v0.6.1/docs/components/uds_data_bridge/index.rst>`__).
+
 - New infrastructure modules: ``score_cpp_policies``, ``score_openssl``,
   ``score_os_images`` and ``score_rules_imagefs``.
 - First major releases: Kyron ``v1.0.1``, Persistency ``v1.0.0`` (see
