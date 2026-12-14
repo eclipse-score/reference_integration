@@ -173,6 +173,20 @@ PLATFORMS = [
         experimental=True,
     ),
     Platform(
+        "Red Hat AutoSD",
+        "aarch64",
+        "images/autosd",
+        "QEMU image (qcow2) with the showcases, and the platform and showcases archives built for AutoSD.",
+        assets=(
+            "eclipse-autosd-bootc-qemu-aarch64.qcow2.xz",
+            "score-platform-autosd-aarch64.tar.gz",
+            "score-showcases-autosd-aarch64.tar.gz",
+        ),
+        workflow=".github/workflows/build_and_test_autosd.yml",
+        links=(("Operating system integrations", (("README.md", "Operating system integrations"),)),),
+        experimental=True,
+    ),
+    Platform(
         "EB corbos Linux",
         "aarch64",
         "images/ebclfsa_aarch64",
