@@ -143,6 +143,10 @@ Rendered by every note run and embedded in the Overview with `.. figure::`.
   feature requirements its component requirements derive from are valid only
   from a later release (`valid_from`). None found: the tile shows "no
   components documented"; report it, do not add components by hand.
+  Exception: `UNDOCUMENTED_COMPONENTS` in `architecture_diagram.py` lists the
+  components of modules that do not use sphinx-needs for them yet
+  (Communication, Config Management), taken from the module docs; it is used
+  only while no `comp` need is found, check it on every bump of these modules.
   The generator also records explicit release-scope exclusions where the needs
   do not express the platform's agreed scope: for v1.0, Diagnostics excludes
   the fault library, fault manager and UDS data bridge.

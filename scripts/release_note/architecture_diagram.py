@@ -52,6 +52,14 @@ RELEASE_SCOPE_EXCLUSIONS = {
     (1, 0): {"comp__fault_lib", "comp__fault_manager", "comp__uds_data_bridge"},
 }
 
+# Components of modules without comp/mod needs, taken by hand from the module docs; check them on a version bump.
+UNDOCUMENTED_COMPONENTS = {
+    # README "Overview", communication v0.7.0
+    "score_communication": ["LoLa/mw::com", "Message Passing", "Shared Memory"],
+    # docs/components, config_management v0.3.8
+    "score_config_management": ["ConfigDaemon", "ConfigProvider"],
+}
+
 
 def text_width(s: str, size: float, weight: int = 400) -> float:
     return len(s) * size * (0.64 if weight >= 600 else 0.56)
@@ -170,6 +178,7 @@ def load_components(needs: dict[str, dict], entries: list[grn.Entry], release: s
             (title for cid, title in comps.items() if in_scope(needs, needs[cid], release)),
             key=lambda t: (t.lower(), t),
         )
+        or UNDOCUMENTED_COMPONENTS.get(key, [])
         for key, comps in found.items()
     }
 
