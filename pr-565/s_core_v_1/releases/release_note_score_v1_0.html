@@ -517,7 +517,7 @@
 2026-12-14). This note shows the current state of the integration and changes
 until the release is published.</p>
 </div>
-<div class="need_container docutils container" id="SNCB-66f9887d">
+<div class="need_container docutils container" id="SNCB-b286726c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__score_v10_release_note">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -620,7 +620,7 @@ source organization, can not take over any liability for its content.</p>
 <h3>✨ New Features<a class="headerlink" href="#new-features" title="Link to this heading">#</a></h3>
 <section id="module-set">
 <h4>Module set<a class="headerlink" href="#module-set" title="Link to this heading">#</a></h4>
-<ul class="simple">
+<ul>
 <li><p>New software modules:</p>
 <ul>
 <li><p><strong>Crypto</strong> <code class="docutils literal notranslate"><span class="pre">v0.1.0</span></code> provides cryptographic services to applications: a
@@ -631,13 +631,35 @@ Replay showcases
 (<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/490">#490</a>,
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/559">#559</a>,
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/567">#567</a>).</p></li>
-<li><p><strong>Diagnostics</strong> <code class="docutils literal notranslate"><span class="pre">v0.6.0</span></code> provides vehicle diagnostics based on Eclipse
+<li><p><strong>Diagnostics</strong> <code class="docutils literal notranslate"><span class="pre">v0.6.1</span></code> provides vehicle diagnostics based on Eclipse
 OpenSOVD: the SOVD gateway offers the diagnostic services of the platform
 and its applications, and the classic diagnostic adapter (CDA) connects
 classic UDS-based ECUs. Both run in the Linux, EB corbos, AutoSD and QNX
-images
+images. The components are prototypes; the showcase uses development
+credentials, not production authentication
 (<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/482">#482</a>,
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/558">#558</a>).</p></li>
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/558">#558</a>,
+<a class="reference external" href="https://github.com/eclipse-score/diagnostics/blob/v0.6.1/docs/module/platform_integration.rst">integration guide</a>).
+The v1.0 Diagnostics scope gives a diagnostic client application a
+prototype SOVD HTTP entry point to configured classic ECUs. Through the
+gateway and classic diagnostic adapter (CDA), the client is intended to
+discover ECUs, read and clear their diagnostic trouble codes, read
+identification data, and start, observe and stop supported ECU routines.
+The CDA translates requests to UDS over DoIP
+(<a class="reference external" href="https://github.com/eclipse-score/score/blob/v0.7.9/docs/features/diagnostics/index.rst">platform scope</a>).</p>
+<p>The platform bundle includes the gateway, CDA and an example client in the
+Linux, EB corbos, AutoSD and QNX images. It does not configure or start
+them: integrators must provide ECU-specific configuration and databases,
+networking, startup and security controls. The showcase checks
+gateway-to-CDA discovery without a real ECU; it does not verify vehicle
+communication or diagnostic operations.</p>
+<p>S-CORE v1.0 does not provide a supported facility for an S-CORE application
+to publish its own faults and data through SOVD. The fault library and
+fault manager are outside the v1.0 scope; the UDS data bridge is a
+prototype, not part of the v1.0 delivery
+(<a class="reference external" href="https://github.com/eclipse-score/score/pull/3497">score#3497</a>,
+<a class="reference external" href="https://github.com/eclipse-score/diagnostics/blob/v0.6.1/docs/components/uds_data_bridge/index.rst">bridge prototype</a>).</p>
+</li>
 </ul>
 </li>
 <li><p>New infrastructure modules: <code class="docutils literal notranslate"><span class="pre">score_cpp_policies</span></code>, <code class="docutils literal notranslate"><span class="pre">score_openssl</span></code>,
@@ -722,7 +744,8 @@ Management and Crypto; optional visualisation with Lichtblick
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/559">#559</a>).</p></li>
 <li><p>Diagnostics Stack showcase: starts the classic diagnostic adapter with the
 ECU databases of the showcases and the OpenSOVD gateway in front of it, and
-checks with the OpenSOVD client that the gateway forwards to the adapter;
+checks with the OpenSOVD client that the gateway forwards discovery to the
+adapter; no ECU or diagnostic operation is tested.
 <code class="docutils literal notranslate"><span class="pre">//platform_integration_tests/diagnostics</span></code> runs it
 (<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/482">#482</a>).</p></li>
 <li><p>New standalone showcases and platform integration tests for Baselibs,
@@ -744,9 +767,11 @@ Config Management daemon, and Logging via DLT and file
 Changes</em>
 (<a class="reference external" href="https://github.com/eclipse-score/score/pull/3524">score#3524</a>).</p></li>
 <li><p>The v1.0 scope of Diagnostics follows the OpenSOVD MVP (SOVD gateway and
-classic diagnostic adapter); 15 Diagnostics feature requirements, e.g. fault
-management, moved to v2.0.0. The Orchestration feature requirements are part
-of v1.0
+classic diagnostic adapter). Fault management and other capabilities are
+deferred until at least v2.0.0: 15 feature requirements moved, including
+eight previously planned for v1.0.0 and seven for v1.5.0. The UDS data
+bridge is a prototype, not part of the v1.0 delivery. The Orchestration
+feature requirements are part of v1.0
 (<a class="reference external" href="https://github.com/eclipse-score/score/pull/3497">score#3497</a>,
 <a class="reference external" href="https://github.com/eclipse-score/score/pull/3564">score#3564</a>).</p></li>
 </ul>
@@ -898,27 +923,9 @@ the deleted flags from configurations; use another hash algorithm than SHA-1.</p
 </section>
 <section id="communication">
 <h4>Communication<a class="headerlink" href="#communication" title="Link to this heading">#</a></h4>
-<p>Communication <code class="docutils literal notranslate"><span class="pre">v0.7.0</span></code> removes deprecated public APIs and tightens handler
-registration
-(<a class="reference external" href="https://github.com/eclipse-score/communication/releases/tag/v0.7.0">v0.7.0</a>):</p>
-<ul class="simple">
-<li><p>Removed <code class="docutils literal notranslate"><span class="pre">InitializeRuntime(argc,</span> <span class="pre">argv)</span></code> and
-<code class="docutils literal notranslate"><span class="pre">RuntimeConfiguration(argc,</span> <span class="pre">argv)</span></code>; use the span-based
-<code class="docutils literal notranslate"><span class="pre">safecpp::zstring_view</span></code> overloads
-(<a class="reference external" href="https://github.com/eclipse-score/communication/pull/1544">communication#1544</a>,
-<a class="reference external" href="https://github.com/eclipse-score/communication/pull/1392">communication#1392</a>).</p></li>
-<li><p>Removed the deprecated templated <code class="docutils literal notranslate"><span class="pre">InstanceSpecifier::Create</span></code> overload; pass
-a <code class="docutils literal notranslate"><span class="pre">std::string</span></code> rvalue to <code class="docutils literal notranslate"><span class="pre">Create(std::string&amp;&amp;)</span></code>
-(<a class="reference external" href="https://github.com/eclipse-score/communication/pull/1538">communication#1538</a>).</p></li>
-<li><p>Registering a method or field set handler while a service is offered now
-fails with <code class="docutils literal notranslate"><span class="pre">ComErrc::kRegisterHandlerNotAllowedWhileOffered</span></code>
-(<a class="reference external" href="https://github.com/eclipse-score/communication/pull/1620">communication#1620</a>,
-<a class="reference external" href="https://github.com/eclipse-score/communication/pull/1624">communication#1624</a>).</p></li>
-</ul>
-<p>Action required: migrate <code class="docutils literal notranslate"><span class="pre">InitializeRuntime</span></code>/<code class="docutils literal notranslate"><span class="pre">RuntimeConfiguration</span></code> callers
-to <code class="docutils literal notranslate"><span class="pre">safecpp::zstring_view</span></code> spans, pass <code class="docutils literal notranslate"><span class="pre">std::string&amp;&amp;</span></code> to
-<code class="docutils literal notranslate"><span class="pre">InstanceSpecifier::Create</span></code>, and stop service offers before registering
-method or field handlers.</p>
+<p>Please see the release notes of the module for details and a list of mandatory
+migration steps:
+<a class="reference external" href="https://github.com/eclipse-score/communication/releases/tag/v0.7.0">v0.7.0</a></p>
 </section>
 <section id="persistency">
 <h4>Persistency<a class="headerlink" href="#persistency" title="Link to this heading">#</a></h4>
@@ -1094,9 +1101,9 @@ release.</p>
 <td><p><a class="reference external" href="https://github.com/eclipse-score/config_management/releases/tag/v0.3.2">v0.3.2</a> · <a class="reference external" href="https://github.com/eclipse-score/config_management/releases/tag/v0.3.4">v0.3.4</a> · <a class="reference external" href="https://github.com/eclipse-score/config_management/releases/tag/v0.3.5">v0.3.5</a> · <a class="reference external" href="https://github.com/eclipse-score/config_management/releases/tag/v0.3.6">v0.3.6</a> · <a class="reference external" href="https://github.com/eclipse-score/config_management/releases/tag/v0.3.7">v0.3.7</a></p></td>
 <td><p>—</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/diagnostics/tree/v0.6.0">Diagnostics</a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">v0.6.0</span></code></p></td>
-<td><p><a class="reference external" href="https://github.com/eclipse-score/diagnostics/releases/tag/v0.6.0">v0.6.0</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/diagnostics/tree/v0.6.1">Diagnostics</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v0.6.1</span></code></p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/diagnostics/releases/tag/v0.6.1">v0.6.1</a></p></td>
 <td><p>—</p></td>
 </tr>
 </tbody>
