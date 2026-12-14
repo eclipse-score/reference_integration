@@ -599,12 +599,12 @@ release.
    * - `Devcontainer <https://github.com/eclipse-score/devcontainer/tree/v1.15.0>`__
      - ``v1.15.0``
      - `v1.12.0 <https://github.com/eclipse-score/devcontainer/releases/tag/v1.12.0>`__ · `v1.13.0 <https://github.com/eclipse-score/devcontainer/releases/tag/v1.13.0>`__ · `v1.14.0 <https://github.com/eclipse-score/devcontainer/releases/tag/v1.14.0>`__ · `v1.15.0 <https://github.com/eclipse-score/devcontainer/releases/tag/v1.15.0>`__
-   * - `Tools <https://github.com/eclipse-score/tools/tree/968417472bdb65dc38a47b2c012dbd5de14f0a81>`__
-     - ``9684174 (unreleased)``
-     - `v0.0.5 <https://github.com/eclipse-score/tools/releases/tag/v0.0.5>`__
-   * - `Cpp Policies <https://github.com/eclipse-score/score_cpp_policies/tree/2d5f0600a654f62a7091696ef237706f6a3a6ede>`__
-     - ``2d5f060 (unreleased)``
-     - ---
+   * - `Tools <https://github.com/eclipse-score/tools/tree/v0.0.6>`__
+     - ``v0.0.6``
+     - `v0.0.5 <https://github.com/eclipse-score/tools/releases/tag/v0.0.5>`__ · `v0.0.6 <https://github.com/eclipse-score/tools/releases/tag/v0.0.6>`__
+   * - `Cpp Policies <https://github.com/eclipse-score/score_cpp_policies/tree/v0.1.4>`__
+     - ``v0.1.4``
+     - `v0.1.4 <https://github.com/eclipse-score/score_cpp_policies/releases/tag/v0.1.4>`__
    * - `Tooling <https://github.com/eclipse-score/tooling/tree/v3.2.1>`__
      - ``v3.2.1``
      - `v3.0.2 <https://github.com/eclipse-score/tooling/releases/tag/v3.0.2>`__ · `v3.1.0 <https://github.com/eclipse-score/tooling/releases/tag/v3.1.0>`__ · `v3.2.0 <https://github.com/eclipse-score/tooling/releases/tag/v3.2.0>`__ · `v3.2.1 <https://github.com/eclipse-score/tooling/releases/tag/v3.2.1>`__
