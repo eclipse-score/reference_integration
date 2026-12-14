@@ -53,15 +53,14 @@ Experimental) is explained in `DR-003-Strat: Module Maturity Classification <htt
 
 .. important::
 
-   **External ISO 26262 safety audit:** The independent assessor exida audited
-   the S-CORE processes against ISO 26262:2018, see the
-   `exida Safety Audit Report, Intermediate Summary R087 V4R0 (PDF) <https://github.com/eclipse-score/process_description/blob/v2.3.1/process/release_notes/_assets/ECLIPSE-1902-152_2025-R087-Safety-Audit-Summary-SCORE-V4R0.pdf>`__.
-   The audit found no deviation (major finding) and no direct conflict with the
-   objectives of ISO 26262. According to exida, the audited processes enable
-   the development of safety-related software in the S-CORE open source
-   development environment. This shows that a platform developed with the
-   S-CORE processes and tools in open source can be brought to a qualifiable
-   level. The open actions and recommendations are listed in the
+   **External ISO 26262 safety audit:**
+   `exida’s intermediate audit summary <https://github.com/eclipse-score/process_description/blob/v2.3.1/process/release_notes/_assets/ECLIPSE-1902-152_2025-R087-Safety-Audit-Summary-SCORE-V4R0.pdf>`__
+   reports findings requiring attention, but no direct conflict with ISO 26262
+   objectives in the processes it audited. The report states that, as far as
+   assessed, the processes enable the development of safety-related software in
+   the planned development environment. This is an interim process-audit
+   result, not a qualification or certification of a specific platform. The
+   open actions and recommendations are listed in the
    `process description release note v2.3.0 <https://github.com/eclipse-score/process_description/blob/v2.3.1/process/release_notes/release_note_v_2_3_0.rst>`__.
 
 .. note::
