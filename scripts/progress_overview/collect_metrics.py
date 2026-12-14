@@ -437,12 +437,16 @@ def release_pins(cache, release=None):
         columns.append((tag, date, ref, flat))
 
     local = flatten(json.loads((REPO_ROOT / "known_good.json").read_text(encoding="utf-8")))
+    # An explicit later --release (e.g. final after a pre-release tag) gets its column even with unchanged pins.
+    explicit = release is not None and version_key(release) > version_key(columns[-1][0])
     # Once the release is tagged, the working tree equals the tag and needs no column of its own.
-    if local != columns[-1][3]:
+    if local != columns[-1][3] or explicit:
         head = git(REF_INT, cache, "rev-parse", "HEAD").stdout.decode().strip()
         label = release or next_release(columns[-1][0])
         # Pre-releases of the release in progress are superseded by its column.
-        columns = [c for c in columns if version_key(c[0])[:3] != version_key(label)[:3]]
+        columns = [
+            c for c in columns if not (version_key(c[0])[:3] == version_key(label)[:3] and not version_key(c[0])[3])
+        ]
         columns.append((label, None, head, local))
 
     out = []
