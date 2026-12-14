@@ -12,19 +12,18 @@
    # SPDX-License-Identifier: Apache-2.0
    # *******************************************************************************
 
-S-CORE Platform v1.0 release note (DRAFT)
-===========================================
+S-CORE Platform v1.0 release note
+===================================
 
-.. warning::
+.. note::
 
-   **DRAFT - release in progress.** v1.0.0 is not released yet (planned for
-   2026-12-14). This note shows the current state of the integration and changes
-   until the release is published.
+   **FINAL.** This is the release note of release
+   `v1.0.0 <https://github.com/eclipse-score/reference_integration/releases/tag/v1.0.0>`__ (2026-12-14).
 
 
 .. document:: S-CORE v1.0 release note
    :id: doc__score_v10_release_note
-   :status: draft
+   :status: valid
    :safety: QM
    :security: YES
    :realizes: wp__platform_sw_release_note
@@ -54,15 +53,14 @@ Experimental) is explained in `DR-003-Strat: Module Maturity Classification <htt
 
 .. important::
 
-   **External ISO 26262 safety audit:** The independent assessor exida audited
-   the S-CORE processes against ISO 26262:2018, see the
-   `exida Safety Audit Report, Intermediate Summary R087 V4R0 (PDF) <https://github.com/eclipse-score/process_description/blob/v2.3.1/process/release_notes/_assets/ECLIPSE-1902-152_2025-R087-Safety-Audit-Summary-SCORE-V4R0.pdf>`__.
-   The audit found no deviation (major finding) and no direct conflict with the
-   objectives of ISO 26262. According to exida, the audited processes enable
-   the development of safety-related software in the S-CORE open source
-   development environment. This shows that a platform developed with the
-   S-CORE processes and tools in open source can be brought to a qualifiable
-   level. The open actions and recommendations are listed in the
+   **External ISO 26262 safety audit:**
+   `exida’s intermediate audit summary <https://github.com/eclipse-score/process_description/blob/v2.3.1/process/release_notes/_assets/ECLIPSE-1902-152_2025-R087-Safety-Audit-Summary-SCORE-V4R0.pdf>`__
+   reports findings requiring attention, but no direct conflict with ISO 26262
+   objectives in the processes it audited. The report states that, as far as
+   assessed, the processes enable the development of safety-related software in
+   the planned development environment. This is an interim process-audit
+   result, not a qualification or certification of a specific platform. The
+   open actions and recommendations are listed in the
    `process description release note v2.3.0 <https://github.com/eclipse-score/process_description/blob/v2.3.1/process/release_notes/release_note_v_2_3_0.rst>`__.
 
 .. note::
@@ -370,39 +368,26 @@ Action required: update links to the renamed or removed IDs.
 Baselibs
 ~~~~~~~~
 
-- **Stricter JSON parsing:** ``JsonParser`` rejects duplicate object member
-  names, numbers outside the RFC 8259 grammar (e.g. ``01``, ``+1``, ``.5``), raw
-  control characters in strings, leading/repeated/trailing/lone commas and
-  missing array or object entries, nesting deeper than 64 levels, and in
-  ``FromFile`` non-regular files and files larger than 64 MiB; error codes are
-  more specific (``kIoError``, ``kOutOfRange``, ``kInvalidValue``).
-  ``FromJsonAny`` now deserializes JSON ``null`` into an empty
-  ``std::optional<T>`` (including ``std::optional<Any>``). This applies to
-  every module that reads JSON configuration with Baselibs
-  (`baselibs#785 <https://github.com/eclipse-score/baselibs/pull/785>`__,
-  `baselibs#827 <https://github.com/eclipse-score/baselibs/pull/827>`__,
-  `baselibs#809 <https://github.com/eclipse-score/baselibs/pull/809>`__,
-  `baselibs#788 <https://github.com/eclipse-score/baselibs/pull/788>`__,
-  `baselibs#854 <https://github.com/eclipse-score/baselibs/pull/854>`__,
-  `baselibs#1136 <https://github.com/eclipse-score/baselibs/pull/1136>`__,
-  `baselibs#1152 <https://github.com/eclipse-score/baselibs/pull/1152>`__).
-- **JSON headers:** the data model headers are public under ``score/json/``;
-  ``score/json/internal/model/*`` was removed
-  (`baselibs#812 <https://github.com/eclipse-score/baselibs/pull/812>`__,
-  `baselibs#902 <https://github.com/eclipse-score/baselibs/pull/902>`__).
-- **Removed flags:** ``//score/json:base_library`` and the logging flags
-  ``//score/mw/log/detail/flags:KFile_Logging`` and ``:config_KFile_Logging``
-  (now in Logging)
-  (`baselibs#904 <https://github.com/eclipse-score/baselibs/pull/904>`__,
-  `baselibs#861 <https://github.com/eclipse-score/baselibs/pull/861>`__).
-- **SHA-1 removed** from ``score/hash``
-  (`baselibs#765 <https://github.com/eclipse-score/baselibs/pull/765>`__).
-- **Rust log examples moved** to ``examples/integration``
-  (`baselibs#836 <https://github.com/eclipse-score/baselibs/pull/836>`__).
-
-Action required: make JSON configuration files valid RFC 8259 without
-duplicate keys or trailing commas; include ``score/json/<header>.h``; remove
-the deleted flags from configurations; use another hash algorithm than SHA-1.
+- **Stricter JSON parsing and error reporting:** ``JsonParser`` now enforces
+  stricter RFC 8259 syntax (rejecting duplicate keys, malformed numbers, raw
+  control characters, invalid or trailing commas, and nesting deeper than 64
+  levels; hexadecimal integers remain supported), restricts ``FromFile`` to
+  regular files up to 64 MiB, and reports more specific ``score::json::Error``
+  codes across parsing, writing, and numeric conversions. ``FromJsonAny`` now
+  deserializes JSON ``null`` into an empty ``std::optional<T>``.
+- **JSON headers and literal:** the data model headers moved to public
+  ``score/json/`` paths (``score/json/internal/model/*`` was removed), and
+  ``score::json::operator""_json`` is deprecated in favor of
+  ``//score/json:json_literals``.
+- **Removed build flags:** ``//score/json:base_library`` and the logging flag
+  ``//score/mw/log/detail/flags:KFile_Logging`` (now in Logging) were removed.
+- **Hash:** SHA-1 support was removed from ``score/hash``, and
+  ``TypedHash::FromAny`` now returns ``Error::kWrongType`` for non-string JSON
+  values.
+- **Other API and layout changes:** ``StaticDestructionGuard`` is now
+  non-copyable and non-movable, ``score/serialization`` limits nested struct
+  traversal to 16 levels, and the logging examples moved to
+  ``examples/integration``.
 
 Communication
 ~~~~~~~~~~~~~
@@ -568,9 +553,9 @@ release.
      - ``v0.1.0``
      - `v0.1.0 <https://github.com/eclipse-score/crypto/releases/tag/v0.1.0>`__
      - :doc:`Verification report </modules/functional_modules/score_crypto/docs/verification_report/module_verification_report>`
-   * - `Configuration Management <https://github.com/eclipse-score/config_management/tree/v0.3.7>`__
-     - ``v0.3.7``
-     - `v0.3.2 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.2>`__ · `v0.3.4 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.4>`__ · `v0.3.5 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.5>`__ · `v0.3.6 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.6>`__ · `v0.3.7 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.7>`__
+   * - `Configuration Management <https://github.com/eclipse-score/config_management/tree/v0.3.8>`__
+     - ``v0.3.8``
+     - `v0.3.2 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.2>`__ · `v0.3.4 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.4>`__ · `v0.3.5 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.5>`__ · `v0.3.6 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.6>`__ · `v0.3.7 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.7>`__ · `v0.3.8 <https://github.com/eclipse-score/config_management/releases/tag/v0.3.8>`__
      - ---
    * - `Diagnostics <https://github.com/eclipse-score/diagnostics/tree/v0.6.1>`__
      - ``v0.6.1``
@@ -599,12 +584,12 @@ release.
    * - `Devcontainer <https://github.com/eclipse-score/devcontainer/tree/v1.15.0>`__
      - ``v1.15.0``
      - `v1.12.0 <https://github.com/eclipse-score/devcontainer/releases/tag/v1.12.0>`__ · `v1.13.0 <https://github.com/eclipse-score/devcontainer/releases/tag/v1.13.0>`__ · `v1.14.0 <https://github.com/eclipse-score/devcontainer/releases/tag/v1.14.0>`__ · `v1.15.0 <https://github.com/eclipse-score/devcontainer/releases/tag/v1.15.0>`__
-   * - `Tools <https://github.com/eclipse-score/tools/tree/968417472bdb65dc38a47b2c012dbd5de14f0a81>`__
-     - ``9684174 (unreleased)``
-     - `v0.0.5 <https://github.com/eclipse-score/tools/releases/tag/v0.0.5>`__
-   * - `Cpp Policies <https://github.com/eclipse-score/score_cpp_policies/tree/2d5f0600a654f62a7091696ef237706f6a3a6ede>`__
-     - ``2d5f060 (unreleased)``
-     - ---
+   * - `Tools <https://github.com/eclipse-score/tools/tree/v0.0.6>`__
+     - ``v0.0.6``
+     - `v0.0.5 <https://github.com/eclipse-score/tools/releases/tag/v0.0.5>`__ · `v0.0.6 <https://github.com/eclipse-score/tools/releases/tag/v0.0.6>`__
+   * - `Cpp Policies <https://github.com/eclipse-score/score_cpp_policies/tree/v0.1.4>`__
+     - ``v0.1.4``
+     - `v0.1.4 <https://github.com/eclipse-score/score_cpp_policies/releases/tag/v0.1.4>`__
    * - `Tooling <https://github.com/eclipse-score/tooling/tree/v3.2.1>`__
      - ``v3.2.1``
      - `v3.0.2 <https://github.com/eclipse-score/tooling/releases/tag/v3.0.2>`__ · `v3.1.0 <https://github.com/eclipse-score/tooling/releases/tag/v3.1.0>`__ · `v3.2.0 <https://github.com/eclipse-score/tooling/releases/tag/v3.2.0>`__ · `v3.2.1 <https://github.com/eclipse-score/tooling/releases/tag/v3.2.1>`__
@@ -674,7 +659,6 @@ release.
 ------------------------
 
 - Increase to the newest Bazel registry versions: https://eclipse-score.github.io/bazel_registry_ui
-- Modules shown as *(unreleased)* are pinned to a commit and have no registry version; use the commit from ``known_good.json``.
 - The module versions of this release are listed in `known_good.json <https://github.com/eclipse-score/reference_integration/blob/v1.0.0/known_good.json>`__.
 
 
