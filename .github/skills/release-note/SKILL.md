@@ -111,7 +111,7 @@ One row per target platform from `PLATFORMS`; a platform is listed only if its
 |---|---|---|
 | Linux x86_64, Linux aarch64 | `score-platform-linux-<arch>.tar.gz`, `score-showcases-linux-<arch>.tar.gz` | "Linux - Release Archives on Stock Distributions" (`build_and_test_linux_target.yml`) |
 | QNX 8.0 x86_64, QNX 8.0 aarch64 | Build how-to (the x86_64 steps follow the aarch64 ones) | --- |
-| Red Hat AutoSD x86_64 (Experimental) | qcow2 image, platform and showcases archives | `build_and_test_autosd.yml` |
+| Red Hat AutoSD x86_64, Red Hat AutoSD aarch64 (Experimental) | qcow2 image, platform and showcases archives | `build_and_test_autosd.yml` |
 | EB corbos Linux aarch64 (Experimental) | Platform and showcases archives | `build_and_test_ebclfsa.yml` |
 
 - The workflows upload the assets when the release is created, so the links
@@ -143,6 +143,10 @@ Rendered by every note run and embedded in the Overview with `.. figure::`.
   feature requirements its component requirements derive from are valid only
   from a later release (`valid_from`). None found: the tile shows "no
   components documented"; report it, do not add components by hand.
+  Exception: `UNDOCUMENTED_COMPONENTS` in `architecture_diagram.py` lists the
+  components of modules that do not use sphinx-needs for them yet
+  (Communication, Config Management), taken from the module docs; it is used
+  only while no `comp` need is found, check it on every bump of these modules.
   The generator also records explicit release-scope exclusions where the needs
   do not express the platform's agreed scope: for v1.0, Diagnostics excludes
   the fault library, fault manager and UDS data bridge.

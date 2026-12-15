@@ -63,6 +63,16 @@ Experimental) is explained in `DR-003-Strat: Module Maturity Classification <htt
    open actions and recommendations are listed in the
    `process description release note v2.3.0 <https://github.com/eclipse-score/process_description/blob/v2.3.1/process/release_notes/release_note_v_2_3_0.rst>`__.
 
+.. important::
+
+   **Quality statement:** This platform release is approved with known quality
+   deviations. Quality spot checks identified inconsistencies and gaps; the
+   release is therefore not fully conformant with the defined quality process.
+   The findings must be documented, assessed and addressed.
+
+   This approval does not imply that all quality checks have been completed
+   or passed.
+
 .. note::
 
    **Maturity level names swapped (Experimental ↔ Preview):** In earlier
@@ -141,17 +151,6 @@ Module set
   *Breaking Changes*) and ITF ``v1.0.0``; Docs-as-code moves from ``v8.6.0`` to
   ``v10.0.0``.
 
-S-CORE Platform Run
-~~~~~~~~~~~~~~~~~~~
-
-In ``showcases/platform_run`` the Launch Manager starts the platform daemons
-(datarouter, platform info service, config daemon) and then the test
-applications in sequence and checks their exit codes;
-``//platform_integration_tests/platform_run`` analyses the DLT output (Linux
-x86_64)
-(`#462 <https://github.com/eclipse-score/reference_integration/pull/462>`__,
-`#484 <https://github.com/eclipse-score/reference_integration/pull/484>`__).
-
 SBOM for all modules, attached to releases
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -207,6 +206,13 @@ Showcases and platform integration tests
   the module versions of the running platform over mw::com;
   ``//platform_integration_tests/platform_info`` checks it
   (`#446 <https://github.com/eclipse-score/reference_integration/pull/446>`__).
+- S-CORE Platform Run: in ``showcases/platform_run`` the Launch Manager starts
+  the platform daemons (datarouter, platform info service, config daemon) and
+  then the test applications in sequence and checks their exit codes;
+  ``//platform_integration_tests/platform_run`` analyses the DLT output (Linux
+  x86_64)
+  (`#462 <https://github.com/eclipse-score/reference_integration/pull/462>`__,
+  `#484 <https://github.com/eclipse-score/reference_integration/pull/484>`__).
 - Combined multi-module showcases in ``showcases/combined`` (Lifecycle with
   Communication, Kyron and Time; Kyron with Logging) and
   ``//platform_integration_tests/combined``
@@ -265,10 +271,17 @@ Documentation
   (`#535 <https://github.com/eclipse-score/reference_integration/pull/535>`__,
   `#469 <https://github.com/eclipse-score/reference_integration/pull/469>`__,
   `#534 <https://github.com/eclipse-score/reference_integration/pull/534>`__).
-- A Verification Overview table summarizes requirement status, test coverage,
-  code coverage and work products per feature at the top of the Platform
-  Verification Report
+- A :need:`Verification Overview <doc__verification_overview>` table
+  summarizes requirement status, test coverage, code coverage and work
+  products per feature at the top of the Platform Verification Report
   (`#541 <https://github.com/eclipse-score/reference_integration/pull/541>`__,
+  `docs-as-code v10.0.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v10.0.0>`__).
+- The :doc:`Module Verification Reports </verification_report/modules/index>`
+  summarize the verification status of every module with a report (Baselibs,
+  Crypto, Kyron, Lifecycle, Logging, Persistency and Time) per component:
+  component requirements, component architecture, code coverage, open static
+  analysis findings and the verification and safety analysis documents
+  (`#502 <https://github.com/eclipse-score/reference_integration/pull/502>`__,
   `docs-as-code v10.0.0 <https://github.com/eclipse-score/docs-as-code/releases/tag/v10.0.0>`__).
 
 💥 Breaking Changes
@@ -541,9 +554,9 @@ release.
      - ``v0.12.1``
      - `v0.10.1 <https://github.com/eclipse-score/lifecycle/releases/tag/v0.10.1>`__ · `v0.11.0 <https://github.com/eclipse-score/lifecycle/releases/tag/v0.11.0>`__ · `v0.12.0 <https://github.com/eclipse-score/lifecycle/releases/tag/v0.12.0>`__ · `v0.12.1 <https://github.com/eclipse-score/lifecycle/releases/tag/v0.12.1>`__
      - :doc:`Verification report </modules/functional_modules/score_lifecycle/verification_report/module_verification_report>`
-   * - `Logging <https://github.com/eclipse-score/logging/tree/v0.2.10>`__
-     - ``v0.2.10``
-     - `v0.2.7 <https://github.com/eclipse-score/logging/releases/tag/v0.2.7>`__ · `v0.2.8 <https://github.com/eclipse-score/logging/releases/tag/v0.2.8>`__ · `v0.2.9 <https://github.com/eclipse-score/logging/releases/tag/v0.2.9>`__ · `v0.2.10 <https://github.com/eclipse-score/logging/releases/tag/v0.2.10>`__
+   * - `Logging <https://github.com/eclipse-score/logging/tree/v0.2.11>`__
+     - ``v0.2.11``
+     - `v0.2.7 <https://github.com/eclipse-score/logging/releases/tag/v0.2.7>`__ · `v0.2.8 <https://github.com/eclipse-score/logging/releases/tag/v0.2.8>`__ · `v0.2.9 <https://github.com/eclipse-score/logging/releases/tag/v0.2.9>`__ · `v0.2.10 <https://github.com/eclipse-score/logging/releases/tag/v0.2.10>`__ · `v0.2.11 <https://github.com/eclipse-score/logging/releases/tag/v0.2.11>`__
      - :doc:`Verification report </modules/functional_modules/score_logging/verification_report/module_verification_report>`
    * - `Time <https://github.com/eclipse-score/time/tree/v0.5.1>`__
      - ``v0.5.1``
@@ -643,6 +656,11 @@ release.
      - | `eclipse-autosd-bootc-qemu-x86_64.qcow2.xz <https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/eclipse-autosd-bootc-qemu-x86_64.qcow2.xz>`__
        | `score-platform-autosd-x86_64.tar.gz <https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/score-platform-autosd-x86_64.tar.gz>`__
        | `score-showcases-autosd-x86_64.tar.gz <https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/score-showcases-autosd-x86_64.tar.gz>`__
+     - QEMU image (qcow2) with the showcases, and the platform and showcases archives built for AutoSD. How-to: `Operating system integrations <https://github.com/eclipse-score/reference_integration/blob/v1.0.0/README.md#operating-system-integrations>`__.
+   * - Red Hat AutoSD aarch64 (Experimental)
+     - | `eclipse-autosd-bootc-qemu-aarch64.qcow2.xz <https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/eclipse-autosd-bootc-qemu-aarch64.qcow2.xz>`__
+       | `score-platform-autosd-aarch64.tar.gz <https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/score-platform-autosd-aarch64.tar.gz>`__
+       | `score-showcases-autosd-aarch64.tar.gz <https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/score-showcases-autosd-aarch64.tar.gz>`__
      - QEMU image (qcow2) with the showcases, and the platform and showcases archives built for AutoSD. How-to: `Operating system integrations <https://github.com/eclipse-score/reference_integration/blob/v1.0.0/README.md#operating-system-integrations>`__.
    * - EB corbos Linux aarch64 (Experimental)
      - | `score-platform-eb-aarch64.tar.gz <https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0/score-platform-eb-aarch64.tar.gz>`__

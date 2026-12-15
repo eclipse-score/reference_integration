@@ -52,6 +52,14 @@ RELEASE_SCOPE_EXCLUSIONS = {
     (1, 0): {"comp__fault_lib", "comp__fault_manager", "comp__uds_data_bridge"},
 }
 
+# Components of modules without comp/mod needs, taken by hand from the module docs; check them on a version bump.
+UNDOCUMENTED_COMPONENTS = {
+    # README "Overview", communication v0.7.0
+    "score_communication": ["LoLa/mw::com", "Message Passing", "Shared Memory"],
+    # docs/components, config_management v0.3.8
+    "score_config_management": ["ConfigDaemon", "ConfigProvider"],
+}
+
 
 def text_width(s: str, size: float, weight: int = 400) -> float:
     return len(s) * size * (0.64 if weight >= 600 else 0.56)
@@ -170,6 +178,7 @@ def load_components(needs: dict[str, dict], entries: list[grn.Entry], release: s
             (title for cid, title in comps.items() if in_scope(needs, needs[cid], release)),
             key=lambda t: (t.lower(), t),
         )
+        or UNDOCUMENTED_COMPONENTS.get(key, [])
         for key, comps in found.items()
     }
 
@@ -181,7 +190,8 @@ def _version(tag: str) -> tuple[int, ...]:
 def in_scope(needs: dict[str, dict], comp: dict, release: str) -> bool:
     """False if every feature requirement the component's requirements derive from is valid only after the release.
 
-    The component requirements are the comp_req needs in the component's docs directory.
+    The component requirements are the comp_req needs in the component's docs directory. A feature requirement
+    without ``valid_from`` is always in scope.
     """
     if comp["id"] in RELEASE_SCOPE_EXCLUSIONS.get(_version(release)[:2], set()):
         return False
@@ -192,7 +202,9 @@ def in_scope(needs: dict[str, dict], comp: dict, release: str) -> bool:
             continue
         for ref in (req.get("derived_from") or []) + (req.get("satisfied_by") or []):
             feat_req = needs.get(ref.split("[")[0])
-            if feat_req and feat_req["type"] == "feat_req" and feat_req.get("valid_from"):
+            if feat_req and feat_req["type"] == "feat_req":
+                if not feat_req.get("valid_from"):
+                    return True
                 valid_from.add(feat_req["valid_from"])
     return not valid_from or min(map(_version, valid_from)) <= _version(release)
 
