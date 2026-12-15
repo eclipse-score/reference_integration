@@ -168,6 +168,7 @@ def test_lifecycle_persistency_recovery_showcase(target):
     """The relaunched C++ writer reloads the counter stored before SIGKILL; Rust kvs_tool reads the same file."""
     output = run_showcases(target, "Lifecycle-managed Persistency Recovery")
     assert "Lifecycle persistency recovery: PASSED" in output, output
+    assert "Key Value: I32(6)" in output, f"Rust did not decode the C++-written counter:\n{output}"
     loaded = [int(line.rsplit("=", 1)[1]) for line in output.splitlines() if "loaded counter=" in line]
     assert loaded == [0, 3], f"Relaunch did not reload the flushed checkpoint:\n{output}"
     stored = _read_kvs(target, "/data/kvs_showcase/lifecycle/kvs_0_0.json")["counter"]
