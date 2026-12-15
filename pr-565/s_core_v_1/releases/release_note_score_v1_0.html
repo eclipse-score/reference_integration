@@ -516,7 +516,7 @@
 <p><strong>FINAL.</strong> This is the release note of release
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration/releases/tag/v1.0.0">v1.0.0</a> (2026-12-14).</p>
 </div>
-<div class="need_container docutils container" id="SNCB-98d1147d">
+<div class="need_container docutils container" id="SNCB-c613e18d">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__score_v10_release_note">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -591,6 +591,15 @@ the planned development environment. This is an interim process-audit
 result, not a qualification or certification of a specific platform. The
 open actions and recommendations are listed in the
 <a class="reference external" href="https://github.com/eclipse-score/process_description/blob/v2.3.1/process/release_notes/release_note_v_2_3_0.rst">process description release note v2.3.0</a>.</p>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Quality statement:</strong> This platform release is approved with known quality
+deviations. Quality spot checks identified inconsistencies and gaps; the
+release is therefore not fully conformant with the defined quality process.
+The findings must be documented, assessed and addressed.</p>
+<p>This approval does not imply that all quality checks have been completed
+or passed.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -667,16 +676,6 @@ prototype, not part of the v1.0 delivery
 <code class="docutils literal notranslate"><span class="pre">v10.0.0</span></code>.</p></li>
 </ul>
 </section>
-<section id="s-core-platform-run">
-<h4>S-CORE Platform Run<a class="headerlink" href="#s-core-platform-run" title="Link to this heading">#</a></h4>
-<p>In <code class="docutils literal notranslate"><span class="pre">showcases/platform_run</span></code> the Launch Manager starts the platform daemons
-(datarouter, platform info service, config daemon) and then the test
-applications in sequence and checks their exit codes;
-<code class="docutils literal notranslate"><span class="pre">//platform_integration_tests/platform_run</span></code> analyses the DLT output (Linux
-x86_64)
-(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/462">#462</a>,
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/484">#484</a>).</p>
-</section>
 <section id="sbom-for-all-modules-attached-to-releases">
 <h4>SBOM for all modules, attached to releases<a class="headerlink" href="#sbom-for-all-modules-attached-to-releases" title="Link to this heading">#</a></h4>
 <p>The product SBOM also covers Crypto, Config Management, Diagnostics and the
@@ -731,6 +730,13 @@ platform and showcases as separate archives per target, see <em>Images</em>
 the module versions of the running platform over mw::com;
 <code class="docutils literal notranslate"><span class="pre">//platform_integration_tests/platform_info</span></code> checks it
 (<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/446">#446</a>).</p></li>
+<li><p>S-CORE Platform Run: in <code class="docutils literal notranslate"><span class="pre">showcases/platform_run</span></code> the Launch Manager starts
+the platform daemons (datarouter, platform info service, config daemon) and
+then the test applications in sequence and checks their exit codes;
+<code class="docutils literal notranslate"><span class="pre">//platform_integration_tests/platform_run</span></code> analyses the DLT output (Linux
+x86_64)
+(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/462">#462</a>,
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/484">#484</a>).</p></li>
 <li><p>Combined multi-module showcases in <code class="docutils literal notranslate"><span class="pre">showcases/combined</span></code> (Lifecycle with
 Communication, Kyron and Time; Kyron with Logging) and
 <code class="docutils literal notranslate"><span class="pre">//platform_integration_tests/combined</span></code>
@@ -791,10 +797,17 @@ and Kyron are integrated
 (<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/535">#535</a>,
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/469">#469</a>,
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/534">#534</a>).</p></li>
-<li><p>A Verification Overview table summarizes requirement status, test coverage,
-code coverage and work products per feature at the top of the Platform
-Verification Report
+<li><p>A <a class="reference internal" href="../../verification_report/platform_verification_report.html#doc__verification_overview" title="doc__verification_overview"><em class="xref need">Verification Overview (doc__verification_overview)</em></a> table
+summarizes requirement status, test coverage, code coverage and work
+products per feature at the top of the Platform Verification Report
 (<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/541">#541</a>,
+<a class="reference external" href="https://github.com/eclipse-score/docs-as-code/releases/tag/v10.0.0">docs-as-code v10.0.0</a>).</p></li>
+<li><p>The <a class="reference internal" href="../../verification_report/modules/index.html"><span class="doc">Module Verification Reports</span></a>
+summarize the verification status of every module with a report (Baselibs,
+Crypto, Kyron, Lifecycle, Logging, Persistency and Time) per component:
+component requirements, component architecture, code coverage, open static
+analysis findings and the verification and safety analysis documents
+(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/pull/502">#502</a>,
 <a class="reference external" href="https://github.com/eclipse-score/docs-as-code/releases/tag/v10.0.0">docs-as-code v10.0.0</a>).</p></li>
 </ul>
 </section>
@@ -1322,7 +1335,6 @@ release.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changes-to-the-platform">🔄 Changes to the Platform</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#new-features">✨ New Features</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#module-set">Module set</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#s-core-platform-run">S-CORE Platform Run</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#sbom-for-all-modules-attached-to-releases">SBOM for all modules, attached to releases</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#same-build-and-analysis-settings-in-all-modules">Same build and analysis settings in all modules</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#showcases-and-platform-integration-tests">Showcases and platform integration tests</a></li>
