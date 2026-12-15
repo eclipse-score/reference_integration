@@ -32,6 +32,6 @@ follow it.
 5. Write the narrative: one pass per release, then merge and decide
    (skill, 5). Replace both `AI-FILL` markers.
 6. Add the note as the last entry of the `toctree` in
-   `docs/s_core_v_1/releases/releases.rst`.
+   `docs/releases/releases.rst`.
 7. Run the checks (skill, 6.1).
 8. Report to the user (skill, 6.2).

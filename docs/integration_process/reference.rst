@@ -189,7 +189,7 @@ The consolidated outputs published by the integration. They are built by
        ``python3 scripts/module_tests.py report <reports dir>``
    * - Release-wide progress overview
      - Per-release progress charts, current release split by module.
-     - `docs/s_core_v_1/releases/progress_overview.rst <https://github.com/eclipse-score/reference_integration/blob/main/docs/s_core_v_1/releases/progress_overview.rst>`_
+     - `docs/releases/progress_overview.rst <https://github.com/eclipse-score/reference_integration/blob/main/docs/releases/progress_overview.rst>`_
    * - Integration status dashboard
      - Live build/health overview of the integration.
      - `status_dashboard.html <../status_dashboard.html>`_

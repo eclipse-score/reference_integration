@@ -143,17 +143,12 @@ shows up in these reports:
   ``test_and_docs.yml`` from ``known_good.json``; every listed module appears
   automatically.
 * **Release-wide progress overview**
-  (`docs/s_core_v_1/releases/progress_overview.rst <https://github.com/eclipse-score/reference_integration/blob/main/docs/s_core_v_1/releases/progress_overview.rst>`_)
+  (`docs/releases/progress_overview.rst <https://github.com/eclipse-score/reference_integration/blob/main/docs/releases/progress_overview.rst>`_)
   — per-release trend charts. The module list is derived from the
   ``target_sw`` section of ``known_good.json``, but the charts are only
   updated when someone refreshes them with ``scripts/progress_overview/``.
 * **Release notes**
-  (`docs/s_core_v_1/releases <https://github.com/eclipse-score/reference_integration/tree/main/docs/s_core_v_1/releases>`_)
+  (`docs/releases <https://github.com/eclipse-score/reference_integration/tree/main/docs/releases>`_)
   — the module tables of the next release note are generated from
   ``known_good.json``.
 
-The S-CORE v1.0 target
-(`docs/s_core_v_1/roadmap/roadmap.rst <https://github.com/eclipse-score/reference_integration/blob/main/docs/s_core_v_1/roadmap/roadmap.rst>`_)
-lists the modules in scope for S-CORE v1.0. It is maintained by hand and is not
-changed by integrating a module. The full catalogue of reports is under
-:ref:`reports`.

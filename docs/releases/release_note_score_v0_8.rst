@@ -89,10 +89,10 @@ Integration Strategy
 
 A common integration strategy was aligned and documented in `DR-008 <https://eclipse-score.github.io/score/main/design_decisions/DR-008-int.html>`_; its implementation is planned for the v0.9 release.
 
-Roadmap & Overall Status
-~~~~~~~~~~~~~~~~~~~~~~~~
+Overall Status
+~~~~~~~~~~~~~~~
 
-A clear `roadmap <https://eclipse-score.github.io/reference_integration/main/s_core_v_1/roadmap/roadmap.html>`_ is now available and broken down into release gates and `project milestones <https://github.com/eclipse-score/score/milestones>`_. The new `Overall Status <https://eclipse-score.github.io/reference_integration/main/s_core_v_1/roadmap/overall_status.html>`_ page summarizes the most important cross-module metrics after each release.
+A clear `roadmap <https://eclipse-score.github.io/reference_integration/main/roadmap/roadmap.html>`_ is now available and broken down into release gates and `project milestones <https://github.com/eclipse-score/score/milestones>`_. The new `Overall Status <https://eclipse-score.github.io/reference_integration/main/roadmap/overall_status.html>`_ page summarizes the most important cross-module metrics after each release.
 
 The roadmap and milestones are fully aligned with the goal of delivering the major S-CORE v1.0 release by the end of the year, **providing a stable foundation for further industrialization of the S-CORE platform.**
 
@@ -176,8 +176,8 @@ Reference integration
 - **Source / tag:** `Reference integration release notes <https://github.com/eclipse-score/reference_integration/releases/tag/v0.8.0>`_
 
 - Added a dedicated `Integration Process Guide <https://eclipse-score.github.io/reference_integration/main/integration_process/integration_process.html>`_ with a step-by-step onboarding path (module onboarding, platform integration, testing, reporting, and code quality checks).
-- Introduced the v1.0 roadmap and release-gate documentation in `Roadmap <https://eclipse-score.github.io/reference_integration/main/s_core_v_1/roadmap/roadmap.html>`_, including clearer milestone alignment across process areas.
-- Established and continuously refreshed the `Overall Status (now Release-wide Progress Overview) <https://eclipse-score.github.io/reference_integration/main/s_core_v_1/releases/progress_overview.html>`_ page to provide release-level visibility on cross-module progress and process-area metrics.
+- Introduced the v1.0 roadmap and release-gate documentation in `Roadmap <https://eclipse-score.github.io/reference_integration/main/roadmap/roadmap.html>`_, including clearer milestone alignment across process areas.
+- Established and continuously refreshed the `Overall Status (now Release-wide Progress Overview) <https://eclipse-score.github.io/reference_integration/main/releases/progress_overview.html>`_ page to provide release-level visibility on cross-module progress and process-area metrics.
 
 
 Reference QNX image

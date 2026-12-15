@@ -30,7 +30,7 @@ The release date is the due date of the milestone ``v<major>.<minor>`` in the
 eclipse-score/score repository.
 
 The skeleton embeds an architecture diagram that is rendered from scratch on every
-run (``architecture_diagram.py``) to ``docs/s_core_v_1/releases/_assets/architecture_v<X>_<Y>.svg``.
+run (``architecture_diagram.py``) to ``docs/releases/_assets/architecture_v<X>_<Y>.svg``.
 Its components come from the needs.json of the checkout, built with ``bazel build //:needs_json_file``.
 """
 
@@ -81,7 +81,7 @@ DEPENDABLE_ELEMENT_TITLE = "Dependable element: "
 DR_003_URL = "https://github.com/eclipse-score/score/blob/main/docs/design_decisions/strategy/DR-003-strat.md"
 EMPTY_CELL = "---"
 # Architecture diagram of the note; components come from the Sphinx-Needs of the checkout's docs.
-DIAGRAM_DIR = "docs/s_core_v_1/releases/_assets"
+DIAGRAM_DIR = "docs/releases/_assets"
 # Share of the content width, so that the whole diagram fits on screen.
 DIAGRAM_WIDTH = "50%"
 NEEDS_TARGET = "//:needs_json_file"
