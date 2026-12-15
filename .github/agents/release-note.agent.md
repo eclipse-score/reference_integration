@@ -1,5 +1,5 @@
 ---
-description: "Creates the S-CORE platform release note docs/s_core_v_1/releases/release_note_score_vX_Y.rst. Use when: preparing a release note for an upcoming platform release, regenerating one from known_good.json, or reviewing the module tables of an existing note. Module tables, platform scope and images are generated from known_good.json and the repository; the 'Changes to the Platform' chapter is written from reference_integration's PRs and the modules' own release notes (platform-level new features and breaking changes only)."
+description: "Creates the S-CORE platform release note docs/releases/release_note_score_vX_Y.rst. Use when: preparing a release note for an upcoming platform release, regenerating one from known_good.json, or reviewing the module tables of an existing note. Module tables, platform scope and images are generated from known_good.json and the repository; the 'Changes to the Platform' chapter is written from reference_integration's PRs and the modules' own release notes (platform-level new features and breaking changes only)."
 name: Release Note
 argument-hint: "release tag and origin tag, e.g. 'v0.10.0 from v0.9.0' (add 'final' for the final note)"
 tools: [read, edit, search, execute, todo, web]
