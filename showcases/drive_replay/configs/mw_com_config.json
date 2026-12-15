@@ -47,6 +47,37 @@
           ]
         }
       ]
+    },
+    {
+      "serviceTypeName": "config_management/config_daemon/InternalConfigProviderService",
+      "version": {
+        "major": 1,
+        "minor": 0
+      },
+      "bindings": [
+        {
+          "binding": "SHM",
+          "serviceId": 7000,
+          "events": [
+            {
+              "eventName": "last_updated_parameter_set",
+              "eventId": 1
+            }
+          ],
+          "fields": [
+            {
+              "fieldName": "initial_qualifier_state",
+              "fieldId": 2
+            }
+          ],
+          "methods": [
+            {
+              "methodName": "get_parameter_set",
+              "methodId": 3
+            }
+          ]
+        }
+      ]
     }
   ],
   "serviceInstances": [
@@ -128,6 +159,72 @@
             },
             {
               "methodName": "GetActiveRunTarget",
+              "queueSize": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "instanceSpecifier": "ConfigDaemon/ConfigDaemon_RootSwc/InternalConfigProviderAppPPort",
+      "serviceTypeName": "config_management/config_daemon/InternalConfigProviderService",
+      "version": {
+        "major": 1,
+        "minor": 0
+      },
+      "instances": [
+        {
+          "instanceId": 1,
+          "asil-level": "QM",
+          "binding": "SHM",
+          "events": [
+            {
+              "eventName": "last_updated_parameter_set",
+              "numberOfSampleSlots": 2,
+              "maxSubscribers": 3
+            }
+          ],
+          "fields": [
+            {
+              "fieldName": "initial_qualifier_state",
+              "numberOfSampleSlots": 2,
+              "maxSubscribers": 3
+            }
+          ],
+          "methods": [
+            {
+              "methodName": "get_parameter_set",
+              "queueSize": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "instanceSpecifier": "score/showcases/drive_replay/FcwConfigProvider",
+      "serviceTypeName": "config_management/config_daemon/InternalConfigProviderService",
+      "version": {
+        "major": 1,
+        "minor": 0
+      },
+      "instances": [
+        {
+          "instanceId": 1,
+          "asil-level": "QM",
+          "binding": "SHM",
+          "events": [
+            {
+              "eventName": "last_updated_parameter_set"
+            }
+          ],
+          "fields": [
+            {
+              "fieldName": "initial_qualifier_state"
+            }
+          ],
+          "methods": [
+            {
+              "methodName": "get_parameter_set",
               "queueSize": 1
             }
           ]

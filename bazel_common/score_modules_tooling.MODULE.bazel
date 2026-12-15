@@ -11,7 +11,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
-# Generated from known_good.json at 2026-12-06T14:26:48Z
+# Generated from known_good.json at 2026-12-14T13:15:16Z
 # Do not edit manually - use scripts/known_good/update_module_from_known_good.py --known known_good.json --output-dir-modules bazel_common
 
 bazel_dep(name = "score_crates")
@@ -43,17 +43,15 @@ single_version_override(
 )
 
 bazel_dep(name = "score_tools")
-git_override(
+single_version_override(
     module_name = "score_tools",
-    commit = "968417472bdb65dc38a47b2c012dbd5de14f0a81",
-    remote = "https://github.com/eclipse-score/tools.git",
+    version = "0.0.6",
 )
 
 bazel_dep(name = "score_cpp_policies")
-git_override(
+single_version_override(
     module_name = "score_cpp_policies",
-    commit = "2d5f0600a654f62a7091696ef237706f6a3a6ede",
-    remote = "https://github.com/eclipse-score/score_cpp_policies.git",
+    version = "0.1.4",
 )
 
 bazel_dep(name = "score_tooling")
@@ -69,10 +67,9 @@ single_version_override(
 )
 
 bazel_dep(name = "score_platform")
-git_override(
+single_version_override(
     module_name = "score_platform",
-    commit = "3119b404c6b53a0ab5b2702e141121d322327c5a",
-    remote = "https://github.com/eclipse-score/score.git",
+    version = "0.8.0",
 )
 
 bazel_dep(name = "score_rules_imagefs")
@@ -96,17 +93,13 @@ single_version_override(
 bazel_dep(name = "score_docs_as_code")
 single_version_override(
     module_name = "score_docs_as_code",
-    patch_strip = 1,
-    patches = [
-        "//patches/docs_as_code:001-process-description-2.3.0-req-versions.patch",
-    ],
-    version = "9.2.0",
+    version = "10.0.0",
 )
 
 bazel_dep(name = "score_process_description")
 single_version_override(
     module_name = "score_process_description",
-    version = "2.3.0",
+    version = "2.3.1",
 )
 
 bazel_dep(name = "score_bazel_cpp_toolchains")

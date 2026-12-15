@@ -34,6 +34,9 @@ The integration has two complementary kinds of integration tests:
   White-box tests against the module APIs. They check specific behaviour in
   depth and verify feature requirements.
 
+In addition, a module's own integration test suites can run from the
+integration, see :ref:`module_integration_tests`.
+
 .. list-table::
    :header-rows: 1
    :widths: 20 40 40
@@ -113,8 +116,38 @@ the feature requirement it verifies with ``add_test_properties``. The FITs run i
 
    bazel test --config=linux-x86_64 //feature_integration_tests/test_cases:fit
 
+.. _module_integration_tests:
+
+Module integration tests
+------------------------
+
+A module that has its own integration or component test suites can have them
+run from the integration, against the integration's dependency set. Declare them
+in ``known_good.json``:
+
+.. code-block:: json
+
+   "metadata": {
+       "integration_test_targets": ["//tests/integration/..."],
+       "integration_test_config": ["flaky_test_attempts=3"]
+   }
+
+``test_and_docs.yml`` runs them on the Linux host for every module that declares
+them:
+
+.. code-block:: bash
+
+   python3 scripts/quality_runners.py --integration-tests
+   # per module:
+   # bazel test --config=linux-x86_64 --<integration_test_config> @score_my_module<target>
+
+The targets and flags come from ``known_good.json`` and not from the workflow
+YAML, so a pull request that bumps a module can adjust them in the same change.
+Tests that link requirements this way also show up in the documentation, as the
+step runs before the docs build.
+
 .. note::
 
-   **Planned consolidation.** The FITs run only on the Linux host and the PITs
-   only on the Linux x86_64 and QNX x86_64 images. Both should run against **all
-   four target images** (Linux x86_64, QNX, AutoSD, EBcLfSA aarch64).
+   **Planned consolidation.** The FITs and the module integration tests run only
+   on the Linux host and the PITs only on the Linux x86_64 and QNX x86_64 images.
+   They should run against **all target images**.

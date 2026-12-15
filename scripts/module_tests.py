@@ -16,7 +16,7 @@
   codeql <module>   run <module>'s //quality/static_analysis:codeql target the same way
   lint <module>     build the SARIF reports of <module>'s --config=lint the same way
   list-static-analysis-modules  print the codeql and lint job matrices as GitHub Actions outputs
-  report <dir>      write the verification report's unit test and coverage summaries
+  report <dir>      write the verification report's unit test, coverage and static analysis summaries
 
 Every module in the module's dependency graph that ref_int also resolves is pinned with
 ``--override_module``, pointing at ref_int's own fetched copy (so ref_int's patches come along);
@@ -40,7 +40,7 @@ from collections import Counter
 from pathlib import Path
 
 from known_good.models.known_good import load_known_good
-from quality_runners import append_to_step_summary, generate_markdown_report, with_status
+from quality_runners import STATUS_LABELS, append_to_step_summary, generate_markdown_report, with_status
 
 REF_INT = Path(__file__).resolve().parents[1]
 UNIFIED_RC = REF_INT / "bazel_common" / "unified.bazelrc"
@@ -625,6 +625,27 @@ def lint(args: argparse.Namespace) -> int:
     return exit_code
 
 
+def static_analysis_row(reports: Path, tools: list[str]) -> dict:
+    """One status per analysis; a missing result (the job never got that far) counts as failed."""
+    row, failed = {}, False
+    for tool in tools:
+        result_file = reports / f"{tool}_result.json"
+        result = json.loads(result_file.read_text()) if result_file.is_file() else {"exit_code": 1}
+        failed = failed or result["exit_code"] != 0
+        row[tool] = STATUS_LABELS["FAILED" if result["exit_code"] else "pass"]
+    return row | {"exit_code": int(failed)}
+
+
+def collect_static_analysis(reports: Path, modules: list[str], output: Path) -> None:
+    """Hand the modules' SARIF to the docs build, one ``<module>+/`` folder each."""
+    shutil.rmtree(output, ignore_errors=True)
+    output.mkdir(parents=True)
+    for module in modules:
+        source = reports / module / "static_analysis"
+        if source.is_dir():
+            shutil.copytree(source, output, dirs_exist_ok=True)
+
+
 def list_static_analysis_modules(_args: argparse.Namespace) -> int:
     """Print the codeql and lint job matrices as GitHub Actions step outputs.
 
@@ -640,12 +661,12 @@ def list_static_analysis_modules(_args: argparse.Namespace) -> int:
 
 
 def report(args: argparse.Namespace) -> int:
-    """Write the verification report's unit test and coverage summaries from the module reports.
+    """Write the verification report's unit test, coverage and static analysis summaries.
 
     A module without a report (its run never got that far) is listed as failed, not left out.
     """
     known = load_known_good(REF_INT / "known_good.json")
-    unit_tests, coverage = {}, {}
+    unit_tests, coverage, static_analysis = {}, {}, {}
     for module in known.modules["target_sw"].values():
         reports = args.reports_dir / module.name
         result_file = reports / "result.json"
@@ -655,6 +676,8 @@ def report(args: argparse.Namespace) -> int:
         if module.name in COVERAGE_MODULES:
             numbers = lcov_percentages(lcov) if lcov.is_file() else {}
             coverage[module.name] = {**numbers, "exit_code": 0 if numbers.get("lines") else 1}
+        tools = module.metadata.static_analysis
+        static_analysis[module.name] = static_analysis_row(reports, tools) if tools else {"status": "skipped"}
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     unit_tests_md = generate_markdown_report(
@@ -669,11 +692,22 @@ def report(args: argparse.Namespace) -> int:
         columns=["module", "status", "lines", "functions", "branches"],
         output_path=args.out_dir / "coverage_summary.md",
     )
-    append_to_step_summary(unit_tests_md, coverage_md)
+    static_analysis_md = generate_markdown_report(
+        with_status(static_analysis),
+        title="Static Analysis Execution Summary",
+        columns=["module", "status", "codeql", "lint"],
+        output_path=args.out_dir / "static_analysis_summary.md",
+    )
+    append_to_step_summary(unit_tests_md, coverage_md, static_analysis_md)
     combine_reports(
         args.reports_dir,
         sorted(COVERAGE_MODULES & known.modules["target_sw"].keys()),
         REF_INT / "coverage-report" / "coverage_report.dat",
+    )
+    collect_static_analysis(
+        args.reports_dir,
+        sorted(name for name, module in known.modules["target_sw"].items() if module.metadata.static_analysis),
+        REF_INT / "static-analysis-report",
     )
     return 0
 
