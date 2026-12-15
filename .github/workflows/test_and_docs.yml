@@ -303,4 +303,53 @@ jobs:
         uses: eclipse-score/cicd-workflows/.github/actions/deploy-versioned-pages@main
         with:
           source_folder: extracted_docs/_build
-          deployment_type: workflow
+          # Only push to gh-pages and comment on the PR; the steps below deploy Pages.
+          deployment_type: legacy
+      # deploy-versioned-pages deploys with actions/deploy-pages, whose build version is always
+      # GITHUB_SHA, i.e. main's HEAD for every pull_request_target run. Pages can drop a deployment
+      # that reuses the build version of an earlier one, and deploy-pages then polls the earlier
+      # deployment and reports success. Deploy with the gh-pages commit as build version, which
+      # changes whenever the site does, and by artifact ID, so a re-run is not stopped by the
+      # previous attempt's artifact.
+      - name: Checkout gh-pages branch
+        id: gh-pages
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: gh-pages
+          path: gh-pages-content
+      - name: Upload Pages artifact
+        id: pages-artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: gh-pages-content
+      - name: Deploy to GitHub Pages
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          ARTIFACT_ID: ${{ steps.pages-artifact.outputs.artifact_id }}
+          BUILD_VERSION: ${{ steps.gh-pages.outputs.commit }}
+        with:
+          script: |
+            const { data: created } = await github.request('POST /repos/{owner}/{repo}/pages/deployments', {
+              ...context.repo,
+              artifact_id: Number(process.env.ARTIFACT_ID),
+              pages_build_version: process.env.BUILD_VERSION,
+              oidc_token: await core.getIDToken(),
+            });
+            const id = created.id || created.status_url.split('/').pop();
+            core.info(`Created Pages deployment ${id} for build version ${process.env.BUILD_VERSION}`);
+            const failed = ['deployment_failed', 'deployment_content_failed', 'deployment_cancelled', 'deployment_lost'];
+            const deadline = Date.now() + 10 * 60 * 1000;
+            while (Date.now() < deadline) {
+              await new Promise((resolve) => setTimeout(resolve, 5000));
+              let status;
+              try {
+                ({ data: { status } } = await github.request('GET /repos/{owner}/{repo}/pages/deployments/{id}', { ...context.repo, id }));
+              } catch (error) {
+                core.warning(`Getting the Pages deployment status failed, retrying: ${error.message}`);
+                continue;
+              }
+              core.info(`Pages deployment status: ${status}`);
+              if (status === 'succeed') return;
+              if (failed.includes(status)) return core.setFailed(`Pages deployment ${id} ended with ${status}`);
+            }
+            core.setFailed(`Pages deployment ${id} did not finish within 10 minutes`);

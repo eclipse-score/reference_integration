@@ -11,7 +11,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
-# Generated from known_good.json at 2026-12-06T14:26:48Z
+# Generated from known_good.json at 2026-12-14T13:15:16Z
 # Do not edit manually - use scripts/known_good/update_module_from_known_good.py --known known_good.json --output-dir-modules bazel_common
 
 bazel_dep(name = "score_baselibs")
@@ -22,24 +22,22 @@ single_version_override(
         "//patches/baselibs:001-restore-trace-library-mock-visibility.patch",
         "//patches/baselibs:002-restore-qnx8-poll-workaround.patch",
         "//patches/baselibs:004-expose-integration-examples.patch",
-        "//patches/baselibs:005-platform-main-stakeholder-ids.patch",
         "//patches/baselibs:005-static-analysis-contract.patch",
         "//patches/baselibs:006-maturity-preview.patch",
     ],
-    version = "0.2.22",
+    version = "0.3.0",
 )
 
 bazel_dep(name = "score_communication")
-git_override(
+single_version_override(
     module_name = "score_communication",
-    commit = "f9eeaa68b9e7b4db9092d0690f097cb4c7caf7c0",
     patch_strip = 1,
     patches = [
         "//patches/communication:001-expose-comm-examples.patch",
         "//patches/communication:002-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch",
         "//patches/communication:003-static-analysis-contract.patch",
     ],
-    remote = "https://github.com/eclipse-score/communication.git",
+    version = "0.7.0",
 )
 
 bazel_dep(name = "score_persistency")
@@ -50,7 +48,7 @@ single_version_override(
         "//patches/persistency:003-undev-deps-for-root-module.patch",
         "//patches/persistency:005-undev-integration-test-deps.patch",
         "//patches/persistency:006-static-analysis-contract.patch",
-        "//patches/persistency:006-maturity-preview.patch",
+        "//patches/persistency:007-maturity-preview.patch",
     ],
     version = "1.0.0",
 )
@@ -62,9 +60,9 @@ single_version_override(
     patches = [
         "//patches/kyron:001-undev-integration-test-deps.patch",
         "//patches/kyron:002-static-analysis-contract.patch",
-        "//patches/kyron:002-maturity-experimental.patch",
+        "//patches/kyron:003-maturity-experimental.patch",
     ],
-    version = "0.2.1",
+    version = "1.0.1",
 )
 
 bazel_dep(name = "score_lifecycle")
@@ -74,11 +72,10 @@ single_version_override(
     patches = [
         "//patches/lifecycle:002-undev-integration-test-deps.patch",
         "//patches/lifecycle:003-dev-only-codeql-pip-hub.patch",
-        "//patches/lifecycle:006-qnx-sdp-8.0.5.patch",
         "//patches/lifecycle:004-static-analysis-contract.patch",
         "//patches/lifecycle:007-maturity-preview.patch",
     ],
-    version = "0.12.0",
+    version = "0.12.1",
 )
 
 bazel_dep(name = "score_logging")
@@ -91,9 +88,9 @@ single_version_override(
         "//patches/logging:009-single-owner-of-log-frontend.patch",
         "//patches/logging:010-platform-main-stakeholder-ids.patch",
         "//patches/logging:011-static-analysis-contract.patch",
-        "//patches/logging:011-maturity-preview.patch",
+        "//patches/logging:012-maturity-preview.patch",
     ],
-    version = "0.2.10",
+    version = "0.2.11",
 )
 
 bazel_dep(name = "score_time")
@@ -101,12 +98,11 @@ single_version_override(
     module_name = "score_time",
     patch_strip = 1,
     patches = [
-        "//patches/time:007-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch",
         "//patches/time:003-undev-rules-imagefs.patch",
         "//patches/time:004-static-analysis-contract.patch",
         "//patches/time:008-maturity-experimental.patch",
     ],
-    version = "0.5.0",
+    version = "0.5.1",
 )
 
 bazel_dep(name = "score_crypto")
@@ -131,7 +127,7 @@ single_version_override(
         "//patches/config_management:004-qnx-sdp-8.0.5.patch",
         "//patches/config_management:005-static-analysis-contract.patch",
     ],
-    version = "0.3.7",
+    version = "0.3.8",
 )
 
 bazel_dep(name = "score_diagnostics")
@@ -141,5 +137,5 @@ single_version_override(
     patches = [
         "//patches/diagnostics:001-maturity-experimental.patch",
     ],
-    version = "0.4.0",
+    version = "0.6.1",
 )

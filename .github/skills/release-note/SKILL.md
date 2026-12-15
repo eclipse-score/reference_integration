@@ -1,6 +1,6 @@
 ---
 name: release-note
-description: "How-to reference for creating the S-CORE platform release note (docs/s_core_v_1/releases/release_note_score_vX_Y.rst). Defines the document format, the data sources (known_good.json, merged PRs and removed files of reference_integration, module GitHub releases), the generator script for the deterministic parts and the rules for the AI-written narrative sections. Use when preparing, regenerating or reviewing a platform release note. The release-note agent orchestrates the run; this skill holds the 'how'."
+description: "How-to reference for creating the S-CORE platform release note (docs/releases/release_note_score_vX_Y.rst). Defines the document format, the data sources (known_good.json, merged PRs and removed files of reference_integration, module GitHub releases), the generator script for the deterministic parts and the rules for the AI-written narrative sections. Use when preparing, regenerating or reviewing a platform release note. The release-note agent orchestrates the run; this skill holds the 'how'."
 argument-hint: "release tag, e.g. v0.10.0 (and optionally origin tag)"
 ---
 
@@ -29,9 +29,9 @@ Numbers in parentheses refer to sections of this skill.
 | `scripts/release_note/generate_release_note.py` | Generator: note, tables, `--changes` table |
 | `scripts/release_note/architecture_diagram.py` | Diagram and DR-003 maturity (called by the generator) |
 | `scripts/release_note/collect_changes.py` | Evidence for the narrative |
-| `docs/s_core_v_1/releases/release_note_score_v<major>_<minor>.rst` | The note |
-| `docs/s_core_v_1/releases/_assets/architecture_v<major>_<minor>.svg` | The diagram |
-| `docs/s_core_v_1/releases/releases.rst` | Release-note `toctree` (explicit list in release order) |
+| `docs/releases/release_note_score_v<major>_<minor>.rst` | The note |
+| `docs/releases/_assets/architecture_v<major>_<minor>.svg` | The diagram |
+| `docs/releases/releases.rst` | Release-note `toctree` (explicit list in release order) |
 
 ## 3. Generated content
 
@@ -40,7 +40,7 @@ Numbers in parentheses refer to sections of this skill.
 ```bash
 # Note with tables, diagram and AI-FILL markers; add --final only for the final note (3.3)
 python3 scripts/release_note/generate_release_note.py --release vX.Y.0 --origin vX.W.0 \
-    --output docs/s_core_v_1/releases/release_note_score_vX_Y.rst
+    --output docs/releases/release_note_score_vX_Y.rst
 
 # Module version changes origin -> release (input for the narrative)
 python3 scripts/release_note/generate_release_note.py --release vX.Y.0 --origin vX.W.0 --changes
@@ -111,7 +111,7 @@ One row per target platform from `PLATFORMS`; a platform is listed only if its
 |---|---|---|
 | Linux x86_64, Linux aarch64 | `score-platform-linux-<arch>.tar.gz`, `score-showcases-linux-<arch>.tar.gz` | "Linux - Release Archives on Stock Distributions" (`build_and_test_linux_target.yml`) |
 | QNX 8.0 x86_64, QNX 8.0 aarch64 | Build how-to (the x86_64 steps follow the aarch64 ones) | --- |
-| Red Hat AutoSD x86_64 (Experimental) | qcow2 image, platform and showcases archives | `build_and_test_autosd.yml` |
+| Red Hat AutoSD x86_64, Red Hat AutoSD aarch64 (Experimental) | qcow2 image, platform and showcases archives | `build_and_test_autosd.yml` |
 | EB corbos Linux aarch64 (Experimental) | Platform and showcases archives | `build_and_test_ebclfsa.yml` |
 
 - The workflows upload the assets when the release is created, so the links
@@ -131,16 +131,25 @@ Rendered by every note run and embedded in the Overview with `.. figure::`.
 | Area | Content |
 |---|---|
 | Header | Release, DRAFT/FINAL badge, release date, origin, key figures |
-| Left column | `score_platform` and group `tooling` |
-| Right | One tile per software module: version, origin version ("was ..."), components, maturity badge (3.7); below: target images (dashed = experimental) |
+| Left column | `score_platform` and group `tooling`; below: target images (dashed = experimental) |
+| Right | One tile per software module: on the left version, origin version ("was ..."), NEW and maturity badge (3.7); on the right its components. Modules with more than 5 components span the full width, the others share a row |
 | Colour bar | Green = release tag, orange = commit pin; NEW = not in the origin release |
 | Legend | Number of modules per maturity level |
 | Footer | Commit of the checkout |
 
 - **Components** come from `needs.json` of the checkout (`bazel build
   //:needs_json_file`): every `comp` need in `modules/<module key>/` plus the
-  `includes` of the module's `mod` need. None found: the tile shows "no
+  `includes` of the module's `mod` need. A component is left out if all
+  feature requirements its component requirements derive from are valid only
+  from a later release (`valid_from`). None found: the tile shows "no
   components documented"; report it, do not add components by hand.
+  Exception: `UNDOCUMENTED_COMPONENTS` in `architecture_diagram.py` lists the
+  components of modules that do not use sphinx-needs for them yet
+  (Communication, Config Management), taken from the module docs; it is used
+  only while no `comp` need is found, check it on every bump of these modules.
+  The generator also records explicit release-scope exclusions where the needs
+  do not express the platform's agreed scope: for v1.0, Diagnostics excludes
+  the fault library, fault manager and UDS data bridge.
 - **Bazel build fails:** fix it; never use another `needs.json` (`--needs` is
   only for reproducing an old diagram).
 - **Size:** `:width:` is `DIAGRAM_WIDTH`, a percentage so it scales with the
@@ -209,7 +218,7 @@ The module releases between the origin pin and the pin. The module tables
 | Section | Content |
 |---|---|
 | reference_integration | Merged PRs and closed issues, origin tag → release branch |
-| Commits without PR | Direct commits on the release branch with their files (commits that only touch `docs/s_core_v_1/releases/` are left out) |
+| Commits without PR | Direct commits on the release branch with their files (commits that only touch `docs/releases/` are left out) |
 | Removed or renamed files | Per directory, without `docs/` and `patches/` |
 | Per changed module | Compare link origin pin → pin, then the parts below per release of the range |
 

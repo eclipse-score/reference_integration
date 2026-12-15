@@ -11,8 +11,12 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 exports_files([
+    "buffer_size_report.json",
+    "demo_parameters.json",
     "launch_manager_config.json",
     "logging.json",
+    "logging_config_daemon.json",
+    "logging_crypto_daemon.json",
     "logging_fcw.json",
     "logging_replay.json",
     "logging_sm.json",

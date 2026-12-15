@@ -27,7 +27,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DATA_FILE = REPO_ROOT / "docs" / "s_core_v_1" / "releases" / "progress_overview_data.json"
+DATA_FILE = REPO_ROOT / "docs" / "releases" / "progress_overview_data.json"
 ASSET_DIR = REPO_ROOT / "docs" / "_assets"
 
 WIDTH = 880

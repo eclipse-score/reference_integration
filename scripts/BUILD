@@ -23,9 +23,25 @@ py_library(
     deps = ["//scripts/known_good"],
 )
 
+py_library(
+    name = "release_note",
+    srcs = [
+        "release_note/architecture_diagram.py",
+        "release_note/generate_release_note.py",
+    ],
+    imports = ["release_note"],
+)
+
 score_py_pytest(
     name = "module_tests_tests",
     srcs = ["tests/test_module_tests.py"],
     pytest_config = "//:pyproject.toml",
     deps = [":module_tests"],
+)
+
+score_py_pytest(
+    name = "architecture_diagram_tests",
+    srcs = ["release_note/test_architecture_diagram.py"],
+    pytest_config = "//:pyproject.toml",
+    deps = [":release_note"],
 )

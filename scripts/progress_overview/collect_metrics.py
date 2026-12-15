@@ -39,7 +39,7 @@ from collections import Counter
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DATA_FILE = REPO_ROOT / "docs" / "s_core_v_1" / "releases" / "progress_overview_data.json"
+DATA_FILE = REPO_ROOT / "docs" / "releases" / "progress_overview_data.json"
 API = "https://api.github.com"
 REF_INT = "eclipse-score/reference_integration"
 
@@ -421,7 +421,7 @@ def next_release(last_tag):
     return min(later, key=version_key)
 
 
-def release_pins(cache):
+def release_pins(cache, release=None):
     """Return [(label, {module: (repo, sha)})] oldest first, release in progress last.
 
     The pseudo-entries ``__score__`` and ``__ri__`` carry the platform and
@@ -437,10 +437,17 @@ def release_pins(cache):
         columns.append((tag, date, ref, flat))
 
     local = flatten(json.loads((REPO_ROOT / "known_good.json").read_text(encoding="utf-8")))
+    # An explicit later --release (e.g. final after a pre-release tag) gets its column even with unchanged pins.
+    explicit = release is not None and version_key(release) > version_key(columns[-1][0])
     # Once the release is tagged, the working tree equals the tag and needs no column of its own.
-    if local != columns[-1][3]:
+    if local != columns[-1][3] or explicit:
         head = git(REF_INT, cache, "rev-parse", "HEAD").stdout.decode().strip()
-        columns.append((next_release(columns[-1][0]), None, head, local))
+        label = release or next_release(columns[-1][0])
+        # Pre-releases of the release in progress are superseded by its column.
+        columns = [
+            c for c in columns if not (version_key(c[0])[:3] == version_key(label)[:3] and not version_key(c[0])[3])
+        ]
+        columns.append((label, None, head, local))
 
     out = []
     for tag, date, ri_sha, flat in columns:
@@ -481,7 +488,12 @@ def main() -> None:
     parser.add_argument("--cache", type=Path, default=Path("/tmp/progress_overview_repos"))
     parser.add_argument("--out", type=Path, default=DATA_FILE)
     parser.add_argument("--collected", default=None, help="data collection date, default today")
+    parser.add_argument(
+        "--release", default=None, help="label of the release in progress, e.g. v1.0.0; default: next milestone"
+    )
     args = parser.parse_args()
+    if args.release and not VERSION.match(args.release):
+        parser.error(f"--release must look like v<major>.<minor>[.<patch>], got {args.release}")
     args.cache.mkdir(parents=True, exist_ok=True)
 
     for repo, _, _ in MODULES.values():
@@ -489,7 +501,7 @@ def main() -> None:
             ensure_clone(repo, args.cache)
     ensure_clone(SCORE_REPO, args.cache)
 
-    pins = release_pins(args.cache)
+    pins = release_pins(args.cache, args.release)
     scope_label = pins[-1][0]
     scope = version_key(scope_label)[:3]
     per_release = []

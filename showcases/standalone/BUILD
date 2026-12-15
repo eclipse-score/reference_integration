@@ -145,7 +145,6 @@ exports_files(["run_crypto_check.sh"])
 score_pkg_bundle(
     name = "crypto",
     bins = [
-        "@score_crypto//score/crypto/src/daemon:crypto_daemon",
         "@score_crypto//score/cryptoki:cryptoki_cdylib",
         "@score_crypto//examples:hashing_example",
         "//showcases/standalone:run_crypto_check.sh",
