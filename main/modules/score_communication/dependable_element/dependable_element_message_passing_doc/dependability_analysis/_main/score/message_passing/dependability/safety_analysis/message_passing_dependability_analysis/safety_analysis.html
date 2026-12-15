@@ -466,7 +466,7 @@
 <tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-factoryconstructorignoresmemoryresource"><span class="std std-ref">FactoryConstructorIgnoresMemoryResource</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
 <td><p>B</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientFactory_Create</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IServerFactory_Create</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_ClientFactory_ClientFactory</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_ServerFactory_ServerFactory</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-getenginedoesnotreturnrelatedengine"><span class="std std-ref">GetEngineDoesNotReturnRelatedEngine</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
@@ -479,12 +479,12 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_Engine_Engine</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-connectiondoesnotshareprovidedengineresources"><span class="std std-ref">ConnectionDoesNotShareProvidedEngineResources</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Wrong</span></code>, <code class="docutils literal notranslate"><span class="pre">UnintendedFunction</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
 <td><p>B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_Start</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_Restart</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_Stop</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_Send</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_SendWaitReply</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_SendWithCallback</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IServer_StartListening</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IServer_StopListening</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-firstconnectattemptuseswrongexecutioncontext"><span class="std std-ref">FirstConnectAttemptUsesWrongExecutionContext</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">DelayedFunction</span></code>, <code class="docutils literal notranslate"><span class="pre">LossOfFunction</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
 <td><p>B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_Start</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_Restart</span></code></p></td>
 </tr>
@@ -509,7 +509,7 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_GetStopReason</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-bufferisaccessedaftercallfinished"><span class="std std-ref">BufferIsAccessedAfterCallFinished</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">LossOfFunction</span></code>, <code class="docutils literal notranslate"><span class="pre">Corrupted</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UnintendedFunction</span></code>, <code class="docutils literal notranslate"><span class="pre">Corrupted</span></code></p></td>
 <td><p>B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_Send</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_SendWaitReply</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_SendWithCallback</span></code></p></td>
 </tr>
@@ -539,27 +539,27 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_Send</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_SendWaitReply</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_SendWithCallback</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-sendwaitreplydoesnotreturnalthoughreplywassent"><span class="std std-ref">SendWaitReplyDoesNotReturnAlthoughReplyWasSent</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">LossOfFunction</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LossOfFunction</span></code>, <code class="docutils literal notranslate"><span class="pre">PartialFunction</span></code></p></td>
 <td><p>B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_SendWaitReply</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-sendwaitreplyreceiveswrongserverdata"><span class="std std-ref">SendWaitReplyReceivesWrongServerData</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">LossOfFunction</span></code>, <code class="docutils literal notranslate"><span class="pre">Corrupted</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Corrupted</span></code></p></td>
 <td><p>B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_SendWaitReply</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-sendwaitreplyreturnserroralthoughsuccessful"><span class="std std-ref">SendWaitReplyReturnsErrorAlthoughSuccessful</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">UnintendedFunction</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
 <td><p>B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_SendWaitReply</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-returnsnofailurealthoughfailed"><span class="std std-ref">ReturnsNoFailureAlthoughFailed</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">DelayedFunction</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
 <td><p>B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_SendWaitReply</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-sendwithcallbackfinishessuccessfullybuterrorisreturned"><span class="std std-ref">SendWithCallbackFinishesSuccessfullyButErrorIsReturned</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">UnintendedFunction</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
 <td><p>B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_SendWithCallback</span></code></p></td>
 </tr>
@@ -569,7 +569,7 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_SendWithCallback</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-sendwithcallbackfailsbutnoerrorisreturned"><span class="std std-ref">SendWithCallbackFailsButNoErrorIsReturned</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">UnintendedFunction</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
 <td><p>B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_SendWithCallback</span></code></p></td>
 </tr>
@@ -581,87 +581,87 @@
 <tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-replycallbacknotinvokedforreplyonmessage"><span class="std std-ref">ReplyCallbackNotInvokedForReplyOnMessage</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">LossOfFunction</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_ReplyCallback_operator_call</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-replycallbackinvokedforunrelatedreply"><span class="std std-ref">ReplyCallbackInvokedForUnrelatedReply</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">LossOfFunction</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LossOfFunction</span></code>, <code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_ReplyCallback_operator_call</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-replycallbackreceiveswrongmessagecontent"><span class="std std-ref">ReplyCallbackReceivesWrongMessageContent</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Corrupted</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_ReplyCallback_operator_call</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-errorisnotforwardedtoreplycallback"><span class="std std-ref">ErrorIsNotForwardedToReplyCallback</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_ReplyCallback_operator_call</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-replycallbackisinvokedoutofsequence"><span class="std std-ref">ReplyCallbackIsInvokedOutOfSequence</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_ReplyCallback_operator_call</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-callbackhasnotbeenregistered"><span class="std std-ref">CallbackHasNotBeenRegistered</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">LossOfFunction</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_Start</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IServer_StartListening</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-statecallbacknotinvokedforstatechange"><span class="std std-ref">StateCallbackNotInvokedForStateChange</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">LossOfFunction</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_StateCallback_operator_call</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-statecallbackreceiveswrongstateorstopreason"><span class="std std-ref">StateCallbackReceivesWrongStateOrStopReason</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-statecallbackreceiveswrongstate"><span class="std std-ref">StateCallbackReceivesWrongState</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_StateCallback_operator_call</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-connectionstateupdateisnottriggertosettoready"><span class="std std-ref">ConnectionStateUpdateIsNotTriggerToSetToReady</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_Start</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_GetState</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-connectionerrordoesnottriggerstateupdatetostopped"><span class="std std-ref">ConnectionErrorDoesNotTriggerStateUpdateToStopped</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_Start</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_GetState</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-successfulrestartdoesnottriggerstateupdatetoready"><span class="std std-ref">SuccessfulRestartDoesNotTriggerStateUpdateToReady</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_Restart</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_GetState</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-connectionerrorduringrestartdoesnottriggerstateupdatetostopped"><span class="std std-ref">ConnectionErrorDuringRestartDoesNotTriggerStateUpdateToStopped</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_Restart</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_GetState</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-successfulstopdoesnottriggerstateupdatetostopped"><span class="std std-ref">SuccessfulStopDoesNotTriggerStateUpdateToStopped</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_Stop</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_GetState</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-statecallbackisinvokedoutofsequence"><span class="std std-ref">StateCallbackIsInvokedOutOfSequence</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_StateCallback_operator_call</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-notifycallbacknotinvokedfornotificationevent"><span class="std std-ref">NotifyCallbackNotInvokedForNotificationEvent</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">LossOfFunction</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_NotifyCallback_operator_call</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-notifycallbackreceiveswrongmessagecontent"><span class="std std-ref">NotifyCallbackReceivesWrongMessageContent</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Corrupted</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_NotifyCallback_operator_call</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-notifycallbackisinvokedoutofsequence"><span class="std std-ref">NotifyCallbackIsInvokedOutOfSequence</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_NotifyCallback_operator_call</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-startlisteningfailedbutnoerrorreturned"><span class="std std-ref">StartListeningFailedButNoErrorReturned</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
@@ -699,7 +699,7 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IServerConnection_Reply</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-replybufferisaccessedaftercallfinished"><span class="std std-ref">ReplyBufferIsAccessedAfterCallFinished</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">LossOfFunction</span></code>, <code class="docutils literal notranslate"><span class="pre">Corrupted</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UnintendedFunction</span></code>, <code class="docutils literal notranslate"><span class="pre">Corrupted</span></code></p></td>
 <td><p>B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IServerConnection_Reply</span></code></p></td>
 </tr>
@@ -714,74 +714,79 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IServerConnection_Notify</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-notifybufferisaccessedaftercallfinished"><span class="std std-ref">NotifyBufferIsAccessedAfterCallFinished</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">LossOfFunction</span></code>, <code class="docutils literal notranslate"><span class="pre">Corrupted</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UnintendedFunction</span></code>, <code class="docutils literal notranslate"><span class="pre">Corrupted</span></code></p></td>
 <td><p>B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IServerConnection_Notify</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-iscalledforwrongconnection"><span class="std std-ref">IsCalledForWrongConnection</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-requestdisconnectdoesnotdisconnectconnection"><span class="std std-ref">RequestDisconnectDoesNotDisconnectConnection</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LossOfFunction</span></code></p></td>
+<td><p>B</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IServerConnection_RequestDisconnect</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-iscalledforwrongconnection"><span class="std std-ref">IsCalledForWrongConnection</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">LossOfFunction</span></code>, <code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
 <td><p>B</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSent</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSentWithReply</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSent</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSentWithReply</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IConnectionHandler_OnDisconnect</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-userserrorreturnvaluenothandledbyframework"><span class="std std-ref">UsersErrorReturnValueNotHandledByFramework</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-userserrorreturnvaluenothandledbyframework"><span class="std std-ref">UsersErrorReturnValueNotHandledByFramework</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
 <td><p>B</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSent</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSentWithReply</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSent</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSentWithReply</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_MessageCallback_operator_call</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-receiveswrongmessagecontent"><span class="std std-ref">ReceivesWrongMessageContent</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">LossOfFunction</span></code>, <code class="docutils literal notranslate"><span class="pre">Corrupted</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-receiveswrongmessagecontent"><span class="std std-ref">ReceivesWrongMessageContent</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Corrupted</span></code></p></td>
 <td><p>B</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSent</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSentWithReply</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSent</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSentWithReply</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_MessageCallback_operator_call</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-userdatareturnvalueisnotregistered"><span class="std std-ref">UserDataReturnValueIsNotRegistered</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-userdatareturnvalueisnotregistered"><span class="std std-ref">UserDataReturnValueIsNotRegistered</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_ConnectCallback_operator_call</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-usererrorisnothandled"><span class="std std-ref">UserErrorIsNotHandled</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-usererrorisnothandled"><span class="std std-ref">UserErrorIsNotHandled</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_ConnectCallback_operator_call</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-connectcallbackisnotinvoked"><span class="std std-ref">ConnectCallbackIsNotInvoked</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">LossOfFunction</span></code>, <code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-connectcallbackisnotinvoked"><span class="std std-ref">ConnectCallbackIsNotInvoked</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LossOfFunction</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_ConnectCallback_operator_call</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-connectcallbackisinvokedoutofsequence"><span class="std std-ref">ConnectCallbackIsInvokedOutOfSequence</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-connectcallbackisinvokedoutofsequence"><span class="std std-ref">ConnectCallbackIsInvokedOutOfSequence</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_ConnectCallback_operator_call</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-disconnectcallbackisnotinvoked"><span class="std std-ref">DisconnectCallbackIsNotInvoked</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">LossOfFunction</span></code>, <code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-disconnectcallbackisnotinvoked"><span class="std std-ref">DisconnectCallbackIsNotInvoked</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LossOfFunction</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_DisconnectCallback_operator_call</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-disconnectcallbackinvokedalthoughconnectionhandlerregistered"><span class="std std-ref">DisconnectCallbackInvokedAlthoughConnectionHandlerRegistered</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">LossOfFunction</span></code>, <code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-disconnectcallbackinvokedalthoughconnectionhandlerregistered"><span class="std std-ref">DisconnectCallbackInvokedAlthoughConnectionHandlerRegistered</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LossOfFunction</span></code>, <code class="docutils literal notranslate"><span class="pre">UnintendedFunction</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_DisconnectCallback_operator_call</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-disconnectcallbackisinvokedoutofsequence"><span class="std std-ref">DisconnectCallbackIsInvokedOutOfSequence</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-disconnectcallbackisinvokedoutofsequence"><span class="std std-ref">DisconnectCallbackIsInvokedOutOfSequence</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_DisconnectCallback_operator_call</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-messagecallbackisnotinvoked"><span class="std std-ref">MessageCallbackIsNotInvoked</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">LossOfFunction</span></code>, <code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-messagecallbackisnotinvoked"><span class="std std-ref">MessageCallbackIsNotInvoked</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LossOfFunction</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_MessageCallback_operator_call</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-messagecallbackinvokedalthoughconnectionhandlerregistered"><span class="std std-ref">MessageCallbackInvokedAlthoughConnectionHandlerRegistered</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">LossOfFunction</span></code>, <code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-messagecallbackinvokedalthoughconnectionhandlerregistered"><span class="std std-ref">MessageCallbackInvokedAlthoughConnectionHandlerRegistered</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LossOfFunction</span></code>, <code class="docutils literal notranslate"><span class="pre">UnintendedFunction</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_MessageCallback_operator_call</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-messagecallbackisinvokedoutofsequence"><span class="std std-ref">MessageCallbackIsInvokedOutOfSequence</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#safety-analysis-messagepassing-messagecallbackisinvokedoutofsequence"><span class="std std-ref">MessageCallbackIsInvokedOutOfSequence</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Wrong</span></code></p></td>
 <td><p>B</p></td>
-<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_MessageCallback_operator_call</span></code></p></td>
 </tr>
 </tbody>
 </table>
@@ -814,7 +819,7 @@ Interface</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Failure Effect</div>
-<p class="sd-card-text">The user would invoke Create operations on this null pointer, assuming it is valid, which would lead to an application crash.</p>
+<p class="sd-card-text">The user would dereference the returned pointer as if it were a valid IClientConnection/IServer instance, e.g. by calling its methods, which would lead to an application crash.</p>
 </div>
 </div>
 </div>
@@ -895,7 +900,7 @@ Description</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Interface</div>
-<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientFactory_Create</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IServerFactory_Create</span></code></p>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_ClientFactory_ClientFactory</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_ServerFactory_ServerFactory</span></code></p>
 </div>
 </div>
 </div>
@@ -1020,7 +1025,7 @@ Description</div>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
-<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">Wrong</span> <span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">UnintendedFunction</span></p>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">Wrong</span></p>
 </div>
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
 <p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
@@ -1065,7 +1070,7 @@ Description</div>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
-<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">DelayedFunction</span> <span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">LossOfFunction</span></p>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">Wrong</span></p>
 </div>
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
 <p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
@@ -1129,7 +1134,7 @@ Interface</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Failure Effect</div>
-<p class="sd-card-text">Users would assume that the connection is available for communication and any operations on this communication could lead to data loss.</p>
+<p class="sd-card-text">Users would assume that the connection is being re-established and will eventually become available for communication, but it silently remains stopped; since Restart is void and establishment can be asynchronous, readiness is not guaranteed immediately on return, so the missing attempt may go unnoticed and any operations relying on the connection could be delayed indefinitely or lead to data loss.</p>
 </div>
 </div>
 </div>
@@ -1142,7 +1147,7 @@ Failure Effect</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Description</div>
-<p class="sd-card-text">Restart is called on a connection that is in the state ‘kStopped’ but the connection is not restarted and state is not changed to ‘kReady’.</p>
+<p class="sd-card-text">Restart is called on a connection that is in the state ‘kStopped’, but no new connection establishment attempt is initiated and the connection remains in the ‘kStopped’ state.</p>
 </div>
 </div>
 </div>
@@ -1290,7 +1295,7 @@ Description</div>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
-<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">LossOfFunction</span> <span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">Corrupted</span></p>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">UnintendedFunction</span> <span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">Corrupted</span></p>
 </div>
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
 <p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
@@ -1309,7 +1314,7 @@ Interface</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Failure Effect</div>
-<p class="sd-card-text">An illegal access after the operation has finished might lead to data loss or corruption, because the user application might reuse the buffer.</p>
+<p class="sd-card-text">Since the application may already have reused or released the buffer once the call returns, a continued access by the operation can read stale or already-overwritten content, write corrupted bytes into data still being transmitted or into the application’s own memory, or, once the memory has been released, cause a use-after-free.</p>
 </div>
 </div>
 </div>
@@ -1322,7 +1327,7 @@ Failure Effect</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Description</div>
-<p class="sd-card-text">The operation is accessing the message buffer after the call has finished and therefore the buffer can not be reused by the client application.</p>
+<p class="sd-card-text">The operation continues to access a buffer supplied by the caller (the outgoing message buffer for Send/SendWaitReply/SendWithCallback, or the reply buffer written by SendWaitReply) after the call has returned, although the client application remains entitled to reuse or release that buffer at that point.</p>
 </div>
 </div>
 </div>
@@ -1399,7 +1404,7 @@ Interface</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Failure Effect</div>
-<p class="sd-card-text">Due to a missing error return value the application assumes the data was sent unsuccessfully, skipping a potential resend and therefore causing data loss.</p>
+<p class="sd-card-text">Due to a missing error return value the application assumes the data was sent successfully, skipping a potential resend and therefore causing data loss.</p>
 </div>
 </div>
 </div>
@@ -1457,7 +1462,7 @@ Failure Effect</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Description</div>
-<p class="sd-card-text">The call of Send does not return directly but blocks longer than expected.</p>
+<p class="sd-card-text">The call of Send does not return directly but blocks longer than expected, including in the documented configuration where this is guaranteed not to happen, e.g. an ASIL B client sending to a QM server with messages queued on the client side (ClientConfig::maxQueuedSends configured to be non-zero).</p>
 </div>
 </div>
 </div>
@@ -1489,7 +1494,7 @@ Interface</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Failure Effect</div>
-<p class="sd-card-text">Server receives the messages out of the order they were sent.</p>
+<p class="sd-card-text">Later traffic on the connection may be sent and reach the server before the preceding request/reply exchange has completed, potentially violating protocol steps that depend on that exchange having finished first.</p>
 </div>
 </div>
 </div>
@@ -1560,7 +1565,7 @@ Description</div>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
-<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">LossOfFunction</span></p>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">LossOfFunction</span> <span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">PartialFunction</span></p>
 </div>
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
 <p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
@@ -1605,7 +1610,7 @@ Description</div>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
-<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">LossOfFunction</span> <span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">Corrupted</span></p>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">Corrupted</span></p>
 </div>
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
 <p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
@@ -1650,7 +1655,7 @@ Description</div>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
-<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">UnintendedFunction</span></p>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">Wrong</span></p>
 </div>
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
 <p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
@@ -1695,7 +1700,7 @@ Description</div>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
-<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">DelayedFunction</span></p>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">Wrong</span></p>
 </div>
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
 <p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
@@ -1714,7 +1719,7 @@ Interface</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Failure Effect</div>
-<p class="sd-card-text">Due to a missing error return value the application assumes the data was sent unsuccessfully, skipping a potential resend and therefore causing data loss.</p>
+<p class="sd-card-text">Due to a missing error return value the application assumes the data was sent successfully, skipping a potential resend and therefore causing data loss.</p>
 </div>
 </div>
 </div>
@@ -1740,7 +1745,7 @@ Description</div>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
-<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">UnintendedFunction</span></p>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">Wrong</span></p>
 </div>
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
 <p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
@@ -1772,7 +1777,7 @@ Failure Effect</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Description</div>
-<p class="sd-card-text">SendWithCallback returns an error although the operation was successful.</p>
+<p class="sd-card-text">SendWithCallback returns an error although the call was successfully accepted/armed.</p>
 </div>
 </div>
 </div>
@@ -1817,7 +1822,7 @@ Failure Effect</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Description</div>
-<p class="sd-card-text">The callback provided with SendWithCallback is not called although the call was successful.</p>
+<p class="sd-card-text">SendWithCallback was successfully accepted/armed and a terminal reply or error event for it has occurred, but the provided callback is not invoked.</p>
 </div>
 </div>
 </div>
@@ -1830,7 +1835,7 @@ Description</div>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
-<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">UnintendedFunction</span></p>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">Wrong</span></p>
 </div>
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
 <p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
@@ -1907,7 +1912,7 @@ Failure Effect</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Description</div>
-<p class="sd-card-text">The call of SendWithCallback does not return directly but blocks longer than expected.</p>
+<p class="sd-card-text">The call of SendWithCallback does not return directly but blocks longer than expected, including in the documented configuration where this is guaranteed not to happen, e.g. an ASIL B client sending to a QM server with messages queued on the client side (ClientConfig::maxQueuedSends configured to be non-zero).</p>
 </div>
 </div>
 </div>
@@ -1924,6 +1929,15 @@ Description</div>
 </div>
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
 <p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_ReplyCallback_operator_call</span></code></p>
+</div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
@@ -1956,10 +1970,19 @@ Description</div>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
-<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">LossOfFunction</span></p>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">LossOfFunction</span> <span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">Wrong</span></p>
 </div>
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
 <p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_ReplyCallback_operator_call</span></code></p>
+</div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
@@ -2001,6 +2024,15 @@ Description</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_ReplyCallback_operator_call</span></code></p>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
 Failure Effect</div>
 <p class="sd-card-text">Based on the wrongly received message content the callback implementation might react in an unintended way, causing degraded system functionality or an application crash.</p>
 </div>
@@ -2032,6 +2064,15 @@ Description</div>
 </div>
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
 <p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_ReplyCallback_operator_call</span></code></p>
+</div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
@@ -2073,6 +2114,15 @@ Description</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_ReplyCallback_operator_call</span></code></p>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
 Failure Effect</div>
 <p class="sd-card-text">When the callback is being processed the application state might not be correct, causing an incorrect behavior and degraded system functionality.</p>
 </div>
@@ -2104,6 +2154,15 @@ Description</div>
 </div>
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
 <p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_Start</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IServer_StartListening</span></code></p>
+</div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
@@ -2145,6 +2204,15 @@ Description</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_StateCallback_operator_call</span></code></p>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
 Failure Effect</div>
 <p class="sd-card-text">The user application will not be able to react on a state change, and (re)establish communication to the server, which could lead to data loss.</p>
 </div>
@@ -2166,9 +2234,9 @@ Description</div>
 </div>
 </div>
 </div>
-</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="safety-analysis-messagepassing-statecallbackreceiveswrongstateorstopreason">
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="safety-analysis-messagepassing-statecallbackreceiveswrongstate">
 <summary class="sd-summary-title sd-card-header">
-<span class="sd-summary-text">MessagePassing.StateCallbackReceivesWrongStateOrStopReason</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<span class="sd-summary-text">MessagePassing.StateCallbackReceivesWrongState</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
@@ -2176,6 +2244,15 @@ Description</div>
 </div>
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
 <p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_StateCallback_operator_call</span></code></p>
+</div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
@@ -2217,6 +2294,15 @@ Description</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_Start</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_GetState</span></code></p>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
 Failure Effect</div>
 <p class="sd-card-text">The user application might indefinitely wait for the connection to be ready and therefore cause system delay.</p>
 </div>
@@ -2231,7 +2317,7 @@ Failure Effect</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Description</div>
-<p class="sd-card-text">Start was called and the connection could be established but the update that will set the connection state to ‘kReady’ at one point was not triggered. Future operations will imply that the connection is not ready and can be used.</p>
+<p class="sd-card-text">Start was called and the connection could be established but the connection’s internal state is never transitioned to ‘kReady’. Future operations will imply that the connection is not ready and cannot be used.</p>
 </div>
 </div>
 </div>
@@ -2253,6 +2339,15 @@ Description</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_Start</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_GetState</span></code></p>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
 Failure Effect</div>
 <p class="sd-card-text">The user application might assume that the connection is still valid and send data, causing data loss or unnecessary resend attempts.</p>
 </div>
@@ -2267,7 +2362,7 @@ Failure Effect</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Description</div>
-<p class="sd-card-text">During the call of Start a connection error occurred but the trigger to update the connection state to ‘kStopped’ is not invoked.</p>
+<p class="sd-card-text">During the call of Start a connection error occurred but the connection’s internal state is never transitioned to ‘kStopped’.</p>
 </div>
 </div>
 </div>
@@ -2289,6 +2384,15 @@ Description</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_Restart</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_GetState</span></code></p>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
 Failure Effect</div>
 <p class="sd-card-text">The user application might indefinitely wait for the connection to be ready and therefore cause system delay.</p>
 </div>
@@ -2303,7 +2407,7 @@ Failure Effect</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Description</div>
-<p class="sd-card-text">After a successful call of Restart the connection state update that will set the state to ‘kReady’ at one point has not been triggered and future operations will imply that the connection is not ready and can be used.</p>
+<p class="sd-card-text">After a successful call of Restart the connection’s internal state is never transitioned to ‘kReady’ and future operations will imply that the connection is not ready and cannot be used.</p>
 </div>
 </div>
 </div>
@@ -2325,6 +2429,15 @@ Description</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_Restart</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_GetState</span></code></p>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
 Failure Effect</div>
 <p class="sd-card-text">The user application might assume that the connection is still valid and send data, causing data loss or unnecessary resend attempts.</p>
 </div>
@@ -2339,7 +2452,7 @@ Failure Effect</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Description</div>
-<p class="sd-card-text">During the call of Start a connection error occurred but the connection state update that will set the state to ‘kStopped’ at one point is not triggered and the user does not know about the connection issue.</p>
+<p class="sd-card-text">During the call of Restart a connection error occurred but the connection’s internal state is never transitioned to ‘kStopped’ and the user does not know about the connection issue.</p>
 </div>
 </div>
 </div>
@@ -2361,6 +2474,15 @@ Description</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_Stop</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_GetState</span></code></p>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
 Failure Effect</div>
 <p class="sd-card-text">The user application might assume that the connection is still valid and send data, causing data loss or unnecessary resend attempts.</p>
 </div>
@@ -2375,7 +2497,7 @@ Failure Effect</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Description</div>
-<p class="sd-card-text">After a successful call of Stop the connection state update that will set the state to ‘kStopped’ at one point is not triggered and will imply that the connection is still ready and can be used.</p>
+<p class="sd-card-text">After a successful call of Stop the connection’s internal state is never transitioned to ‘kStopped’ and will imply that the connection is still ready and can be used.</p>
 </div>
 </div>
 </div>
@@ -2392,6 +2514,15 @@ Description</div>
 </div>
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
 <p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_StateCallback_operator_call</span></code></p>
+</div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
@@ -2433,6 +2564,15 @@ Description</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_NotifyCallback_operator_call</span></code></p>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
 Failure Effect</div>
 <p class="sd-card-text">The user application will not be able to react on an incoming notification leading to degraded system functionality and data loss.</p>
 </div>
@@ -2469,8 +2609,17 @@ Description</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_NotifyCallback_operator_call</span></code></p>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
 Failure Effect</div>
-<p class="sd-card-text">The application might react to a notification with a callback implementation that does not fit this reply, causing degraded system functionality.</p>
+<p class="sd-card-text">Based on the wrongly received notification content the application drives incorrect, data-driven behavior, causing degraded system functionality or an application crash.</p>
 </div>
 </div>
 </div>
@@ -2500,6 +2649,15 @@ Description</div>
 </div>
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
 <p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IClientConnection_NotifyCallback_operator_call</span></code></p>
+</div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
@@ -2654,7 +2812,7 @@ Failure Effect</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Description</div>
-<p class="sd-card-text">After StopListening has been called, the previously registered callbacks are still accessed by the IServer or invoked for any future connection events.</p>
+<p class="sd-card-text">After StopListening returns, the previously registered callbacks are still accessed by the IServer or invoked for any future connection events.</p>
 </div>
 </div>
 </div>
@@ -2847,7 +3005,7 @@ Description</div>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
-<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">LossOfFunction</span> <span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">Corrupted</span></p>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">UnintendedFunction</span> <span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">Corrupted</span></p>
 </div>
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
 <p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
@@ -2866,7 +3024,7 @@ Interface</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Failure Effect</div>
-<p class="sd-card-text">The user application might assume exclusive access on the buffer and any other write access might lead to data corruption or the termination of the application.</p>
+<p class="sd-card-text">Since the application may already have reused or released the buffer once the call returns, a continued access by Reply can read stale or already-overwritten content, write corrupted bytes into data still being transmitted or into the application’s own memory, or, once the memory has been released, cause a use-after-free.</p>
 </div>
 </div>
 </div>
@@ -2879,7 +3037,7 @@ Failure Effect</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Description</div>
-<p class="sd-card-text">Reply is accessing the message buffer after the call has finished and therefore the buffer can not be reused by the server application.</p>
+<p class="sd-card-text">Reply continues to access the provided message buffer after the call has returned, although the server application remains entitled to reuse or release that buffer at that point.</p>
 </div>
 </div>
 </div>
@@ -2982,7 +3140,7 @@ Description</div>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
-<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">LossOfFunction</span> <span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">Corrupted</span></p>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">UnintendedFunction</span> <span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">Corrupted</span></p>
 </div>
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
 <p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
@@ -3001,7 +3159,7 @@ Interface</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Failure Effect</div>
-<p class="sd-card-text">The user application might assume exclusive access on the buffer and any other write access might lead to data corruption or the termination of the application.</p>
+<p class="sd-card-text">Since the application may already have reused or released the buffer once the call returns, a continued access by Notify can read stale or already-overwritten content, write corrupted bytes into data still being transmitted or into the application’s own memory, or, once the memory has been released, cause a use-after-free.</p>
 </div>
 </div>
 </div>
@@ -3014,7 +3172,52 @@ Failure Effect</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Description</div>
-<p class="sd-card-text">Notify is accessing the message buffer after the call has finished and therefore the buffer can not be reused by the server application.</p>
+<p class="sd-card-text">Notify continues to access the provided message buffer after the call has returned, although the server application remains entitled to reuse or release that buffer at that point.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="safety-analysis-messagepassing-requestdisconnectdoesnotdisconnectconnection">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">MessagePassing.RequestDisconnectDoesNotDisconnectConnection</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-col sd-d-flex-column sd-text-center docutils">
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">LossOfFunction</span></p>
+</div>
+<div class="sd-col sd-d-flex-column sd-text-center docutils">
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IServerConnection_RequestDisconnect</span></code></p>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Failure Effect</div>
+<p class="sd-card-text">The server application assumes the connection has been severed, but the client remains connected and able to continue communicating; a connection the application intended to terminate, e.g. due to a detected fault, keeps consuming resources and processing or sending messages, and the expected disconnect notification is never delivered.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-1 sd-row-cols-lg-1 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Description</div>
+<p class="sd-card-text">RequestDisconnect is called for an IServerConnection, but the connection is not actually terminated and remains active.</p>
 </div>
 </div>
 </div>
@@ -3037,7 +3240,7 @@ Description</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Interface</div>
-<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSent</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSentWithReply</span></code></p>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSent</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSentWithReply</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IConnectionHandler_OnDisconnect</span></code></p>
 </div>
 </div>
 </div>
@@ -3082,7 +3285,7 @@ Description</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Interface</div>
-<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSent</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSentWithReply</span></code></p>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSent</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSentWithReply</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_MessageCallback_operator_call</span></code></p>
 </div>
 </div>
 </div>
@@ -3091,7 +3294,7 @@ Interface</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Failure Effect</div>
-<p class="sd-card-text">Instead of handling the error directly a potential error might not be detected and the systems runs in a potential invalid state.</p>
+<p class="sd-card-text">A returned error is silently discarded instead of triggering containment, e.g. closing the connection; as a result, the framework keeps using a connection its own user code has flagged as failed, letting the system continue to run in a potential invalid state.</p>
 </div>
 </div>
 </div>
@@ -3117,7 +3320,7 @@ Description</div>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
-<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">LossOfFunction</span> <span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">Corrupted</span></p>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">Corrupted</span></p>
 </div>
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
 <p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
@@ -3127,7 +3330,7 @@ Description</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Interface</div>
-<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSent</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSentWithReply</span></code></p>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSent</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_IConnectionHandler_OnMessageSentWithReply</span></code>, <code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_MessageCallback_operator_call</span></code></p>
 </div>
 </div>
 </div>
@@ -3136,7 +3339,7 @@ Interface</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Failure Effect</div>
-<p class="sd-card-text">Based on the wrongly received message content the method implementation might react in an unintended way, causing degraded system functionality or an application crash.</p>
+<p class="sd-card-text">Based on the wrongly received message content the method or callback implementation might react in an unintended way, causing degraded system functionality or an application crash.</p>
 </div>
 </div>
 </div>
@@ -3149,7 +3352,7 @@ Failure Effect</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Description</div>
-<p class="sd-card-text">OnMessageSent/OnMessageSentWithReply receives a different message content than actually sent by the client.</p>
+<p class="sd-card-text">OnMessageSent/OnMessageSentWithReply, or the MessageCallback used as its fallback delivery path when no IConnectionHandler is registered, receives a different message content than actually sent by the client.</p>
 </div>
 </div>
 </div>
@@ -3166,6 +3369,15 @@ Description</div>
 </div>
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
 <p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_ConnectCallback_operator_call</span></code></p>
+</div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
@@ -3207,6 +3419,15 @@ Description</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_ConnectCallback_operator_call</span></code></p>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
 Failure Effect</div>
 <p class="sd-card-text">Instead of handling the error directly a potential error might not be detected and the systems runs in a potential invalid state.</p>
 </div>
@@ -3234,10 +3455,19 @@ Description</div>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
-<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">LossOfFunction</span> <span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">Wrong</span></p>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">LossOfFunction</span></p>
 </div>
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
 <p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_ConnectCallback_operator_call</span></code></p>
+</div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
@@ -3279,6 +3509,15 @@ Description</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_ConnectCallback_operator_call</span></code></p>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
 Failure Effect</div>
 <p class="sd-card-text">When the callback is being processed the application state might not be correct, causing an incorrect behavior and degraded system functionality.</p>
 </div>
@@ -3306,10 +3545,19 @@ Description</div>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
-<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">LossOfFunction</span> <span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">Wrong</span></p>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">LossOfFunction</span></p>
 </div>
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
 <p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_DisconnectCallback_operator_call</span></code></p>
+</div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
@@ -3342,7 +3590,7 @@ Description</div>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
-<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">LossOfFunction</span> <span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">Wrong</span></p>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">LossOfFunction</span> <span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">UnintendedFunction</span></p>
 </div>
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
 <p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
@@ -3351,8 +3599,17 @@ Description</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_DisconnectCallback_operator_call</span></code></p>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
 Failure Effect</div>
-<p class="sd-card-text">The user might not have registered a DisconnectCallback and therefore the default callback is invoked.</p>
+<p class="sd-card-text">The registered IConnectionHandler’s OnDisconnect is skipped, so its intended processing and cleanup for the connection never happens; since no DisconnectCallback was registered by the user in this case, the default fallback is an empty callable, and invoking it is undefined behavior that may crash the application.</p>
 </div>
 </div>
 </div>
@@ -3387,6 +3644,15 @@ Description</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_DisconnectCallback_operator_call</span></code></p>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
 Failure Effect</div>
 <p class="sd-card-text">When the callback is being processed the application state might not be correct, causing an incorrect behavior and degraded system functionality.</p>
 </div>
@@ -3414,10 +3680,19 @@ Description</div>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
-<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">LossOfFunction</span> <span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">Wrong</span></p>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">LossOfFunction</span></p>
 </div>
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
 <p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_MessageCallback_operator_call</span></code></p>
+</div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
@@ -3450,7 +3725,7 @@ Description</div>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
-<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">LossOfFunction</span> <span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">Wrong</span></p>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">LossOfFunction</span> <span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">UnintendedFunction</span></p>
 </div>
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
 <p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
@@ -3459,8 +3734,17 @@ Description</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_MessageCallback_operator_call</span></code></p>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
 Failure Effect</div>
-<p class="sd-card-text">The user might not have registered a MessageCallback and therefore the default callback is invoked.</p>
+<p class="sd-card-text">The registered IConnectionHandler’s OnMessageSent/OnMessageSentWithReply is skipped, so its intended processing and cleanup for the message never happens; since no MessageCallback was registered by the user in this case, the default fallback is an empty callable, and invoking it is undefined behavior that may crash the application.</p>
 </div>
 </div>
 </div>
@@ -3473,7 +3757,7 @@ Failure Effect</div>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Description</div>
-<p class="sd-card-text">A message is received on an IServerConnection and although an IConnectionHandler has been registered for this connection, the DisconnectCallback is invoked.</p>
+<p class="sd-card-text">A message is received on an IServerConnection and although an IConnectionHandler has been registered for this connection, the MessageCallback is invoked.</p>
 </div>
 </div>
 </div>
@@ -3490,6 +3774,15 @@ Description</div>
 </div>
 <div class="sd-col sd-d-flex-column sd-text-center docutils">
 <p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">ASIL B</span></p>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Interface</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">message_passing_api.score_message_passing_MessageCallback_operator_call</span></code></p>
+</div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
