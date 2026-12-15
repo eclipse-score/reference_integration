@@ -20,7 +20,8 @@ This page provides an overview of the available verification reports.
 Platform Verification Report
 -----------------------------
 
-* :doc:`Platform Verification Report <platform_verification_report>`
+* :doc:`Platform Verification Report <platform_verification_report>` — starts
+  with the verification overview, one summary row per feature
 
 Module Verification Reports
 -----------------------------

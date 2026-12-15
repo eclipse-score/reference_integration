@@ -46,7 +46,7 @@ NOISE_TITLE = re.compile(r"^(chore|build|ci)\(deps\)|\bbump\b|update dependency|
 BREAKING_TITLE = re.compile(r"^\w+(\([^)]*\))?!:|\bbreaking\b", re.I)
 FEATURE_TITLE = re.compile(r"^(feat|feature)(\([^)]*\))?:|^add(ed)?\b|^introduce|^implement|^support", re.I)
 CLOSES = re.compile(r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)", re.I)
-RELEASE_NOTES_DIR = "docs/s_core_v_1/releases/"
+RELEASE_NOTES_DIR = "docs/releases/"
 
 
 def api(path: str, params: dict[str, Any] | None = None) -> Any:
