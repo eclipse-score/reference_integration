@@ -140,18 +140,62 @@ score_pkg_bundle(
     package_dir = "standalone",
 )
 
-exports_files(["run_crypto_check.sh"])
+exports_files([
+    "run_crypto_check.sh",
+    "run_crypto_clients.sh",
+])
+
+cc_binary(
+    name = "crypto_no_daemon_client",
+    srcs = ["crypto_no_daemon_test.cpp"],
+    deps = [
+        "@score_crypto//score/crypto:crypto_stack",
+    ],
+)
+
+cc_binary(
+    name = "crypto_rng_example",
+    srcs = ["crypto_rng_example.cpp"],
+    deps = [
+        "@score_crypto//score/crypto:crypto_stack",
+        "@score_crypto//score/crypto/config:context_configs",
+        "@score_crypto//score/crypto/contexts:crypto_contexts",
+    ],
+)
+
+cc_binary(
+    name = "crypto_key_management_example",
+    srcs = ["crypto_key_management_example.cpp"],
+    deps = [
+        "@score_crypto//score/crypto:crypto_stack",
+        "@score_crypto//score/crypto/config:context_configs",
+        "@score_crypto//score/crypto/contexts:crypto_contexts",
+    ],
+)
 
 score_pkg_bundle(
     name = "crypto",
     bins = [
         "@score_crypto//score/cryptoki:cryptoki_cdylib",
         "@score_crypto//examples:hashing_example",
+        "//showcases/standalone:crypto_no_daemon_client",
+        "//showcases/standalone:crypto_key_management_example",
+        "//showcases/standalone:crypto_rng_example",
         "//showcases/standalone:run_crypto_check.sh",
+        "//showcases/standalone:run_crypto_clients.sh",
     ],
-    config_data = ["//showcases/standalone:crypto.score.json"],
+    config_data = [
+        "//showcases/standalone:crypto.score.json",
+        "//showcases/standalone:crypto_key_management.score.json",
+        "//showcases/standalone:crypto_no_daemon.score.json",
+        "//showcases/standalone:crypto_rng.score.json",
+        "//showcases/standalone:crypto_sequential.score.json",
+    ],
     custom_layout = {
+        "//showcases/standalone/configs:crypto_daemon_key_slots_bin": "crypto_daemon_key_slots.bin",
         "//showcases/standalone/configs:crypto_daemon_minimal_bin": "crypto_daemon_minimal.bin",
+        "//showcases/standalone/configs:hmac_rfc4231.kv": "hmac_rfc4231.kv",
+        "//showcases/standalone/configs:hmac_rfc4231_key": "hmac_rfc4231.key",
     },
     package_dir = "standalone",
 )
