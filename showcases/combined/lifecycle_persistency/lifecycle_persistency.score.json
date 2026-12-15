@@ -6,37 +6,9 @@
             "path": "/bin/sh",
             "dir": "/showcases/data/lifecycle_persistency",
             "args": [
-                "-c",
-                "rm -rf /data/kvs_showcase/lifecycle; mkdir -p /data/kvs_showcase/lifecycle; exec /usr/bin/launch_manager"
+                "/showcases/data/lifecycle_persistency/recovery_sequence.sh"
             ],
             "env": {}
-        },
-        {
-            "path": "/bin/sh",
-            "args": [
-                "-c",
-                "n=0; while [ ! -f /data/kvs_showcase/lifecycle/kvs_counter_0.ready ]; do n=$((n + 1)); if [ \"$n\" -ge 30 ]; then echo 'KVS checkpoint timed out'; exit 1; fi; sleep 1; done; exec /showcases/bin/lifecycle_signal.sh kvs_counter SIGKILL"
-            ],
-            "env": {},
-            "delay": 3
-        },
-        {
-            "path": "/showcases/bin/lifecycle_signal.sh",
-            "args": [
-                "launch_manager",
-                "SIGTERM"
-            ],
-            "env": {},
-            "delay": 7
-        },
-        {
-            "path": "/bin/sh",
-            "args": [
-                "-c",
-                "/showcases/bin/kvs_tool -d /data/kvs_showcase/lifecycle -o getkey -k counter && echo 'Lifecycle persistency recovery: PASSED'"
-            ],
-            "env": {},
-            "delay": 9
         }
     ]
 }

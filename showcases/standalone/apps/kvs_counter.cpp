@@ -15,6 +15,8 @@
 // "counter", then increments and flushes it <iterations> times.
 // Usage: kvs_counter <dir> <instance_id> <iterations> <interval_ms> [--wait-after-flush]
 // <iterations> 0 means run until killed.
+// After the last flush it writes the marker <dir>/kvs_counter_<instance_id>.done and exits, or with
+// --wait-after-flush writes kvs_counter_<instance_id>.ready and waits to be killed.
 
 #include "score/kvs/kvs.h"
 #include "score/kvs/kvs_builder.h"
@@ -36,6 +38,14 @@ int Fail(const std::string& tag, const std::string& what)
 {
     std::cout << tag << " FAILED: " << what << std::endl;
     return EXIT_FAILURE;
+}
+
+bool WriteMarker(const std::string& path, const std::int32_t counter)
+{
+    std::ofstream marker{path};
+    marker << counter << std::endl;
+    marker.close();
+    return !marker.fail();
 }
 }  // namespace
 
@@ -97,16 +107,13 @@ int main(int argc, char** argv)
         std::this_thread::sleep_for(interval);
     }
     std::cout << tag << " done counter=" << counter << std::endl;
+    const std::string marker_path{dir + "/kvs_counter_" + std::to_string(instance)};
+    if (!WriteMarker(marker_path + (wait_after_flush ? ".ready" : ".done"), counter))
+    {
+        return Fail(tag, "write completion marker");
+    }
     if (wait_after_flush)
     {
-        const std::string ready_path{dir + "/kvs_counter_" + std::to_string(instance) + ".ready"};
-        std::ofstream ready{ready_path};
-        ready << counter << std::endl;
-        ready.close();
-        if (!ready)
-        {
-            return Fail(tag, "write checkpoint marker");
-        }
         std::cout << tag << " checkpoint ready" << std::endl;
         for (;;)
         {
