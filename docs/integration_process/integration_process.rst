@@ -31,8 +31,9 @@ What "integration" means here
 =============================
 
 The Reference Integration is a single `Bazel (bzlmod) <https://bazel.build/external/overview#bzlmod>`_
-build that pulls every S-CORE module together at a defined commit, builds them
-against each other and runs their tests, showcases and reports.
+build that pulls every S-CORE module together at a defined release version or
+commit, builds them against each other and runs their tests, showcases and
+reports.
 
 Integrating a module is **incremental**: each step below builds on the previous
 one and *extends the reach* of your module a little further into the
@@ -56,14 +57,14 @@ Before you start, make sure that:
 * The module name follows the ``score_<name>`` convention (e.g.
   ``score_communication``). The same name is used as the Bazel
   ``bazel_dep`` / repository name (``@score_<name>//...``).
-* Your module is registered in the
-  `S-CORE Bazel registry <https://github.com/eclipse-score/bazel_registry>`_ so
-  that it can be resolved as a ``bazel_dep`` during the integration.
-* The module builds and tests pass standalone on all four currently supported
-  target platforms: Linux ``x86_64``, QNX 8 ``x86_64``, Red Hat AutoSD
-  ``x86_64`` and EB corbos Linux (Safety Apps) ``aarch64``.
-* You know the commit hash you want to pin (the integration always pins an exact
-  commit, never a floating branch).
+* Your module is released to the
+  `S-CORE Bazel registry <https://github.com/eclipse-score/bazel_registry>`_, so
+  that the integration can pin it by ``version``. Until its first release it can
+  be pinned to an exact commit (``hash``) instead.
+* The module builds and its unit tests pass standalone on Linux ``x86_64``, and
+  it builds for the target platforms listed in :ref:`supported_platforms`.
+* You know the release version (preferred) or the commit hash you want to pin.
+  The integration never follows a floating branch.
 
 
 The integration steps

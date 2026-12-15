@@ -1,12 +1,12 @@
 ---
-description: "Refreshes the Release-wide Progress Overview (per-release progress charts) on docs/s_core_v_1/releases/progress_overview.rst. Use when: a release shipped, known_good.json was bumped, a module was added, or the charts look stale. Recounts every release from the pinned module sources via scripts/progress_overview/collect_metrics.py and regenerates the stacked-bar SVGs."
+description: "Refreshes the Release-wide Progress Overview (per-release progress charts) on docs/releases/progress_overview.rst. Use when: a release shipped, known_good.json was bumped, a module was added, or the charts look stale. Recounts every release from the pinned module sources via scripts/progress_overview/collect_metrics.py and regenerates the stacked-bar SVGs."
 name: Progress Overview
 argument-hint: "optional: release name, e.g. v1.0"
 tools: [read, edit, search, execute, todo]
 ---
 
 You maintain the **Release-wide Progress Overview** charts in
-`docs/s_core_v_1/releases/progress_overview.rst`.
+`docs/releases/progress_overview.rst`.
 
 The page is deliberately thin: charts showing how the platform grew across
 releases (requirements, architecture, code incl. the C++/Rust share per module,

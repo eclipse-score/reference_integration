@@ -1,12 +1,12 @@
 ---
 name: progress-overview
-description: "How-to reference for the Release-wide Progress Overview (docs/s_core_v_1/releases/progress_overview.rst): per-release progress charts next to the release notes. Explains the two scripts (collect_metrics.py, generate_progress_charts.py), the counting model, the release-in-progress column and the module/colour mapping. Use when refreshing the progress overview after a release, a known_good.json ref bump, or when adding a module. The progress-overview agent orchestrates the run; this skill holds the 'how'."
+description: "How-to reference for the Release-wide Progress Overview (docs/releases/progress_overview.rst): per-release progress charts next to the release notes. Explains the two scripts (collect_metrics.py, generate_progress_charts.py), the counting model, the release-in-progress column and the module/colour mapping. Use when refreshing the progress overview after a release, a known_good.json ref bump, or when adding a module. The progress-overview agent orchestrates the run; this skill holds the 'how'."
 argument-hint: "optional: release name, e.g. v1.0"
 ---
 
 # Release-wide Progress Overview — the "how"
 
-`docs/s_core_v_1/releases/progress_overview.rst` is a **thin page** in the
+`docs/releases/progress_overview.rst` is a **thin page** in the
 Releases section, next to the release notes: an intro, eleven
 `figure::` directives and links to the verification reports. It carries no
 per-module tables — those were replaced by the **Platform Verification Report**
@@ -22,10 +22,10 @@ two commands.
 | File | Role |
 |---|---|
 | `scripts/progress_overview/collect_metrics.py` | counts every release from the module sources, writes the data file |
-| `docs/s_core_v_1/releases/progress_overview_data.json` | generated data; safe to hand-tune, but a re-collect overwrites it |
+| `docs/releases/progress_overview_data.json` | generated data; safe to hand-tune, but a re-collect overwrites it |
 | `scripts/progress_overview/generate_progress_charts.py` | renders the SVGs; never hand-edit the SVGs |
 | `docs/_assets/pa{1,2,3,4,5}_*.svg` | generated output |
-| `docs/s_core_v_1/releases/progress_overview.rst` | only the *data collection date* changes on a refresh |
+| `docs/releases/progress_overview.rst` | only the *data collection date* changes on a refresh |
 
 ## Charts
 
@@ -80,7 +80,10 @@ pre-release such as `v0.5.0-beta` before its final release, `v0.10.0` after
   [eclipse-score/score](https://github.com/eclipse-score/score/milestones): the
   lowest `v<major>.<minor>` milestone after the latest release tag. Never
   hard-code it; if the milestone is missing the collector stops, create the
-  milestone instead. The column is left out when the working tree's
+  milestone instead. `--release v1.0.0` overrides the label, e.g. to show the
+  release branch as the final state of the release before it is tagged.
+  Pre-release tags of that release (e.g. `v1.0.0-pre`) get no column of their
+  own; the release-in-progress column supersedes them. The column is left out when the working tree's
   `known_good.json` equals the one of the latest release tag (the release is
   published and has its own column); there is no forecast for later releases.
 

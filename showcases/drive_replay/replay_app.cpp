@@ -12,7 +12,8 @@
  ********************************************************************************/
 
 // Replays a scripted 40 s highway drive (lead vehicle brakes hard, ego driver reacts late)
-// and publishes it frame by frame as mw::com event to the vehicle functions.
+// and publishes it frame by frame as mw::com event to the vehicle functions. Every frame carries
+// its publish time from the score_time steady clock, so the consumers can check its age.
 
 #include "showcases/drive_replay/drive_data.h"
 #include "showcases/drive_replay/viz_link.h"
@@ -20,6 +21,7 @@
 #include "score/mw/com/runtime.h"
 #include "score/mw/log/logger.h"
 #include "score/string_manipulation/arguments/arguments.h"
+#include "score/time/steady_time/src/steady_clock.h"
 #include <score/mw/lifecycle/report_running.h>
 
 #include <array>
@@ -185,10 +187,12 @@ int main(int argc, const char* argv[])
     }
 
     const score::showcases::drive_replay::VizLink viz{};
-    logger.LogInfo() << "offering " + std::string{kDriveDataInstance} + " via mw::com, 20 frames/s, viz feed " +
+    logger.LogInfo() << "offering " + std::string{kDriveDataInstance} +
+                            " via mw::com, 20 frames/s, time-stamped by the score_time steady clock, viz feed " +
                             viz.Destination();
     score::mw::lifecycle::report_running();
 
+    const auto steady_clock = score::time::SteadyClock::GetInstance();
     DriveFrame frame{};
     frame.lead_position_m = kInitialGapM;
     std::uint64_t lap{1U};
@@ -204,6 +208,7 @@ int main(int argc, const char* argv[])
         frame.ego_speed_mps = Interpolate(kEgoSpeed, lap_time_s);
         frame.lead_speed_mps = Interpolate(kLeadSpeed, lap_time_s);
         frame.phase = PhaseAt(lap_time_s);
+        frame.publish_steady_ns = steady_clock.Now().TimePointNs().count();
 
         const auto sent = skeleton->frame_.Send(frame);
         if (!sent.has_value() && !send_error_reported)

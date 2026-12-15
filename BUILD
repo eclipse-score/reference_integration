@@ -34,6 +34,11 @@ alias(
 # regenerate with scripts/known_good/update_module_from_known_good.py.
 docs(
     bundles = DOCS_BUNDLES,
+    # Local Sphinx extensions imported by docs/conf.py; the docs glob takes no .py files.
+    data = [
+        "docs/duplicate_labels.py",
+        "docs/needs_filters.py",
+    ],
     known_good = "known_good.json",
     source_dir = "docs",
 )

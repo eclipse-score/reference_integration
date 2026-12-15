@@ -6,8 +6,8 @@ applyTo: "known_good.json,scripts/known_good/**"
 # known_good.json workflow
 
 `known_good.json` is the single source of truth for which modules — and at
-which commit/version — are part of the integration. `bazel_common/score_modules_*.MODULE.bazel`,
-`rust_coverage/BUILD` and `bazel_common/docs_bundles.bzl` are all **generated**
+which commit/version — are part of the integration. `bazel_common/score_modules_*.MODULE.bazel`
+and `bazel_common/docs_bundles.bzl` are **generated**
 from it — never edit those generated files by hand.
 
 ## After every edit to known_good.json, always run:
@@ -20,7 +20,6 @@ This regenerates, in one go:
 
 - `bazel_common/score_modules_target_sw.MODULE.bazel` / `score_modules_tooling.MODULE.bazel`
   (`bazel_dep` + `git_override`/`single_version_override` + `patches = [...]` per module)
-- `rust_coverage/BUILD` (a `rust_coverage_report` target for every module with `"rust"` in `langs`)
 - `bazel_common/docs_bundles.bzl` (the `DOCS_BUNDLES` mounts consumed by the `docs()` macro)
 
 Then commit the regenerated files **together with** the `known_good.json` change.
@@ -41,9 +40,9 @@ lockfile update re-resolves against the newly generated `bazel_dep`/override ent
 
 - Manual edit: change `hash` (git-pinned modules) or `version` (registry modules) in
   the module's entry, then run the regenerate command above.
-- Automated bump to latest HEAD of the tracked branch:
-  `python3 scripts/known_good/update_module_latest.py` (skips modules with
-  `"pin_version": true`).
+- Automated bump to the latest Bazel registry release of every module:
+  `python3 scripts/known_good/update_module_latest_release.py --apply` (pins by
+  `version`; keeps a pin that is newer than the latest release).
 - To override a repo's commit programmatically before regenerating, use
   `scripts/known_good/override_known_good_repo.py` first.
 - `hash` and `version` are mutually exclusive per module entry.
