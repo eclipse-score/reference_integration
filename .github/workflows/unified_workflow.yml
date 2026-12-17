@@ -408,7 +408,8 @@ jobs:
       - name: Download module test reports
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          pattern: module-tests-*
+          # module-tests-*, module-codeql-* and module-lint-*: one <module>/ folder each, merged.
+          pattern: module-*
           path: _module_reports
           merge-multiple: true
       - name: Download Linux test reports
@@ -429,9 +430,10 @@ jobs:
               || { echo "::error::No test.xml for ${suite} in the producer reports"; missing=1; }
           done
           exit "${missing}"
-      - name: Write unit test and coverage summaries
-        # Also combines the rebased module LCOV into coverage-report/coverage_report.dat, which
-        # docs-as-code reads when //:docs_shim runs below.
+      - name: Write unit test, coverage and static analysis summaries
+        # Also combines the rebased module LCOV into coverage-report/coverage_report.dat and copies
+        # the modules' SARIF into static-analysis-report/, which docs-as-code reads when
+        # //:docs_shim runs below.
         run: python ./scripts/module_tests.py report _module_reports
       - name: Collect test reports for the documentation
         # The source code linker reads tests-report/ instead of bazel-testlogs/ when it exists.

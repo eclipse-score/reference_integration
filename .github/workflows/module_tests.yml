@@ -157,17 +157,31 @@ jobs:
         uses: eclipse-score/more-disk-space@v1.1
         with:
           level: 4
+      # Called by unified_workflow.yml: the run's commit (github.sha), never the PR head.
       - name: Checkout repository
+        if: inputs.resolved_inputs != ''
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Legacy call from test_and_docs.yml (pull_request_target); removed in rollout stage D.
+      - name: Checkout repository (legacy)
+        if: inputs.resolved_inputs == ''
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.head_ref || github.event.pull_request.head.ref || github.ref }}
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           allow-unsafe-pr-checkout: true
+      - name: Restore resolved inputs
+        if: inputs.resolved_inputs != ''
+        uses: ./.github/actions/restore-resolved-inputs
+        with:
+          artifact: ${{ inputs.resolved_inputs }}
       - name: Setup Bazel
         uses: bazel-contrib/setup-bazel@0.19.1
         with:
           bazelisk-cache: true
-          disk-cache: ${{ github.workflow }}-codeql-${{ matrix.module }}
+          # Literal cache name, as in the test job.
+          disk-cache: ${{ inputs.fresh && 'false' || format('Code Quality & Documentation-codeql-{0}', matrix.module) }}
           repository-cache: true
           cache-save: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
       - name: Configure optional Ubuntu snapshot mirror for Bazel downloader
@@ -211,17 +225,31 @@ jobs:
         uses: eclipse-score/more-disk-space@v1.1
         with:
           level: 4
+      # Called by unified_workflow.yml: the run's commit (github.sha), never the PR head.
       - name: Checkout repository
+        if: inputs.resolved_inputs != ''
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Legacy call from test_and_docs.yml (pull_request_target); removed in rollout stage D.
+      - name: Checkout repository (legacy)
+        if: inputs.resolved_inputs == ''
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.head_ref || github.event.pull_request.head.ref || github.ref }}
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           allow-unsafe-pr-checkout: true
+      - name: Restore resolved inputs
+        if: inputs.resolved_inputs != ''
+        uses: ./.github/actions/restore-resolved-inputs
+        with:
+          artifact: ${{ inputs.resolved_inputs }}
       - name: Setup Bazel
         uses: bazel-contrib/setup-bazel@0.19.1
         with:
           bazelisk-cache: true
-          disk-cache: ${{ github.workflow }}-lint-${{ matrix.module }}
+          # Literal cache name, as in the test job.
+          disk-cache: ${{ inputs.fresh && 'false' || format('Code Quality & Documentation-lint-{0}', matrix.module) }}
           repository-cache: true
           cache-save: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
       - name: Configure optional Ubuntu snapshot mirror for Bazel downloader

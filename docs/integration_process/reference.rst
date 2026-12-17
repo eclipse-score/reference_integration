@@ -202,9 +202,10 @@ Test levels
 The levels are cumulative: ``pr`` < ``merge`` < ``full`` < ``full_clean``.
 
 - **pr**: fast checks (common checks for format, copyright and the Bzlmod lockfile,
-  internal tooling tests, known_good consistency), module unit/coverage tests, Linux FIT/PIT and
-  module integration tests, Linux image and SBOM, Linux release archives on stock
-  distributions, EB corbos Linux and AutoSD, documentation build.
+  internal tooling tests, known_good consistency), module unit/coverage tests and module
+  static analysis (CodeQL, lint), Linux FIT/PIT and module integration tests, Linux image
+  and SBOM, Linux release archives on stock distributions, EB corbos Linux and AutoSD,
+  documentation build.
 - **merge**: ``pr`` on the merge-queue candidate, where QNX is mandatory. Test results
   may come from the Bazel cache.
 - **full**: reserved for future expansion. Today it runs exactly what ``merge`` runs.
@@ -321,7 +322,7 @@ Artifacts
    * - ``resolved-inputs``
      - ``resolve``
      - every Bazel job
-   * - ``module-tests-<module>``
+   * - ``module-tests-<module>``, ``module-codeql-<module>``, ``module-lint-<module>``
      - ``module_tests.yml``
      - ``docs``, release ZIP
    * - ``test-reports-<suite>-<platform>``
