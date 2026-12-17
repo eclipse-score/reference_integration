@@ -36,13 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/modern.css?v=c1bc121d" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=89f02737" />
   
   <!-- So that users can add custom icons -->
@@ -59,8 +58,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'integration_process/step_3_unit_tests';</script>
     <script>
@@ -188,14 +185,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../s_core_v_1/roadmap/roadmap.html">
-    S-CORE v1.x
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../s_core_v_1/releases/releases.html">
+  <a class="nav-link nav-internal" href="../releases/releases.html">
     Releases
   </a>
 </li>
@@ -344,14 +334,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../s_core_v_1/roadmap/roadmap.html">
-    S-CORE v1.x
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../s_core_v_1/releases/releases.html">
+  <a class="nav-link nav-internal" href="../releases/releases.html">
     Releases
   </a>
 </li>
@@ -515,67 +498,88 @@
 <h1><span class="section-number">3. </span>Step 3 — Get compiled and unit-tested on the default platform<a class="headerlink" href="#step-3-get-compiled-and-unit-tested-on-the-default-platform" title="Link to this heading">#</a></h1>
 <div class="tip admonition">
 <p class="admonition-title">What it unlocks</p>
-<p><strong>Default-platform unit tests</strong> — Every module registered in
-<code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> is automatically <strong>compiled and run through its unit
-tests</strong> on the default platform (Linux <code class="docutils literal notranslate"><span class="pre">x86_64</span></code>, <code class="docutils literal notranslate"><span class="pre">--config=linux-x86_64</span></code>)
-— no per-module wiring is needed. As soon as your module is in the graph
-(Step 1), its unit tests are part of the integration’s quality gate.</p>
+<p><strong>Default-platform unit tests</strong> — Every module under <code class="docutils literal notranslate"><span class="pre">modules.target_sw</span></code>
+in <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> is automatically <strong>compiled and run through its own
+unit tests</strong> on the default platform (Linux <code class="docutils literal notranslate"><span class="pre">x86_64</span></code>), against the
+dependency versions of the integration. As soon as your module is in the
+graph (Step 1) and declares its <code class="docutils literal notranslate"><span class="pre">metadata.test_args</span></code>, its unit tests are
+part of the integration’s quality gate.</p>
 </div>
 <p>Unit tests are driven by
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/scripts/quality_runners.py">scripts/quality_runners.py</a>, which loads
-<code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> and iterates over <strong>every</strong> module under
-<code class="docutils literal notranslate"><span class="pre">modules.target_sw</span></code>. For each module it runs <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">coverage</span></code> with the
-<code class="docutils literal notranslate"><span class="pre">unit-tests</span></code> config, which builds and tests the module’s source tree on the
-default Linux <code class="docutils literal notranslate"><span class="pre">x86_64</span></code> platform:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># what the runner effectively executes per module</span>
-bazel<span class="w"> </span>coverage<span class="w"> </span>--config<span class="o">=</span>unit-tests<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--instrumentation_filter<span class="o">=</span>@score_my_module<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>@score_my_module&lt;code_root_path&gt;
-
-<span class="c1"># reproduce locally for a single module</span>
-python3<span class="w"> </span>scripts/quality_runners.py<span class="w"> </span>--modules-to-test<span class="w"> </span>score_my_module
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/scripts/module_tests.py">scripts/module_tests.py</a>.
+The <code class="docutils literal notranslate"><span class="pre">module_tests</span></code> workflow
+(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/module_tests.yml">module_tests.yml</a>)
+starts one job per module under <code class="docutils literal notranslate"><span class="pre">modules.target_sw</span></code>, each running:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>scripts/module_tests.py<span class="w"> </span>run<span class="w"> </span>score_my_module
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">--config=unit-tests</span></code> expands to <code class="docutils literal notranslate"><span class="pre">--config=linux-x86_64</span></code> (plus
-<code class="docutils literal notranslate"><span class="pre">--build_tests_only</span></code> and a <code class="docutils literal notranslate"><span class="pre">-manual</span></code> tag filter), so this is the <strong>default
-platform</strong> baseline that every module must pass — independent of the
-target-platform images in Step 4.</p>
+<p>The script does <strong>not</strong> test your module inside the integration’s workspace. It
+runs your module’s own tests in your module’s own workspace, but with the
+integration’s dependency set:</p>
+<ol class="arabic simple">
+<li><p>It copies the integration’s fetched copy of your module — the pinned version
+or commit with the <code class="docutils literal notranslate"><span class="pre">bazel_patches</span></code> of Step 1 applied — to
+<code class="docutils literal notranslate"><span class="pre">_module_tests/score_my_module</span></code>.</p></li>
+<li><p>It pins every module that your module and the integration share to the
+integration’s copy with <code class="docutils literal notranslate"><span class="pre">--override_module</span></code>, so your tests run against the
+same baselibs, communication, … as the integration. Modules that cannot be
+pinned are listed in the job summary.</p></li>
+<li><p>It layers the integration’s unified toolchain configuration
+(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/bazel_common/unified.bazelrc">bazel_common/unified.bazelrc</a>)
+over your module’s <code class="docutils literal notranslate"><span class="pre">.bazelrc</span></code> and uses the integration’s Bazel version.</p></li>
+<li><p>It runs <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">test</span></code> — or <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">coverage</span></code> for the modules with coverage
+enabled, see <a class="reference internal" href="step_7_reporting.html#reporting"><span class="std std-ref">Step 7 — Add coverage and verification reports</span></a> — with your <code class="docutils literal notranslate"><span class="pre">metadata.test_args</span></code>, adding the
+unified configuration before any <code class="docutils literal notranslate"><span class="pre">--</span></code>: <code class="docutils literal notranslate"><span class="pre">--config=unified</span></code>, or for
+coverage <code class="docutils literal notranslate"><span class="pre">--config=unified-base</span></code> with <code class="docutils literal notranslate"><span class="pre">--build_tests_only</span></code> and
+<code class="docutils literal notranslate"><span class="pre">--config=llvm_cov</span></code>, plus <code class="docutils literal notranslate"><span class="pre">--config=unified-rust</span></code> for Rust modules. For
+coverage it drops <code class="docutils literal notranslate"><span class="pre">--config=x86_64-linux</span></code>, <code class="docutils literal notranslate"><span class="pre">--config=score-linux-x86_64</span></code>
+and <code class="docutils literal notranslate"><span class="pre">--config=asan_ubsan_lsan</span></code> from your arguments, since they conflict
+with your module’s <code class="docutils literal notranslate"><span class="pre">llvm_cov</span></code> config.</p></li>
+</ol>
 <section id="what-you-can-tune-from-known-good-json">
 <h2><span class="section-number">3.1. </span>What you can tune from <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code><a class="headerlink" href="#what-you-can-tune-from-known-good-json" title="Link to this heading">#</a></h2>
-<p>You do not edit <code class="docutils literal notranslate"><span class="pre">quality_runners.py</span></code> to control what is tested — the per-module
+<p>You do not edit <code class="docutils literal notranslate"><span class="pre">module_tests.py</span></code> to control what is tested — the per-module
 <code class="docutils literal notranslate"><span class="pre">metadata</span></code> in <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> (Step 1) drives it:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">metadata.code_root_path</span></code> — the target pattern that is built and tested
-(<code class="docutils literal notranslate"><span class="pre">&#64;score_my_module&lt;code_root_path&gt;</span></code>), e.g. <code class="docutils literal notranslate"><span class="pre">//src/...</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">metadata.extra_test_config</span></code> — extra <code class="docutils literal notranslate"><span class="pre">--flag=value</span></code> build/test settings
-injected for this module (feature flags, config selections).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">metadata.test_args</span></code> — the configs, filters and target patterns of your
+module’s own unit-test CI, e.g. <code class="docutils literal notranslate"><span class="pre">[&quot;--config=x86_64-linux&quot;,</span> <span class="pre">&quot;//score/...&quot;]</span></code>.
+Without them no test runs and the job fails.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">metadata.extra_test_config</span></code> — extra build settings (without <code class="docutils literal notranslate"><span class="pre">--</span></code>) for
+this module, e.g. feature flags.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">metadata.exclude_test_targets</span></code> — test targets that must <strong>not</strong> run
-(flaky, environment-specific or not meaningful out-of-tree). You list plain
-module-relative labels such as <code class="docutils literal notranslate"><span class="pre">//src/cpp/tests:bm_kvs_cpp</span></code>; the runner
-automatically turns each into a <code class="docutils literal notranslate"><span class="pre">-&#64;score_my_module&lt;target&gt;</span></code> exclusion.
-Supports wildcards such as <code class="docutils literal notranslate"><span class="pre">//score/json/examples:*</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">metadata.rust_coverage_config</span></code> (default <code class="docutils literal notranslate"><span class="pre">ferrocene-coverage</span></code>) — selects
-the Rust coverage configuration applied when running <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">coverage</span></code> for
-this module (e.g. <code class="docutils literal notranslate"><span class="pre">ferrocene-coverage-per</span></code>).</p></li>
+(flaky, environment-specific or not meaningful against the integration’s
+versions). The runner turns each into a negative target pattern. Record the
+reason in <code class="docutils literal notranslate"><span class="pre">metadata.test_notes</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">metadata.langs</span></code> — <code class="docutils literal notranslate"><span class="pre">rust</span></code> adds the integration’s Rust toolchain
+(<code class="docutils literal notranslate"><span class="pre">--config=unified-rust</span></code>).</p></li>
 </ul>
 <p>So enrolling your module into unit testing requires no extra step beyond Step 1
-— you only adjust these fields when the defaults do not fit.</p>
-<p>The unit-test results and the code-coverage numbers produced here are exported
-into the consolidated reports (markdown summaries on the docs site, HTML
-coverage reports and the CI job summary). How and where exactly is described in
-Step 7, see <a class="reference internal" href="step_7_reporting.html#reporting"><span class="std std-ref">Step 7 — Add coverage and verification reports</span></a>.</p>
-<p>This runs in the <code class="docutils literal notranslate"><span class="pre">test_and_docs</span></code> workflow
-(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/test_and_docs.yml">test_and_docs.yml</a>), in the same
-job as the docs build (see <a class="reference internal" href="reference.html#ci-checks"><span class="std std-ref">CI checks</span></a>).</p>
+and a correct <code class="docutils literal notranslate"><span class="pre">metadata.test_args</span></code>.</p>
+</section>
+<section id="reproduce-locally">
+<h2><span class="section-number">3.2. </span>Reproduce locally<a class="headerlink" href="#reproduce-locally" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>scripts/module_tests.py<span class="w"> </span>run<span class="w"> </span>score_my_module
+python3<span class="w"> </span>scripts/module_tests.py<span class="w"> </span>report<span class="w"> </span>_module_tests/reports
+</pre></div>
+</div>
+<p>The report of a module run lands under <code class="docutils literal notranslate"><span class="pre">_module_tests/reports/&lt;module&gt;</span></code>:
+the JUnit <code class="docutils literal notranslate"><span class="pre">test.xml</span></code> files, the coverage export (if enabled), the
+<code class="docutils literal notranslate"><span class="pre">overrides.bazelrc</span></code> that was used and a <code class="docutils literal notranslate"><span class="pre">summary.md</span></code> with the failed targets.
+<code class="docutils literal notranslate"><span class="pre">report</span></code> turns all module reports into the unit-test and coverage summaries of
+the verification report (Step 7).</p>
+<p>In CI, <code class="docutils literal notranslate"><span class="pre">module_tests.yml</span></code> is called from the <code class="docutils literal notranslate"><span class="pre">test_and_docs</span></code> workflow
+(<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/test_and_docs.yml">test_and_docs.yml</a>),
+which then builds the documentation with the results (see <a class="reference internal" href="reference.html#ci-checks"><span class="std std-ref">CI checks</span></a>).
+It can also be started on its own via <code class="docutils literal notranslate"><span class="pre">workflow_dispatch</span></code>. The same workflow
+runs the static analyses of Step 8 the same way, as <code class="docutils literal notranslate"><span class="pre">CodeQL</span> <span class="pre">&lt;module&gt;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">Lint</span> <span class="pre">&lt;module&gt;</span></code> jobs.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><strong>Planned refactoring.</strong> As with the documentation build, unit testing is
-currently bundled into the monolithic <code class="docutils literal notranslate"><span class="pre">test_and_docs</span></code> workflow together with
-coverage and feature integration tests. This should be split out into a
-<strong>dedicated, reusable unit-test workflow shared across all S-CORE
-repositories</strong>, hosted centrally in the
+<p><strong>Planned refactoring.</strong> The unit tests already run in their own reusable
+workflow, but it still lives in this repository. A <strong>unit-test workflow shared
+across all S-CORE repositories</strong>, hosted centrally in the
 <a class="reference external" href="https://github.com/eclipse-score/cicd-workflows">cicd-workflows</a>
-repository, instead of being duplicated per repo.</p>
+repository, is still to be introduced.</p>
 </div>
 </section>
 </section>
@@ -628,6 +632,7 @@ repository, instead of being duplicated per repo.</p>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-you-can-tune-from-known-good-json">3.1. What you can tune from <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reproduce-locally">3.2. Reproduce locally</a></li>
 </ul>
   </nav></div>
 

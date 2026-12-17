@@ -36,13 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/modern.css?v=c1bc121d" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=89f02737" />
   
   <!-- So that users can add custom icons -->
@@ -59,8 +58,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'integration_process/step_4_platforms';</script>
     <script>
@@ -188,14 +185,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../s_core_v_1/roadmap/roadmap.html">
-    S-CORE v1.x
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../s_core_v_1/releases/releases.html">
+  <a class="nav-link nav-internal" href="../releases/releases.html">
     Releases
   </a>
 </li>
@@ -344,14 +334,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../s_core_v_1/roadmap/roadmap.html">
-    S-CORE v1.x
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../s_core_v_1/releases/releases.html">
+  <a class="nav-link nav-internal" href="../releases/releases.html">
     Releases
   </a>
 </li>
@@ -516,18 +499,19 @@
 <div class="tip admonition">
 <p class="admonition-title">What it unlocks</p>
 <p><strong>Target-platform builds &amp; tests</strong> — Your module is actually <strong>compiled and
-tested by the pipelines</strong> — built for and deployed to every target platform
-(Linux x86_64, QNX, AutoSD, EBcLfSA aarch64), offered in the interactive CLI,
+tested by the pipelines</strong> — built for every target platform (Linux, QNX,
+AutoSD, EBcLfSA), deployed as part of the platform into every image,
+demonstrated by a showcase in the interactive CLI,
 and exercised by CI. This is the rung that turns a library into something
 that <em>runs</em> inside the integration images.</p>
 </div>
-<p>The integration provides build definitions for four target images, each built
-and tested by its own gating CI job — it does not distribute ready-to-flash
-images; you build them yourself from these definitions. The table lists the
-platforms, the image target, the runner used to execute it, and the per-platform
-CI check.</p>
-<div class="pst-scrollable-table-container"><span id="supported-platforms"></span><table class="table" id="id3">
-<caption><span class="caption-number">Table 4.1 </span><span class="caption-text">Supported target platforms</span><a class="headerlink" href="#id3" title="Link to this table">#</a></caption>
+<p>The integration provides build definitions for the target platforms below, each
+built (and, where noted, tested) by its own CI job — it does not distribute
+ready-to-flash images; you build them yourself from these definitions. The table
+lists the platforms, the image target, the runner used to execute it, and the
+per-platform CI check.</p>
+<div class="pst-scrollable-table-container"><span id="supported-platforms"></span><table class="table" id="id6">
+<caption><span class="caption-number">Table 4.1 </span><span class="caption-text">Supported target platforms</span><a class="headerlink" href="#id6" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 22.0%" />
 <col style="width: 14.0%" />
@@ -556,17 +540,31 @@ CI check.</p>
 <td><p>QEMU (<a class="reference external" href="https://github.com/eclipse-score/reference_integration/tree/main/runners/qemu_x86_64">runners/qemu_x86_64</a>)</p></td>
 <td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_qnx.yml">build_and_test_qnx.yml</a></p></td>
 </tr>
-<tr class="row-even"><td><p>Red Hat AutoSD</p></td>
-<td><p>x86_64</p></td>
+<tr class="row-even"><td><p>QNX 8</p></td>
+<td><p>aarch64</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/tree/main/images/qnx_aarch64">images/qnx_aarch64</a></p></td>
+<td><p>QEMU (<a class="reference external" href="https://github.com/eclipse-score/reference_integration/tree/main/runners/qemu_aarch64">runners/qemu_aarch64</a>)</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_qnx.yml">build_and_test_qnx.yml</a>
+(build only)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Red Hat AutoSD</p></td>
+<td><p>x86_64, aarch64</p></td>
 <td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/tree/main/images/autosd">images/autosd</a></p></td>
 <td><p>Docker (<a class="reference external" href="https://github.com/eclipse-score/reference_integration/tree/main/runners/docker_x86_64">runners/docker_x86_64</a>)</p></td>
 <td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_autosd.yml">build_and_test_autosd.yml</a></p></td>
 </tr>
-<tr class="row-odd"><td><p>EB corbos Linux (Safety Apps)</p></td>
+<tr class="row-even"><td><p>EB corbos Linux (Safety Apps)</p></td>
 <td><p>aarch64</p></td>
 <td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/tree/main/images/ebclfsa_aarch64">images/ebclfsa_aarch64</a></p></td>
 <td><p>QEMU (<a class="reference external" href="https://github.com/eclipse-score/reference_integration/tree/main/runners/qemu_aarch64">runners/qemu_aarch64</a>)</p></td>
 <td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_ebclfsa.yml">build_and_test_ebclfsa.yml</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Linux (stock distributions, e.g. Raspberry Pi OS)</p></td>
+<td><p>x86_64, aarch64</p></td>
+<td><p>no image: release archives <code class="docutils literal notranslate"><span class="pre">//deploy:platform_tar</span></code> and
+<code class="docutils literal notranslate"><span class="pre">//showcases:showcases_pkg_tar</span></code></p></td>
+<td><p>Ubuntu and Debian containers</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_linux_target.yml">build_and_test_linux_target.yml</a></p></td>
 </tr>
 </tbody>
 </table>
@@ -582,53 +580,154 @@ before targeting it.</p>
 link flags instead of the toolchain’s generic Linux <code class="docutils literal notranslate"><span class="pre">default_link_flags</span></code>.
 The generic flags request static <code class="docutils literal notranslate"><span class="pre">libstdc++</span></code>, which the AutoSD SDK does not
 provide; AutoSD binaries must link against the SDK’s shared C++ runtime.</p>
-<section id="run-any-image-locally-in-qemu">
-<h2><span class="section-number">4.1. </span>Run any image locally in QEMU<a class="headerlink" href="#run-any-image-locally-in-qemu" title="Link to this heading">#</a></h2>
-<p>Every image exposes a <code class="docutils literal notranslate"><span class="pre">:run</span></code> target that boots it in an emulator, so you can
-try your module on the real target without hardware:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bazel<span class="w"> </span>run<span class="w"> </span>//images/linux_x86_64:run
-bazel<span class="w"> </span>run<span class="w"> </span>//images/qnx_x86_64:run
-bazel<span class="w"> </span>run<span class="w"> </span>//images/autosd:run
-bazel<span class="w"> </span>run<span class="w"> </span>//images/ebclfsa_aarch64:run
+<section id="run-any-image-locally">
+<h2><span class="section-number">4.1. </span>Run any image locally<a class="headerlink" href="#run-any-image-locally" title="Link to this heading">#</a></h2>
+<p>Every image exposes a <code class="docutils literal notranslate"><span class="pre">:run</span></code> target that boots it in Docker or QEMU, so you
+can try your module on the real target without hardware:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bazel<span class="w"> </span>run<span class="w"> </span>--config<span class="o">=</span>linux-x86_64<span class="w"> </span>//images/linux_x86_64:run
+bazel<span class="w"> </span>run<span class="w"> </span>--config<span class="o">=</span>qnx-x86_64<span class="w"> </span>//images/qnx_x86_64:run
+bazel<span class="w"> </span>run<span class="w"> </span>--config<span class="o">=</span>qnx-aarch64<span class="w"> </span>//images/qnx_aarch64:run
+bazel<span class="w"> </span>run<span class="w"> </span>--config<span class="o">=</span>autosd-x86_64<span class="w"> </span>//images/autosd:run
+bazel<span class="w"> </span>run<span class="w"> </span>--config<span class="o">=</span>eb-aarch64<span class="w"> </span>//images/ebclfsa_aarch64:run
 </pre></div>
 </div>
-<p>The QNX and aarch64 images boot under QEMU, which needs a one-time host setup
-(TUN device, bridge helper, libvirt network). Follow the QEMU runner how-to in
+<p>The QNX x86_64 image boots under QEMU with a bridged network (<code class="docutils literal notranslate"><span class="pre">virbr0</span></code>), which
+needs a one-time host setup (TUN device, bridge helper, libvirt network). Follow
+the QEMU runner how-to in
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/runners/qemu_x86_64/README.md">runners/qemu_x86_64/README.md</a> before the
-first run.</p>
+first run. The aarch64 images (QNX, EB corbos Linux) use QEMU user-mode
+networking with port forwarding and need no host setup. The release archives
+for stock Linux distributions are installed and run as described in
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/deploy/README.md">deploy/README.md</a>.</p>
 </section>
-<section id="two-ways-to-get-your-module-onto-the-images">
-<h2><span class="section-number">4.2. </span>Two ways to get your module onto the images<a class="headerlink" href="#two-ways-to-get-your-module-onto-the-images" title="Link to this heading">#</a></h2>
-<p>There are two ways to make your binary part of the images:</p>
+<section id="getting-your-module-onto-the-images">
+<h2><span class="section-number">4.2. </span>Getting your module onto the images<a class="headerlink" href="#getting-your-module-onto-the-images" title="Link to this heading">#</a></h2>
+<p>The image content is split into three layers:</p>
 <ul class="simple">
-<li><p><strong>As a showcase (recommended).</strong> Bundle your binary once into the aggregate
-<code class="docutils literal notranslate"><span class="pre">//showcases</span></code> package; it is then deployed into <strong>every</strong> image
-automatically — one change covers all four platforms, and the binary is also
-offered in the interactive CLI. See <a class="reference internal" href="#add-showcase"><span class="std std-ref">Add a runtime showcase</span></a> below.</p></li>
-<li><p><strong>Directly into each image.</strong> Wire the binary into each image’s build
-description by hand. This is <strong>per-image work that you repeat four times</strong>
-(once per image) and is only needed for components that are not run as a CLI
-showcase — typically a daemon. The <code class="docutils literal notranslate"><span class="pre">datarouter</span></code> is integrated this way; see
-how the QNX image does it in
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/images/qnx_x86_64/build/BUILD">images/qnx_x86_64/build/BUILD</a> (the
-<code class="docutils literal notranslate"><span class="pre">datarouter</span></code> source and the <code class="docutils literal notranslate"><span class="pre">DATAROUTER_PATH</span></code> mapping). See
-<a class="reference internal" href="#add-directly"><span class="std std-ref">Deploy a component as part of the platform</span></a> below. Prefer the showcase route unless you have a reason
-not to.</p></li>
+<li><p><strong>Image</strong> (<code class="docutils literal notranslate"><span class="pre">images/&lt;variant&gt;</span></code>) — boot, kernel, drivers, rootfs skeleton.</p></li>
+<li><p><strong>Platform</strong> (<code class="docutils literal notranslate"><span class="pre">deploy/</span></code>) — the S-CORE modules as deployed. This is what a
+conformance check treats as the system under test.</p></li>
+<li><p><strong>Showcases</strong> (<code class="docutils literal notranslate"><span class="pre">showcases/</span></code>) — applications that demonstrate and verify the
+platform, removable without touching the two layers below.</p></li>
 </ul>
+<p>Your module’s deployable binaries — daemons and services — go into the
+<strong>platform</strong>: package them under <code class="docutils literal notranslate"><span class="pre">deploy/&lt;module&gt;</span></code> and add them to
+<code class="docutils literal notranslate"><span class="pre">//deploy:platform_bundle</span></code>, which every image consumes (see
+<a class="reference internal" href="#add-directly"><span class="std std-ref">Deploy your module as part of the platform</span></a>). This is done once and reaches every image. Modules that
+ship only libraries (for example communication or persistency) have nothing to
+deploy and get no package there.</p>
+<p>Configuration follows the contract in
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/deploy/README.md">deploy/README.md</a>:
+only configuration the platform itself needs (for example the datarouter’s) is
+deployed under <code class="docutils literal notranslate"><span class="pre">deploy/&lt;module&gt;/etc/</span></code>. Application configuration belongs to
+the application, and configuration that describes a particular demo belongs to
+the showcase — the launch manager configuration lives in
+<code class="docutils literal notranslate"><span class="pre">//showcases/simple_lifecycle</span></code>, the configuration the demos pass to the
+deployed <code class="docutils literal notranslate"><span class="pre">config_daemon</span></code> and <code class="docutils literal notranslate"><span class="pre">crypto_daemon</span></code> in
+<code class="docutils literal notranslate"><span class="pre">showcases/standalone/configs</span></code>, and the CDA configuration and ECU databases
+in <code class="docutils literal notranslate"><span class="pre">//showcases/diagnostics</span></code>.</p>
+<p><strong>Showcases</strong> are only for showcase applications: small programs that
+demonstrate or exercise the deployed platform, are started from the
+interactive CLI and are what the platform integration tests of Step 6 run (see
+<a class="reference internal" href="#add-showcase"><span class="std std-ref">Add a showcase application</span></a>). A showcase must never ship the component it exercises,
+otherwise it verifies the binary it brought along instead of the one the
+platform deployed. The lifecycle module is the illustrative case — the
+<code class="docutils literal notranslate"><span class="pre">launch_manager</span></code> daemon is deployed from <code class="docutils literal notranslate"><span class="pre">deploy/lifecycle</span></code>, while the
+applications it supervises stay in <code class="docutils literal notranslate"><span class="pre">showcases/simple_lifecycle</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Known deviations, to be aligned.</strong> The repository does not follow this
+split everywhere yet:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">//showcases/standalone:crypto</span></code> ships the module’s PKCS#11 library
+<code class="docutils literal notranslate"><span class="pre">cryptoki_cdylib</span></code> next to its example program. It belongs to
+<code class="docutils literal notranslate"><span class="pre">deploy/crypto</span></code>, where the <code class="docutils literal notranslate"><span class="pre">crypto_daemon</span></code> already is.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">//deploy/diagnostics</span></code> also ships <code class="docutils literal notranslate"><span class="pre">sovd-client</span></code>, an example client that
+only the diagnostics showcase uses. It belongs to <code class="docutils literal notranslate"><span class="pre">showcases/diagnostics</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">//showcases/standalone:persistency</span></code> ships the module’s <code class="docutils literal notranslate"><span class="pre">kvs_tool</span></code>, a
+tool rather than an example program. Whether it belongs to the platform is
+still open.</p></li>
+</ul>
+<p>Do not take these as a pattern for a new module.</p>
+</div>
 </section>
-<section id="add-a-runtime-showcase">
-<span id="add-showcase"></span><h2><span class="section-number">4.3. </span>Add a runtime showcase<a class="headerlink" href="#add-a-runtime-showcase" title="Link to this heading">#</a></h2>
-<p>A <em>showcase</em> is the vehicle that gets your module onto the platforms: you bundle
-a runnable binary, and the aggregate <code class="docutils literal notranslate"><span class="pre">//showcases</span></code> package is deployed into
-<strong>every</strong> image automatically. You do this once — there is no per-platform work.</p>
+<section id="deploy-your-module-as-part-of-the-platform">
+<span id="add-directly"></span><h2><span class="section-number">4.3. </span>Deploy your module as part of the platform<a class="headerlink" href="#deploy-your-module-as-part-of-the-platform" title="Link to this heading">#</a></h2>
+<p><strong>1. Package the component.</strong> Declare destination path and permissions as a
+<code class="docutils literal notranslate"><span class="pre">pkg_files</span></code> target in <code class="docutils literal notranslate"><span class="pre">deploy/&lt;module&gt;/BUILD</span></code>. Because the binary is
+resolved per platform (not per architecture), one definition serves every
+image, and <code class="docutils literal notranslate"><span class="pre">score_rules_imagefs</span></code> generates the matching <code class="docutils literal notranslate"><span class="pre">mkifs</span></code> directives
+so nothing has to be added to <code class="docutils literal notranslate"><span class="pre">system.build</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># deploy/logging/BUILD</span>
+<span class="n">pkg_files</span><span class="p">(</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"datarouter_bin"</span><span class="p">,</span>
+    <span class="n">srcs</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"@score_logging//score/datarouter"</span><span class="p">],</span>
+    <span class="n">attributes</span> <span class="o">=</span> <span class="n">pkg_attributes</span><span class="p">(</span><span class="n">mode</span> <span class="o">=</span> <span class="s2">"0755"</span><span class="p">),</span>
+    <span class="n">prefix</span> <span class="o">=</span> <span class="s2">"usr/bin/datarouter"</span><span class="p">,</span>
+    <span class="n">strip_prefix</span> <span class="o">=</span> <span class="n">strip_prefix</span><span class="o">.</span><span class="n">files_only</span><span class="p">(),</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>2. Register it in the platform bundle.</strong> This is <em>not</em> per-image work: every
+image already consumes the aggregate — the QNX images as <code class="docutils literal notranslate"><span class="pre">platform_bundle</span></code>,
+the container-based images and the release archives as <code class="docutils literal notranslate"><span class="pre">platform_tar</span></code> — so
+adding your target to it is enough.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># deploy/BUILD</span>
+<span class="n">pkg_filegroup</span><span class="p">(</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"platform_bundle"</span><span class="p">,</span>
+    <span class="n">srcs</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="c1"># ...</span>
+        <span class="s2">"//deploy/logging:datarouter_bin"</span><span class="p">,</span>
+    <span class="p">],</span>
+    <span class="n">visibility</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"//visibility:public"</span><span class="p">],</span>
+<span class="p">)</span>
+
+<span class="c1"># images/qnx_x86_64/build/BUILD  (already present, shown for context)</span>
+<span class="n">qnx_ifs</span><span class="p">(</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"init"</span><span class="p">,</span>
+    <span class="n">srcs</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="c1"># ...</span>
+        <span class="s2">"//deploy:platform_bundle"</span><span class="p">,</span>
+    <span class="p">],</span>
+    <span class="n">build_file</span> <span class="o">=</span> <span class="s2">"init.build"</span><span class="p">,</span>
+    <span class="n">extra_build_files</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"system.build"</span><span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Note that <code class="docutils literal notranslate"><span class="pre">qnx_ifs</span></code> rejects anything in <code class="docutils literal notranslate"><span class="pre">srcs</span></code> that does not provide a
+<code class="docutils literal notranslate"><span class="pre">rules_pkg</span></code> provider, so a plain <code class="docutils literal notranslate"><span class="pre">filegroup</span></code> or a bare label will not work -
+wrap it in <code class="docutils literal notranslate"><span class="pre">pkg_files</span></code>.</p>
+<p><strong>3. Document the deployed location.</strong> Add your component and its path to the
+contract table in
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/deploy/README.md">deploy/README.md</a>;
+showcases may rely on exactly these locations and nothing else.
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/images/qnx_x86_64/build/BUILD">images/qnx_x86_64/build/BUILD</a>
+shows how an image consumes the bundle.</p>
+<p><strong>4. Add it to the product SBOM.</strong> List the deployed target in <code class="docutils literal notranslate"><span class="pre">targets</span></code> of
+the <code class="docutils literal notranslate"><span class="pre">sbom(name</span> <span class="pre">=</span> <span class="pre">&quot;sbom&quot;)</span></code> rule in the top-level
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/BUILD">BUILD</a>,
+and your module in <code class="docutils literal notranslate"><span class="pre">sbom.tracked_modules</span></code> of <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> and in
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/bazel_common/score_sbom.MODULE.bazel">bazel_common/score_sbom.MODULE.bazel</a>.
+The generator of Step 1 does not write that file yet, so keep both lists in
+sync by hand. <code class="docutils literal notranslate"><span class="pre">//:sbom</span></code> is built by <code class="docutils literal notranslate"><span class="pre">build_and_test_linux.yml</span></code> and attached
+to each release.</p>
+</section>
+<section id="add-a-showcase-application">
+<span id="add-showcase"></span><h2><span class="section-number">4.4. </span>Add a showcase application<a class="headerlink" href="#add-a-showcase-application" title="Link to this heading">#</a></h2>
+<p>A <em>showcase</em> demonstrates or verifies the deployed platform at runtime: you
+bundle a small runnable program, register it in the two showcase aggregates
+(step 3 below) and it is deployed into every image and offered in the
+interactive CLI. There is no per-image work. The showcase uses your
+module’s platform components from their deployed locations; it does not bring
+its own copy.</p>
 <p>There are two patterns under <a class="reference external" href="https://github.com/eclipse-score/reference_integration/tree/main/showcases">showcases/</a>:</p>
 <ul class="simple">
 <li><p><strong>Standalone</strong> (<a class="reference external" href="https://github.com/eclipse-score/reference_integration/tree/main/showcases/standalone">showcases/standalone</a>) — bundle
-a binary that already exists in your module’s repo.</p></li>
-<li><p><strong>Composed</strong> — a small binary defined <em>here</em> that combines several modules.</p></li>
+an example program that already exists in your module’s repo.</p></li>
+<li><p><strong>Composed</strong> — a small program defined <em>here</em> that combines several modules.</p></li>
 </ul>
-<p><strong>1. Define the bundle.</strong> Add a <code class="docutils literal notranslate"><span class="pre">score_pkg_bundle</span></code> target. To re-use a binary
-that lives in your module:</p>
+<p><strong>1. Define the bundle.</strong> Add a <code class="docutils literal notranslate"><span class="pre">score_pkg_bundle</span></code> target. To re-use an
+example program that lives in your module:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">load</span><span class="p">(</span><span class="s2">"//bazel_common:bundlers.bzl"</span><span class="p">,</span> <span class="s2">"score_pkg_bundle"</span><span class="p">)</span>
 
 <span class="n">score_pkg_bundle</span><span class="p">(</span>
@@ -656,9 +755,17 @@ offers it in the interactive menu, so <strong>no code change to the CLI is requi
 <span class="p">}</span>
 </pre></div>
 </div>
-<p><strong>3. Register the bundle in the top-level showcase package.</strong> Add your bundle to
-the aggregate <code class="docutils literal notranslate"><span class="pre">score_pkg_bundle</span></code> in
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/showcases/BUILD">showcases/BUILD</a> so it is packaged into the images:</p>
+<p><strong>3. Register the bundle in both showcase aggregates.</strong>
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/showcases/BUILD">showcases/BUILD</a>
+holds two lists that are maintained by hand:</p>
+<ul class="simple">
+<li><p>the <code class="docutils literal notranslate"><span class="pre">score_pkg_bundle</span></code> <code class="docutils literal notranslate"><span class="pre">showcases</span></code>, whose <code class="docutils literal notranslate"><span class="pre">showcases_pkg_tar</span></code> goes into
+the Linux, AutoSD and EB corbos Linux images and the Linux release archive;</p></li>
+<li><p>the <code class="docutils literal notranslate"><span class="pre">pkg_filegroup</span></code> <code class="docutils literal notranslate"><span class="pre">showcases_bundle</span></code>, which the QNX images consume.
+Its <code class="docutils literal notranslate"><span class="pre">:showcases_pkg_files</span></code> entry only carries the CLI, because
+<code class="docutils literal notranslate"><span class="pre">other_package_files</span></code> go into the tar only.</p></li>
+</ul>
+<p>Add your bundle to both, otherwise it is missing from the QNX images:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">score_pkg_bundle</span><span class="p">(</span>
     <span class="n">name</span> <span class="o">=</span> <span class="s2">"showcases"</span><span class="p">,</span>
     <span class="n">bins</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"//showcases/cli"</span><span class="p">],</span>
@@ -669,79 +776,28 @@ the aggregate <code class="docutils literal notranslate"><span class="pre">score
     <span class="p">],</span>
     <span class="n">package_dir</span> <span class="o">=</span> <span class="s2">"showcases"</span><span class="p">,</span>
 <span class="p">)</span>
-</pre></div>
-</div>
-<p>Once your bundle is part of <code class="docutils literal notranslate"><span class="pre">//showcases</span></code>, it is reachable from
-<code class="docutils literal notranslate"><span class="pre">//images/&lt;platform&gt;:image</span></code> and is therefore <strong>built by every platform CI
-job</strong> automatically.</p>
-</section>
-<section id="deploy-a-component-as-part-of-the-platform">
-<span id="add-directly"></span><h2><span class="section-number">4.4. </span>Deploy a component as part of the platform<a class="headerlink" href="#deploy-a-component-as-part-of-the-platform" title="Link to this heading">#</a></h2>
-<p>If your component is not a showcase — for example a background daemon that must
-always be present — it belongs to the <em>deployed platform</em> rather than to the
-demonstration layer. The image content is split into three layers:</p>
-<ul class="simple">
-<li><p><strong>Image</strong> (<code class="docutils literal notranslate"><span class="pre">images/&lt;variant&gt;</span></code>) — boot, kernel, drivers, rootfs skeleton.</p></li>
-<li><p><strong>Platform</strong> (<code class="docutils literal notranslate"><span class="pre">deploy/</span></code>) — the S-CORE modules as deployed. This is what a
-conformance check treats as the system under test.</p></li>
-<li><p><strong>Showcases</strong> (<code class="docutils literal notranslate"><span class="pre">showcases/</span></code>) — applications that demonstrate and verify the
-platform, removable without touching the two layers below.</p></li>
-</ul>
-<p>Keep the two apart: a showcase must never ship the component it exercises,
-otherwise it verifies the binary it brought along instead of the one the
-distribution deployed. The lifecycle module is the illustrative case — the
-<code class="docutils literal notranslate"><span class="pre">launch_manager</span></code> daemon is deployed from <code class="docutils literal notranslate"><span class="pre">deploy/lifecycle</span></code>, while the
-applications it supervises stay in <code class="docutils literal notranslate"><span class="pre">showcases/simple_lifecycle</span></code>.</p>
-<p><strong>1. Package the component.</strong> Declare destination path and permissions as a
-<code class="docutils literal notranslate"><span class="pre">pkg_files</span></code> target in <code class="docutils literal notranslate"><span class="pre">deploy/&lt;module&gt;/BUILD</span></code>. Because the binary is
-resolved per platform (not per architecture), one definition serves every
-image, and <code class="docutils literal notranslate"><span class="pre">score_rules_imagefs</span></code> generates the matching <code class="docutils literal notranslate"><span class="pre">mkifs</span></code> directives
-so nothing has to be added to <code class="docutils literal notranslate"><span class="pre">system.build</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># deploy/logging/BUILD</span>
-<span class="n">pkg_files</span><span class="p">(</span>
-    <span class="n">name</span> <span class="o">=</span> <span class="s2">"datarouter_bin"</span><span class="p">,</span>
-    <span class="n">srcs</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"@score_logging//score/datarouter"</span><span class="p">],</span>
-    <span class="n">attributes</span> <span class="o">=</span> <span class="n">pkg_attributes</span><span class="p">(</span><span class="n">mode</span> <span class="o">=</span> <span class="s2">"0755"</span><span class="p">),</span>
-    <span class="n">prefix</span> <span class="o">=</span> <span class="s2">"usr/bin/datarouter"</span><span class="p">,</span>
-    <span class="n">strip_prefix</span> <span class="o">=</span> <span class="n">strip_prefix</span><span class="o">.</span><span class="n">files_only</span><span class="p">(),</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<p><strong>2. Register it in the platform bundle.</strong> Unlike the showcase route this is
-<em>not</em> per-image work: every image already consumes the aggregate, so adding
-your target to it is enough.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># deploy/BUILD</span>
+
 <span class="n">pkg_filegroup</span><span class="p">(</span>
-    <span class="n">name</span> <span class="o">=</span> <span class="s2">"platform_bundle"</span><span class="p">,</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"showcases_bundle"</span><span class="p">,</span>
     <span class="n">srcs</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s2">":showcases_pkg_files"</span><span class="p">,</span>
         <span class="c1"># ...</span>
-        <span class="s2">"//deploy/logging:datarouter_bin"</span><span class="p">,</span>
+        <span class="s2">"//showcases/standalone:my_module_pkg_files"</span><span class="p">,</span>
     <span class="p">],</span>
+    <span class="n">prefix</span> <span class="o">=</span> <span class="s2">"showcases"</span><span class="p">,</span>
     <span class="n">visibility</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"//visibility:public"</span><span class="p">],</span>
 <span class="p">)</span>
-
-<span class="c1"># images/qnx_x86_64/build/BUILD  (already present, shown for context)</span>
-<span class="n">qnx_ifs</span><span class="p">(</span>
-    <span class="n">name</span> <span class="o">=</span> <span class="s2">"init"</span><span class="p">,</span>
-    <span class="n">srcs</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="c1"># ...</span>
-        <span class="s2">"//deploy:platform_bundle"</span><span class="p">,</span>
-    <span class="p">],</span>
-    <span class="n">build_file</span> <span class="o">=</span> <span class="s2">"init.build"</span><span class="p">,</span>
-    <span class="n">extra_build_files</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"system.build"</span><span class="p">],</span>
-<span class="p">)</span>
 </pre></div>
 </div>
-<p>Note that <code class="docutils literal notranslate"><span class="pre">qnx_ifs</span></code> rejects anything in <code class="docutils literal notranslate"><span class="pre">srcs</span></code> that does not provide a
-<code class="docutils literal notranslate"><span class="pre">rules_pkg</span></code> provider, so a plain <code class="docutils literal notranslate"><span class="pre">filegroup</span></code> or a bare label will not work -
-wrap it in <code class="docutils literal notranslate"><span class="pre">pkg_files</span></code>.</p>
-<p>See <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/deploy/README.md">deploy/README.md</a>
-for the contract between the platform and the showcase layer, and
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/images/qnx_x86_64/build/BUILD">images/qnx_x86_64/build/BUILD</a>
-for how an image consumes it.</p>
-<p>If your module simply cannot run on a given platform, exclude its targets via
-<code class="docutils literal notranslate"><span class="pre">metadata.exclude_test_targets</span></code> / <code class="docutils literal notranslate"><span class="pre">metadata.extra_test_config</span></code> in
-<code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> (Step 1) rather than editing the workflow.</p>
+<p>Once your bundle is part of both aggregates, it is reachable from every image
+target (<code class="docutils literal notranslate"><span class="pre">//images/&lt;platform&gt;:image</span></code>, and <code class="docutils literal notranslate"><span class="pre">//images/autosd:bootc_qemu</span></code> for
+AutoSD) and is therefore <strong>built by every platform CI job</strong> automatically.</p>
+<p>If your module simply cannot run on a given platform, mark the affected targets
+with <code class="docutils literal notranslate"><span class="pre">target_compatible_with</span></code> in your module, or do not add the showcase to
+that platform’s aggregate: <code class="docutils literal notranslate"><span class="pre">//showcases:showcases_bundle</span></code> is an opt-in list,
+and <code class="docutils literal notranslate"><span class="pre">drive_replay</span></code> is not on it, so it is not deployed to QNX.
+<code class="docutils literal notranslate"><span class="pre">metadata.exclude_test_targets</span></code> only affects the unit-test run of Step 3,
+not the images.</p>
 </section>
 </section>
 
@@ -792,10 +848,10 @@ for how an image consumes it.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-any-image-locally-in-qemu">4.1. Run any image locally in QEMU</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-ways-to-get-your-module-onto-the-images">4.2. Two ways to get your module onto the images</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-a-runtime-showcase">4.3. Add a runtime showcase</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deploy-a-component-as-part-of-the-platform">4.4. Deploy a component as part of the platform</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-any-image-locally">4.1. Run any image locally</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-your-module-onto-the-images">4.2. Getting your module onto the images</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deploy-your-module-as-part-of-the-platform">4.3. Deploy your module as part of the platform</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-a-showcase-application">4.4. Add a showcase application</a></li>
 </ul>
   </nav></div>
 
