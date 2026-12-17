@@ -19,6 +19,7 @@ exports_files([
     "dlt_generator.json",
     "platform_info_consumer.json",
     "lifecycle_run_target_recovery_lm_config.json",
+    "kvs_0_default.json",
 ])
 
 serialize_buffer(
@@ -26,5 +27,20 @@ serialize_buffer(
     data = "crypto_daemon_minimal.json",
     output = "crypto_daemon_minimal.bin",
     schema = "@score_crypto//score/crypto/src/daemon/config:crypto_config_fbs_schema",
+    visibility = ["//showcases/standalone:__pkg__"],
+)
+
+py_binary(
+    name = "gen_kvs_hash",
+    srcs = ["gen_kvs_hash.py"],
+)
+
+# KVS loads defaults only together with a matching hash file; generate it so it cannot drift.
+genrule(
+    name = "kvs_0_default_hash",
+    srcs = ["kvs_0_default.json"],
+    outs = ["kvs_0_default.hash"],
+    cmd = "$(execpath :gen_kvs_hash) $< $@",
+    tools = [":gen_kvs_hash"],
     visibility = ["//showcases/standalone:__pkg__"],
 )
