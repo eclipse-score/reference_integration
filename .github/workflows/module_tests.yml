@@ -202,7 +202,9 @@ jobs:
           } > "${cfg}"
           echo "common --downloader_config=${cfg}" >> "${HOME}/.bazelrc"
       - name: CodeQL (//quality/static_analysis:codeql of the module)
-        run: python3 scripts/module_tests.py codeql ${{ matrix.module }}
+        env:
+          MODULE: ${{ matrix.module }}
+        run: python3 scripts/module_tests.py codeql "${MODULE}"
       - name: Upload CodeQL results
         if: always()
         uses: actions/upload-artifact@604373da6381bf24206979c74d06a550515601b9 # v4.4.1
@@ -270,7 +272,9 @@ jobs:
           } > "${cfg}"
           echo "common --downloader_config=${cfg}" >> "${HOME}/.bazelrc"
       - name: Lint (--config=lint of the module, SARIF)
-        run: python3 scripts/module_tests.py lint ${{ matrix.module }}
+        env:
+          MODULE: ${{ matrix.module }}
+        run: python3 scripts/module_tests.py lint "${MODULE}"
       - name: Upload lint results
         if: always()
         uses: actions/upload-artifact@604373da6381bf24206979c74d06a550515601b9 # v4.4.1

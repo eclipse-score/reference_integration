@@ -422,9 +422,16 @@ jobs:
         run: |
           set -euo pipefail
           missing=0
+          # result.json, not the folder: the CodeQL and lint artifacts create <module>/ as well.
           for module in $(jq -r '.modules.target_sw | keys[]' known_good.json); do
-            [ -d "_module_reports/${module}" ] || { echo "::error::No module test report for ${module}"; missing=1; }
+            [ -f "_module_reports/${module}/result.json" ] || { echo "::error::No module test report for ${module}"; missing=1; }
           done
+          # One line per analysis, e.g. codeql=["score_baselibs",...].
+          while IFS='=' read -r tool modules; do
+            for module in $(jq -r '.[]' <<< "${modules}"); do
+              [ -f "_module_reports/${module}/${tool}_result.json" ] || { echo "::error::No ${tool} report for ${module}"; missing=1; }
+            done
+          done < <(python3 scripts/module_tests.py list-static-analysis-modules)
           for suite in feature_integration_tests/test_cases platform_integration_tests; do
             find "_producer_reports/${suite}" -name test.xml -print -quit 2>/dev/null | grep -q . \
               || { echo "::error::No test.xml for ${suite} in the producer reports"; missing=1; }
