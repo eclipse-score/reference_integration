@@ -32,6 +32,17 @@ config_setting(
     ],
 )
 
+# QNX aarch64 selects the board runner: a board that boots its own image (//platform_integration_tests/board).
+# The PITs have no other runner for QNX aarch64.
+config_setting(
+    name = "config_qnx_aarch64",
+    constraint_values = [
+        "@platforms//os:qnx",
+        "@platforms//cpu:aarch64",
+        "@score_bazel_platforms//runtime_es:posix",
+    ],
+)
+
 py_library(
     name = "showcase_runner",
     srcs = ["showcase_runner.py"],

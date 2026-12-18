@@ -102,6 +102,8 @@ and for the QNX image in
    bazel test --config=linux-x86_64 //platform_integration_tests:pit
    # QNX image, booted under QEMU
    bazel test --config=itf-qnx-x86_64 //platform_integration_tests:pit
+   # QNX aarch64 board over SSH, see platform_integration_tests/board/README.md
+   BOARD_HOST=<board> bazel test --config=itf-qnx-aarch64-board //platform_integration_tests:pit
 
 Feature integration tests
 -------------------------

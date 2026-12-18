@@ -25,6 +25,7 @@ py_itf_test(
                 "--qemu-config=$(location //feature_integration_tests/configs:qemu_bridge_config.json)",
                 "--qemu-image=$(location //images/qnx_x86_64:image)",
             ],
+            "//platform_integration_tests:config_qnx_aarch64": [],
         },
         no_match_error = "Unsupported platform",
     ),
@@ -36,6 +37,7 @@ py_itf_test(
             "//feature_integration_tests/configs:qemu_bridge_config.json",
             "//images/qnx_x86_64:image",
         ],
+        "//platform_integration_tests:config_qnx_aarch64": [],
     }),
     plugins = select(
         {
@@ -44,6 +46,9 @@ py_itf_test(
             ],
             "//platform_integration_tests:config_qnx_x86_64": [
                 "@score_itf//score/itf/plugins:qemu_plugin",
+            ],
+            "//platform_integration_tests:config_qnx_aarch64": [
+                "//platform_integration_tests/board:board_plugin",
             ],
         },
         no_match_error = "Unsupported platform",
@@ -57,6 +62,11 @@ py_itf_test(
     tags = [
         "manual",
     ],
+    # The board runs ITF's native API through its target file. The other platforms use the legacy plugins above.
+    target = select({
+        "//platform_integration_tests:config_qnx_aarch64": "//platform_integration_tests/board",
+        "//conditions:default": None,
+    }),
     deps = [
         "//platform_integration_tests:showcase_runner",
     ],
