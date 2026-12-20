@@ -407,7 +407,7 @@ Communication
 
 Please see the release notes of the module for details and a list of mandatory
 migration steps:
-`v0.7.0 <https://github.com/eclipse-score/communication/releases/tag/v0.7.0>`__
+`v0.8.0 <https://github.com/eclipse-score/communication/releases/tag/v0.8.0>`__
 
 Persistency
 ~~~~~~~~~~~
@@ -534,14 +534,14 @@ release.
      - ``v0.3.0``
      - `v0.2.18 <https://github.com/eclipse-score/baselibs/releases/tag/v0.2.18>`__ · `v0.2.19 <https://github.com/eclipse-score/baselibs/releases/tag/v0.2.19>`__ · `v0.2.20 <https://github.com/eclipse-score/baselibs/releases/tag/v0.2.20>`__ · `v0.2.21 <https://github.com/eclipse-score/baselibs/releases/tag/v0.2.21>`__ · `v0.2.22 <https://github.com/eclipse-score/baselibs/releases/tag/v0.2.22>`__ · `v0.3.0 <https://github.com/eclipse-score/baselibs/releases/tag/v0.3.0>`__
      - :doc:`Verification report </modules/functional_modules/score_baselibs/verification_report/module_verification_report>`
-   * - `Communication <https://github.com/eclipse-score/communication/tree/v0.7.0>`__
-     - ``v0.7.0``
-     - `v0.7.0 <https://github.com/eclipse-score/communication/releases/tag/v0.7.0>`__
+   * - `Communication <https://github.com/eclipse-score/communication/tree/v0.8.0>`__
+     - ``v0.8.0``
+     - `v0.8.0 <https://github.com/eclipse-score/communication/releases/tag/v0.8.0>`__
      - Dependable elements:
 
-       * `LoLa (mw::com) <https://eclipse-score.github.io/communication/v0.7.0/docs/sphinx/mw_com_index/index.html>`__
-       * `Message Passing <https://eclipse-score.github.io/communication/v0.7.0/docs/sphinx/dependable_element_message_passing_index/index.html>`__
-       * `Shared Memory <https://eclipse-score.github.io/communication/v0.7.0/docs/sphinx/dependable_element_memory_shared_index/index.html>`__
+       * `LoLa (mw::com) <https://eclipse-score.github.io/communication/v0.8.0/docs/sphinx/mw_com_index/index.html>`__
+       * `Message Passing <https://eclipse-score.github.io/communication/v0.8.0/docs/sphinx/dependable_element_message_passing_index/index.html>`__
+       * `Shared Memory <https://eclipse-score.github.io/communication/v0.8.0/docs/sphinx/dependable_element_memory_shared_index/index.html>`__
    * - `Persistency <https://github.com/eclipse-score/persistency/tree/v1.0.0>`__
      - ``v1.0.0``
      - `v0.4.1 <https://github.com/eclipse-score/persistency/releases/tag/v0.4.1>`__ · `v0.5.0 <https://github.com/eclipse-score/persistency/releases/tag/v0.5.0>`__ · `v0.6.0 <https://github.com/eclipse-score/persistency/releases/tag/v0.6.0>`__ · `v1.0.0 <https://github.com/eclipse-score/persistency/releases/tag/v1.0.0>`__
