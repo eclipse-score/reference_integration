@@ -32,7 +32,7 @@ config_setting(
     ],
 )
 
-# QNX aarch64 selects the board runner: a board that boots its own image (//platform_integration_tests/board).
+# QNX aarch64 selects the board runner: a board that boots its own image (//runners/board_aarch64).
 # The PITs have no other runner for QNX aarch64.
 config_setting(
     name = "config_qnx_aarch64",

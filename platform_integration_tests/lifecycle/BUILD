@@ -48,7 +48,7 @@ py_itf_test(
                 "@score_itf//score/itf/plugins:qemu_plugin",
             ],
             "//platform_integration_tests:config_qnx_aarch64": [
-                "//platform_integration_tests/board:board_plugin",
+                "//runners/board_aarch64:board_plugin",
             ],
         },
         no_match_error = "Unsupported platform",
@@ -64,7 +64,7 @@ py_itf_test(
     ],
     # The board runs ITF's native API through its target file. The other platforms use the legacy plugins above.
     target = select({
-        "//platform_integration_tests:config_qnx_aarch64": "//platform_integration_tests/board",
+        "//platform_integration_tests:config_qnx_aarch64": "//runners/board_aarch64",
         "//conditions:default": None,
     }),
     deps = [

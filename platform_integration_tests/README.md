@@ -25,11 +25,12 @@ The suite skips the tests the board cannot run:
 
 ## What a session does on the board
 
-`board.itf.yaml` names `board_policy.py`, whose `deploy` role reaches these states in order:
+`//runners/board_aarch64` is the ITF target of the board.
+Its `board.itf.yaml` names `board_policy.py`, whose `deploy` role reaches these states in order:
 
 1. `deploy.locked`: it takes the board by creating `<deploy dir>.lock`.
    A second session fails with the owner of the lock, and a lock older than two hours is broken.
-2. `deploy.unpacked`: it uploads `//platform_integration_tests/board:deploy` and unpacks it to the deploy directory, `/data/score_pit` by default.
+2. `deploy.unpacked`: it uploads `//runners/board_aarch64:deploy` and unpacks it to the deploy directory, `/data/score_pit` by default.
    The tar holds `//deploy:platform_bundle` and `//showcases:showcases_bundle`.
    It unpacks into `<deploy dir>.new`, which replaces the deploy directory only after a successful unpack.
    It skips the upload when the deploy directory records the SHA-256 of the tar.
@@ -58,9 +59,3 @@ A test host that reaches the board through a jump host must relay the group from
 - A writable `/data`: the showcases write `/data/kvs_0_0.json` and `/data/diagnostics` outside the deploy directory.
 - `tar` with gzip support, `slay`, `readlink`, `date`, `ifconfig`, `route`, `netstat`, `pidin`, `grep` and an `ln` that supports `-P`.
 - The shared libraries the QNX images of this repository carry, such as `libc++.so.2` and `libssl.so.3`.
-
-## Unit tests
-
-```bash
-bazel test //platform_integration_tests/board:board_test
-```
