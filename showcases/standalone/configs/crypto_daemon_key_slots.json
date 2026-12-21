@@ -15,10 +15,20 @@
                 "slot_name": "showcase/hmac_rfc4231_no_mac",
                 "algorithm": "HMAC-SHA256",
                 "provider_names": ["OPENSSL"],
-                "allowed_operations": "SIGN",
+                "allowed_operations": "NONE",
                 "allowed_uids": [0],
                 "allowed_write_uids": [0],
                 "deployment_path": "/showcases/data/crypto/hmac_rfc4231.kv",
+                "deployment_format": "kv"
+            },
+            {
+                "slot_name": "showcase/aes_cbc_nist",
+                "algorithm": "AES-256-CBC",
+                "provider_names": ["OPENSSL"],
+                "allowed_operations": "ENCRYPT|DECRYPT",
+                "allowed_uids": [0],
+                "allowed_write_uids": [0],
+                "deployment_path": "/showcases/data/crypto/aes_cbc_nist.kv",
                 "deployment_format": "kv"
             }
         ],
@@ -37,6 +47,11 @@
                 "uid": 1000,
                 "app_resource_id": "hmac_rfc4231_other_app",
                 "slot_name": "showcase/hmac_rfc4231"
+            },
+            {
+                "uid": 0,
+                "app_resource_id": "aes_cbc_nist",
+                "slot_name": "showcase/aes_cbc_nist"
             }
         ]
     }

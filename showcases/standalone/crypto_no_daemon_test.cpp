@@ -16,11 +16,25 @@
 // Exit 1 means the daemon was reachable when it should not have been.
 
 #include "score/crypto/crypto_stack_factory.hpp"
+#include "score/mw/log/logger.h"
+#include "showcases/standalone/crypto_showcase_helpers.hpp"
 
 #include <chrono>
-#include <cstdio>
+#include <string>
 
 using namespace score::crypto;
+using crypto_showcase::FormatHex32;
+
+namespace
+{
+
+score::mw::log::Logger& Logger()
+{
+    static auto& logger = score::mw::log::CreateLogger("CNDM", "crypto no daemon");
+    return logger;
+}
+
+}  // namespace
 
 int main()
 {
@@ -32,11 +46,11 @@ int main()
 
     if (!stack_result.has_value())
     {
-        std::printf("Error: Failed to create crypto stack: 0x%08x\n",
-                    static_cast<unsigned>(*stack_result.error()));
-        std::printf("Elapsed: %lld ms\n", static_cast<long long>(elapsed_ms));
+        Logger().LogError() << "Error: Failed to create crypto stack: " +
+                                   FormatHex32(static_cast<unsigned int>(*stack_result.error()));
+        Logger().LogInfo() << "Elapsed: " + std::to_string(elapsed_ms) + " ms";
         return 0;
     }
-    std::printf("Error: Crypto stack connected when no daemon was expected\n");
+    Logger().LogError() << "Error: Crypto stack connected when no daemon was expected";
     return 1;
 }

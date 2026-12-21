@@ -20,20 +20,30 @@
 #include "score/crypto/i_crypto_context.hpp"
 #include "score/crypto/i_crypto_stack.hpp"
 #include "score/crypto/types/common.hpp"
+#include "score/mw/log/logger.h"
+#include "showcases/standalone/crypto_showcase_helpers.hpp"
 
 #include <array>
 #include <cstddef>
 #include <cstdint>
-#include <cstdio>
+#include <string>
 #include <utility>
 
 using namespace score::crypto;
+using crypto_showcase::Fail;
+using crypto_showcase::ToHex;
 
 namespace
 {
 
 constexpr std::size_t kDraws{4U};
 constexpr std::size_t kDrawSize{32U};
+
+score::mw::log::Logger& Logger()
+{
+    static auto& logger = score::mw::log::CreateLogger("CRNG", "crypto rng");
+    return logger;
+}
 
 }  // namespace
 
@@ -42,16 +52,14 @@ int main()
     auto stack_result = CreateCryptoStack();
     if (!stack_result.has_value())
     {
-        std::printf("Error: Failed to create crypto stack\n");
-        return 1;
+        return Fail(Logger(), "Failed to create crypto stack");
     }
     auto stack = std::move(stack_result).value();
 
     auto ctx_result = stack->CreateCryptoContext();
     if (!ctx_result.has_value())
     {
-        std::printf("Error: Failed to create crypto context\n");
-        return 1;
+        return Fail(Logger(), "Failed to create crypto context");
     }
     auto ctx = std::move(ctx_result).value();
 
@@ -61,8 +69,7 @@ int main()
     auto random_result = ctx->CreateRandomContext(config);
     if (!random_result.has_value())
     {
-        std::printf("Error: Failed to create random context\n");
-        return 1;
+        return Fail(Logger(), "Failed to create random context");
     }
     auto random = std::move(random_result).value();
 
@@ -72,15 +79,11 @@ int main()
         const auto generated = random->Generate({draw.data(), draw.size()});
         if (!generated.has_value())
         {
-            std::printf("Error: Generate failed\n");
-            return 1;
+            return Fail(Logger(), "Generate failed");
         }
-        std::printf("Random draw %zu: %zu bytes ", draw_index, generated.value());
-        for (const auto byte : draw)
-        {
-            std::printf("%02x", byte);
-        }
-        std::printf("\n");
+        Logger().LogInfo() << "Random draw " + std::to_string(draw_index) + ": " +
+                                  std::to_string(generated.value()) + " bytes " +
+                                  ToHex(draw.data(), draw.size());
     }
     return 0;
 }
