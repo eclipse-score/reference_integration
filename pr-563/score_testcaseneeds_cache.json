@@ -515888,7 +515888,7 @@
   {
     "name": "test_persistency_kvs_showcase",
     "file": "platform_integration_tests/persistency/test_persistency_showcase.py",
-    "line": "24",
+    "line": "43",
     "result": "passed",
     "repo_name": "score_ref_int",
     "hash": "",
@@ -515902,7 +515902,7 @@
   {
     "name": "test_persistency_store_and_load_showcase",
     "file": "platform_integration_tests/persistency/test_persistency_showcase.py",
-    "line": "59",
+    "line": "84",
     "result": "passed",
     "repo_name": "score_ref_int",
     "hash": "",
@@ -515916,7 +515916,7 @@
   {
     "name": "test_persistency_snapshots_showcase",
     "file": "platform_integration_tests/persistency/test_persistency_showcase.py",
-    "line": "81",
+    "line": "117",
     "result": "passed",
     "repo_name": "score_ref_int",
     "hash": "",
@@ -515924,13 +515924,27 @@
     "TestType": "interface-test",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "feat_req__persistency__snapshot_create, feat_req__persistency__snapshot_restore",
+    "PartiallyVerifies": "feat_req__persistency__snapshot_restore",
+    "FullyVerifies": null
+  },
+  {
+    "name": "test_persistency_store_creates_no_implicit_snapshot",
+    "file": "platform_integration_tests/persistency/test_persistency_showcase.py",
+    "line": "137",
+    "result": "skipped",
+    "repo_name": "score_ref_int",
+    "hash": "",
+    "url": "",
+    "TestType": "interface-test",
+    "DerivationTechnique": "requirements-analysis",
+    "result_text": "KVS creates a snapshot on every store and has no API to create one explicitly",
+    "PartiallyVerifies": "feat_req__persistency__snapshot_create",
     "FullyVerifies": null
   },
   {
     "name": "test_persistency_default_values_showcase",
     "file": "platform_integration_tests/persistency/test_persistency_showcase.py",
-    "line": "101",
+    "line": "167",
     "result": "passed",
     "repo_name": "score_ref_int",
     "hash": "",
@@ -515944,7 +515958,7 @@
   {
     "name": "test_persistency_integrity_check_showcase",
     "file": "platform_integration_tests/persistency/test_persistency_showcase.py",
-    "line": "128",
+    "line": "198",
     "result": "passed",
     "repo_name": "score_ref_int",
     "hash": "",
@@ -515958,7 +515972,7 @@
   {
     "name": "test_persistency_multiple_apps_showcase",
     "file": "platform_integration_tests/persistency/test_persistency_showcase.py",
-    "line": "143",
+    "line": "216",
     "result": "passed",
     "repo_name": "score_ref_int",
     "hash": "",
@@ -515966,13 +515980,27 @@
     "TestType": "interface-test",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "feat_req__persistency__multiple_kvs, feat_req__persistency__multiple_app",
+    "PartiallyVerifies": "feat_req__persistency__multiple_kvs",
+    "FullyVerifies": null
+  },
+  {
+    "name": "test_persistency_second_process_cannot_open_instance",
+    "file": "platform_integration_tests/persistency/test_persistency_showcase.py",
+    "line": "244",
+    "result": "skipped",
+    "repo_name": "score_ref_int",
+    "hash": "",
+    "url": "",
+    "TestType": "interface-test",
+    "DerivationTechnique": "requirements-analysis",
+    "result_text": "https://github.com/eclipse-score/persistency/issues/794",
+    "PartiallyVerifies": "feat_req__persistency__multiple_app",
     "FullyVerifies": null
   },
   {
     "name": "test_lifecycle_persistency_recovery_showcase",
     "file": "platform_integration_tests/persistency/test_persistency_showcase.py",
-    "line": "158",
+    "line": "276",
     "result": "passed",
     "repo_name": "score_ref_int",
     "hash": "",
@@ -515980,7 +516008,21 @@
     "TestType": "interface-test",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "feat_req__persistency__recovery_from_reset, feat_req__persistency__reset_resistant, feat_req__persistency__cpp_rust",
+    "PartiallyVerifies": "feat_req__persistency__recovery_from_reset, feat_req__persistency__cpp_rust",
+    "FullyVerifies": null
+  },
+  {
+    "name": "test_persistency_interrupted_store_keeps_data",
+    "file": "platform_integration_tests/persistency/test_persistency_showcase.py",
+    "line": "298",
+    "result": "skipped",
+    "repo_name": "score_ref_int",
+    "hash": "",
+    "url": "",
+    "TestType": "interface-test",
+    "DerivationTechnique": "requirements-analysis",
+    "result_text": "https://github.com/eclipse-score/persistency/issues/515",
+    "PartiallyVerifies": "feat_req__persistency__reset_resistant",
     "FullyVerifies": null
   },
   {
