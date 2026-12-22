@@ -70,8 +70,8 @@ download_archive(
 )
 
 # Implicit dependencies for score_tooling
-bazel_dep(name = "aspect_rules_lint", version = "2.3.0")
-bazel_dep(name = "buildifier_prebuilt", version = "8.5.1")
+bazel_dep(name = "aspect_rules_lint", version = "2.5.2")
+bazel_dep(name = "buildifier_prebuilt", version = "10.2.0")
 bazel_dep(name = "score_rust_policies", version = "0.0.5")
 
 # TRLC dependency for requirements traceability
@@ -79,15 +79,15 @@ bazel_dep(name = "trlc")
 git_override(
     module_name = "trlc",
     remote = "https://github.com/bmw-software-engineering/trlc.git",
-    tag = "trlc-3.1.1",  # required by score_tooling 3.0.2
+    tag = "trlc-4.0.0",  # required by score_tooling 3.3.0
 )
 
 # Lobster dependency for requirements tracing (required by score_tooling)
 bazel_dep(name = "lobster", version = "0.0.0")
 git_override(
     module_name = "lobster",
-    commit = "2792e2daee2cf524fdc7b1545fd3537791ebc36c",
     remote = "https://github.com/bmw-software-engineering/lobster.git",
+    tag = "lobster-1.1.2",  # required by score_tooling 3.3.0
 )
 
 bazel_dep(name = "score_sbom", version = "0.1.2")

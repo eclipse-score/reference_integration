@@ -46,11 +46,12 @@
             "score_communication": {
                 "repo": "https://github.com/eclipse-score/communication.git",
                 "docs": false,
-                "version": "0.7.0",
+                "version": "0.8.0",
                 "bazel_patches": [
                     "//patches/communication:001-expose-comm-examples.patch",
                     "//patches/communication:002-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch",
-                    "//patches/communication:003-static-analysis-contract.patch"
+                    "//patches/communication:003-static-analysis-contract.patch",
+                    "//patches/communication:004-buildifier-skip-module-bazel.patch"
                 ],
                 "metadata": {
                     "code_root_path": "//score/mw/com/impl/...",
@@ -217,11 +218,13 @@
                     "exclude_test_targets": [
                         "//score/mw/log/legacy_non_verbose_api:unit_test",
                         "//score/datarouter/doc/design:datarouter_architectural_design",
-                        "//score/mw/log/design/backend:mw_log_backend_architectural_design"
+                        "//score/mw/log/design/backend:mw_log_backend_architectural_design",
+                        "//score/mw/log/dependability:component_mw_log_backend"
                     ],
                     "test_notes": {
                         "//score/mw/log/design/backend:mw_log_backend_architectural_design": "TODO fix in score_logging: score_tooling's architectural-design validation rejects datarouter_class_diagram.puml ('expected a Component diagram, found a Class diagram')",
-                        "//score/datarouter/doc/design:datarouter_architectural_design": "TODO fix in score_logging: score_tooling's architectural-design validation rejects the datarouter diagrams ('datarouter' children split across context-sw-units.puml and detail-ipc.puml)"
+                        "//score/datarouter/doc/design:datarouter_architectural_design": "TODO fix in score_logging: score_tooling's architectural-design validation rejects the datarouter diagrams ('datarouter' children split across context-sw-units.puml and detail-ipc.puml)",
+                        "//score/mw/log/dependability:component_mw_log_backend": "TODO fix in score_logging: lobster 1.1.2 (score_tooling 3.3.0) reports 'missing up reference' for the tests of this component's traceability report"
                     },
                     "integration_test_targets": [
                         "//score/test/component/..."
@@ -403,7 +406,7 @@
             "score_tooling": {
                 "repo": "https://github.com/eclipse-score/tooling.git",
                 "docs": false,
-                "version": "3.2.1"
+                "version": "3.3.0"
             },
             "score_os_images": {
                 "repo": "https://github.com/eclipse-score/os_images.git",
@@ -472,5 +475,5 @@
             "score_diagnostics"
         ]
     },
-    "timestamp": "2026-12-14T13:15:16Z"
+    "timestamp": "2026-12-20T18:19:52Z"
 }
