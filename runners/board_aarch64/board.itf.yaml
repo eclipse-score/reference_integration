@@ -1,0 +1,49 @@
+# *******************************************************************************
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This program and the accompanying materials are made available under the
+# terms of the Apache License Version 2.0 which is available at
+# https://www.apache.org/licenses/LICENSE-2.0
+#
+# SPDX-License-Identifier: Apache-2.0
+# *******************************************************************************
+# A QNX board that is already running, reached over SSH for commands and SFTP for files.
+# The board boots its own image, so the session only opens SSH and puts the deploy on the board (board_policy.py).
+# BOARD_HOST names the board and has no default.
+# BOARD_USER and BOARD_PASSWORD default to root without a password, BOARD_SSH_PORT to 22.
+# BOARD_DEPLOY_DIR, BOARD_RUNTIME_DIRS and BOARD_DLT_HOST_IP change the settings of the deploy role.
+policies:
+  - ./board_policy.py
+packs:
+  net: score.itf.packs.net.plugin
+  ssh: score.itf.packs.ssh.plugin
+capabilities:
+  endpoint:
+    factory: net.endpoint
+    with:
+      host: ${BOARD_HOST}
+      port: ${BOARD_SSH_PORT:-22}
+  credentials:
+    factory: net.password
+    with:
+      user: ${BOARD_USER:-root}
+      password: ${BOARD_PASSWORD:-}
+  shell: ssh.shell
+  command: ssh.exec
+  process: ssh.process
+  files: ssh.files
+  deploy:
+    factory: local.deploy
+    with:
+      archive: ${BOARD_DEPLOY}
+      root: ${BOARD_DEPLOY_DIR:-/data/score_pit}
+      runtime_dirs: ${BOARD_RUNTIME_DIRS:-/run}
+      dlt_host: ${BOARD_DLT_HOST_IP:-}
+goals:
+  - shell.open
+  - deploy.locked
+  - deploy.unpacked
+  - deploy.linked

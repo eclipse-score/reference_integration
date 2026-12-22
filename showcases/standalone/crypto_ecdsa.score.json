@@ -1,0 +1,23 @@
+{
+    "name": "Crypto ECDSA Signing",
+    "description": "Generates an ephemeral ECDSA-P256-SHA256 key pair, signs a message and verifies the signature against the original and a tampered message.",
+    "apps": [
+        {
+            "path": "/usr/bin/crypto/crypto_daemon",
+            "args": [],
+            "env": {
+                "CRYPTO_CONFIG_FILE": "/showcases/data/crypto/crypto_daemon_minimal.bin"
+            }
+        },
+        {
+            "path": "/showcases/bin/run_crypto_clients.sh",
+            "args": [
+                "/showcases/bin/crypto_ecdsa_example"
+            ],
+            "env": {
+                "MW_LOG_CONFIG_FILE": "/showcases/data/crypto/etc/logging.json"
+            },
+            "delay": 3
+        }
+    ]
+}
