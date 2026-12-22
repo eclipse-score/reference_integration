@@ -11,7 +11,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
-# Generated from known_good.json at 2026-12-14T13:15:16Z
+# Generated from known_good.json at 2026-12-16T14:07:08Z
 # Do not edit manually - use scripts/known_good/update_module_from_known_good.py --known known_good.json --output-dir-modules bazel_common
 
 bazel_dep(name = "score_crates")
@@ -21,9 +21,10 @@ single_version_override(
 )
 
 bazel_dep(name = "score_openssl")
-single_version_override(
+git_override(
     module_name = "score_openssl",
-    version = "0.2.3",
+    commit = "e8df541b319b4fc1a81006edff02ce7b1f6ae727",
+    remote = "https://github.com/etas-contrib/score_openssl.git",
 )
 
 bazel_dep(name = "score_itf")

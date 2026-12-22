@@ -11,12 +11,13 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
-# Generated from known_good.json at 2026-12-14T13:15:16Z
+# Generated from known_good.json at 2026-12-16T14:07:08Z
 # Do not edit manually - use scripts/known_good/update_module_from_known_good.py --known known_good.json --output-dir-modules bazel_common
 
 bazel_dep(name = "score_baselibs")
-single_version_override(
+git_override(
     module_name = "score_baselibs",
+    commit = "c382bc0d3fb5a1e20616f2c01cf5fa9dc9470725",
     patch_strip = 1,
     patches = [
         "//patches/baselibs:001-restore-trace-library-mock-visibility.patch",
@@ -25,7 +26,7 @@ single_version_override(
         "//patches/baselibs:005-static-analysis-contract.patch",
         "//patches/baselibs:006-maturity-preview.patch",
     ],
-    version = "0.3.0",
+    remote = "https://github.com/eclipse-score/baselibs.git",
 )
 
 bazel_dep(name = "score_communication")
@@ -106,16 +107,16 @@ single_version_override(
 )
 
 bazel_dep(name = "score_crypto")
-single_version_override(
+git_override(
     module_name = "score_crypto",
+    commit = "9a6bcacfbf9e3672919847cd3663c7f4237b98aa",
     patch_strip = 1,
     patches = [
         "//patches/crypto:001-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch",
-        "//patches/crypto:002-module-specific-quick-start-label.patch",
-        "//patches/crypto:003-expose-hashing-example.patch",
-        "//patches/crypto:004-maturity-experimental.patch",
+        "//patches/crypto:002-expose-hashing-example.patch",
+        "//patches/crypto:003-maturity-experimental.patch",
     ],
-    version = "0.1.0",
+    remote = "https://github.com/etas-contrib/score_crypto.git",
 )
 
 bazel_dep(name = "score_config_management")
