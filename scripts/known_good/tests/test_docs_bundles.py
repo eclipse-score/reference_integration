@@ -148,11 +148,10 @@ def test_no_mounts_at_all_fails():
 
 def test_generated_banner_names_the_generator():
     """The file is generated; a reader who edits it by hand must be told not to."""
-    content = generate_docs_bundles_content(
-        _known_good({"target_sw": [_module("score_logging")]}), "2026-01-01T00:00:00Z"
-    )
+    content = generate_docs_bundles_content(_known_good({"target_sw": [_module("score_logging")]}))
 
-    assert "# Generated from known_good.json at 2026-01-01T00:00:00Z" in content
+    # No timestamp: regenerating from an unchanged known_good.json must not change the file.
+    assert "# Generated from known_good.json\n" in content
     assert "Do not edit manually" in content
     assert "SPDX-License-Identifier: Apache-2.0" in content
 
