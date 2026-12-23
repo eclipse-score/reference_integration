@@ -60,6 +60,8 @@ py_itf_test(
         "@score_itf//score/itf/plugins:attribute_plugin",
     ],
     tags = [
+        # Load from parallel PITs makes the supervised apps miss their deadlines on QNX.
+        "exclusive",
         "manual",
     ],
     # The board runs ITF's native API through its target file. The other platforms use the legacy plugins above.
