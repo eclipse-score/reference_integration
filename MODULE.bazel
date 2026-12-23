@@ -44,11 +44,6 @@ include("//bazel_common:score_modules_target_sw.MODULE.bazel")
 # Score test images
 include("//bazel_common:score_images.MODULE.bazel")
 
-# Single-version locks for the deps Stage 2 collects test artifacts from (GTest, the Rust
-# test rules, the ferrocene coverage tooling). Read after the includes above so it pins the
-# versions they bring in transitively.
-include("//bazel_common:score_test_artifact_versions.MODULE.bazel")
-
 bazel_dep(name = "rules_boost", repo_name = "com_github_nelhage_rules_boost")
 archive_override(
     module_name = "rules_boost",
@@ -72,7 +67,6 @@ download_archive(
 # Implicit dependencies for score_tooling
 bazel_dep(name = "aspect_rules_lint", version = "2.5.2")
 bazel_dep(name = "buildifier_prebuilt", version = "10.2.0")
-bazel_dep(name = "score_rust_policies", version = "0.0.5")
 
 # TRLC dependency for requirements traceability
 bazel_dep(name = "trlc")
@@ -89,7 +83,5 @@ git_override(
     remote = "https://github.com/bmw-software-engineering/lobster.git",
     tag = "lobster-1.1.2",  # required by score_tooling 3.3.0
 )
-
-bazel_dep(name = "score_sbom", version = "0.1.2")
 
 include("//bazel_common:score_sbom.MODULE.bazel")
