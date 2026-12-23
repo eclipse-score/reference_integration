@@ -155,6 +155,9 @@ class Metadata:
             static_analysis: The static analyses ref_int runs on the module: "codeql" (its
                     //quality/static_analysis:codeql target) and/or "lint" (its --config=lint).
                     Empty means none; see scripts/module_tests.py list-static-analysis-modules.
+            coverage: Whether the module's unit tests run under ``bazel coverage`` with its
+                    ``llvm_cov`` config (default: True). A module whose integrated version has no
+                    coverage_tool sets false; it then runs ``bazel test`` and has no coverage report.
     """
 
     code_root_path: str = "//score/..."
@@ -168,6 +171,7 @@ class Metadata:
     test_args: list[str] = field(default_factory=lambda: [])
     dependable_element_docs: list[str] = field(default_factory=lambda: [])
     static_analysis: list[str] = field(default_factory=lambda: [])
+    coverage: bool = True
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> Metadata:
@@ -178,7 +182,13 @@ class Metadata:
 
         Returns:
                 Metadata instance
+
+        Raises:
+                ValueError: On a ``coverage`` that is not a bool.
         """
+        coverage = data.get("coverage", True)
+        if not isinstance(coverage, bool):
+            raise ValueError(f"invalid 'metadata.coverage' value {coverage!r} (expected true or false)")
         return cls(
             code_root_path=data.get("code_root_path", "//score/..."),
             extra_test_config=data.get("extra_test_config", []),
@@ -191,6 +201,7 @@ class Metadata:
             test_args=data.get("test_args", []),
             dependable_element_docs=data.get("dependable_element_docs", []),
             static_analysis=data.get("static_analysis", []),
+            coverage=coverage,
         )
 
     def to_dict(self) -> Dict[str, Any]:
@@ -214,6 +225,8 @@ class Metadata:
             **({"dependable_element_docs": self.dependable_element_docs} if self.dependable_element_docs else {}),
             # Only where set, so modules without static analysis keep their JSON unchanged.
             **({"static_analysis": self.static_analysis} if self.static_analysis else {}),
+            # Only where opted out, so modules with coverage keep their JSON unchanged.
+            **({"coverage": False} if not self.coverage else {}),
         }
 
 
@@ -234,13 +247,15 @@ class Module:
     # The entry keys this class reads; from_dict rejects any other ("patches" is the legacy
     # spelling of "bazel_patches").
     KEYS: ClassVar[frozenset[str]] = frozenset(
-        {"repo", "version", "bazel_patches", "patches", "branch", "pin_version", "docs"}
+        {"repo", "version", "display_name", "bazel_patches", "patches", "branch", "pin_version", "docs"}
     )
 
     name: str
     hash: str
     repo: str
     version: str | None = None
+    # The module's name in the release notes, where it is not derived from the key (score_time -> Time).
+    display_name: str | None = None
     bazel_patches: list[str] | None = None
     branch: str = "main"
     pin_version: bool = False
@@ -257,6 +272,8 @@ class Module:
                         - version (str): A commit hash (7-40 hex characters, pinned with
                                             git_override) or a release version (pinned with
                                             single_version_override). See parse_version.
+                        - display_name (str, optional): The module's name in the release notes;
+                                            when absent, derived from the key (score_time -> Time).
                         - bazel_patches (list[str], optional): List of patch files for Bazel
                         - branch (str, optional): Git branch name (default: main)
                         - pin_version (bool, optional): If true, module hash is not updated
@@ -286,6 +303,12 @@ class Module:
                 raise ValueError(f"Module '{name}': {', '.join(target_sw_only)} is only valid for target_sw modules")
             raise ValueError(f"Module '{name}': unknown keys: {', '.join(sorted(unknown))}")
 
+        display_name = module_data.get("display_name")
+        if "display_name" in module_data and not (isinstance(display_name, str) and display_name):
+            raise ValueError(
+                f"Module '{name}': invalid 'display_name' value {display_name!r} (expected a non-empty string)"
+            )
+
         # Support both 'bazel_patches' and legacy 'patches' keys
         bazel_patches = module_data.get("bazel_patches") or module_data.get("patches", [])
 
@@ -304,6 +327,7 @@ class Module:
             "hash": commit_hash,
             "repo": module_data.get("repo", ""),
             "version": version,
+            "display_name": display_name,
             "bazel_patches": bazel_patches if bazel_patches else None,
             "branch": module_data.get("branch", "main"),
             "pin_version": module_data.get("pin_version", False),
@@ -364,6 +388,8 @@ class Module:
                 Dictionary with module configuration
         """
         result: Dict[str, Any] = {"repo": self.repo, "version": self.ref}
+        if self.display_name:
+            result["display_name"] = self.display_name
         if self.bazel_patches:
             result["bazel_patches"] = self.bazel_patches
         if self.branch and self.branch != "main":
@@ -432,7 +458,10 @@ class TargetSwModule(Module):
         #         f"Module {name} has wildcard '*' in exclude_test_targets, which is not allowed. "
         #         "Please specify explicit test targets to exclude or remove the key if no exclusions are needed."
         #     )
-        metadata = Metadata.from_dict(metadata_data) if metadata_data is not None else Metadata()
+        try:
+            metadata = Metadata.from_dict(metadata_data) if metadata_data is not None else Metadata()
+        except ValueError as e:
+            raise ValueError(f"Module '{name}': {e}") from None
 
         sbom = module_data.get("sbom", True)
         if not isinstance(sbom, bool):

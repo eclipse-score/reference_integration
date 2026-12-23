@@ -75,6 +75,11 @@ here.
    Switching between a release and a commit changes only this value, so the
    entry's keys stay where they are. There is no ``hash`` key.
 
+``display_name`` (optional)
+   The module's name in the release notes. Absent, it is derived from the key
+   (``score_test_scenarios`` → "Test Scenarios"); set it only where that is
+   wrong, e.g. ``"Configuration Management"`` for ``score_config_management``.
+
 ``bazel_patches`` (optional)
    List of patch labels applied on top of the pinned version or commit (see
    :ref:`patches`).
@@ -127,6 +132,11 @@ here.
 ``metadata.integration_test_targets`` / ``metadata.integration_test_config``
    The module's own integration or component test suites and the extra flags
    (without ``--``) for running them from the integration; see Step 6.
+
+``metadata.coverage`` (optional, default ``true``)
+   Whether the unit tests of Step 3 run under ``bazel coverage`` and produce
+   the module's coverage report (see Step 7). Set ``false`` while the
+   integrated version has no ``coverage_tool`` support.
 
 ``metadata.dependable_element_docs``
    Labels of the module's dependable element documentation targets. Step 3

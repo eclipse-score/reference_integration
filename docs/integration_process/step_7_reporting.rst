@@ -47,14 +47,14 @@ artifact; ``test_and_docs.yml`` downloads them all and runs:
 
    python3 scripts/module_tests.py report _module_reports
 
-Coverage is measured only for the modules listed in ``COVERAGE_MODULES`` in
-`scripts/module_tests.py <https://github.com/eclipse-score/reference_integration/blob/main/scripts/module_tests.py>`_,
-i.e. modules whose integrated version uses ``coverage_tool``
-(``@score_coverage``). For them the test run is a ``bazel coverage`` with the
-module's ``llvm_cov`` configuration; the others run ``bazel test`` and appear in
-the unit-test table only. To enrol your module, provide an ``llvm_cov`` config
-and ``coverage_tool`` in your module and add it to ``COVERAGE_MODULES`` once a
-version with them is integrated.
+Coverage is measured for every ``target_sw`` module unless its
+``metadata.coverage`` in ``known_good.json`` is ``false``, i.e. for the modules
+whose integrated version uses ``coverage_tool`` (``@score_coverage``). For them
+the test run is a ``bazel coverage`` with the module's ``llvm_cov``
+configuration; the others run ``bazel test`` and appear in the unit-test table
+only. A module without ``coverage_tool`` support sets
+``"coverage": false``; provide an ``llvm_cov`` config and ``coverage_tool`` in
+your module and drop that setting once a version with them is integrated.
 
 Where the results are exported
 ------------------------------
@@ -87,11 +87,11 @@ Where the results are exported
 Component coverage in the documentation
 ---------------------------------------
 
-For every module in ``COVERAGE_MODULES``, ``scripts/module_tests.py`` uses
+For every module with coverage, ``scripts/module_tests.py`` uses
 ``--config=llvm_cov`` and exports the report through
-``@score_coverage//:generate_coverage_html``. The other modules run their unit
-tests without coverage until a version using ``coverage_tool`` is integrated;
-the script lists them as comments in ``COVERAGE_MODULES``, ready to be enabled.
+``@score_coverage//:generate_coverage_html``. The modules with
+``"coverage": false`` run their unit tests without coverage until a version
+using ``coverage_tool`` is integrated.
 
 The export uses ``COVERAGE_THRESHOLD=0`` to collect evidence without adding a
 percentage gate. It contains plain LCOV at ``coverage/coverage_report.dat`` and
