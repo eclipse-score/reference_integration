@@ -59,13 +59,16 @@ Field reference
 ``repo`` (required)
    HTTPS clone URL of the module repository.
 
-``version`` (preferred, mutually exclusive with ``hash``)
-   Release of the module in the S-CORE Bazel registry. Emits a ``bazel_dep``
-   with a ``single_version_override``.
+``version`` (required)
+   What the module is pinned to; the form of the value decides how:
 
-``hash`` (mutually exclusive with ``version``)
-   Exact commit to pin, for a module that has no suitable release yet. Emits a
-   ``bazel_dep`` with a ``git_override``.
+   * a release of the module in the S-CORE Bazel registry (preferred), e.g.
+     ``"1.2.0"``: emits a ``bazel_dep`` with a ``single_version_override``;
+   * a commit hash (7 to 40 hex characters, use the full 40), for a module that
+     has no suitable release yet: emits a ``bazel_dep`` with a ``git_override``.
+
+   Switching between a release and a commit changes only this value, so the
+   entry's keys stay where they are. There is no ``hash`` key.
 
 ``bazel_patches`` (optional)
    List of patch labels applied on top of the pinned version or commit (see

@@ -1,5 +1,5 @@
 ---
-description: "Use when adding a module to known_good.json, bumping a module's hash/version, changing a module's docs/bazel_patches/metadata, or touching the known_good workflow. Covers the mandatory regeneration step and CI checks that catch forgetting it."
+description: "Use when adding a module to known_good.json, bumping a module's version (release or commit hash), changing a module's docs/bazel_patches/metadata, or touching the known_good workflow. Covers the mandatory regeneration step and CI checks that catch forgetting it."
 applyTo: "known_good.json,scripts/known_good/**"
 ---
 
@@ -24,28 +24,29 @@ This regenerates, in one go:
 
 Then commit the regenerated files **together with** the `known_good.json` change.
 `git diff` must show changes in all affected generated files — if you changed a
-module's `docs` flag or hash and a file that should reflect it doesn't change,
+module's `docs` flag or `version` and a file that should reflect it doesn't change,
 something is wrong (see the known bug note below).
 
 ## Then refresh the Bazel lockfile
 
 Any change to a `bazel_dep` / `git_override` / `single_version_override` (new module,
-bumped hash/version) changes the resolved module graph, which requires updating
+bumped `version`) changes the resolved module graph, which requires updating
 `MODULE.bazel.lock` — see
 [module-bazel-lock.instructions.md](./module-bazel-lock.instructions.md) for that step.
 Do this **after** regenerating the `known_good.json`-derived files above, since the
 lockfile update re-resolves against the newly generated `bazel_dep`/override entries.
 
-## Bumping an existing module (hash or version)
+## Bumping an existing module
 
-- Manual edit: change `hash` (git-pinned modules) or `version` (registry modules) in
-  the module's entry, then run the regenerate command above.
+- Manual edit: change the module's `version` to a registry release (e.g. `"1.2.0"`,
+  `single_version_override`) or to a commit hash (7-40 hex characters, `git_override`);
+  the form of the value decides which. Then run the regenerate command above.
 - Automated bump to the latest Bazel registry release of every module:
   `python3 scripts/known_good/update_module_latest_release.py --apply` (pins by
   `version`; keeps a pin that is newer than the latest release).
 - To override a repo's commit programmatically before regenerating, use
   `scripts/known_good/override_known_good_repo.py` first.
-- `hash` and `version` are mutually exclusive per module entry.
+- There is no `hash` key: a module with one is rejected; pin commits via `version`.
 
 ## Checking whether a module's local patch is still needed after a bump
 

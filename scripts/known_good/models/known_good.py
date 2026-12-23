@@ -22,6 +22,13 @@ from typing import Any, Dict
 
 from .module import Module
 
+TIMESTAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
+
+
+def utc_timestamp() -> str:
+    """The current UTC time in known_good.json's timestamp format, e.g. 2026-09-28T05:39:55Z."""
+    return dt.datetime.now(dt.timezone.utc).strftime(TIMESTAMP_FORMAT)
+
 
 @dataclass
 class KnownGood:
@@ -104,7 +111,7 @@ class KnownGood:
         """
 
         # Update timestamp before writing
-        self.timestamp = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat() + "Z"
+        self.timestamp = utc_timestamp()
 
         output_json = json.dumps(self.to_dict(), indent=4, sort_keys=False) + "\n"
 

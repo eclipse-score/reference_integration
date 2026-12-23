@@ -42,7 +42,7 @@ def _tree(root: Path, bazelrc: str = "", module_rc: str = "", extra_test_config:
                     "target_sw": {
                         "score_persistency": {
                             "repo": "r",
-                            "hash": "h",
+                            "version": "1.0.0",
                             "metadata": {"extra_test_config": extra_test_config or []},
                         }
                     }

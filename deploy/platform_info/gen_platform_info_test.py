@@ -36,7 +36,7 @@ def test_lists_target_sw_modules_sorted_with_version_or_hash(tmp_path):
         {
             "modules": {
                 "target_sw": {
-                    "score_b": {"hash": "0123abcd"},
+                    "score_b": {"version": "0123abcd"},
                     "score_a": {"version": "1.0.0"},
                 },
                 "tooling": {"score_tooling": {"version": "3.0.2"}},
@@ -59,5 +59,5 @@ def test_escapes_strings_and_defaults_the_timestamp(tmp_path):
 
 
 def test_fails_for_a_module_without_version_and_hash(tmp_path):
-    with pytest.raises(SystemExit, match="score_a has neither 'version' nor 'hash'"):
+    with pytest.raises(SystemExit, match="score_a has no 'version'"):
         _generate(tmp_path, {"modules": {"target_sw": {"score_a": {"repo": "r"}}}})

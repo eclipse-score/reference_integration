@@ -15,9 +15,19 @@
 from __future__ import annotations
 
 import logging
+import re
 from dataclasses import dataclass, field
 from typing import Any, Dict, List
 from urllib.parse import urlparse
+
+# Same rule as //scripts/known_good's model: a "version" of 7-40 hex characters is a commit
+# hash (git_override), anything else a release version (single_version_override).
+COMMIT_HASH_PATTERN = re.compile(r"^[0-9a-fA-F]{7,40}$")
+
+
+def is_commit_hash(ref: str) -> bool:
+    """Whether a known_good.json ``version`` value is a commit hash rather than a release version."""
+    return bool(COMMIT_HASH_PATTERN.match(ref))
 
 
 @dataclass
@@ -49,7 +59,11 @@ class Metadata:
 
 @dataclass
 class Module:
-    """A single known-good module entry."""
+    """A single known-good module entry.
+
+    The entry's single ``version`` key is split by form into ``hash`` (a commit hash) and
+    ``version`` (a release version); at most one of them is set.
+    """
 
     name: str
     hash: str
@@ -69,14 +83,14 @@ class Module:
     @classmethod
     def from_dict(cls, name: str, data: Dict[str, Any]) -> Module:
         repo = data.get("repo", "")
-        commit_hash = data.get("hash") or data.get("commit", "")
-        version = data.get("version")
-
-        if commit_hash and version:
-            raise ValueError(
-                f"Module '{name}' has both 'hash' and 'version' set. "
-                "Use either 'hash' (git_override) or 'version' (single_version_override), not both."
-            )
+        for key in ("hash", "commit"):
+            if key in data:
+                raise ValueError(
+                    f"Module '{name}' has a '{key}' key: pin it with 'version' (a commit hash or a release)."
+                )
+        ref = data.get("version") or ""
+        commit_hash = ref if is_commit_hash(ref) else ""
+        version = None if commit_hash else ref or None
 
         bazel_patches = data.get("bazel_patches") or data.get("patches", [])
 
@@ -118,12 +132,13 @@ class Module:
             raise ValueError(f"Cannot parse owner/repo from: {self.repo}")
         return f"{parts[0]}/{parts[1]}"
 
+    @property
+    def ref(self) -> str:
+        """The pinned release version or commit hash: the entry's ``version`` value."""
+        return self.version or self.hash
+
     def to_dict(self) -> Dict[str, Any]:
-        result: Dict[str, Any] = {"repo": self.repo}
-        if self.version:
-            result["version"] = self.version
-        else:
-            result["hash"] = self.hash
+        result: Dict[str, Any] = {"repo": self.repo, "version": self.ref}
         result["metadata"] = self.metadata.to_dict()
         if self.bazel_patches:
             result["bazel_patches"] = self.bazel_patches

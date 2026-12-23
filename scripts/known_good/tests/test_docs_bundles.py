@@ -163,28 +163,28 @@ def test_generated_banner_names_the_generator():
 )
 def test_docs_parsed_from_known_good_values(value, enabled):
     """known_good.json may omit docs, or give a bool or a dict of overrides."""
-    assert Module.from_dict("score_x", {"repo": "r", "hash": "h", "docs": value}).docs.enabled == enabled
+    assert Module.from_dict("score_x", {"repo": "r", "version": "1.0.0", "docs": value}).docs.enabled == enabled
 
 
 def test_docs_key_absent_means_enabled():
-    assert Module.from_dict("score_x", {"repo": "r", "hash": "h"}).docs.enabled
+    assert Module.from_dict("score_x", {"repo": "r", "version": "1.0.0"}).docs.enabled
 
 
 def test_invalid_docs_value_is_rejected():
     with pytest.raises(ValueError, match="Invalid 'docs' value"):
-        Module.from_dict("score_x", {"repo": "r", "hash": "h", "docs": "yes"})
+        Module.from_dict("score_x", {"repo": "r", "version": "1.0.0", "docs": "yes"})
 
 
 def test_unknown_docs_key_is_rejected():
     """A typo like 'mount' instead of 'mount_at' would otherwise be silently ignored."""
     with pytest.raises(ValueError, match="Unknown keys in 'docs': mount"):
-        Module.from_dict("score_x", {"repo": "r", "hash": "h", "docs": {"mount": "modules/x"}})
+        Module.from_dict("score_x", {"repo": "r", "version": "1.0.0", "docs": {"mount": "modules/x"}})
 
 
 @pytest.mark.parametrize("value", [None, False, {"mount_at": "modules/x"}])
 def test_docs_survives_a_round_trip(value):
     """Scripts that rewrite known_good.json must not drop or invent a docs entry."""
-    data = {"repo": "r", "hash": "h"}
+    data = {"repo": "r", "version": "1.0.0"}
     if value is not None:
         data["docs"] = value
 

@@ -36,7 +36,7 @@ class TestGenerateReportStructure:
 
     def test_contains_timestamp(self, minimal_known_good):
         html = generate_report(minimal_known_good, TEMPLATE_DIR)
-        assert "2026-01-01T00:00:00+00:00Z" in html
+        assert "2026-01-01T00:00:00Z" in html
 
     def test_contains_module_json(self, minimal_known_good):
         html = generate_report(minimal_known_good, TEMPLATE_DIR)
@@ -60,7 +60,7 @@ class TestGenerateReportStructure:
         assert entry["group"] == "target_sw"
         assert entry["repo"] == "https://github.com/eclipse-score/baselibs.git"
         assert entry["owner_repo"] == "eclipse-score/baselibs"
-        assert entry["hash"] == "abc123def456abc123def456abc123def456abc123"
+        assert entry["hash"] == "abc123def456abc123def456abc123def456abcd"
         assert entry["branch"] == "main"
         assert entry["version"] is None
 
@@ -166,7 +166,7 @@ class TestGenerateReportEdgeCases:
             "score_crates",
             {
                 "repo": "https://github.com/eclipse-score/score-crates.git",
-                "hash": "deadbeef",
+                "version": "deadbeef",
             },
         )
         kg = KnownGood(modules={"tooling": {"score_crates": module}}, timestamp="")
@@ -180,7 +180,7 @@ class TestGenerateReportEdgeCases:
             "custom_mod",
             {
                 "repo": "https://gitlab.com/some/repo.git",
-                "hash": "abc",
+                "version": "1.0.0",
             },
         )
         kg = KnownGood(modules={"g": {"custom_mod": module}}, timestamp="")

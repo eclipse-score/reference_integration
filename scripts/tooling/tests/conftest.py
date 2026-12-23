@@ -27,11 +27,11 @@ MINIMAL_JSON = {
         "target_sw": {
             "score_baselibs": {
                 "repo": "https://github.com/eclipse-score/baselibs.git",
-                "hash": "abc123",
+                "version": "abc1234",
             }
         }
     },
-    "timestamp": "2026-01-01T00:00:00+00:00Z",
+    "timestamp": "2026-01-01T00:00:00Z",
 }
 
 FULL_JSON = {
@@ -39,7 +39,7 @@ FULL_JSON = {
         "target_sw": {
             "score_baselibs": {
                 "repo": "https://github.com/eclipse-score/baselibs.git",
-                "hash": "158fe6a7b791c58f6eac5f7e4662b8db0cf9ac6e",
+                "version": "158fe6a7b791c58f6eac5f7e4662b8db0cf9ac6e",
                 "bazel_patches": ["//patches/baselibs:003-acl-fixes-for-aarch64.patch"],
                 "metadata": {
                     "extra_test_config": [
@@ -57,22 +57,22 @@ FULL_JSON = {
             },
             "score_persistency": {
                 "repo": "https://github.com/eclipse-score/persistency.git",
-                "hash": "438bf9b5c447fd41ad43b321679dd3d1b3a6c737",
+                "version": "438bf9b5c447fd41ad43b321679dd3d1b3a6c737",
                 "metadata": {"code_root_path": "//src/..."},
             },
         },
         "tooling": {
             "score_crates": {
                 "repo": "https://github.com/eclipse-score/score-crates.git",
-                "hash": "90539da0fd3e7e23e01f2b4de1679f7dfadd3b6b",
+                "version": "90539da0fd3e7e23e01f2b4de1679f7dfadd3b6b",
             },
             "score_itf": {
                 "repo": "https://github.com/eclipse-score/itf.git",
-                "hash": "44c75debab696a9c967455110a2c32f201159cdd",
+                "version": "44c75debab696a9c967455110a2c32f201159cdd",
             },
         },
     },
-    "timestamp": "2026-01-01T00:00:00+00:00Z",
+    "timestamp": "2026-01-01T00:00:00Z",
 }
 
 KNOWN_GOOD_JSON = Path(__file__).parents[3] / "known_good.json"
@@ -94,13 +94,13 @@ def make_known_good(**overrides) -> KnownGood:
     """
     module_data = {
         "repo": "https://github.com/eclipse-score/baselibs.git",
-        "hash": "abc123def456abc123def456abc123def456abc123",
+        "version": "abc123def456abc123def456abc123def456abcd",
         **overrides,
     }
     module = Module.from_dict("score_baselibs", module_data)
     return KnownGood(
         modules={"target_sw": {"score_baselibs": module}},
-        timestamp="2026-01-01T00:00:00+00:00Z",
+        timestamp="2026-01-01T00:00:00Z",
     )
 
 
@@ -143,14 +143,14 @@ def multi_group_known_good() -> KnownGood:
         "score_baselibs",
         {
             "repo": "https://github.com/eclipse-score/baselibs.git",
-            "hash": "aaa",
+            "version": "aaaaaaa",
         },
     )
     m2 = Module.from_dict(
         "score_crates",
         {
             "repo": "https://github.com/eclipse-score/score-crates.git",
-            "hash": "bbb",
+            "version": "bbbbbbb",
         },
     )
     return KnownGood(
@@ -158,7 +158,7 @@ def multi_group_known_good() -> KnownGood:
             "target_sw": {"score_baselibs": m1},
             "tooling": {"score_crates": m2},
         },
-        timestamp="2026-02-01T00:00:00+00:00Z",
+        timestamp="2026-02-01T00:00:00Z",
     )
 
 

@@ -15,9 +15,42 @@
 from __future__ import annotations
 
 import logging
+import re
 from dataclasses import dataclass, field
 from typing import Any, Dict, List
 from urllib.parse import urlparse
+
+# A known_good.json "version" of 7-40 hex characters is a commit hash (pinned with
+# git_override); anything else is a release version (pinned with single_version_override).
+COMMIT_HASH_PATTERN = re.compile(r"^[0-9a-fA-F]{7,40}$")
+
+
+def is_commit_hash(ref: str) -> bool:
+    """Whether a known_good.json ``version`` value is a commit hash rather than a release version."""
+    return bool(COMMIT_HASH_PATTERN.match(ref))
+
+
+def parse_version(name: str, data: dict[str, Any]) -> tuple[str, str | None]:
+    """Split a module entry's ``version`` into ``(commit_hash, release_version)``.
+
+    ``version`` holds either a commit hash or a release version; which one is detected
+    from its form (see is_commit_hash). Exactly one of the returned values is set, or
+    neither when the entry has no ``version``. A ``hash`` or ``commit`` key is rejected.
+
+    Args:
+            name: The module name, for error messages
+            data: The module's known_good.json entry
+
+    Returns:
+            (commit_hash, release_version); commit_hash is "" when not a hash pin
+    """
+    for key in ("hash", "commit"):
+        if key in data:
+            raise ValueError(f"Module '{name}' has a '{key}' key: pin it with 'version' (a commit hash or a release).")
+    ref = data.get("version") or ""
+    if ref and is_commit_hash(ref):
+        return ref, None
+    return "", ref or None
 
 
 @dataclass
@@ -183,6 +216,13 @@ class Metadata:
 
 @dataclass
 class Module:
+    """A known_good.json module entry.
+
+    The entry's single ``version`` key is split by form into ``hash`` (a commit hash) and
+    ``version`` (a release version); at most one of them is set, and to_dict writes
+    whichever is set back to ``version``.
+    """
+
     name: str
     hash: str
     repo: str
@@ -201,8 +241,9 @@ class Module:
                 name: The module name
                 module_data: Dictionary containing module configuration with keys:
                         - repo (str): Repository URL
-                        - hash or commit (str): Commit hash
-                        - version (str, optional): Module version (when present, hash is ignored)
+                        - version (str): A commit hash (7-40 hex characters, pinned with
+                                            git_override) or a release version (pinned with
+                                            single_version_override). See parse_version.
                         - bazel_patches (list[str], optional): List of patch files for Bazel
                         - metadata (dict, optional): Metadata configuration
                                 Example: {
@@ -223,15 +264,7 @@ class Module:
                 Module instance
         """
         repo = module_data.get("repo", "")
-        # Support both 'hash' and 'commit' keys
-        commit_hash = module_data.get("hash") or module_data.get("commit", "")
-        version = module_data.get("version")
-
-        if commit_hash and version:
-            raise ValueError(
-                f"Module '{name}' has both 'hash' and 'version' set. "
-                "Use either 'hash' (git_override) or 'version' (single_version_override), not both."
-            )
+        commit_hash, version = parse_version(name, module_data)
         # Support both 'bazel_patches' and legacy 'patches' keys
         bazel_patches = module_data.get("bazel_patches") or module_data.get("patches", [])
 
@@ -311,17 +344,18 @@ class Module:
 
         return f"{parts[0]}/{parts[1]}"
 
+    @property
+    def ref(self) -> str:
+        """The pinned release version or commit hash: the entry's ``version`` value."""
+        return self.version or self.hash
+
     def to_dict(self) -> Dict[str, Any]:
         """Convert Module instance to dictionary representation for JSON output.
 
         Returns:
                 Dictionary with module configuration
         """
-        result: Dict[str, Any] = {"repo": self.repo}
-        if self.version:
-            result["version"] = self.version
-        else:
-            result["hash"] = self.hash
+        result: Dict[str, Any] = {"repo": self.repo, "version": self.ref}
         result["metadata"] = self.metadata.to_dict()
         if self.bazel_patches:
             result["bazel_patches"] = self.bazel_patches

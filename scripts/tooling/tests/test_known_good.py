@@ -29,7 +29,7 @@ class TestLoadKnownGood:
     def test_timestamp_is_string(self, minimal_json_file: Path):
         result = load_known_good(minimal_json_file)
         assert isinstance(result.timestamp, str)
-        assert result.timestamp == "2026-01-01T00:00:00+00:00Z"
+        assert result.timestamp == "2026-01-01T00:00:00Z"
 
     def test_modules_is_dict_of_dicts(self, minimal_json_file: Path):
         result = load_known_good(minimal_json_file)
@@ -56,7 +56,7 @@ class TestLoadKnownGood:
     def test_module_field_values(self, minimal_json_file: Path):
         m = load_known_good(minimal_json_file).modules["target_sw"]["score_baselibs"]
         assert m.name == "score_baselibs"
-        assert m.hash == "abc123"
+        assert m.hash == "abc1234"
         assert m.repo == "https://github.com/eclipse-score/baselibs.git"
         assert m.branch == "main"
         assert m.pin_version is False
@@ -136,6 +136,30 @@ class TestLoadKnownGoodFullFile:
 
 
 # ---------------------------------------------------------------------------
+# The single "version" key: commit hash or release version
+# ---------------------------------------------------------------------------
+
+
+class TestVersionKey:
+    SHA = "158fe6a7b791c58f6eac5f7e4662b8db0cf9ac6e"
+
+    def test_commit_hash_version_is_a_hash_pin(self):
+        m = Module.from_dict("mod", {"repo": "https://github.com/a/b.git", "version": self.SHA})
+        assert (m.hash, m.version) == (self.SHA, None)
+
+    def test_release_version_is_a_release_pin(self):
+        m = Module.from_dict("mod", {"repo": "https://github.com/a/b.git", "version": "1.2.0"})
+        assert (m.hash, m.version) == ("", "1.2.0")
+
+    def test_both_pins_are_written_as_version(self):
+        by_hash = Module.from_dict("mod", {"repo": "r", "version": self.SHA}).to_dict()
+        by_release = Module.from_dict("mod", {"repo": "r", "version": "1.2.0"}).to_dict()
+        assert (by_hash["version"], by_release["version"]) == (self.SHA, "1.2.0")
+        assert list(by_hash) == list(by_release)
+        assert "hash" not in by_hash
+
+
+# ---------------------------------------------------------------------------
 # Metadata defaults
 # ---------------------------------------------------------------------------
 
@@ -143,7 +167,7 @@ class TestLoadKnownGoodFullFile:
 class TestMetadataDefaults:
     def test_defaults_when_metadata_key_absent(self, tmp_path: Path):
         data = {
-            "modules": {"g": {"mod": {"repo": "https://github.com/a/b.git", "hash": "deadbeef"}}},
+            "modules": {"g": {"mod": {"repo": "https://github.com/a/b.git", "version": "deadbeef"}}},
             "timestamp": "",
         }
         p = tmp_path / "kg.json"
@@ -160,7 +184,7 @@ class TestMetadataDefaults:
                 "g": {
                     "mod": {
                         "repo": "https://github.com/a/b.git",
-                        "hash": "deadbeef",
+                        "version": "deadbeef",
                         "metadata": {
                             "code_root_path": "//src/...",
                             "extra_test_config": ["//flag:val"],
@@ -204,22 +228,15 @@ class TestLoadKnownGoodErrors:
         with pytest.raises(ValueError, match="modules"):
             load_known_good(p)
 
-    def test_hash_and_version_both_set_raises(self, tmp_path: Path):
+    @pytest.mark.parametrize("key", ["hash", "commit"])
+    def test_hash_key_is_rejected(self, tmp_path: Path, key: str):
         data = {
-            "modules": {
-                "g": {
-                    "mod": {
-                        "repo": "https://github.com/a/b.git",
-                        "hash": "abc",
-                        "version": "1.0.0",
-                    }
-                }
-            },
+            "modules": {"g": {"mod": {"repo": "https://github.com/a/b.git", key: "deadbeef"}}},
             "timestamp": "",
         }
         p = tmp_path / "kg.json"
         p.write_text(json.dumps(data))
-        with pytest.raises(ValueError, match="both 'hash' and 'version'"):
+        with pytest.raises(ValueError, match=f"'{key}' key"):
             load_known_good(p)
 
     def test_bazel_patches_are_list(self, minimal_json_file: Path):

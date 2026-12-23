@@ -77,6 +77,8 @@ DEPENDABLE_ELEMENT_LABELS = {
     "dependable_element_memory_shared": "Shared Memory",
 }
 DEPENDABLE_ELEMENT_TITLE = "Dependable element: "
+# A known_good.json "version" of this form is a commit hash, anything else a release version.
+COMMIT_HASH = re.compile(r"^[0-9a-fA-F]{7,40}$")
 # Module maturity classification shown in the architecture diagram.
 DR_003_URL = "https://github.com/eclipse-score/score/blob/main/docs/design_decisions/strategy/DR-003-strat.md"
 EMPTY_CELL = "---"
@@ -341,7 +343,11 @@ def resolve(key: str, module: dict, cache: dict[str, dict[str, str]]) -> Entry:
     tags = remote_tags(repo, cache)
     name = DISPLAY_NAMES.get(key) or key.removeprefix("score_").replace("_", " ").title()
 
-    version = module.get("version")
+    # "version" is a release version or a commit hash.
+    version = module.get("version") or ""
+    commit = ""
+    if COMMIT_HASH.match(version):
+        version, commit = "", version
     published = tuple(module.get("metadata", {}).get("dependable_element_docs", ()))
     if version:
         tag = next((c for c in (f"v{version}", version) if c in tags), None)
@@ -350,7 +356,6 @@ def resolve(key: str, module: dict, cache: dict[str, dict[str, str]]) -> Entry:
             tag = f"v{version}"
         return Entry(key, name, repo_url, tag, tag, version, published_elements=published)
 
-    commit = module["hash"]
     matches = sorted((t for t, c in tags.items() if c == commit), key=_version_key)
     # A hash pin is not a registry release, even if a tag points at the commit.
     return Entry(

@@ -40,13 +40,13 @@ from typing import Dict, List, Optional
 # Importable both as a package module (from the tests and the py_library) and runnable as a
 # plain script from the repo root, which is how CI invokes it.
 try:
-    from known_good.models import Module
+    from known_good.models import Module, is_commit_hash
     from known_good.models.known_good import KnownGood, load_known_good
 except ImportError:
     _HERE = str(Path(__file__).resolve().parent)
     if _HERE not in sys.path:
         sys.path.insert(0, _HERE)
-    from models import Module  # noqa: E402
+    from models import Module, is_commit_hash  # noqa: E402
     from models.known_good import KnownGood, load_known_good  # noqa: E402
 
 # Configure logging
@@ -83,7 +83,7 @@ def generate_git_override_blocks(modules: List[Module], repo_commit_dict: Dict[s
         patch_strip_line = "    patch_strip = 1,\n" if patches_lines else ""
 
         if module.version:
-            # If version is provided, use bazel_dep with single_version_override
+            # A release version: bazel_dep with single_version_override
             block = (
                 f'bazel_dep(name = "{module.name}")\n'
                 "single_version_override(\n"
@@ -103,8 +103,8 @@ def generate_git_override_blocks(modules: List[Module], repo_commit_dict: Dict[s
                 )
                 continue
 
-            # Validate commit hash format (7-40 hex characters)
-            if not re.match(r"^[a-fA-F0-9]{7,40}$", commit):
+            # An override from the command line must be a commit hash as well
+            if not is_commit_hash(commit):
                 logging.warning(
                     "Skipping module %s with invalid commit hash: %s",
                     module.name,
@@ -112,7 +112,7 @@ def generate_git_override_blocks(modules: List[Module], repo_commit_dict: Dict[s
                 )
                 continue
 
-            # If no version, use bazel_dep with git_override
+            # A commit hash: bazel_dep with git_override
             # Only include patch_strip if there are patches to apply
             block = (
                 f'bazel_dep(name = "{module.name}")\n'
