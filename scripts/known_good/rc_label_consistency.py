@@ -12,10 +12,10 @@
 # *******************************************************************************
 """Offline guard: ref_int must name one build setting by exactly one label.
 
-ref_int sets the same build settings from three places (root ``.bazelrc``,
-``ci/stage2/module.bazelrc``, ``metadata.extra_test_config``). When a setting relocates
-upstream, a stale label fails at *option loading* — before any layered config can override
-it — surfacing as an unrelated-looking Stage-2 failure.
+ref_int sets the same build settings from two places (root ``.bazelrc`` for its own build,
+``metadata.extra_test_config`` for each module's tests). When a setting relocates upstream, a
+stale label fails at *option loading* — before any layered config can override it — surfacing
+as an unrelated-looking build or module-test failure.
 
 Rule: within one repo, a setting's basename must resolve to a single package path. Two repos
 may own a same-named setting (both score_baselibs and score_logging define
@@ -35,7 +35,7 @@ from pathlib import Path
 REF_INT_ROOT = Path(__file__).resolve().parent.parent.parent
 
 # Only sources ref_int owns; a module's own .bazelrc is fixed by a patch instead.
-RC_FILES = (Path(".bazelrc"), Path("ci/stage2/module.bazelrc"))
+RC_FILES = (Path(".bazelrc"),)
 KNOWN_GOOD = Path("known_good.json")
 
 # ``--@repo//pkg/path:setting=value`` or the repo-relative ``--//pkg:setting=value``.
@@ -119,7 +119,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 1
 
-    print("Build-setting labels are consistent across .bazelrc, ci/stage2/module.bazelrc and known_good.json")
+    print("Build-setting labels are consistent across .bazelrc and known_good.json")
     return 0
 
 
