@@ -51,11 +51,9 @@ single_version_override(
     version = "0.68.2-score",
 )
 
-# Ferrocene coverage tooling behind those .profraw files.
-single_version_override(
-    module_name = "score_toolchains_rust",
-    version = "0.10.0",
-)
+# Ferrocene coverage tooling behind those .profraw files: score_toolchains_rust is pinned the same
+# way (single_version_override) as a tooling module of known_good.json, in
+# bazel_common/score_modules_tooling.MODULE.bazel.
 
 # Workaround: libpfm 4.11.0.bcr.1 (pulled in by google_benchmark 1.9.5) downloads from the defunct
 # netcologne.dl.sourceforge.net mirror; 4.11.0.bcr.2 uses downloads.sourceforge.net.

@@ -226,6 +226,9 @@ DISPLAY_NAMES = {
     "score_crates": "Crates",
     "score_bazel_cpp_toolchains": "Bazel CPP Toolchain",
     "score_bazel_platforms": "Bazel Platforms",
+    "score_toolchains_rust": "Rust Toolchains",
+    "score_rust_policies": "Rust Policies",
+    "score_sbom": "SBOM Tool",
 }
 
 
