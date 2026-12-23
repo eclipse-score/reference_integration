@@ -522,14 +522,14 @@ artifact; <code class="docutils literal notranslate"><span class="pre">test_and_
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>scripts/module_tests.py<span class="w"> </span>report<span class="w"> </span>_module_reports
 </pre></div>
 </div>
-<p>Coverage is measured only for the modules listed in <code class="docutils literal notranslate"><span class="pre">COVERAGE_MODULES</span></code> in
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/scripts/module_tests.py">scripts/module_tests.py</a>,
-i.e. modules whose integrated version uses <code class="docutils literal notranslate"><span class="pre">coverage_tool</span></code>
-(<code class="docutils literal notranslate"><span class="pre">&#64;score_coverage</span></code>). For them the test run is a <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">coverage</span></code> with the
-module’s <code class="docutils literal notranslate"><span class="pre">llvm_cov</span></code> configuration; the others run <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">test</span></code> and appear in
-the unit-test table only. To enrol your module, provide an <code class="docutils literal notranslate"><span class="pre">llvm_cov</span></code> config
-and <code class="docutils literal notranslate"><span class="pre">coverage_tool</span></code> in your module and add it to <code class="docutils literal notranslate"><span class="pre">COVERAGE_MODULES</span></code> once a
-version with them is integrated.</p>
+<p>Coverage is measured for every <code class="docutils literal notranslate"><span class="pre">target_sw</span></code> module unless its
+<code class="docutils literal notranslate"><span class="pre">metadata.coverage</span></code> in <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> is <code class="docutils literal notranslate"><span class="pre">false</span></code>, i.e. for the modules
+whose integrated version uses <code class="docutils literal notranslate"><span class="pre">coverage_tool</span></code> (<code class="docutils literal notranslate"><span class="pre">&#64;score_coverage</span></code>). For them
+the test run is a <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">coverage</span></code> with the module’s <code class="docutils literal notranslate"><span class="pre">llvm_cov</span></code>
+configuration; the others run <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">test</span></code> and appear in the unit-test table
+only. A module without <code class="docutils literal notranslate"><span class="pre">coverage_tool</span></code> support sets
+<code class="docutils literal notranslate"><span class="pre">&quot;coverage&quot;:</span> <span class="pre">false</span></code>; provide an <code class="docutils literal notranslate"><span class="pre">llvm_cov</span></code> config and <code class="docutils literal notranslate"><span class="pre">coverage_tool</span></code> in
+your module and drop that setting once a version with them is integrated.</p>
 </section>
 <section id="where-the-results-are-exported">
 <h2><span class="section-number">7.2. </span>Where the results are exported<a class="headerlink" href="#where-the-results-are-exported" title="Link to this heading">#</a></h2>
@@ -561,11 +561,11 @@ so failed targets and the tables are visible directly on the workflow run.</p></
 </section>
 <section id="component-coverage-in-the-documentation">
 <h2><span class="section-number">7.3. </span>Component coverage in the documentation<a class="headerlink" href="#component-coverage-in-the-documentation" title="Link to this heading">#</a></h2>
-<p>For every module in <code class="docutils literal notranslate"><span class="pre">COVERAGE_MODULES</span></code>, <code class="docutils literal notranslate"><span class="pre">scripts/module_tests.py</span></code> uses
+<p>For every module with coverage, <code class="docutils literal notranslate"><span class="pre">scripts/module_tests.py</span></code> uses
 <code class="docutils literal notranslate"><span class="pre">--config=llvm_cov</span></code> and exports the report through
-<code class="docutils literal notranslate"><span class="pre">&#64;score_coverage//:generate_coverage_html</span></code>. The other modules run their unit
-tests without coverage until a version using <code class="docutils literal notranslate"><span class="pre">coverage_tool</span></code> is integrated;
-the script lists them as comments in <code class="docutils literal notranslate"><span class="pre">COVERAGE_MODULES</span></code>, ready to be enabled.</p>
+<code class="docutils literal notranslate"><span class="pre">&#64;score_coverage//:generate_coverage_html</span></code>. The modules with
+<code class="docutils literal notranslate"><span class="pre">&quot;coverage&quot;:</span> <span class="pre">false</span></code> run their unit tests without coverage until a version
+using <code class="docutils literal notranslate"><span class="pre">coverage_tool</span></code> is integrated.</p>
 <p>The export uses <code class="docutils literal notranslate"><span class="pre">COVERAGE_THRESHOLD=0</span></code> to collect evidence without adding a
 percentage gate. It contains plain LCOV at <code class="docutils literal notranslate"><span class="pre">coverage/coverage_report.dat</span></code> and
 the detailed HTML report. Source paths are translated to the reference
