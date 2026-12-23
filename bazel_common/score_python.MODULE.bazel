@@ -30,6 +30,7 @@ pip.parse(
 )
 use_repo(pip, "pip_score_venv_test")
 
+# Python environment for the reference integration tooling scripts.
 pip.parse(
     envsubst = ["PIP_INDEX_URL"],
     extra_pip_args = ["--index-url=${PIP_INDEX_URL:-https://pypi.org/simple/}"],
