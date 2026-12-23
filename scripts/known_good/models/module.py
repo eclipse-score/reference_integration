@@ -17,7 +17,7 @@ from __future__ import annotations
 import logging
 import re
 from dataclasses import dataclass, field
-from typing import Any, Dict, List
+from typing import Any, ClassVar, Dict, List
 from urllib.parse import urlparse
 
 # A known_good.json "version" of 7-40 hex characters is a commit hash (pinned with
@@ -57,74 +57,77 @@ def parse_version(name: str, data: dict[str, Any]) -> tuple[str, str | None]:
 class Docs:
     """How a module's documentation bundle is mounted into the ref_int docs site.
 
-    Every module is mounted by default: a module that calls docs-as-code's ``docs()``
-    macro automatically exposes a public ``//:docs_bundle``, and the integration wants
-    that documentation in the combined site. A module that does not expose one (it has
-    no ``docs()`` call, or its root package cannot be loaded from ref_int's graph) must
-    opt out with ``"docs": false``, otherwise the docs build fails on a missing target.
+    The known_good.json ``docs`` value is an object, ``{"enabled", "bundle", "mount_at"}``,
+    each key optional; an absent ``docs`` is the same as ``{}``. There is no bool or null
+    shorthand: ``null`` cannot be told apart from an absent key by most readers
+    (``dict.get``, jq), so it could not mean "disabled".
+
+    Docs are mounted by default: a module that calls docs-as-code's ``docs()`` macro
+    automatically exposes a public ``//:docs_bundle``, and the integration wants that
+    documentation in the combined site. One that does not expose one (it has no ``docs()``
+    call, or its root package cannot be loaded from ref_int's graph) must opt out with
+    ``{"enabled": false}``, otherwise the docs build fails on a missing target. A module
+    class may change the default (Module.DOCS_DEFAULT); ToolingModule does.
 
     Attributes:
             enabled: Whether the module's bundle is mounted (default: True).
             bundle: Bundle label. Defaults to ``@<module_name>//:docs_bundle``.
             mount_at: Site path to mount at. Defaults to ``<section>/<module_name>``,
                     where the section is derived from the module's known_good group.
-            attach_to: Optional document to attach the bundle to; passed through to
-                    ``docs()``, which defaults it to the mount_at parent's index.
     """
+
+    KEYS: ClassVar[tuple[str, ...]] = ("enabled", "bundle", "mount_at")
 
     enabled: bool = True
     bundle: str | None = None
     mount_at: str | None = None
-    attach_to: str | None = None
 
     @classmethod
-    def from_value(cls, value: Any) -> Docs:
-        """Create a Docs instance from a known_good.json ``docs`` value.
-
-        Accepts the key being absent (``None``), a bool, or a dict of overrides:
-        ``{"bundle": ..., "mount_at": ..., "attach_to": ...}``.
+    def from_value(cls, value: Any, default: bool = True) -> Docs:
+        """Create a Docs instance from a module's known_good.json ``docs`` value.
 
         Args:
-                value: Raw value of the module's ``docs`` key.
+                value: The ``docs`` value; call only when the key is present.
+                default: The ``enabled`` used when the object has none (Module.DOCS_DEFAULT).
 
         Returns:
                 Docs instance
-        """
-        if value is None or value is True:
-            return cls()
-        if value is False:
-            return cls(enabled=False)
-        if isinstance(value, dict):
-            unknown = set(value) - {"bundle", "mount_at", "attach_to"}
-            if unknown:
-                raise ValueError(f"Unknown keys in 'docs': {', '.join(sorted(unknown))}")
-            return cls(
-                enabled=True,
-                bundle=value.get("bundle"),
-                mount_at=value.get("mount_at"),
-                attach_to=value.get("attach_to"),
-            )
-        raise ValueError(f"Invalid 'docs' value {value!r} (expected false, true or an object)")
 
-    def to_value(self) -> Any:
-        """Convert to the known_good.json ``docs`` value, or None when it is the default.
+        Raises:
+                ValueError: On a value that is not an object, an unknown key, a value of the
+                        wrong type, or a bundle/mount_at override on docs that are not mounted.
+        """
+        if not isinstance(value, dict):
+            raise ValueError(f"invalid 'docs' value {value!r} (expected an object: {{{', '.join(cls.KEYS)}}})")
+        unknown = set(value) - set(cls.KEYS)
+        if unknown:
+            raise ValueError(f"Unknown keys in 'docs': {', '.join(sorted(unknown))}")
+        for key, expected in (("enabled", bool), ("bundle", str), ("mount_at", str)):
+            if key in value and not isinstance(value[key], expected):
+                raise ValueError(f"invalid 'docs.{key}' value {value[key]!r} (expected {expected.__name__})")
+
+        docs = cls(enabled=value.get("enabled", default), bundle=value.get("bundle"), mount_at=value.get("mount_at"))
+        if not docs.enabled and (docs.bundle or docs.mount_at):
+            raise ValueError("'docs' overrides docs that are not mounted: set \"enabled\": true, or drop the override")
+        return docs
+
+    def to_value(self, default: bool = True) -> Dict[str, Any] | None:
+        """Convert to the known_good.json ``docs`` value: only what differs from the defaults.
+
+        Args:
+                default: The ``enabled`` that is not written (Module.DOCS_DEFAULT).
 
         Returns:
-                False when disabled, a dict of overrides when any is set, else None so
-                the key is omitted for the (default) plain-mounted case.
+                The object, or None so the key is omitted when everything is a default.
         """
-        if not self.enabled:
-            return False
-        overrides = {
-            key: value
-            for key, value in (
-                ("bundle", self.bundle),
-                ("mount_at", self.mount_at),
-                ("attach_to", self.attach_to),
-            )
-            if value is not None
-        }
-        return overrides or None
+        value: Dict[str, Any] = {}
+        if self.enabled != default:
+            value["enabled"] = self.enabled
+        if self.bundle is not None:
+            value["bundle"] = self.bundle
+        if self.mount_at is not None:
+            value["mount_at"] = self.mount_at
+        return value or None
 
 
 @dataclass
@@ -216,26 +219,36 @@ class Metadata:
 
 @dataclass
 class Module:
-    """A known_good.json module entry.
+    """A known_good.json module entry: the keys every group's entries share.
 
     The entry's single ``version`` key is split by form into ``hash`` (a commit hash) and
     ``version`` (a release version); at most one of them is set, and to_dict writes
-    whichever is set back to ``version``.
+    whichever is set back to ``version``. Each group has its subclass: ``target_sw``
+    entries are TargetSwModules, ``tooling`` entries ToolingModules.
     """
+
+    # Whether the module's docs are mounted when its entry sets no "docs.enabled": the base
+    # behaviour is mounted (see Docs); a subclass may opt its group out by default.
+    DOCS_DEFAULT: ClassVar[bool] = True
+
+    # The entry keys this class reads; from_dict rejects any other ("patches" is the legacy
+    # spelling of "bazel_patches").
+    KEYS: ClassVar[frozenset[str]] = frozenset(
+        {"repo", "version", "bazel_patches", "patches", "branch", "pin_version", "docs"}
+    )
 
     name: str
     hash: str
     repo: str
     version: str | None = None
     bazel_patches: list[str] | None = None
-    metadata: Metadata = field(default_factory=Metadata)
     branch: str = "main"
     pin_version: bool = False
     docs: Docs = field(default_factory=Docs)
 
     @classmethod
     def from_dict(cls, name: str, module_data: Dict[str, Any]) -> Module:
-        """Create a Module instance from a dictionary representation.
+        """Create an instance from a known_good.json module entry.
 
         Args:
                 name: The module name
@@ -245,72 +258,67 @@ class Module:
                                             git_override) or a release version (pinned with
                                             single_version_override). See parse_version.
                         - bazel_patches (list[str], optional): List of patch files for Bazel
-                        - metadata (dict, optional): Metadata configuration
-                                Example: {
-                                        "code_root_path": "path/to/code/root",
-                                        "extra_test_config": [""],
-                                        "exclude_test_targets": [""],
-                                        "langs": ["cpp", "rust"]
-                                }
-                                If not present, uses default Metadata values.
                         - branch (str, optional): Git branch name (default: main)
                         - pin_version (bool, optional): If true, module hash is not updated
                                             to latest HEAD by update scripts (default: false)
-                        - docs (bool | dict, optional): Documentation mount for the combined
-                                            docs site. Mounted by default; use false for a
-                                            module that exposes no //:docs_bundle. See Docs.
+                        - docs (dict, optional): Documentation mount for the combined docs
+                                            site, {"enabled", "bundle", "mount_at"}; "enabled"
+                                            defaults to cls.DOCS_DEFAULT. See Docs.
+                        plus, for a TargetSwModule, its own keys (see there).
 
         Returns:
-                Module instance
+                Instance of cls
+
+        Raises:
+                ValueError: On a key cls does not read, or an invalid value.
         """
-        repo = module_data.get("repo", "")
+        return cls(**cls._fields_from_dict(name, module_data))
+
+    @classmethod
+    def _fields_from_dict(cls, name: str, module_data: Dict[str, Any]) -> Dict[str, Any]:
+        """The constructor arguments for the base keys of a module entry, validated."""
         commit_hash, version = parse_version(name, module_data)
+
+        unknown = set(module_data) - cls.KEYS
+        if unknown:
+            target_sw_only = sorted(unknown & TargetSwModule.KEYS)
+            if target_sw_only:
+                raise ValueError(f"Module '{name}': {', '.join(target_sw_only)} is only valid for target_sw modules")
+            raise ValueError(f"Module '{name}': unknown keys: {', '.join(sorted(unknown))}")
+
         # Support both 'bazel_patches' and legacy 'patches' keys
         bazel_patches = module_data.get("bazel_patches") or module_data.get("patches", [])
 
-        # Parse metadata - if not present or is None/empty dict, use defaults
-        metadata_data = module_data.get("metadata")
-        if metadata_data is not None:
-            metadata = Metadata.from_dict(metadata_data)
-            # Enable once we are able to remove '*' in known_good.json
-            # if any("*" in target for target in metadata.exclude_test_targets):
-            #     raise Exception(
-            #         f"Module {name} has wildcard '*' in exclude_test_targets, which is not allowed. "
-            #         "Please specify explicit test targets to exclude or remove the key if no exclusions are needed."
-            #     )
-        else:
-            # If metadata key is missing, create with defaults
-            metadata = Metadata()
-
-        branch = module_data.get("branch", "main")
-        pin_version = module_data.get("pin_version", False)
-
         try:
-            docs = Docs.from_value(module_data.get("docs"))
+            # "docs" in module_data, not .get(): a null "docs" is an error, not an absent key.
+            docs = (
+                Docs.from_value(module_data["docs"], default=cls.DOCS_DEFAULT)
+                if "docs" in module_data
+                else Docs(enabled=cls.DOCS_DEFAULT)
+            )
         except ValueError as e:
             raise ValueError(f"Module '{name}': {e}") from None
 
-        return cls(
-            name=name,
-            hash=commit_hash,
-            repo=repo,
-            version=version,
-            bazel_patches=bazel_patches if bazel_patches else None,
-            metadata=metadata,
-            branch=branch,
-            pin_version=pin_version,
-            docs=docs,
-        )
+        return {
+            "name": name,
+            "hash": commit_hash,
+            "repo": module_data.get("repo", ""),
+            "version": version,
+            "bazel_patches": bazel_patches if bazel_patches else None,
+            "branch": module_data.get("branch", "main"),
+            "pin_version": module_data.get("pin_version", False),
+            "docs": docs,
+        }
 
     @classmethod
     def parse_modules(cls, modules_dict: Dict[str, Any]) -> List[Module]:
-        """Parse modules dictionary into Module dataclass instances.
+        """Parse modules dictionary into instances of cls.
 
         Args:
                 modules_dict: Dictionary mapping module names to their configuration data
 
         Returns:
-                List of Module instances, skipping invalid modules
+                List of instances, skipping invalid modules
         """
         modules = []
         for name, module_data in modules_dict.items():
@@ -350,20 +358,98 @@ class Module:
         return self.version or self.hash
 
     def to_dict(self) -> Dict[str, Any]:
-        """Convert Module instance to dictionary representation for JSON output.
+        """Convert the instance to its known_good.json entry; optional keys only where set.
 
         Returns:
                 Dictionary with module configuration
         """
         result: Dict[str, Any] = {"repo": self.repo, "version": self.ref}
-        result["metadata"] = self.metadata.to_dict()
         if self.bazel_patches:
             result["bazel_patches"] = self.bazel_patches
         if self.branch and self.branch != "main":
             result["branch"] = self.branch
         if self.pin_version:
             result["pin_version"] = True
-        docs = self.docs.to_value()
+        docs = self.docs.to_value(default=self.DOCS_DEFAULT)
         if docs is not None:
             result["docs"] = docs
+        return result
+
+
+@dataclass
+class ToolingModule(Module):
+    """A ``tooling`` module entry: a repo ref_int builds with or follows (toolchains, process,
+    docs-as-code, ...), but does not test or deploy. It takes only Module's keys.
+
+    Unlike the base behaviour, its docs are opted out by default: most tooling repos have
+    no documentation bundle, so the entry sets ``"docs": {"enabled": true}`` to mount them.
+    """
+
+    DOCS_DEFAULT: ClassVar[bool] = False
+
+    docs: Docs = field(default_factory=lambda: Docs(enabled=ToolingModule.DOCS_DEFAULT))
+
+
+@dataclass
+class TargetSwModule(Module):
+    """A ``target_sw`` module entry: a Module that is built, tested and deployed by ref_int.
+
+    Attributes:
+            metadata: How the module's tests and analyses run in the integration. See Metadata.
+            sbom: Whether the module is tracked in the product SBOM (default: true).
+    """
+
+    KEYS: ClassVar[frozenset[str]] = Module.KEYS | {"metadata", "sbom"}
+
+    metadata: Metadata = field(default_factory=Metadata)
+    sbom: bool = True
+
+    @classmethod
+    def from_dict(cls, name: str, module_data: Dict[str, Any]) -> TargetSwModule:
+        """Create an instance from a known_good.json ``target_sw`` entry.
+
+        Besides Module's keys, reads:
+                - metadata (dict, optional): Test and analysis configuration; Metadata's
+                                    defaults when absent.
+                        Example: {
+                                "code_root_path": "path/to/code/root",
+                                "extra_test_config": [""],
+                                "exclude_test_targets": [""],
+                                "langs": ["cpp", "rust"]
+                        }
+                - sbom (bool, optional): Whether the module is tracked in the product SBOM
+                                    (default: true).
+
+        Returns:
+                TargetSwModule instance
+        """
+        fields = cls._fields_from_dict(name, module_data)
+
+        metadata_data = module_data.get("metadata")
+        # Enable once we are able to remove '*' in known_good.json
+        # if metadata_data and any("*" in target for target in metadata_data.get("exclude_test_targets", [])):
+        #     raise Exception(
+        #         f"Module {name} has wildcard '*' in exclude_test_targets, which is not allowed. "
+        #         "Please specify explicit test targets to exclude or remove the key if no exclusions are needed."
+        #     )
+        metadata = Metadata.from_dict(metadata_data) if metadata_data is not None else Metadata()
+
+        sbom = module_data.get("sbom", True)
+        if not isinstance(sbom, bool):
+            raise ValueError(f"Module '{name}': invalid 'sbom' value {sbom!r} (expected true or false)")
+
+        return cls(**fields, metadata=metadata, sbom=sbom)
+
+    def to_dict(self) -> Dict[str, Any]:
+        """Convert the instance to its known_good.json entry; metadata follows version.
+
+        Returns:
+                Dictionary with module configuration
+        """
+        base = super().to_dict()
+        result: Dict[str, Any] = {"repo": base.pop("repo"), "version": base.pop("version")}
+        result["metadata"] = self.metadata.to_dict()
+        result.update(base)
+        if not self.sbom:
+            result["sbom"] = False
         return result

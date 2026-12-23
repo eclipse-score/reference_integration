@@ -29,7 +29,7 @@ Use this as a final review before opening your pull request:
        ``MODULE.bazel.lock`` refreshed and both committed; patches referenced if
        needed; ``known_good_correct`` and ``bzlmod-lock`` checks green.
    * - 2 · Documentation
-     - mounted automatically from ``known_good.json`` (no ``"docs": false``);
+     - mounted automatically from ``known_good.json`` (no ``"docs": {"enabled": false}``);
        ``bazel run //:docs`` shows the module in its section.
    * - 3 · Unit tests (default platform)
      - ``metadata.test_args`` set; ``module_tests.py run <module>`` passes

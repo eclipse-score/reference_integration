@@ -56,6 +56,11 @@ Add an entry for your module under ``modules.target_sw``:
 Field reference
 ~~~~~~~~~~~~~~~
 
+Entries of every group take ``repo``, ``version``, ``bazel_patches``, ``docs``
+and ``pin_version``. ``sbom`` and ``metadata`` are read only for ``target_sw``
+entries; in a ``tooling`` entry they are an error, as is any key not listed
+here.
+
 ``repo`` (required)
    HTTPS clone URL of the module repository.
 
@@ -75,11 +80,22 @@ Field reference
    :ref:`patches`).
 
 ``docs`` (optional)
-   How the module's documentation is mounted; see Step 2.
+   How the module's documentation is mounted: an object with the optional keys
+   ``enabled`` (default ``true`` for ``target_sw``, ``false`` for ``tooling``),
+   ``bundle`` and ``mount_at``; see Step 2.
 
 ``pin_version`` (optional, default ``false``)
    Meant to exclude the module from automatic bumps. No working CI script reads
    it at the moment: ``update_module_latest_release.py`` ignores it.
+
+``sbom`` (optional, default ``true``; ``target_sw`` only)
+   Whether the module is tracked in the product SBOM (see Step 4). Every
+   ``target_sw`` module is tracked unless its entry sets ``"sbom": false``.
+   Tooling modules are never tracked.
+
+``metadata`` (optional; ``target_sw`` only)
+   How the integration tests and analyses the module; the ``metadata.*`` keys
+   below. Absent, every key takes its default.
 
 ``metadata.langs`` (default ``["cpp", "rust"]``)
    Languages used by the module. ``rust`` adds the integration's Rust toolchain

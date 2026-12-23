@@ -391,7 +391,7 @@ def _prepare_module(module, known, work: Path):
     workspace, out = _setup_working_dir(work, module.name)
     _copy_fetch_module(module.name, workspace)
     _append_unified_toolchain(workspace)
-    _apply_extra_dependency_overrides(workspace, known.modules["tooling"]["score_devcontainer"].version)
+    _apply_extra_dependency_overrides(workspace, known.tooling["score_devcontainer"].version)
 
     # Every bazel call in the module goes through this wrapper, so they all see the overrides and
     # the unified config. Its own output base keeps
@@ -429,7 +429,7 @@ def _prepare_module(module, known, work: Path):
 
 def run(args: argparse.Namespace) -> int:
     known = load_known_good(REF_INT / "known_good.json")
-    module = known.modules["target_sw"].get(args.module)
+    module = known.target_sw.get(args.module)
     if module is None:
         sys.exit(f"{args.module} is not a target_sw module in known_good.json")
     workspace, out, env, pinned, unpinned, dropped = _prepare_module(module, known, args.work_dir.resolve())
@@ -552,7 +552,7 @@ def static_analysis_dir(out: Path, module) -> Path:
 
 def _target_module(args: argparse.Namespace, tool: str):
     known = load_known_good(REF_INT / "known_good.json")
-    module = known.modules["target_sw"].get(args.module)
+    module = known.target_sw.get(args.module)
     if module is None:
         sys.exit(f"{args.module} is not a target_sw module in known_good.json")
     if tool not in module.metadata.static_analysis:
@@ -653,7 +653,7 @@ def list_static_analysis_modules(_args: argparse.Namespace) -> int:
     ``static_analysis``. When no module does, the list is empty (``[]``), never missing, so the
     workflow still gets valid outputs and simply skips that job.
     """
-    modules = load_known_good(REF_INT / "known_good.json").modules["target_sw"].values()
+    modules = load_known_good(REF_INT / "known_good.json").target_sw.values()
     for tool in ("codeql", "lint"):
         names = sorted(module.name for module in modules if tool in module.metadata.static_analysis)
         print(f"{tool}={json.dumps(names, separators=(',', ':'))}")
@@ -667,7 +667,7 @@ def report(args: argparse.Namespace) -> int:
     """
     known = load_known_good(REF_INT / "known_good.json")
     unit_tests, coverage, static_analysis = {}, {}, {}
-    for module in known.modules["target_sw"].values():
+    for module in known.target_sw.values():
         reports = args.reports_dir / module.name
         result_file = reports / "result.json"
         result = json.loads(result_file.read_text()) if result_file.is_file() else {"exit_code": 1}
@@ -701,12 +701,12 @@ def report(args: argparse.Namespace) -> int:
     append_to_step_summary(unit_tests_md, coverage_md, static_analysis_md)
     combine_reports(
         args.reports_dir,
-        sorted(COVERAGE_MODULES & known.modules["target_sw"].keys()),
+        sorted(COVERAGE_MODULES & known.target_sw.keys()),
         REF_INT / "coverage-report" / "coverage_report.dat",
     )
     collect_static_analysis(
         args.reports_dir,
-        sorted(name for name, module in known.modules["target_sw"].items() if module.metadata.static_analysis),
+        sorted(name for name, module in known.target_sw.items() if module.metadata.static_analysis),
         REF_INT / "static-analysis-report",
     )
     return 0

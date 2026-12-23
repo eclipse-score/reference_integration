@@ -15,6 +15,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+from known_good.models.known_good import KnownGood
 from module_tests import (
     STATUS_LINE,
     _collect_coverage,
@@ -300,7 +301,7 @@ def test_documentation_ignores_coverage_from_modules_awaiting_coverage_tool(tmp_
         for name in ("score_persistency", "score_communication")
     }
     monkeypatch.setattr("module_tests.REF_INT", tmp_path)
-    monkeypatch.setattr("module_tests.load_known_good", lambda _path: SimpleNamespace(modules={"target_sw": modules}))
+    monkeypatch.setattr("module_tests.load_known_good", lambda _path: KnownGood(modules={"target_sw": modules}))
     for name in modules:
         lcov = tmp_path / "reports" / name / "coverage" / "coverage_report.dat"
         lcov.parent.mkdir(parents=True)
@@ -349,7 +350,7 @@ def _module(name, static_analysis=()):
 
 def _known_good(monkeypatch, *modules):
     target_sw = {m.name: m for m in modules}
-    monkeypatch.setattr("module_tests.load_known_good", lambda _path: SimpleNamespace(modules={"target_sw": target_sw}))
+    monkeypatch.setattr("module_tests.load_known_good", lambda _path: KnownGood(modules={"target_sw": target_sw}))
 
 
 def test_list_static_analysis_modules_prints_the_job_matrices(monkeypatch, capsys):
