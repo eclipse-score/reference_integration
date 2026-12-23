@@ -173,8 +173,8 @@ The consolidated outputs published by the integration. They are built by
        ``module_tests.py report``).
      - `docs/verification_report/unit_test_summary.md <https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/unit_test_summary.md>`_
    * - Coverage summary
-     - Per-module line/function/branch coverage table for the modules in
-       ``COVERAGE_MODULES`` (generated at build time by
+     - Per-module line/function/branch coverage table for the modules with
+       ``metadata.coverage`` (generated at build time by
        ``module_tests.py report``).
      - `docs/verification_report/coverage_summary.md <https://github.com/eclipse-score/reference_integration/blob/main/docs/verification_report/coverage_summary.md>`_
    * - Static analysis summary

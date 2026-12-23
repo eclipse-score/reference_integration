@@ -52,9 +52,9 @@ Use this as a final review before opening your pull request:
        integration tests under ``feature_integration_tests`` where needed.
    * - 7 · Reporting
      - module listed in the unit-test summary; its module verification report
-       linked in ``docs/verification_report/modules/index.rst``; added to
-       ``COVERAGE_MODULES`` once its integrated version supports
-       ``coverage_tool``.
+       linked in ``docs/verification_report/modules/index.rst``;
+       ``metadata.coverage`` not ``false`` once its integrated version
+       supports ``coverage_tool``.
    * - 8 · Code quality
      - ``//quality/static_analysis:codeql`` (C++) and ``build:lint`` provided
        by the module and listed in ``metadata.static_analysis``; ``CodeQL`` and
