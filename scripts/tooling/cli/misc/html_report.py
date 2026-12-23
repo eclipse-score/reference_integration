@@ -170,7 +170,6 @@ def generate_report(
     return tmpl.render(
         modules_json=json.dumps(entries, indent=2),
         sbom_packages_json=json.dumps(sbom_packages or [], indent=2),
-        timestamp=known_good.timestamp,
         branch=branch,
     )
 

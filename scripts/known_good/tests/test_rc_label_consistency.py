@@ -47,7 +47,6 @@ def _tree(root: Path, bazelrc: str = "", module_rc: str = "", extra_test_config:
                         }
                     }
                 },
-                "timestamp": "",
             }
         )
     )

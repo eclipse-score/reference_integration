@@ -49,12 +49,12 @@ from dataclasses import dataclass
 from pathlib import Path
 
 try:
-    from known_good.models.known_good import load_known_good, utc_timestamp
+    from known_good.models.known_good import load_known_good
 except ImportError:
     _HERE = str(Path(__file__).resolve().parent)
     if _HERE not in sys.path:
         sys.path.insert(0, _HERE)
-    from models.known_good import load_known_good, utc_timestamp  # noqa: E402
+    from models.known_good import load_known_good  # noqa: E402
 
 # Same order as the --registry flags in .bazelrc: the first registry that knows a module wins.
 REGISTRIES = (
@@ -270,7 +270,6 @@ def apply_versions(path: Path, releases: list[Release]) -> None:
             data["modules"][r.group][r.module]["version"] = r.head_sha
         elif r.version and not r.kept:
             data["modules"][r.group][r.module]["version"] = r.version
-    data["timestamp"] = utc_timestamp()
     path.write_text(json.dumps(data, indent=4) + ("\n" if text.endswith("\n") else ""), encoding="utf-8")
 
 

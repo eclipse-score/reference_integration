@@ -35,7 +35,6 @@ from known_good.update_module_from_known_good import (  # noqa: E402
 def _known_good(groups: dict[str, list[Module]]) -> KnownGood:
     return KnownGood(
         modules={group: {m.name: m for m in modules} for group, modules in groups.items()},
-        timestamp="2026-01-01T00:00:00Z",
     )
 
 

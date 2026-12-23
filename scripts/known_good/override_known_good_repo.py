@@ -33,7 +33,7 @@ from typing import Dict, List
 import logging
 
 from models import Module, is_commit_hash
-from models.known_good import KnownGood, load_known_good, utc_timestamp
+from models.known_good import KnownGood, load_known_good
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
@@ -149,9 +149,6 @@ def apply_overrides(known_good: KnownGood, repo_overrides: List[str]) -> KnownGo
         logging.warning("No overrides were applied to any modules")
     else:
         logging.info(f"Successfully applied {overrides_applied} override(s)")
-
-    # Update timestamp
-    known_good.timestamp = utc_timestamp()
 
     return known_good
 

@@ -33,8 +33,7 @@ Follow `.github/instructions/known-good-json.instructions.md` and
   Pre-releases (`-rc1`, `-alpha`, …) count: `1.0.6-rc1` beats `1.0.5`.
 - Release tag from the registry's `source.json` URL (`refs/tags/<tag>`),
   otherwise `v<version>`.
-- `--apply` replaces each module's `version` value in place and bumps
-  `timestamp`; no other key in `known_good.json` changes (no model re-serialization).
+- `--apply` replaces each module's `version` value in place; no other key in `known_good.json` changes (no model re-serialization).
 - If the pinned commit or release is newer than the latest release (the release
   is an ancestor of it, compare `ahead_by == 0`, `behind_by > 0`), the pin is
   kept unchanged and shown as *kept* in the table.

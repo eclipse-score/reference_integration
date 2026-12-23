@@ -26,11 +26,6 @@ class TestLoadKnownGood:
         result = load_known_good(minimal_json_file)
         assert isinstance(result, KnownGood)
 
-    def test_timestamp_is_string(self, minimal_json_file: Path):
-        result = load_known_good(minimal_json_file)
-        assert isinstance(result.timestamp, str)
-        assert result.timestamp == "2026-01-01T00:00:00Z"
-
     def test_modules_is_dict_of_dicts(self, minimal_json_file: Path):
         result = load_known_good(minimal_json_file)
         assert isinstance(result.modules, dict)
@@ -168,7 +163,6 @@ class TestMetadataDefaults:
     def test_defaults_when_metadata_key_absent(self, tmp_path: Path):
         data = {
             "modules": {"g": {"mod": {"repo": "https://github.com/a/b.git", "version": "deadbeef"}}},
-            "timestamp": "",
         }
         p = tmp_path / "kg.json"
         p.write_text(json.dumps(data))
@@ -194,7 +188,6 @@ class TestMetadataDefaults:
                     }
                 }
             },
-            "timestamp": "",
         }
         p = tmp_path / "kg.json"
         p.write_text(json.dumps(data))
@@ -224,7 +217,7 @@ class TestLoadKnownGoodErrors:
 
     def test_missing_modules_key_raises_value_error(self, tmp_path: Path):
         p = tmp_path / "bad.json"
-        p.write_text(json.dumps({"timestamp": "2026-01-01"}))
+        p.write_text(json.dumps({"sbom": {}}))
         with pytest.raises(ValueError, match="modules"):
             load_known_good(p)
 
@@ -232,7 +225,6 @@ class TestLoadKnownGoodErrors:
     def test_hash_key_is_rejected(self, tmp_path: Path, key: str):
         data = {
             "modules": {"g": {"mod": {"repo": "https://github.com/a/b.git", key: "deadbeef"}}},
-            "timestamp": "",
         }
         p = tmp_path / "kg.json"
         p.write_text(json.dumps(data))

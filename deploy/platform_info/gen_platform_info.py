@@ -48,8 +48,6 @@ struct ModuleEntry
     std::string_view version;
 }};
 
-inline constexpr std::string_view kKnownGoodTimestamp{{{_cpp_string(known_good.get("timestamp", ""))}}};
-
 inline constexpr std::array<ModuleEntry, {len(modules)}U> kModules{{{{
 {entries}
 }}}};

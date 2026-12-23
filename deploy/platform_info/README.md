@@ -23,9 +23,9 @@ layer 3 contract this service is part of.
 The interface is defined in [`platform_info.h`](platform_info.h) and shared by
 provider and consumer. It has a single field, `platform_info`.
 
-`PlatformInfo` holds the `timestamp` of `known_good.json` and, for every
-module in its `target_sw` group, the module name and its `version` (or the
-pinned commit `hash` if it has no version), sealed with a baselibs CRC32.
+`PlatformInfo` holds, for every module in the `target_sw` group of
+`known_good.json`, the module name and its `version` (a release or a commit
+hash), sealed with a baselibs CRC32.
 
 The values are generated at build time: `gen_platform_info.py` turns
 `//:known_good.json` into `platform_info_data.h`. Bazel regenerates the header
@@ -38,7 +38,7 @@ The service publishes the field before it offers the service and logs the
 version on start-up:
 
 ```text
-platform_info_service: offering score/platform/info for S-CORE known_good 2026-08-28T09:19:12Z
+platform_info_service: offering score/platform/info for S-CORE modules:
   score_baselibs ee40fece5abacb28ea641b448446a04175038b17
   ...
 ```

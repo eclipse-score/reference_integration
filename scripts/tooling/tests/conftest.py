@@ -31,7 +31,6 @@ MINIMAL_JSON = {
             }
         }
     },
-    "timestamp": "2026-01-01T00:00:00Z",
 }
 
 FULL_JSON = {
@@ -72,7 +71,6 @@ FULL_JSON = {
             },
         },
     },
-    "timestamp": "2026-01-01T00:00:00Z",
 }
 
 KNOWN_GOOD_JSON = Path(__file__).parents[3] / "known_good.json"
@@ -100,7 +98,6 @@ def make_known_good(**overrides) -> KnownGood:
     module = Module.from_dict("score_baselibs", module_data)
     return KnownGood(
         modules={"target_sw": {"score_baselibs": module}},
-        timestamp="2026-01-01T00:00:00Z",
     )
 
 
@@ -158,7 +155,6 @@ def multi_group_known_good() -> KnownGood:
             "target_sw": {"score_baselibs": m1},
             "tooling": {"score_crates": m2},
         },
-        timestamp="2026-02-01T00:00:00Z",
     )
 
 

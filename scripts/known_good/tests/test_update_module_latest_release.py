@@ -14,7 +14,6 @@
 
 import datetime as dt
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -127,7 +126,7 @@ def test_tag_at_picks_highest_tag_on_commit_across_pages():
         update_module_latest_release.repo_tags.cache_clear()
 
 
-def test_apply_versions_touches_only_version_and_timestamp(tmp_path):
+def test_apply_versions_touches_only_version(tmp_path):
     path = tmp_path / "known_good.json"
     path.write_text(
         '{\n    "modules": {\n        "target_sw": {\n'
@@ -136,7 +135,7 @@ def test_apply_versions_touches_only_version_and_timestamp(tmp_path):
         "                    ]\n                }\n            },\n"
         '            "score_b": {\n                "version": "0.1.0"\n            },\n'
         '            "score_c": {\n                "version": "def1234"\n            }\n'
-        '        }\n    },\n    "timestamp": "2026-01-01T00:00:00Z"\n}'
+        "        }\n    }\n}"
     )
     releases = [
         Release("score_a", "target_sw", "o/a", "main", "abc1234", "1.0.0"),
@@ -151,13 +150,13 @@ def test_apply_versions_touches_only_version_and_timestamp(tmp_path):
     assert '"version": "def1234"' in text
     assert "rust_coverage_config" not in text
     assert not text.endswith("\n")
-    assert re.search(r'"timestamp": "\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ"', text)
+    assert "timestamp" not in text
 
 
 def test_apply_versions_keeps_key_position_between_release_and_hash(tmp_path):
     path = tmp_path / "known_good.json"
     entry = {"repo": "r", "metadata": {"langs": ["cpp"]}, "version": "0.1.0", "bazel_patches": ["//p:a.patch"]}
-    path.write_text(json.dumps({"modules": {"target_sw": {"score_a": entry}}, "timestamp": ""}, indent=4))
+    path.write_text(json.dumps({"modules": {"target_sw": {"score_a": entry}}}, indent=4))
 
     to_head = Release("score_a", "target_sw", "o/a", "main", "0.1.0", "0.2.0")
     to_head.use_head, to_head.head_sha = True, "fedcba9876543210fedcba9876543210fedcba98"

@@ -10,13 +10,12 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
-"""Unit tests for a module's single "version" key (commit hash or release) and the timestamp format.
+"""Unit tests for a module's single "version" key (commit hash or release).
 
 Self-contained: needs no Bazel, git or network.
 """
 
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -30,12 +29,11 @@ for _path in (_SCRIPTS_DIR, _SCRIPTS_DIR / "known_good"):
         sys.path.insert(0, str(_path))
 
 import override_known_good_repo  # noqa: E402
-from known_good.models.known_good import KnownGood, load_known_good, utc_timestamp  # noqa: E402
+from known_good.models.known_good import KnownGood, load_known_good  # noqa: E402
 from known_good.models.module import Module, is_commit_hash  # noqa: E402
 from known_good.update_module_from_known_good import generate_git_override_blocks  # noqa: E402
 
 SHA = "158fe6a7b791c58f6eac5f7e4662b8db0cf9ac6e"
-TIMESTAMP = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
 
 
 @pytest.mark.parametrize("ref", [SHA, SHA.upper(), "abc1234", "deadbeef"])
@@ -85,32 +83,26 @@ def test_git_override_for_a_hash_and_single_version_override_for_a_release():
     assert 'version = "1.2.0"' in release_block
 
 
-def test_utc_timestamp_has_a_single_zone_designator():
-    assert TIMESTAMP.match(utc_timestamp())
-
-
-def test_write_stamps_the_known_good_timestamp_format(tmp_path):
-    known_good = KnownGood(modules={"target_sw": {}}, timestamp="")
+def test_write_adds_no_timestamp(tmp_path):
     path = tmp_path / "known_good.json"
-    known_good.write(path)
-    assert TIMESTAMP.match(json.loads(path.read_text())["timestamp"])
+    KnownGood(modules={"target_sw": {}}).write(path)
+    assert "timestamp" not in json.loads(path.read_text())
 
 
-def test_override_pins_the_commit_and_stamps_the_known_good_timestamp_format(tmp_path):
+def test_override_pins_the_commit(tmp_path):
     path = tmp_path / "known_good.json"
     data = {"modules": {"target_sw": {"score_a": {"repo": "https://github.com/o/a.git", "version": "1.0.0"}}}}
     path.write_text(json.dumps(data))
     known_good = override_known_good_repo.apply_overrides(load_known_good(path), [f"score_a@{SHA}"])
 
-    assert TIMESTAMP.match(known_good.timestamp)
     module = known_good.to_dict()["modules"]["target_sw"]["score_a"]
     assert module["version"] == SHA
     assert "hash" not in module
 
 
-def test_committed_known_good_uses_only_the_version_key():
+def test_committed_known_good_has_only_version_keys_and_no_timestamp():
     data = json.loads((_SCRIPTS_DIR.parent / "known_good.json").read_text())
-    assert TIMESTAMP.match(data["timestamp"])
+    assert "timestamp" not in data
     for group in data["modules"].values():
         for name, module in group.items():
             assert "hash" not in module, name

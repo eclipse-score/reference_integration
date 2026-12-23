@@ -30,7 +30,6 @@ inline constexpr std::string_view kInstanceSpecifier{"score/platform/info"};
 inline constexpr std::size_t kMaxModules{16U};
 inline constexpr std::size_t kNameSize{40U};
 inline constexpr std::size_t kVersionSize{48U};
-inline constexpr std::size_t kTimestampSize{32U};
 
 // Fixed-size, zero-terminated strings: the value lives in shared memory.
 struct ModuleVersion
@@ -39,10 +38,9 @@ struct ModuleVersion
     std::array<char, kVersionSize> version;
 };
 
-/// The S-CORE version the platform was built from: the known_good.json snapshot and its target_sw modules.
+/// The S-CORE version the platform was built from: the target_sw modules of known_good.json.
 struct PlatformInfo
 {
-    std::array<char, kTimestampSize> known_good_timestamp;
     std::uint32_t module_count;
     std::array<ModuleVersion, kMaxModules> modules;
     std::uint32_t crc32;
@@ -66,7 +64,7 @@ PlatformInfo MakePlatformInfo() noexcept;
 /// True if the module count is in range, all strings are terminated and the baselibs CRC32 is intact.
 bool IsValid(const PlatformInfo& info) noexcept;
 
-/// The known_good timestamp, then one line per module, e.g. "score_baselibs 0.2.16".
+/// "modules:", then one line per module, e.g. "score_baselibs 0.2.16".
 std::string ToString(const PlatformInfo& info);
 
 /// Differences between `expected` and `actual`, one per line; empty if both describe the same version.
