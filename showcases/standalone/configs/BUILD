@@ -22,6 +22,12 @@ exports_files([
     "lifecycle_run_target_recovery_lm_config.json",
     "hmac_rfc4231.kv",
     "aes_cbc_nist.kv",
+    "com_acl_provider.json",
+    "com_acl_consumer_allowed.json",
+    "com_acl_consumer_denied.json",
+    "com_tracing_mw_com_config.json",
+    "com_tracing_filter_config.json",
+    "com_tutorial_logging.json",
 ])
 
 serialize_buffer(

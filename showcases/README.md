@@ -31,6 +31,61 @@ The integration test requires the signal script to start before the C++ app's
 unexpected termination; a premature supervision failure must not pass as the
 intended malfunction.
 
+# Communication Feature Showcases
+
+[standalone/comm_tutorial.score.json](standalone/comm_tutorial.score.json) runs
+the C++ mw::com tutorial chapters as one showcase per communication feature.
+Each chapter's apps and configs are installed under
+`/showcases/data/comm_tutorial/<case>/` (every chapter names its binaries
+`provider_app`/`consumer_app`, so they cannot share `/showcases/bin`).
+[patches/communication/004-expose-cpp-tutorial-showcases.patch](../patches/communication/004-expose-cpp-tutorial-showcases.patch)
+makes the tutorial targets visible to this repository.
+
+| Showcase                                           | Feature                                          | Source                          |
+|----------------------------------------------------|--------------------------------------------------|---------------------------------|
+| `Communication Method Call Example`                | method, request-driven, bi-directional           | tutorial ch. 8                  |
+| `Communication Event Callback Example`             | data notifications (receive handler)             | tutorial ch. 5                  |
+| `Communication Field Notification Example`         | fields with update notification                  | tutorial ch. 7                  |
+| `Communication Access Control Example`             | ACL per service instance, producer and consumer  | tutorial ch. 10, own configs    |
+| `Communication Multi Language Example`             | C++ provider, Rust consumer                      | own provider, Rust ch. 4        |
+| `Communication Multiple Service Instances Example` | multiple service instances                       | tutorial ch. 3                  |
+| `Communication Queue Sizing Example`               | configurable queues (sample slots)               | tutorial ch. 6                  |
+| `Communication Queue Overflow Example`             | configurable queues, rejected oversubscription   | tutorial ch. 6                  |
+| `Communication Tracing Example`                    | tracing enabled in `mw_com_config.json`          | tutorial ch. 1, own configs     |
+
+Most tutorial apps run until SIGINT/SIGTERM, but the CLI waits for every app,
+so [standalone/com_run_bounded.sh](standalone/com_run_bounded.sh) stops each
+one with SIGTERM after a fixed time (and kills it 5 s later if needed). With
+`--expect-output <text>` an app passes if it printed `<text>`, however it
+ended. This is used for the consumers that access control or slot overflow
+must reject; the tutorial consumer rejected by slot overflow does not exit
+after SIGTERM.
+
+Notes:
+
+- The showcases run as root, so the access control configs grant uid 0. The
+  rejected consumer accepts only provider uid 777, so `allowedProvider` refuses
+  the provider. `allowedConsumer` cannot be shown failing here, because root
+  bypasses the shared-memory ACLs; that needs the separate uids of tutorial
+  ch. 10.
+- The multi-language provider
+  ([standalone/apps/com_vehicle_provider.cpp](standalone/apps/com_vehicle_provider.cpp))
+  uses the same C++ binding of the Vehicle interface (`vehicle_gen.h`) that the
+  Rust tutorial apps use through the FFI bridge, with the Rust tutorial config.
+- In the tracing showcase mw::com reads the trace filter and sets up the trace
+  points of the `message` event (`numberOfIpcTracingSlots` enables tracing for
+  the event). The images have no trace daemon to collect the trace, so this
+  shows tracing being configured, not a recorded trace.
+- The field showcase runs for about 30 s: the provider of tutorial ch. 7 waits
+  20 s before its first field update.
+- Tutorial ch. 9 (field `Get()`/`Set()`) is not included: its consumer calls
+  `Get()` from within an event receive handler, and that call fails with
+  `Resource temporarily unavailable`, so it shows no working getter or setter.
+- Tutorial ch. 11 (`InstanceIdentifier` passed at runtime) is not included: in
+  about one run in three, provider and consumer deadlock (a provider timer
+  thread connects back to the consumer while the consumer waits in a method
+  call that the provider cannot serve), so the showcase is not reliable.
+
 # S-CORE Platform Run
 
 `/showcases/bin/cli --examples 'S-CORE Platform Run'` starts the launch manager
