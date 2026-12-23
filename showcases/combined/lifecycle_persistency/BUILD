@@ -21,8 +21,8 @@ launch_manager_config(
 )
 
 score_py_pytest(
-    name = "recovery_sequence_test",
-    srcs = ["recovery_sequence_test.py"],
+    name = "test_recovery_sequence",
+    srcs = ["test_recovery_sequence.py"],
     data = [":recovery_sequence.sh"],
     pytest_config = "//:pyproject.toml",
 )

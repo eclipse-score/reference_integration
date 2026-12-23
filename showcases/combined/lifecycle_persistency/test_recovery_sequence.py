@@ -55,12 +55,13 @@ class TestRecoverySequence:
     def fake_kvs_tool(self, command):
         self.write_executable("kvs_tool", f'echo readback >> "{self.root}/events"\n{command}\n')
 
-    def fake_manager(self, checkpoint_s=0, recovery_s=0):
-        """Fake launch_manager whose writers finish after the given (scaled) seconds."""
+    def fake_manager(self, checkpoint_s=0, recovery_s=0, term_status=0):
+        """Fake launch_manager whose writers finish after the given (scaled) seconds; exits with term_status on
+        SIGTERM."""
         root = self.root
         self.write_executable(
             "manager",
-            f"trap 'echo shutdown >> \"{root}/events\"; exit 0' TERM\n"
+            f"trap 'echo shutdown >> \"{root}/events\"; exit {term_status}' TERM\n"
             f"sleep {checkpoint_s}\n"
             f'echo checkpoint >> "{root}/events"\n'
             f'touch "{root}/kvs/kvs_counter_0.ready"\n'
@@ -89,8 +90,8 @@ class TestRecoverySequence:
         path = self.root / "events"
         return path.read_text().splitlines() if path.exists() else []
 
-    # 20 s is later than SIGTERM (10 s) and the readback (19 s) of the former fixed schedule.
-    @pytest.mark.parametrize("checkpoint_s, recovery_s", [(0, 0), (20, 0), (0, 20)])
+    # A slow checkpoint or a slow recovery (20 s each) delays the later steps instead of reordering them.
+    @pytest.mark.parametrize(("checkpoint_s", "recovery_s"), [(0, 0), (20, 0), (0, 20)])
     def test_steps_stay_ordered(self, checkpoint_s, recovery_s):
         self.fake_manager(checkpoint_s, recovery_s)
         self.run_sequence(0)
@@ -105,6 +106,18 @@ class TestRecoverySequence:
         self.fake_manager(recovery_s=100)
         assert "KVS recovery timed out" in self.run_sequence(1)
         assert "readback" not in self.events()
+
+    def test_failed_kill_fails(self):
+        self.fake_manager()
+        self.write_executable("signal", f'echo "$1 $2" >> "{self.root}/events"\nexit 1\n')
+        assert "no KVS writer to kill" in self.run_sequence(1)
+        assert "recovered" not in self.events()
+        assert "readback" not in self.events()
+
+    def test_unclean_manager_shutdown_fails(self):
+        self.fake_manager(term_status=1)
+        assert "launch_manager did not shut down cleanly" in self.run_sequence(1)
+        assert self.events()[-1] == "shutdown"
 
     @pytest.mark.parametrize(
         "command",
