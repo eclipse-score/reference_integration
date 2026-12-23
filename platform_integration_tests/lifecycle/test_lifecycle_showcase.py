@@ -75,7 +75,7 @@ def test_lifecycle_showcase(target):
     assert signal_started < cpp_terminated.start(), (
         f"LM killed cpp_supervised_app before the SIGUSR1 injection script started:\n{output}"
     )
-    # The apps run with -m1000; a missed deadline would cause the failure instead of SIGUSR1.
+    # The apps run with -m1500; a missed deadline would cause the failure instead of SIGUSR1.
     assert "stopped too late" not in output, (
         f"A supervised app missed its deadline, so the failure was not caused by SIGUSR1:\n{output}"
     )

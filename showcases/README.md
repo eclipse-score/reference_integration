@@ -26,7 +26,7 @@ Its [configuration](simple_lifecycle/configs/launch_manager_config.json) allows
 1-30 heartbeats per 1000 ms window and tolerates one failed window. The apps
 normally report every 50 ms (about 20 heartbeats per window). This gives QEMU
 scheduling delays more headroom than a 100 ms window without disabling
-supervision. Both health-monitor apps use a 1000 ms deadline bound.
+supervision. Both health-monitor apps use a 1500 ms deadline bound.
 The integration test requires the signal script to start before the C++ app's
 unexpected termination; a premature supervision failure must not pass as the
 intended malfunction.
