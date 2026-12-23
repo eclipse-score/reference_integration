@@ -506,12 +506,12 @@
 <tbody>
 <tr class="row-even"><td><p>1 · Add module (register, regenerate, patches)</p></td>
 <td><p>module entry added under <code class="docutils literal notranslate"><span class="pre">modules.target_sw</span></code> with <code class="docutils literal notranslate"><span class="pre">repo</span></code> +
-<code class="docutils literal notranslate"><span class="pre">version</span></code> (or <code class="docutils literal notranslate"><span class="pre">hash</span></code>); <code class="docutils literal notranslate"><span class="pre">update_module_from_known_good.py</span></code> ran,
+<code class="docutils literal notranslate"><span class="pre">version</span></code> (a release or a commit hash); <code class="docutils literal notranslate"><span class="pre">update_module_from_known_good.py</span></code> ran,
 <code class="docutils literal notranslate"><span class="pre">MODULE.bazel.lock</span></code> refreshed and both committed; patches referenced if
 needed; <code class="docutils literal notranslate"><span class="pre">known_good_correct</span></code> and <code class="docutils literal notranslate"><span class="pre">bzlmod-lock</span></code> checks green.</p></td>
 </tr>
 <tr class="row-odd"><td><p>2 · Documentation</p></td>
-<td><p>mounted automatically from <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> (no <code class="docutils literal notranslate"><span class="pre">&quot;docs&quot;:</span> <span class="pre">false</span></code>);
+<td><p>mounted automatically from <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> (no <code class="docutils literal notranslate"><span class="pre">&quot;docs&quot;:</span> <span class="pre">{&quot;enabled&quot;:</span> <span class="pre">false}</span></code>);
 <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">run</span> <span class="pre">//:docs</span></code> shows the module in its section.</p></td>
 </tr>
 <tr class="row-even"><td><p>3 · Unit tests (default platform)</p></td>

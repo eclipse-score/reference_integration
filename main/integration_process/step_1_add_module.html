@@ -531,22 +531,39 @@ under <code class="docutils literal notranslate"><span class="pre">modules</span
 </div>
 <section id="field-reference">
 <h3><span class="section-number">1.1.1. </span>Field reference<a class="headerlink" href="#field-reference" title="Link to this heading">#</a></h3>
-<dl class="simple">
+<p>Entries of every group take <code class="docutils literal notranslate"><span class="pre">repo</span></code>, <code class="docutils literal notranslate"><span class="pre">version</span></code>, <code class="docutils literal notranslate"><span class="pre">bazel_patches</span></code>, <code class="docutils literal notranslate"><span class="pre">docs</span></code>
+and <code class="docutils literal notranslate"><span class="pre">pin_version</span></code>. <code class="docutils literal notranslate"><span class="pre">sbom</span></code> and <code class="docutils literal notranslate"><span class="pre">metadata</span></code> are read only for <code class="docutils literal notranslate"><span class="pre">target_sw</span></code>
+entries; in a <code class="docutils literal notranslate"><span class="pre">tooling</span></code> entry they are an error, as is any key not listed
+here.</p>
+<dl>
 <dt><code class="docutils literal notranslate"><span class="pre">repo</span></code> (required)</dt><dd><p>HTTPS clone URL of the module repository.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">version</span></code> (preferred, mutually exclusive with <code class="docutils literal notranslate"><span class="pre">hash</span></code>)</dt><dd><p>Release of the module in the S-CORE Bazel registry. Emits a <code class="docutils literal notranslate"><span class="pre">bazel_dep</span></code>
-with a <code class="docutils literal notranslate"><span class="pre">single_version_override</span></code>.</p>
-</dd>
-<dt><code class="docutils literal notranslate"><span class="pre">hash</span></code> (mutually exclusive with <code class="docutils literal notranslate"><span class="pre">version</span></code>)</dt><dd><p>Exact commit to pin, for a module that has no suitable release yet. Emits a
-<code class="docutils literal notranslate"><span class="pre">bazel_dep</span></code> with a <code class="docutils literal notranslate"><span class="pre">git_override</span></code>.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">version</span></code> (required)</dt><dd><p>What the module is pinned to; the form of the value decides how:</p>
+<ul class="simple">
+<li><p>a release of the module in the S-CORE Bazel registry (preferred), e.g.
+<code class="docutils literal notranslate"><span class="pre">&quot;1.2.0&quot;</span></code>: emits a <code class="docutils literal notranslate"><span class="pre">bazel_dep</span></code> with a <code class="docutils literal notranslate"><span class="pre">single_version_override</span></code>;</p></li>
+<li><p>a commit hash (7 to 40 hex characters, use the full 40), for a module that
+has no suitable release yet: emits a <code class="docutils literal notranslate"><span class="pre">bazel_dep</span></code> with a <code class="docutils literal notranslate"><span class="pre">git_override</span></code>.</p></li>
+</ul>
+<p>Switching between a release and a commit changes only this value, so the
+entry’s keys stay where they are. There is no <code class="docutils literal notranslate"><span class="pre">hash</span></code> key.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">bazel_patches</span></code> (optional)</dt><dd><p>List of patch labels applied on top of the pinned version or commit (see
 <a class="reference internal" href="#patches"><span class="std std-ref">1.3 (optional) Add Bazel patches</span></a>).</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">docs</span></code> (optional)</dt><dd><p>How the module’s documentation is mounted; see Step 2.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">docs</span></code> (optional)</dt><dd><p>How the module’s documentation is mounted: an object with the optional keys
+<code class="docutils literal notranslate"><span class="pre">enabled</span></code> (default <code class="docutils literal notranslate"><span class="pre">true</span></code> for <code class="docutils literal notranslate"><span class="pre">target_sw</span></code>, <code class="docutils literal notranslate"><span class="pre">false</span></code> for <code class="docutils literal notranslate"><span class="pre">tooling</span></code>),
+<code class="docutils literal notranslate"><span class="pre">bundle</span></code> and <code class="docutils literal notranslate"><span class="pre">mount_at</span></code>; see Step 2.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">pin_version</span></code> (optional, default <code class="docutils literal notranslate"><span class="pre">false</span></code>)</dt><dd><p>Meant to exclude the module from automatic bumps. No working CI script reads
 it at the moment: <code class="docutils literal notranslate"><span class="pre">update_module_latest_release.py</span></code> ignores it.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">sbom</span></code> (optional, default <code class="docutils literal notranslate"><span class="pre">true</span></code>; <code class="docutils literal notranslate"><span class="pre">target_sw</span></code> only)</dt><dd><p>Whether the module is tracked in the product SBOM (see Step 4). Every
+<code class="docutils literal notranslate"><span class="pre">target_sw</span></code> module is tracked unless its entry sets <code class="docutils literal notranslate"><span class="pre">&quot;sbom&quot;:</span> <span class="pre">false</span></code>.
+Tooling modules are never tracked.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">metadata</span></code> (optional; <code class="docutils literal notranslate"><span class="pre">target_sw</span></code> only)</dt><dd><p>How the integration tests and analyses the module; the <code class="docutils literal notranslate"><span class="pre">metadata.*</span></code> keys
+below. Absent, every key takes its default.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">metadata.langs</span></code> (default <code class="docutils literal notranslate"><span class="pre">[&quot;cpp&quot;,</span> <span class="pre">&quot;rust&quot;]</span></code>)</dt><dd><p>Languages used by the module. <code class="docutils literal notranslate"><span class="pre">rust</span></code> adds the integration’s Rust toolchain
 configuration to the unit-test run of Step 3.</p>

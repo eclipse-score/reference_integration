@@ -705,12 +705,13 @@ showcases may rely on exactly these locations and nothing else.
 shows how an image consumes the bundle.</p>
 <p><strong>4. Add it to the product SBOM.</strong> List the deployed target in <code class="docutils literal notranslate"><span class="pre">targets</span></code> of
 the <code class="docutils literal notranslate"><span class="pre">sbom(name</span> <span class="pre">=</span> <span class="pre">&quot;sbom&quot;)</span></code> rule in the top-level
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/BUILD">BUILD</a>,
-and your module in <code class="docutils literal notranslate"><span class="pre">sbom.tracked_modules</span></code> of <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> and in
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/BUILD">BUILD</a>.
+Every <code class="docutils literal notranslate"><span class="pre">target_sw</span></code> module of <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> is tracked in the SBOM by
+default; set <code class="docutils literal notranslate"><span class="pre">&quot;sbom&quot;:</span> <span class="pre">false</span></code> on a module entry to leave it out. The generator
+of Step 1 writes the tracked modules to
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/bazel_common/score_sbom.MODULE.bazel">bazel_common/score_sbom.MODULE.bazel</a>.
-The generator of Step 1 does not write that file yet, so keep both lists in
-sync by hand. <code class="docutils literal notranslate"><span class="pre">//:sbom</span></code> is built by <code class="docutils literal notranslate"><span class="pre">build_and_test_linux.yml</span></code> and attached
-to each release.</p>
+<code class="docutils literal notranslate"><span class="pre">//:sbom</span></code> is built by <code class="docutils literal notranslate"><span class="pre">build_and_test_linux.yml</span></code> and attached to each
+release.</p>
 </section>
 <section id="add-a-showcase-application">
 <span id="add-showcase"></span><h2><span class="section-number">4.4. </span>Add a showcase application<a class="headerlink" href="#add-a-showcase-application" title="Link to this heading">#</a></h2>
