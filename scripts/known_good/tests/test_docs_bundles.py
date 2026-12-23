@@ -26,7 +26,7 @@ if str(_SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS_DIR))
 
 from known_good.models.known_good import KnownGood  # noqa: E402
-from known_good.models.module import Docs, Module  # noqa: E402
+from known_good.models.module import Docs, Module, TargetSwModule, ToolingModule  # noqa: E402
 from known_good.update_module_from_known_good import (  # noqa: E402
     generate_docs_bundles_content,
 )
@@ -78,15 +78,12 @@ def test_docs_false_opts_a_module_out():
 
 
 def test_overrides_are_passed_through():
-    """bundle, mount_at and attach_to override the defaults."""
+    """bundle and mount_at override the defaults."""
     content = generate_docs_bundles_content(
         _known_good(
             {
                 "target_sw": [
-                    _module(
-                        "score_kyron",
-                        docs=Docs(bundle="@score_kyron//docs:bundle", mount_at="modules/kyron", attach_to="index"),
-                    )
+                    _module("score_kyron", docs=Docs(bundle="@score_kyron//docs:bundle", mount_at="modules/kyron"))
                 ]
             }
         )
@@ -94,13 +91,6 @@ def test_overrides_are_passed_through():
 
     assert '"bundle": "@score_kyron//docs:bundle",' in content
     assert '"mount_at": "modules/kyron",' in content
-    assert '"attach_to": "index",' in content
-
-
-def test_attach_to_is_omitted_when_unset():
-    """docs() defaults attach_to to the mount parent's index; do not emit an empty one."""
-    content = generate_docs_bundles_content(_known_good({"target_sw": [_module("score_logging")]}))
-
     assert "attach_to" not in content
 
 
@@ -155,37 +145,118 @@ def test_generated_banner_names_the_generator():
     assert "SPDX-License-Identifier: Apache-2.0" in content
 
 
+# --- The known_good.json "docs" value: always an object, {"enabled", "bundle", "mount_at"} ---
+
+
+def _entry(docs=None) -> dict:
+    """A module entry; docs=None leaves the "docs" key out."""
+    return {"repo": "r", "version": "1.0.0", **({} if docs is None else {"docs": docs})}
+
+
+def test_docs_are_enabled_by_default():
+    """Base behaviour: Docs is mounted unless told otherwise; only a module class may change that."""
+    assert Docs().enabled
+    assert Docs.from_value({}).enabled
+    assert Docs.from_value({}).to_value() is None
+    assert Docs(enabled=False).to_value() == {"enabled": False}
+
+
 @pytest.mark.parametrize(
-    ("value", "enabled"),
-    [(None, True), (True, True), (False, False), ({}, True), ({"mount_at": "modules/x"}, True)],
+    ("cls", "docs", "enabled"),
+    [
+        (TargetSwModule, None, True),
+        (TargetSwModule, {}, True),
+        (TargetSwModule, {"enabled": False}, False),
+        (TargetSwModule, {"enabled": True}, True),
+        (TargetSwModule, {"mount_at": "modules/x"}, True),
+        (ToolingModule, None, False),
+        (ToolingModule, {}, False),
+        (ToolingModule, {"enabled": True}, True),
+        (ToolingModule, {"enabled": False}, False),
+        (ToolingModule, {"enabled": True, "mount_at": "modules/x"}, True),
+    ],
 )
-def test_docs_parsed_from_known_good_values(value, enabled):
-    """known_good.json may omit docs, or give a bool or a dict of overrides."""
-    assert Module.from_dict("score_x", {"repo": "r", "version": "1.0.0", "docs": value}).docs.enabled == enabled
+def test_enabled_defaults_by_group(cls, docs, enabled):
+    """target_sw docs are opt-out, tooling docs opt-in; "enabled" overrides the group's default."""
+    assert cls.from_dict("score_x", _entry(docs)).docs.enabled == enabled
 
 
-def test_docs_key_absent_means_enabled():
-    assert Module.from_dict("score_x", {"repo": "r", "version": "1.0.0"}).docs.enabled
+def test_bundle_and_mount_at_are_read():
+    docs = TargetSwModule.from_dict("score_x", _entry({"bundle": "@x//:b", "mount_at": "modules/x"})).docs
+
+    assert (docs.bundle, docs.mount_at) == ("@x//:b", "modules/x")
 
 
-def test_invalid_docs_value_is_rejected():
-    with pytest.raises(ValueError, match="Invalid 'docs' value"):
-        Module.from_dict("score_x", {"repo": "r", "version": "1.0.0", "docs": "yes"})
+@pytest.mark.parametrize("value", [True, False, None, "yes", []])
+def test_docs_must_be_an_object(value):
+    """One shape only: no bool shorthand, and no null, which readers cannot tell from absent."""
+    with pytest.raises(ValueError, match="Module 'score_x': invalid 'docs' value"):
+        TargetSwModule.from_dict("score_x", {"repo": "r", "version": "1.0.0", "docs": value})
 
 
-def test_unknown_docs_key_is_rejected():
+@pytest.mark.parametrize("key", ["attach_to", "mount", "enable"])
+def test_unknown_docs_key_is_rejected(key: str):
     """A typo like 'mount' instead of 'mount_at' would otherwise be silently ignored."""
-    with pytest.raises(ValueError, match="Unknown keys in 'docs': mount"):
-        Module.from_dict("score_x", {"repo": "r", "version": "1.0.0", "docs": {"mount": "modules/x"}})
+    with pytest.raises(ValueError, match=f"Unknown keys in 'docs': {key}"):
+        TargetSwModule.from_dict("score_x", _entry({key: "x"}))
 
 
-@pytest.mark.parametrize("value", [None, False, {"mount_at": "modules/x"}])
-def test_docs_survives_a_round_trip(value):
-    """Scripts that rewrite known_good.json must not drop or invent a docs entry."""
-    data = {"repo": "r", "version": "1.0.0"}
-    if value is not None:
-        data["docs"] = value
+@pytest.mark.parametrize(("key", "value"), [("enabled", "yes"), ("enabled", None), ("bundle", 1), ("mount_at", None)])
+def test_docs_field_types_are_checked(key: str, value):
+    with pytest.raises(ValueError, match=f"invalid 'docs.{key}' value"):
+        TargetSwModule.from_dict("score_x", _entry({key: value}))
 
-    round_tripped = Module.from_dict("score_x", data).to_dict()
 
-    assert round_tripped.get("docs") == value
+@pytest.mark.parametrize(
+    ("cls", "docs"),
+    [(ToolingModule, {"mount_at": "modules/x"}), (TargetSwModule, {"enabled": False, "bundle": "@x//:b"})],
+)
+def test_overrides_on_unmounted_docs_are_rejected(cls, docs):
+    """A mount override on docs that are not mounted does nothing; it is a forgotten "enabled": true."""
+    with pytest.raises(ValueError, match="overrides docs that are not mounted"):
+        cls.from_dict("score_x", _entry(docs))
+
+
+@pytest.mark.parametrize(
+    ("cls", "docs"),
+    [
+        (TargetSwModule, None),
+        (TargetSwModule, {"enabled": False}),
+        (TargetSwModule, {"mount_at": "modules/x"}),
+        (TargetSwModule, {"bundle": "@x//:b", "mount_at": "modules/x"}),
+        (ToolingModule, None),
+        (ToolingModule, {"enabled": True}),
+        (ToolingModule, {"enabled": True, "mount_at": "modules/x"}),
+    ],
+)
+def test_docs_survive_a_round_trip(cls, docs):
+    """Scripts that rewrite known_good.json must not drop or invent a docs setting."""
+    assert cls.from_dict("score_x", _entry(docs)).to_dict().get("docs") == docs
+
+
+@pytest.mark.parametrize(("cls", "docs"), [(TargetSwModule, {"enabled": True}), (ToolingModule, {"enabled": False})])
+def test_group_default_is_not_written(cls, docs):
+    """An "enabled" equal to the group's default carries no information and is dropped on rewrite."""
+    assert "docs" not in cls.from_dict("score_x", _entry(docs)).to_dict()
+
+
+def test_tooling_module_built_directly_is_not_mounted():
+    """The dataclass default matches the from_dict default."""
+    assert not ToolingModule(name="score_x", hash="", repo="r").docs.enabled
+
+
+def test_tooling_module_without_docs_key_is_not_mounted():
+    kg = KnownGood.from_dict(
+        {
+            "modules": {
+                "target_sw": {"score_logging": _entry()},
+                "tooling": {"score_crates": _entry(), "score_itf": _entry({"enabled": True})},
+            }
+        }
+    )
+
+    content = generate_docs_bundles_content(kg)
+
+    assert '"mount_at": "modules/functional_modules/score_logging",' in content
+    assert '"mount_at": "modules/process_methods_tools/score_itf",' in content
+    assert "score_crates" not in content
