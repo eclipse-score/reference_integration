@@ -36,28 +36,25 @@ def test_lists_target_sw_modules_sorted_with_version_or_hash(tmp_path):
         {
             "modules": {
                 "target_sw": {
-                    "score_b": {"hash": "0123abcd"},
+                    "score_b": {"version": "0123abcd"},
                     "score_a": {"version": "1.0.0"},
                 },
                 "tooling": {"score_tooling": {"version": "3.0.2"}},
             },
-            "timestamp": "2026-11-01T00:00:00Z",
         },
     )
 
-    assert 'kKnownGoodTimestamp{"2026-11-01T00:00:00Z"}' in header
     assert "std::array<ModuleEntry, 2U> kModules" in header
     assert header.index('ModuleEntry{"score_a", "1.0.0"},') < header.index('ModuleEntry{"score_b", "0123abcd"},')
     assert "score_tooling" not in header
 
 
-def test_escapes_strings_and_defaults_the_timestamp(tmp_path):
+def test_escapes_strings(tmp_path):
     header = _generate(tmp_path, {"modules": {"target_sw": {"score_a": {"version": 'a"b'}}}})
 
     assert 'ModuleEntry{"score_a", "a\\"b"},' in header
-    assert 'kKnownGoodTimestamp{""}' in header
 
 
 def test_fails_for_a_module_without_version_and_hash(tmp_path):
-    with pytest.raises(SystemExit, match="score_a has neither 'version' nor 'hash'"):
+    with pytest.raises(SystemExit, match="score_a has no 'version'"):
         _generate(tmp_path, {"modules": {"target_sw": {"score_a": {"repo": "r"}}}})

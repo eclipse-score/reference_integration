@@ -85,7 +85,7 @@ Draft is the default; use `--final` only when the user says the note is final.
 | Column | Content |
 |---|---|
 | Name | Link to the repository at the pinned tag or commit |
-| Version | `version` pin: its release tag (`v<ver>` or `<ver>`). `hash` pin: `<sha7> (unreleased)`, also if a tag points at the commit; report it and propose a `version` pin. |
+| Version | Release pin (`version` is a release): its release tag (`v<ver>` or `<ver>`). Hash pin (`version` is a commit hash): `<sha7> (unreleased)`, also if a tag points at the commit; report it and propose a release pin. |
 | Release notes | One link per module release of the release range (4.2), oldest first; unchanged module: its current release |
 | Module verification report (software modules only) | `:doc:` link from `docs/verification_report/modules/index.rst`; modules in `MODULE_DOCS`: one link per dependable element |
 
@@ -351,7 +351,7 @@ Put all candidate lists together and work through them in this order:
 
 - Paths of note and diagram; state (draft or final).
 - Generator warnings.
-- Hash pins, each with a proposed `version` pin.
+- Hash pins, each with a proposed release pin.
 - Modules shown with "no components documented".
 - Maturity per module (`mod` or derived) and borderline cases (3.7).
 - Omitted candidates with module, release, link and reason, including "net

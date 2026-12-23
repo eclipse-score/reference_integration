@@ -28,12 +28,11 @@ update_module_from_known_good.py to generate the MODULE.bazel file.
 import argparse
 import os
 import re
-import datetime as dt
 from pathlib import Path
 from typing import Dict, List
 import logging
 
-from models import Module
+from models import Module, is_commit_hash
 from models.known_good import KnownGood, load_known_good
 
 # Configure logging
@@ -56,7 +55,6 @@ def parse_and_apply_overrides(modules: Dict[str, Module], repo_overrides: List[s
         The number of overrides applied.
     """
     repo_url_pattern = re.compile(r"^https://[a-zA-Z0-9.-]+/[a-zA-Z0-9._/-]+\.git$")
-    hash_pattern = re.compile(r"^[a-fA-F0-9]{7,40}$")
     overrides_applied = 0
 
     # Parse and validate overrides
@@ -68,7 +66,7 @@ def parse_and_apply_overrides(modules: Dict[str, Module], repo_overrides: List[s
             # module_name@hash
             module_name, commit_hash = parts
 
-            if not hash_pattern.match(commit_hash):
+            if not is_commit_hash(commit_hash):
                 raise SystemExit(f"Invalid commit hash in '{entry}': {commit_hash}\nExpected 7-40 hex characters")
 
             # Validate module exists
@@ -80,13 +78,13 @@ def parse_and_apply_overrides(modules: Dict[str, Module], repo_overrides: List[s
                 continue
 
             module = modules[module_name]
-            old_value = module.version or module.hash
+            old_value = module.ref
 
             if commit_hash == module.hash:
                 logging.info(f"Module '{module_name}' already at specified commit {commit_hash}, no change needed")
             else:
                 module.hash = commit_hash
-                module.version = None  # Clear version when overriding hash
+                module.version = None  # The pin is now a commit, not a release
                 logging.info(f"Applied override to {module_name}: {old_value} -> {commit_hash}")
                 overrides_applied += 1
 
@@ -94,7 +92,7 @@ def parse_and_apply_overrides(modules: Dict[str, Module], repo_overrides: List[s
             # Format: module_name@repo_url@hash
             module_name, repo_url, commit_hash = parts
 
-            if not hash_pattern.match(commit_hash):
+            if not is_commit_hash(commit_hash):
                 raise SystemExit(f"Invalid commit hash in '{entry}': {commit_hash}\nExpected 7-40 hex characters")
 
             if not repo_url_pattern.match(repo_url):
@@ -111,11 +109,11 @@ def parse_and_apply_overrides(modules: Dict[str, Module], repo_overrides: List[s
                 continue
 
             module = modules[module_name]
-            old_value = module.version or module.hash
+            old_value = module.ref
 
             if module.hash != commit_hash:
                 module.hash = commit_hash
-                module.version = None  # Clear version when overriding hash
+                module.version = None  # The pin is now a commit, not a release
 
             module.repo = repo_url
             logging.info(f"Applied override to {module_name}: {old_value} -> {commit_hash} (repo: {repo_url})")
@@ -143,15 +141,14 @@ def apply_overrides(known_good: KnownGood, repo_overrides: List[str]) -> KnownGo
         Updated KnownGood instance
     """
     # Parse and apply overrides
-    overrides_applied = parse_and_apply_overrides(known_good.modules, repo_overrides)
+    # Module names are unique across the groups; the overrides address them by name.
+    modules = {name: module for group in known_good.modules.values() for name, module in group.items()}
+    overrides_applied = parse_and_apply_overrides(modules, repo_overrides)
 
     if overrides_applied == 0:
         logging.warning("No overrides were applied to any modules")
     else:
         logging.info(f"Successfully applied {overrides_applied} override(s)")
-
-    # Update timestamp
-    known_good.timestamp = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat() + "Z"
 
     return known_good
 

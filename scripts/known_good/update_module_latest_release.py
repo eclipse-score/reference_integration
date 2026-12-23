@@ -23,10 +23,10 @@ Usage:
   python3 scripts/known_good/update_module_latest_release.py \
       [--known-good known_good.json] [--apply] [--report pre_release_report.md]
 
-Without --apply only the report is produced. With --apply every module gets
-``"version": "<latest>"`` instead of its hash, unless the pinned hash or version is
-newer than the latest release (release is an ancestor of it); then the pin is kept.
-Modules given with --use-head are pinned to the head commit of their branch instead.
+Without --apply only the report is produced. With --apply every module's ``version``
+becomes the latest release, unless the pinned commit hash or release is newer than the
+latest release (release is an ancestor of it); then the pin is kept. Modules given with
+--use-head get the head commit hash of their branch as ``version`` instead.
 Regenerate the Bazel files and the lockfile afterwards (see
 .github/skills/pre-release/SKILL.md).
 
@@ -258,22 +258,18 @@ def collect(known_good_path: Path, use_head: frozenset[str] = frozenset()) -> li
 
 
 def apply_versions(path: Path, releases: list[Release]) -> None:
-    """Swap hash/version for the new version (or head hash) in place; leave every other key untouched."""
+    """Set each module's version to the new release (or head hash) in place; leave every other key untouched.
+
+    The value replaces the entry's version where it stands, so switching between a release
+    and a commit hash moves no key.
+    """
     text = path.read_text(encoding="utf-8")
     data = json.loads(text)
     for r in releases:
-        modules = data["modules"][r.group]
         if r.use_head and r.head_sha:
-            key_new, value_new = "hash", r.head_sha
+            data["modules"][r.group][r.module]["version"] = r.head_sha
         elif r.version and not r.kept:
-            key_new, value_new = "version", r.version
-        else:
-            continue
-        modules[r.module] = {
-            (key_new if key in ("hash", "version") else key): (value_new if key in ("hash", "version") else value)
-            for key, value in modules[r.module].items()
-        }
-    data["timestamp"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            data["modules"][r.group][r.module]["version"] = r.version
     path.write_text(json.dumps(data, indent=4) + ("\n" if text.endswith("\n") else ""), encoding="utf-8")
 
 

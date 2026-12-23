@@ -32,11 +32,9 @@ void Set(std::array<char, N>& target, const std::string_view value)
 }
 
 // Unsealed (crc32 = 0): Compare and ToString do not look at the checksum.
-PlatformInfo Info(const std::string_view timestamp,
-                  std::initializer_list<std::pair<std::string_view, std::string_view>> modules)
+PlatformInfo Info(std::initializer_list<std::pair<std::string_view, std::string_view>> modules)
 {
     PlatformInfo info{};
-    Set(info.known_good_timestamp, timestamp);
     for (const auto& [name, version] : modules)
     {
         Set(info.modules[info.module_count].name, name);
@@ -95,11 +93,10 @@ TEST(Compare, IsEmptyForTheSameVersion)
 
 TEST(Compare, ReportsEveryDifference)
 {
-    const auto expected = Info("2026-11-01T00:00:00Z", {{"score_a", "1.0.0"}, {"score_b", "2.0.0"}});
-    const auto actual = Info("2026-11-02T00:00:00Z", {{"score_a", "1.1.0"}, {"score_c", "3.0.0"}});
+    const auto expected = Info({{"score_a", "1.0.0"}, {"score_b", "2.0.0"}});
+    const auto actual = Info({{"score_a", "1.1.0"}, {"score_c", "3.0.0"}});
 
     EXPECT_EQ(Compare(expected, actual),
-              "known_good: expected 2026-11-01T00:00:00Z, platform has 2026-11-02T00:00:00Z\n"
               "score_a: expected 1.0.0, platform has 1.1.0\n"
               "score_b: missing on the platform\n"
               "score_c: not part of the expected S-CORE version\n");
@@ -107,25 +104,25 @@ TEST(Compare, ReportsEveryDifference)
 
 TEST(Compare, IgnoresTheModuleOrder)
 {
-    const auto expected = Info("t", {{"score_a", "1.0.0"}, {"score_b", "2.0.0"}});
-    const auto actual = Info("t", {{"score_b", "2.0.0"}, {"score_a", "1.0.0"}});
+    const auto expected = Info({{"score_a", "1.0.0"}, {"score_b", "2.0.0"}});
+    const auto actual = Info({{"score_b", "2.0.0"}, {"score_a", "1.0.0"}});
 
     EXPECT_EQ(Compare(expected, actual), "");
 }
 
 TEST(Compare, ReportsADuplicateModuleOnThePlatform)
 {
-    const auto expected = Info("t", {{"score_a", "1.0.0"}});
-    const auto actual = Info("t", {{"score_a", "1.0.0"}, {"score_a", "9.0.0"}});
+    const auto expected = Info({{"score_a", "1.0.0"}});
+    const auto actual = Info({{"score_a", "1.0.0"}, {"score_a", "9.0.0"}});
 
     EXPECT_EQ(Compare(expected, actual), "score_a: listed more than once on the platform\n");
 }
 
-TEST(ToString, ListsTimestampAndOneLinePerModule)
+TEST(ToString, ListsOneLinePerModule)
 {
-    const auto info = Info("2026-11-01T00:00:00Z", {{"score_a", "1.0.0"}, {"score_b", "0123abcd"}});
+    const auto info = Info({{"score_a", "1.0.0"}, {"score_b", "0123abcd"}});
 
-    EXPECT_EQ(ToString(info), "known_good 2026-11-01T00:00:00Z\n  score_a 1.0.0\n  score_b 0123abcd");
+    EXPECT_EQ(ToString(info), "modules:\n  score_a 1.0.0\n  score_b 0123abcd");
 }
 
 }  // namespace

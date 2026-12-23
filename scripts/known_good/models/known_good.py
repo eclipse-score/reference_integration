@@ -14,7 +14,6 @@
 
 from __future__ import annotations
 
-import datetime as dt
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -31,7 +30,6 @@ class KnownGood:
     """
 
     modules: Dict[str, Dict[str, Module]]
-    timestamp: str
     sbom_tracked_modules: list[str] = field(default_factory=list)
 
     @classmethod
@@ -48,7 +46,6 @@ class KnownGood:
                 KnownGood instance
         """
         modules_dict = data.get("modules", {})
-        timestamp = data.get("timestamp", "")
         sbom_data = data.get("sbom", {})
         if not isinstance(sbom_data, dict):
             raise ValueError("Invalid known_good.json (expected 'sbom' object)")
@@ -75,7 +72,6 @@ class KnownGood:
         return cls(
             modules=parsed_modules,
             sbom_tracked_modules=sbom_tracked_modules,
-            timestamp=timestamp,
         )
 
     def to_dict(self) -> Dict[str, Any]:
@@ -92,7 +88,6 @@ class KnownGood:
         return {
             "modules": modules_output,
             "sbom": {"tracked_modules": self.sbom_tracked_modules},
-            "timestamp": self.timestamp,
         }
 
     def write(self, output_path: Path, dry_run: bool = False) -> None:
@@ -102,9 +97,6 @@ class KnownGood:
                 output_path: Path to output file
                 dry_run: If True, print instead of writing
         """
-
-        # Update timestamp before writing
-        self.timestamp = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat() + "Z"
 
         output_json = json.dumps(self.to_dict(), indent=4, sort_keys=False) + "\n"
 

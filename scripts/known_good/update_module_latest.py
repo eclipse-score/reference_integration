@@ -150,7 +150,7 @@ def main(argv: list[str]) -> int:
     if args.no_gh and shutil.which("gh") is not None:
         print("INFO: --no-gh specified; ignoring installed 'gh' CLI", file=sys.stderr)
 
-    for mod in known_good.modules.values():
+    for mod in (mod for group in known_good.modules.values() for mod in group.values()):
         if mod.pin_version:
             print(f"{mod.name}: pinned, skipping")
             continue
@@ -162,16 +162,13 @@ def main(argv: list[str]) -> int:
             else:
                 latest = fetch_latest_commit(mod.owner_repo, branch, token)
 
-            old_hash = mod.hash
-            if latest != old_hash:
+            old_ref = mod.version or mod.hash[:8]
+            if latest != mod.hash:
                 mod.hash = latest
-                mod.version = None  # Clear version when hash changes
-                if mod.version:
-                    print(f"{mod.name}: {mod.version} -> {latest[:8]} (branch {branch})")
-                else:
-                    print(f"{mod.name}: {old_hash[:8]} -> {latest[:8]} (branch {branch})")
+                mod.version = None  # The pin is now a commit, not a release
+                print(f"{mod.name}: {old_ref} -> {latest[:8]} (branch {branch})")
             else:
-                print(f"{mod.name}: {old_hash[:8]} (no update)")
+                print(f"{mod.name}: {old_ref} (no update)")
         except Exception as e:  # noqa: BLE001
             failures += 1
             print(f"ERROR {mod.name}: {e}", file=sys.stderr)

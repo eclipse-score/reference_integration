@@ -25,7 +25,7 @@ Use this as a final review before opening your pull request:
      - Done when…
    * - 1 · Add module (register, regenerate, patches)
      - module entry added under ``modules.target_sw`` with ``repo`` +
-       ``version`` (or ``hash``); ``update_module_from_known_good.py`` ran,
+       ``version`` (a release or a commit hash); ``update_module_from_known_good.py`` ran,
        ``MODULE.bazel.lock`` refreshed and both committed; patches referenced if
        needed; ``known_good_correct`` and ``bzlmod-lock`` checks green.
    * - 2 · Documentation

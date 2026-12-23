@@ -12,6 +12,6 @@
 # *******************************************************************************
 """Models for score reference integration tools."""
 
-from .module import Docs, Module, Metadata
+from .module import Docs, Module, Metadata, is_commit_hash
 
-__all__ = ["Docs", "Module", "Metadata"]
+__all__ = ["Docs", "Module", "Metadata", "is_commit_hash"]
