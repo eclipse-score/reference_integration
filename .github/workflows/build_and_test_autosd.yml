@@ -186,12 +186,12 @@ jobs:
       RELEASE_NAME: ${{ github.event.release.tag_name }}
     steps:
       - name: Download archived image artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: eclipse-autosd-bootc-qemu-${{ matrix.target}}.qcow2.xz
           path: ./release-assets
       - name: Download platform and showcases packages
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: score-release-autosd-${{ matrix.target }}
           path: ./release-assets

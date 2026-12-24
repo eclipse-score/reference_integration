@@ -81,7 +81,7 @@ jobs:
         distro: ['ubuntu:24.04', 'debian:12']
     steps:
       - name: Download platform and showcases packages
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: score-release-linux-${{ matrix.arch }}
           path: ./release-assets
@@ -117,7 +117,7 @@ jobs:
       contents: write
     steps:
       - name: Download platform and showcases packages
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: score-release-linux-*
           merge-multiple: true
