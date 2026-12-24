@@ -19,16 +19,16 @@ git_override(
 
 oci = use_extension("@rules_oci//oci:extensions.bzl", "oci")
 oci.pull(
-    name = "ubuntu_22_04",
-    digest = "sha256:3ba65aa20f86a0fad9df2b2c259c613df006b2e6d0bfcc8a146afb8c525a9751",
+    name = "ref_int_ubuntu_24_04",
+    digest = "sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09",
     image = "ubuntu",
     platforms = ["linux/amd64"],
-    tag = "22.04",
+    tag = "24.04",
 )
 use_repo(
     oci,
-    "ubuntu_22_04",
-    "ubuntu_22_04_linux_amd64",
+    "ref_int_ubuntu_24_04",
+    "ref_int_ubuntu_24_04_linux_amd64",
 )
 
 http_file = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_file")

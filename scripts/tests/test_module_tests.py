@@ -15,6 +15,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+from known_good.models.known_good import KnownGood
 from module_tests import (
     STATUS_LINE,
     _collect_coverage,
@@ -294,13 +295,16 @@ def test_modules_awaiting_coverage_tool_still_run_tests():
 
 
 def test_documentation_ignores_coverage_from_modules_awaiting_coverage_tool(tmp_path, monkeypatch):
-    """Old artifacts must not bring an unsupported module back into the documentation report."""
+    """Old artifacts must not bring an unsupported module back into the documentation report.
+
+    Which modules have coverage comes from their metadata.coverage in known_good.json.
+    """
     modules = {
-        name: SimpleNamespace(name=name, metadata=SimpleNamespace(langs=["cpp"], static_analysis=[]))
-        for name in ("score_persistency", "score_communication")
+        name: SimpleNamespace(name=name, metadata=SimpleNamespace(langs=["cpp"], static_analysis=[], coverage=coverage))
+        for name, coverage in (("score_persistency", True), ("score_communication", False), ("score_new", True))
     }
     monkeypatch.setattr("module_tests.REF_INT", tmp_path)
-    monkeypatch.setattr("module_tests.load_known_good", lambda _path: SimpleNamespace(modules={"target_sw": modules}))
+    monkeypatch.setattr("module_tests.load_known_good", lambda _path: KnownGood(modules={"target_sw": modules}))
     for name in modules:
         lcov = tmp_path / "reports" / name / "coverage" / "coverage_report.dat"
         lcov.parent.mkdir(parents=True)
@@ -308,6 +312,7 @@ def test_documentation_ignores_coverage_from_modules_awaiting_coverage_tool(tmp_
     assert report(SimpleNamespace(reports_dir=tmp_path / "reports", out_dir=tmp_path / "summaries")) == 0
     combined = (tmp_path / "coverage-report" / "coverage_report.dat").read_text()
     assert "score_persistency+" in combined
+    assert "score_new+" in combined
     assert "score_communication+" not in combined
     summary = (tmp_path / "summaries" / "coverage_summary.md").read_text()
     assert "score_persistency" in summary
@@ -344,12 +349,12 @@ def test_baselibs_uses_shared_floating_point_exclusion_once():
 
 
 def _module(name, static_analysis=()):
-    return SimpleNamespace(name=name, metadata=SimpleNamespace(static_analysis=list(static_analysis)))
+    return SimpleNamespace(name=name, metadata=SimpleNamespace(static_analysis=list(static_analysis), coverage=True))
 
 
 def _known_good(monkeypatch, *modules):
     target_sw = {m.name: m for m in modules}
-    monkeypatch.setattr("module_tests.load_known_good", lambda _path: SimpleNamespace(modules={"target_sw": target_sw}))
+    monkeypatch.setattr("module_tests.load_known_good", lambda _path: KnownGood(modules={"target_sw": target_sw}))
 
 
 def test_list_static_analysis_modules_prints_the_job_matrices(monkeypatch, capsys):

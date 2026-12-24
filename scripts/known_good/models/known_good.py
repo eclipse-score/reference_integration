@@ -15,11 +15,14 @@
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict
 
-from .module import Module
+from .module import Module, TargetSwModule, ToolingModule
+
+# The model of each known_good.json group's entries; a group not listed here is an error.
+MODULE_TYPES: dict[str, type[Module]] = {"target_sw": TargetSwModule, "tooling": ToolingModule}
 
 
 @dataclass
@@ -27,10 +30,20 @@ class KnownGood:
     """Known good configuration with modules and metadata.
 
     Module structure: modules = {"group1": {"module1": Module}, "group2": {"module2": Module}}
+    Each group holds its MODULE_TYPES class; see target_sw and tooling.
     """
 
     modules: Dict[str, Dict[str, Module]]
-    sbom_tracked_modules: list[str] = field(default_factory=list)
+
+    @property
+    def target_sw(self) -> Dict[str, TargetSwModule]:
+        """The target_sw modules by name, in known_good.json order."""
+        return self.modules.get("target_sw", {})  # type: ignore[return-value]
+
+    @property
+    def tooling(self) -> Dict[str, ToolingModule]:
+        """The tooling modules by name, in known_good.json order."""
+        return self.modules.get("tooling", {})  # type: ignore[return-value]
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> KnownGood:
@@ -45,34 +58,26 @@ class KnownGood:
         Returns:
                 KnownGood instance
         """
+        if "sbom" in data:
+            raise ValueError(
+                "Invalid known_good.json (top-level 'sbom' section is no longer supported): every "
+                'target_sw module is tracked in the SBOM; set "sbom": false on a module entry to exclude it'
+            )
         modules_dict = data.get("modules", {})
-        sbom_data = data.get("sbom", {})
-        if not isinstance(sbom_data, dict):
-            raise ValueError("Invalid known_good.json (expected 'sbom' object)")
-        sbom_tracked_modules = sbom_data.get("tracked_modules", [])
-        if not isinstance(sbom_tracked_modules, list) or not all(
-            isinstance(module, str) for module in sbom_tracked_modules
-        ):
-            raise ValueError("Invalid known_good.json (expected 'sbom.tracked_modules' string list)")
 
         parsed_modules: Dict[str, Dict[str, Module]] = {}
         for group_name, group_modules in modules_dict.items():
             if isinstance(group_modules, dict):
-                modules_list = Module.parse_modules(group_modules)
+                if group_name not in MODULE_TYPES:
+                    raise ValueError(
+                        f"Invalid known_good.json (unknown group 'modules.{group_name}', "
+                        f"expected one of: {', '.join(MODULE_TYPES)})"
+                    )
+                module_cls = MODULE_TYPES[group_name]
+                modules_list = module_cls.parse_modules(group_modules)
                 parsed_modules[group_name] = {m.name: m for m in modules_list}
 
-        target_modules = parsed_modules.get("target_sw", {})
-        invalid_modules = sorted(set(sbom_tracked_modules) - set(target_modules))
-        if invalid_modules:
-            raise ValueError(
-                "Invalid known_good.json (SBOM tracked modules must be defined in modules.target_sw): "
-                + ", ".join(invalid_modules)
-            )
-
-        return cls(
-            modules=parsed_modules,
-            sbom_tracked_modules=sbom_tracked_modules,
-        )
+        return cls(modules=parsed_modules)
 
     def to_dict(self) -> Dict[str, Any]:
         """Convert KnownGood instance to dictionary for JSON output.
@@ -85,10 +90,7 @@ class KnownGood:
             for group_name, group_modules in self.modules.items()
         }
 
-        return {
-            "modules": modules_output,
-            "sbom": {"tracked_modules": self.sbom_tracked_modules},
-        }
+        return {"modules": modules_output}
 
     def write(self, output_path: Path, dry_run: bool = False) -> None:
         """Write known_good data to file or print for dry-run.

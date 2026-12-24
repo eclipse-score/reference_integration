@@ -20,7 +20,7 @@ from pathlib import Path
 from subprocess import PIPE, Popen, run
 
 from known_good.models.known_good import load_known_good
-from known_good.models.module import Module
+from known_good.models.module import TargetSwModule
 
 
 @dataclass
@@ -59,7 +59,7 @@ def configure_aslr_for_sanitizers() -> None:
         print(f"QR: Could not lower vm.mmap_rnd_bits (continuing anyway): {result.stderr.strip()}")
 
 
-def run_unit_test_with_coverage(module: Module, trust_cache: bool = False) -> dict[str, str | int]:
+def run_unit_test_with_coverage(module: TargetSwModule, trust_cache: bool = False) -> dict[str, str | int]:
     print_centered("QR: Running unit tests")
 
     call = (
@@ -92,7 +92,7 @@ def run_unit_test_with_coverage(module: Module, trust_cache: bool = False) -> di
     return {**summary, "exit_code": result.exit_code}
 
 
-def run_cpp_coverage_extraction(module: Module, output_path: Path) -> int:
+def run_cpp_coverage_extraction(module: TargetSwModule, output_path: Path) -> int:
     print_centered("QR: Running cpp coverage analysis")
 
     result_cpp = cpp_coverage(module, output_path)
@@ -101,7 +101,7 @@ def run_cpp_coverage_extraction(module: Module, output_path: Path) -> int:
     return {**summary, "exit_code": result_cpp.exit_code}
 
 
-def run_rust_coverage_extraction(module: Module, output_path: Path) -> int:
+def run_rust_coverage_extraction(module: TargetSwModule, output_path: Path) -> int:
     print_centered("QR: Running rust coverage analysis")
 
     result_rust = rust_coverage(module, output_path)
@@ -110,7 +110,7 @@ def run_rust_coverage_extraction(module: Module, output_path: Path) -> int:
     return {**summary, "exit_code": result_rust.exit_code}
 
 
-def cpp_coverage(module: Module, artifact_dir: Path) -> ProcessResult:
+def cpp_coverage(module: TargetSwModule, artifact_dir: Path) -> ProcessResult:
     # .dat files are already generated in UT step
 
     # Run genhtml to generate the HTML report and get the summary
@@ -137,7 +137,7 @@ def cpp_coverage(module: Module, artifact_dir: Path) -> ProcessResult:
     return genhtml_result
 
 
-def rust_coverage(module: Module, artifact_dir: Path) -> ProcessResult:
+def rust_coverage(module: TargetSwModule, artifact_dir: Path) -> ProcessResult:
     # .profraw files are already generated in UT step
 
     # Run bazel covverage target
@@ -369,7 +369,7 @@ def run_integration_tests(known, modules_to_test: list[str], trust_cache: bool =
     upgrade PR could not adjust the targets or flags in lockstep. This can.
     """
     summary = {}
-    for module in known.modules["target_sw"].values():
+    for module in known.target_sw.values():
         if modules_to_test and module.name not in modules_to_test:
             continue
         if not module.metadata.integration_test_targets:
@@ -451,7 +451,7 @@ def run_unit_tests(known, args: argparse.Namespace) -> bool:
 
     unit_tests_summary, coverage_summary = {}, {}
 
-    for module in known.modules["target_sw"].values():
+    for module in known.target_sw.values():
         if args.modules_to_test and module.name not in args.modules_to_test:
             print_centered(f"QR: Skipping module {module.name}")
             continue

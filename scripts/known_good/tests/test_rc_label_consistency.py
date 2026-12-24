@@ -31,10 +31,8 @@ from known_good.rc_label_consistency import (  # noqa: E402
 )
 
 
-def _tree(root: Path, bazelrc: str = "", module_rc: str = "", extra_test_config: list[str] | None = None) -> Path:
-    (root / "ci" / "stage2").mkdir(parents=True)
+def _tree(root: Path, bazelrc: str = "", extra_test_config: list[str] | None = None) -> Path:
     (root / ".bazelrc").write_text(bazelrc)
-    (root / "ci" / "stage2" / "module.bazelrc").write_text(module_rc)
     (root / "known_good.json").write_text(
         json.dumps(
             {
@@ -58,7 +56,7 @@ class TestFindConflicts:
         root = _tree(
             tmp_path,
             bazelrc="build --@score_baselibs//score/log_rust:safety_level=qm\n",
-            module_rc="build --@score_baselibs//src/log:safety_level=qm\n",
+            extra_test_config=["@score_baselibs//src/log:safety_level=qm"],
         )
         conflicts = find_conflicts(collect_occurrences(root))
         assert set(conflicts) == {("@score_baselibs", "safety_level")}
@@ -66,20 +64,25 @@ class TestFindConflicts:
     def test_conflict_reports_every_source(self, tmp_path: Path):
         root = _tree(
             tmp_path,
-            bazelrc="build --@score_baselibs//score/log_rust:safety_level=qm\n",
-            module_rc="build --@score_baselibs//src/log:safety_level=qm\n",
+            bazelrc=(
+                "build --@score_baselibs//src/log:safety_level=qm\n"
+                "build --@score_baselibs//score/log_rust:safety_level=qm\n"
+            ),
             extra_test_config=["@score_baselibs//score/log_rust:safety_level=qm"],
         )
         labels = find_conflicts(collect_occurrences(root))[("@score_baselibs", "safety_level")]
-        assert labels["@score_baselibs//src/log:safety_level"] == ["ci/stage2/module.bazelrc:1"]
-        assert len(labels["@score_baselibs//score/log_rust:safety_level"]) == 2
+        assert labels["@score_baselibs//src/log:safety_level"] == [".bazelrc:1"]
+        assert labels["@score_baselibs//score/log_rust:safety_level"] == [
+            ".bazelrc:2",
+            "known_good.json: target_sw/score_persistency extra_test_config",
+        ]
 
     def test_same_basename_different_repos_allowed(self, tmp_path: Path):
         # Both score_baselibs and score_logging genuinely define KRemote_Logging.
         root = _tree(
             tmp_path,
             bazelrc="build --@score_baselibs//score/mw/log/flags:KRemote_Logging=False\n",
-            module_rc="build --@score_logging//score/mw/log/flags:KRemote_Logging=False\n",
+            extra_test_config=["@score_logging//score/mw/log/flags:KRemote_Logging=False"],
         )
         assert find_conflicts(collect_occurrences(root)) == {}
 
@@ -87,7 +90,6 @@ class TestFindConflicts:
         root = _tree(
             tmp_path,
             bazelrc="build --@score_baselibs//score/log_rust:safety_level=qm\n",
-            module_rc="build --@score_baselibs//score/log_rust:safety_level=qm\n",
             extra_test_config=["@score_baselibs//score/log_rust:safety_level=qm"],
         )
         assert find_conflicts(collect_occurrences(root)) == {}
@@ -95,21 +97,18 @@ class TestFindConflicts:
     def test_comments_are_not_scanned(self, tmp_path: Path):
         root = _tree(
             tmp_path,
-            bazelrc="build --@score_baselibs//score/log_rust:safety_level=qm\n",
-            module_rc="# was --@score_baselibs//src/log:safety_level=qm before the move\n",
+            bazelrc=(
+                "# was --@score_baselibs//src/log:safety_level=qm before the move\n"
+                "build --@score_baselibs//score/log_rust:safety_level=qm\n"
+            ),
         )
         assert find_conflicts(collect_occurrences(root)) == {}
 
 
 class TestCollectOccurrences:
-    def test_reads_all_three_sources(self, tmp_path: Path):
-        root = _tree(
-            tmp_path,
-            bazelrc="build --@a//p:one=1\n",
-            module_rc="build --@b//p:two=2\n",
-            extra_test_config=["@c//p:three=3"],
-        )
-        assert {o.label for o in collect_occurrences(root)} == {"@a//p:one", "@b//p:two", "@c//p:three"}
+    def test_reads_both_sources(self, tmp_path: Path):
+        root = _tree(tmp_path, bazelrc="build --@a//p:one=1\n", extra_test_config=["@c//p:three=3"])
+        assert {o.label for o in collect_occurrences(root)} == {"@a//p:one", "@c//p:three"}
 
     def test_repo_relative_label_kept(self, tmp_path: Path):
         root = _tree(tmp_path, bazelrc="common --//score/datarouter/flags:file_transfer=False\n")
@@ -126,7 +125,7 @@ class TestLiveTree:
         root = _tree(
             tmp_path,
             bazelrc="build --@score_baselibs//score/log_rust:safety_level=qm\n",
-            module_rc="build --@score_baselibs//src/log:safety_level=qm\n",
+            extra_test_config=["@score_baselibs//src/log:safety_level=qm"],
         )
         assert main(["--root", str(root)]) == 1
         assert "safety_level" in capsys.readouterr().err
