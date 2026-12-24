@@ -17,9 +17,11 @@ load("//bazel_common:bundlers.bzl", "score_pkg_bundle")
 
 score_py_pytest(
     name = "diagnostics_check_test",
+    size = "small",
     srcs = ["diagnostics_check_test.py"],
     data = [":check.sh"],
     pytest_config = "//:pyproject.toml",
+    deps = ["//showcases:script_test_support"],
 )
 
 # Showcase for the OpenSOVD gateway and the classic diagnostic adapter (CDA) that the platform
