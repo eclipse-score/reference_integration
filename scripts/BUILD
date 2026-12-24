@@ -45,3 +45,10 @@ score_py_pytest(
     pytest_config = "//:pyproject.toml",
     deps = [":release_note"],
 )
+
+score_py_pytest(
+    name = "release_note_tests",
+    srcs = ["release_note/test_generate_release_note.py"],
+    pytest_config = "//:pyproject.toml",
+    deps = [":release_note"],
+)

@@ -38,14 +38,15 @@ docs build (and therefore CI) fails — so wiring your module in here is what ge
 its process artifacts continuously checked, not just published.
 
 The integration builds one Sphinx site that merges the docs of every integrated
-module, and it does so straight from ``known_good.json``: **a module that is in
-the integration has its documentation in the site by default**. There is nothing
-to add to the top-level ``BUILD`` file.
+module, and it does so straight from ``known_good.json``: **a software module
+(``modules.target_sw``) has its documentation in the site by default**. There is
+nothing to add to the top-level ``BUILD`` file. Tooling modules opt in instead;
+see :ref:`below <docs_tooling_opt_in>`.
 
 What happens under the hood: a module that calls docs-as-code's ``docs()`` macro
 automatically exposes a public ``//:docs_bundle`` target.
-``scripts/known_good/update_module_from_known_good.py`` turns every module in
-``known_good.json`` into one mount entry in
+``scripts/known_good/update_module_from_known_good.py`` turns every mounted
+module in ``known_good.json`` into one mount entry in
 `bazel_common/docs_bundles.bzl <https://github.com/eclipse-score/reference_integration/blob/main/bazel_common/docs_bundles.bzl>`_,
 which the ``docs(bundles = DOCS_BUNDLES, ...)`` call in the top-level `BUILD
 <https://github.com/eclipse-score/reference_integration/blob/main/BUILD>`_ file
@@ -70,7 +71,8 @@ mounts fill at build time.
    * - ``modules.tooling``
      - ``modules/process_methods_tools/<module_name>``
      - a **tooling / process** repo (process_description, docs-as-code, …)
-       rather than a shipped software module.
+       rather than a shipped software module. Mounted only with
+       ``"docs": {"enabled": true}``.
 
 A module can be listed in the other section with an explicit ``docs.mount_at``
 in ``known_good.json``; ``score_platform`` uses this to appear under the
@@ -90,25 +92,57 @@ the :ref:`ci_checks` regenerate them and fail if they drift.
 Opting a module out
 ~~~~~~~~~~~~~~~~~~~
 
-Some modules expose no ``//:docs_bundle``: they do not call ``docs()`` at all,
-or their root package cannot be loaded from the integration's dependency graph.
-Mounting those would fail the docs build on a missing target, so they opt out
-explicitly with ``"docs": false``:
+Some software modules expose no ``//:docs_bundle``: they do not call ``docs()``
+at all, or their root package cannot be loaded from the integration's dependency
+graph. Mounting those would fail the docs build on a missing target, so they opt
+out explicitly with ``"docs": {"enabled": false}``:
 
 .. code-block:: json
 
-   "score_bazel_platforms": {
-       "repo": "https://github.com/eclipse-score/bazel_platforms.git",
-       "docs": false,
-       "version": "1.3.0"
+   "score_my_module": {
+       "repo": "https://github.com/eclipse-score/my_module.git",
+       "docs": {"enabled": false},
+       "version": "1.2.0"
    }
 
-Treat ``"docs": false`` as a gap to close, not a normal state — the point of the
-default is that documentation and its process checks are opt-out, not opt-in.
+For a software module, treat ``"enabled": false`` as a gap to close, not a normal
+state — the point of the default is that documentation and its process checks
+are opt-out, not opt-in.
 
-If you need a non-default mount, ``docs`` also accepts an object with
-``bundle``, ``mount_at`` and ``attach_to`` keys, which are passed through to the
-``docs()`` macro unchanged.
+.. _docs_tooling_opt_in:
+
+Opting a tooling module in
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Most tooling repos (toolchains, crates, container images, …) have no
+documentation to mount, so a ``modules.tooling`` entry is not mounted unless it
+sets ``"docs": {"enabled": true}``. Opt in for a tooling repo
+that exposes a ``//:docs_bundle``, such as docs-as-code or process_description:
+
+.. code-block:: json
+
+   "score_process_description": {
+       "repo": "https://github.com/eclipse-score/process_description.git",
+       "docs": {"enabled": true},
+       "version": "2.3.1"
+   }
+
+``docs`` is always an object; each of its keys is optional:
+
+``enabled``
+   Whether the module's documentation is mounted. Defaults to ``true`` for
+   ``modules.target_sw`` and ``false`` for ``modules.tooling``.
+
+``bundle``
+   The bundle label. Defaults to ``@<module_name>//:docs_bundle``.
+
+``mount_at``
+   The site path to mount at. Defaults to the group's section plus the module
+   name; ``score_platform`` uses it to appear under the functional modules.
+
+``bundle`` and ``mount_at`` are passed through to the ``docs()`` macro, and are
+an error on docs that are not mounted. There is no ``true``/``false``/``null``
+shorthand: ``null`` cannot be told apart from a missing key by most readers.
 
 Build the full docs locally to verify your module shows up — or use the
 live-preview server which rebuilds on every change:

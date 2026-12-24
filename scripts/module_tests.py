@@ -45,18 +45,6 @@ from quality_runners import STATUS_LABELS, append_to_step_summary, generate_mark
 REF_INT = Path(__file__).resolve().parents[1]
 UNIFIED_RC = REF_INT / "bazel_common" / "unified.bazelrc"
 UNIFIED_TOOLCHAINS = REF_INT / "bazel_common" / "unified_toolchains.MODULE.bazel"
-# Only enable the coverage_tool flow for releases already integrated in known_good.json.
-COVERAGE_MODULES = {
-    "score_baselibs",
-    "score_crypto",
-    "score_persistency",
-    "score_logging",
-    "score_kyron",
-    # "score_communication",  # Enable once ref_int integrates a release using coverage_tool.
-    "score_lifecycle",
-    "score_time",
-    # "score_config_management",  # Enable once ref_int integrates a release using coverage_tool.
-}
 # Bazel's per-target result lines, e.g. "//score/foo:bar_test   FAILED in 2.1s".
 STATUS_LINE = re.compile(r"^(//\S+|@\S+)\s+(FAILED TO BUILD|FAILED|TIMEOUT|NO STATUS|INCOMPLETE|FLAKY)\b", re.M)
 
@@ -391,7 +379,7 @@ def _prepare_module(module, known, work: Path):
     workspace, out = _setup_working_dir(work, module.name)
     _copy_fetch_module(module.name, workspace)
     _append_unified_toolchain(workspace)
-    _apply_extra_dependency_overrides(workspace, known.modules["tooling"]["score_devcontainer"].version)
+    _apply_extra_dependency_overrides(workspace, known.tooling["score_devcontainer"].version)
 
     # Every bazel call in the module goes through this wrapper, so they all see the overrides and
     # the unified config. Its own output base keeps
@@ -429,17 +417,16 @@ def _prepare_module(module, known, work: Path):
 
 def run(args: argparse.Namespace) -> int:
     known = load_known_good(REF_INT / "known_good.json")
-    module = known.modules["target_sw"].get(args.module)
+    module = known.target_sw.get(args.module)
     if module is None:
         sys.exit(f"{args.module} is not a target_sw module in known_good.json")
     workspace, out, env, pinned, unpinned, dropped = _prepare_module(module, known, args.work_dir.resolve())
 
-    coverage_enabled = module.name in COVERAGE_MODULES
     command = coverage_args(
         module.metadata.test_args,
         module.metadata.langs,
         module.metadata.exclude_test_targets,
-        enabled=coverage_enabled,
+        enabled=module.metadata.coverage,
         module=module.name,
     )
     exit_code, log = streamed(["bazel", *command], workspace, env)
@@ -452,7 +439,7 @@ def run(args: argparse.Namespace) -> int:
     # Bazel exits 0 when every test is skipped (e.g. all incompatible with the platform).
     no_tests = not results
     exit_code = exit_code or int(no_tests)
-    if coverage_enabled:
+    if module.metadata.coverage:
         coverage_exit = _collect_coverage(workspace, out, env)
         exit_code = exit_code or coverage_exit
     _collect_dependable_element_docs(workspace, out, module.metadata.dependable_element_docs, env)
@@ -552,7 +539,7 @@ def static_analysis_dir(out: Path, module) -> Path:
 
 def _target_module(args: argparse.Namespace, tool: str):
     known = load_known_good(REF_INT / "known_good.json")
-    module = known.modules["target_sw"].get(args.module)
+    module = known.target_sw.get(args.module)
     if module is None:
         sys.exit(f"{args.module} is not a target_sw module in known_good.json")
     if tool not in module.metadata.static_analysis:
@@ -653,7 +640,7 @@ def list_static_analysis_modules(_args: argparse.Namespace) -> int:
     ``static_analysis``. When no module does, the list is empty (``[]``), never missing, so the
     workflow still gets valid outputs and simply skips that job.
     """
-    modules = load_known_good(REF_INT / "known_good.json").modules["target_sw"].values()
+    modules = load_known_good(REF_INT / "known_good.json").target_sw.values()
     for tool in ("codeql", "lint"):
         names = sorted(module.name for module in modules if tool in module.metadata.static_analysis)
         print(f"{tool}={json.dumps(names, separators=(',', ':'))}")
@@ -667,13 +654,13 @@ def report(args: argparse.Namespace) -> int:
     """
     known = load_known_good(REF_INT / "known_good.json")
     unit_tests, coverage, static_analysis = {}, {}, {}
-    for module in known.modules["target_sw"].values():
+    for module in known.target_sw.values():
         reports = args.reports_dir / module.name
         result_file = reports / "result.json"
         result = json.loads(result_file.read_text()) if result_file.is_file() else {"exit_code": 1}
         unit_tests[module.name] = {**count_testcases(reports / "tests"), "exit_code": result["exit_code"]}
         lcov = reports / "coverage" / "coverage_report.dat"
-        if module.name in COVERAGE_MODULES:
+        if module.metadata.coverage:
             numbers = lcov_percentages(lcov) if lcov.is_file() else {}
             coverage[module.name] = {**numbers, "exit_code": 0 if numbers.get("lines") else 1}
         tools = module.metadata.static_analysis
@@ -701,12 +688,12 @@ def report(args: argparse.Namespace) -> int:
     append_to_step_summary(unit_tests_md, coverage_md, static_analysis_md)
     combine_reports(
         args.reports_dir,
-        sorted(COVERAGE_MODULES & known.modules["target_sw"].keys()),
+        sorted(name for name, module in known.target_sw.items() if module.metadata.coverage),
         REF_INT / "coverage-report" / "coverage_report.dat",
     )
     collect_static_analysis(
         args.reports_dir,
-        sorted(name for name, module in known.modules["target_sw"].items() if module.metadata.static_analysis),
+        sorted(name for name, module in known.target_sw.items() if module.metadata.static_analysis),
         REF_INT / "static-analysis-report",
     )
     return 0

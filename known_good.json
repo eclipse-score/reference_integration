@@ -45,7 +45,9 @@
             },
             "score_communication": {
                 "repo": "https://github.com/eclipse-score/communication.git",
-                "docs": false,
+                "docs": {
+                    "enabled": false
+                },
                 "version": "0.8.0",
                 "bazel_patches": [
                     "//patches/communication:001-expose-comm-examples.patch",
@@ -88,7 +90,8 @@
                     "static_analysis": [
                         "codeql",
                         "lint"
-                    ]
+                    ],
+                    "coverage": false
                 }
             },
             "score_persistency": {
@@ -307,6 +310,7 @@
             },
             "score_config_management": {
                 "repo": "https://github.com/eclipse-score/config_management.git",
+                "display_name": "Configuration Management",
                 "version": "0.3.8",
                 "bazel_patches": [
                     "//patches/config_management:001-expose-mw-com-config.patch",
@@ -342,7 +346,8 @@
                     "static_analysis": [
                         "codeql",
                         "lint"
-                    ]
+                    ],
+                    "coverage": false
                 }
             },
             "score_diagnostics": {
@@ -364,23 +369,26 @@
                         "//examples/...",
                         "//tests/...",
                         "//score/..."
-                    ]
+                    ],
+                    "coverage": false
                 }
             }
         },
         "tooling": {
             "score_crates": {
                 "repo": "https://github.com/eclipse-score/score-crates.git",
-                "docs": false,
                 "version": "0.0.16"
             },
             "score_openssl": {
                 "repo": "https://github.com/eclipse-score/openssl.git",
-                "docs": false,
                 "version": "0.2.3"
             },
             "score_itf": {
                 "repo": "https://github.com/eclipse-score/itf.git",
+                "display_name": "ITF (Integration Testing Framework)",
+                "docs": {
+                    "enabled": true
+                },
                 "version": "1.0.0",
                 "bazel_patches": [
                     "//patches/itf:001-legacy-execute-timeout.patch"
@@ -390,89 +398,80 @@
             "score_devcontainer": {
                 "repo": "https://github.com/eclipse-score/devcontainer.git",
                 "version": "1.15.0",
-                "docs": false,
                 "pin_version": true
             },
             "score_tools": {
                 "repo": "https://github.com/eclipse-score/tools.git",
-                "docs": false,
                 "version": "0.0.6"
             },
             "score_cpp_policies": {
                 "repo": "https://github.com/eclipse-score/score_cpp_policies.git",
-                "docs": false,
                 "version": "0.1.4"
             },
             "score_tooling": {
                 "repo": "https://github.com/eclipse-score/tooling.git",
-                "docs": false,
                 "version": "3.3.0"
             },
             "score_os_images": {
                 "repo": "https://github.com/eclipse-score/os_images.git",
-                "docs": false,
                 "version": "0.0.6"
             },
             "score_platform": {
                 "repo": "https://github.com/eclipse-score/score.git",
                 "docs": {
+                    "enabled": true,
                     "mount_at": "modules/functional_modules/score_platform"
                 },
                 "version": "0.8.0"
             },
             "score_rules_imagefs": {
                 "repo": "https://github.com/eclipse-score/rules_imagefs.git",
-                "docs": false,
                 "version": "0.2.1"
             },
             "score_bazel_platforms": {
                 "repo": "https://github.com/eclipse-score/bazel_platforms.git",
-                "docs": false,
                 "version": "1.3.0"
             },
             "score_test_scenarios": {
                 "repo": "https://github.com/eclipse-score/testing_tools.git",
-                "docs": false,
                 "version": "0.5.0"
             },
             "score_docs_as_code": {
                 "repo": "https://github.com/eclipse-score/docs-as-code.git",
+                "display_name": "Docs-as-code",
+                "docs": {
+                    "enabled": true
+                },
                 "version": "10.0.0"
             },
             "score_process_description": {
                 "repo": "https://github.com/eclipse-score/process_description.git",
+                "display_name": "Process description",
+                "docs": {
+                    "enabled": true
+                },
                 "version": "2.3.1"
             },
             "score_bazel_cpp_toolchains": {
                 "repo": "https://github.com/eclipse-score/bazel_cpp_toolchains.git",
-                "docs": false,
+                "display_name": "Bazel CPP Toolchain",
                 "version": "1.1.0",
-                "metadata": {
-                    "code_root_path": "//score/...",
-                    "extra_test_config": [],
-                    "exclude_test_targets": [],
-                    "langs": [
-                        "cpp",
-                        "rust"
-                    ],
-                    "rust_coverage_config": "ferrocene-coverage"
-                },
                 "pin_version": true
+            },
+            "score_toolchains_rust": {
+                "repo": "https://github.com/eclipse-score/toolchains_rust.git",
+                "display_name": "Rust Toolchains",
+                "version": "0.10.0"
+            },
+            "score_rust_policies": {
+                "repo": "https://github.com/eclipse-score/score_rust_policies.git",
+                "version": "0.0.5"
+            },
+            "score_sbom": {
+                "repo": "https://github.com/eclipse-score/sbom-tool.git",
+                "display_name": "SBOM Tool",
+                "version": "0.1.2"
             }
         }
-    },
-    "sbom": {
-        "tracked_modules": [
-            "score_baselibs",
-            "score_communication",
-            "score_persistency",
-            "score_kyron",
-            "score_lifecycle",
-            "score_logging",
-            "score_time",
-            "score_crypto",
-            "score_config_management",
-            "score_diagnostics"
-        ]
     }
 }

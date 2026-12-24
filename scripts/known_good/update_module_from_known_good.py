@@ -147,8 +147,16 @@ def generate_local_override_blocks(modules: List[Module]) -> List[str]:
     return blocks
 
 
-def generate_sbom_module_content(tracked_modules: List[str]) -> str:
-    """Generate the SBOM extension configuration from known-good target modules."""
+def generate_sbom_module_content(known_good: KnownGood) -> str:
+    """Generate score_sbom.MODULE.bazel: every target_sw module not opted out with "sbom": false.
+
+    Args:
+            known_good: Parsed known_good.json.
+
+    Returns:
+            Content of score_sbom.MODULE.bazel
+    """
+    tracked = [name for name, module in known_good.target_sw.items() if module.sbom]
     header = (
         "# *******************************************************************************\n"
         "# Copyright (c) 2026 Contributors to the Eclipse Foundation\n"
@@ -166,7 +174,7 @@ def generate_sbom_module_content(tracked_modules: List[str]) -> str:
         "# Do not edit manually - use scripts/known_good/update_module_from_known_good.py\n\n"
     )
     blocks = ['sbom_ext = use_extension("@score_sbom//:extensions.bzl", "sbom_metadata")']
-    blocks.extend(f'sbom_ext.track_module(name = "{module}")' for module in tracked_modules)
+    blocks.extend(f'sbom_ext.track_module(name = "{name}")' for name in tracked)
     blocks.append('use_repo(sbom_ext, "sbom_metadata")')
     return header + "\n".join(blocks) + "\n"
 
@@ -203,7 +211,9 @@ def generate_docs_bundles_content(known_good: KnownGood) -> str:
 
     Unlike the other generated artifacts this one spans every group, since ref_int builds a
     single Sphinx site: each group's modules mount under that group's section (see
-    DOCS_SECTION_BY_GROUP). Modules are mounted unless they opt out with ``"docs": false``.
+    DOCS_SECTION_BY_GROUP). Whether a module is mounted follows its docs setting, whose default
+    depends on the group: target_sw modules opt out with ``"docs": {"enabled": false}``, tooling
+    modules opt in with ``"docs": {"enabled": true}``.
 
     Args:
             known_good: Parsed known_good.json.
@@ -225,7 +235,7 @@ def generate_docs_bundles_content(known_good: KnownGood) -> str:
                 raise SystemExit(
                     f"Module {module.name} is in group '{group_name}', which has no docs section. "
                     f"Add it to DOCS_SECTION_BY_GROUP in {Path(__file__).name} (alongside a matching "
-                    f"docs/<section>/index.rst), or set '\"docs\": false' for the group's modules."
+                    f'docs/<section>/index.rst), or set \'"docs": {{"enabled": false}}\' for the group\'s modules.'
                 )
 
             bundle = module.docs.bundle or f"@{module.name}//:docs_bundle"
@@ -239,13 +249,11 @@ def generate_docs_bundles_content(known_good: KnownGood) -> str:
             mounted_by[mount_at] = module.name
 
             lines = ["    {", f'        "bundle": "{bundle}",', f'        "mount_at": "{mount_at}",']
-            if module.docs.attach_to:
-                lines.append(f'        "attach_to": "{module.docs.attach_to}",')
             lines.append("    },")
             entries.append("\n".join(lines) + "\n")
 
     if not entries:
-        raise SystemExit("No modules to mount: every module in known_good.json has 'docs': false")
+        raise SystemExit("No modules to mount: no module in known_good.json has its docs mounted")
 
     return (
         LICENSE_HEADER
@@ -405,6 +413,21 @@ Note:
             generated_files.append(output_path_modules)
             total_module_count += len(modules)
             print(f"Generated {output_path_modules} with {len(modules)} {args.override_type}_override entries")
+
+    # Generate score_sbom.MODULE.bazel once, covering the target_sw modules tracked in the SBOM.
+    content_sbom = generate_sbom_module_content(known_good)
+    output_path_sbom = os.path.join(output_dir_modules, "score_sbom.MODULE.bazel")
+
+    if args.dry_run:
+        print(f"\nDry run: would write to {output_path_sbom}\n")
+        print("---- BEGIN GENERATED CONTENT FOR SBOM ----")
+        print(content_sbom)
+        print("---- END GENERATED CONTENT FOR SBOM ----")
+    else:
+        with open(output_path_sbom, "w", encoding="utf-8") as f:
+            f.write(content_sbom)
+        generated_files.append(output_path_sbom)
+        print(f"Generated {output_path_sbom}")
 
     # Generate docs_bundles.bzl once, covering every group's documentation mounts.
     content_docs_bundles = generate_docs_bundles_content(known_good)

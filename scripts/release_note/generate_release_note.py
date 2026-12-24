@@ -203,31 +203,6 @@ PLATFORMS = [
 ARCH_IN_ASSET = re.compile(r"x86_64|aarch64")
 ARCH_IN_WORKFLOW = r"(?:x86_64|aarch64|\$\{\{\s*matrix\.\w+\s*\}\}|\$\{?\w+\}?)"
 
-DISPLAY_NAMES = {
-    "score_baselibs": "Baselibs",
-    "score_baselibs_rust": "Baselibs Rust",
-    "score_communication": "Communication",
-    "score_persistency": "Persistency",
-    "score_logging": "Logging",
-    "score_time": "Time",
-    "score_config_management": "Configuration Management",
-    "score_orchestrator": "Orchestrator",
-    "score_kyron": "Kyron",
-    "score_lifecycle": "Lifecycle",
-    "score_lifecycle_health": "Lifecycle & Health Management",
-    "score_process": "Process description",
-    "score_process_description": "Process description",
-    "score_docs_as_code": "Docs-as-code",
-    "score_tooling": "Tooling",
-    "score_tools": "Tools",
-    "score_platform": "Platform",
-    "score_itf": "ITF (Integration Testing Framework)",
-    "score_test_scenarios": "Test Scenarios",
-    "score_crates": "Crates",
-    "score_bazel_cpp_toolchains": "Bazel CPP Toolchain",
-    "score_bazel_platforms": "Bazel Platforms",
-}
-
 
 @dataclass
 class Entry:
@@ -337,11 +312,34 @@ def releases_between(old: Entry | None, new: Entry) -> list[str]:
         return [new.tag] if new.tag else []
 
 
-def resolve(key: str, module: dict, cache: dict[str, dict[str, str]]) -> Entry:
+def display_names(known_good: dict) -> dict[str, str]:
+    """The ``display_name`` of each module of a known_good.json that sets one, by key."""
+    return {
+        key: module["display_name"]
+        for modules in known_good["modules"].values()
+        for key, module in modules.items()
+        if module.get("display_name")
+    }
+
+
+def display_name(key: str, module: dict, current: dict[str, str]) -> str:
+    """The module's name in the note.
+
+    Its own ``display_name``; else, for a known_good.json that predates it (a released tag), the
+    current checkout's name for the key or the key it was renamed to; else derived from the key.
+    """
+    return (
+        module.get("display_name")
+        or current.get(KEY_ALIASES.get(key, key))
+        or key.removeprefix("score_").replace("_", " ").title()
+    )
+
+
+def resolve(key: str, module: dict, cache: dict[str, dict[str, str]], names: dict[str, str]) -> Entry:
     repo = module["repo"]
     repo_url = repo.removesuffix(".git")
     tags = remote_tags(repo, cache)
-    name = DISPLAY_NAMES.get(key) or key.removeprefix("score_").replace("_", " ").title()
+    name = display_name(key, module, names)
 
     # "version" is a release version or a commit hash.
     version = module.get("version") or ""
@@ -378,12 +376,13 @@ def verification_docs() -> dict[str, str]:
 
 def collect(known_good: dict) -> dict[str, list[Entry]]:
     cache: dict[str, dict[str, str]] = {}
+    names = display_names(load_known_good(None))
     reports = verification_docs()
     result: dict[str, list[Entry]] = {}
     for group, modules in known_good["modules"].items():
         if group not in SECTIONS:
             raise SystemExit(f"error: unknown known_good group '{group}', extend SECTIONS")
-        result[group] = [resolve(k, m, cache) for k, m in modules.items() if m.get("enabled", True)]
+        result[group] = [resolve(k, m, cache, names) for k, m in modules.items() if m.get("enabled", True)]
     for entries in result.values():
         for e in entries:
             e.verification_doc = reports.get(KEY_ALIASES.get(e.key, e.key))
