@@ -170,7 +170,7 @@ jobs:
           token: ${{ secrets.REPO_READ_TOKEN != '' && secrets.REPO_READ_TOKEN || github.token }}
       # get all artefacts from integration-test job with name bazel-build-logs-*
       - name: Download Integration Test Artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: bazel-build-logs-*
           path: _logs/integration_test_logs
