@@ -40,7 +40,8 @@ def test_persistency_kvs_showcase(target):
     exit_code, out = target.execute("/showcases/bin/kvs_tool -d /data -o getkey -k number")
     out = out.decode(errors="replace")
     assert exit_code == 0, f"kvs_tool getkey failed:\n{out}"
-    assert "Key 'number' exists!" in out, f"getkey did not confirm key presence:\n{out}"
+    # kvs_tool prints "exists!" and exits 0 even if reading the value fails, so check the read value.
+    assert "Key Value: F64(123.0)" in out, f"number was not read back:\n{out}"
 
 
 _SHOWCASE_DIR = "/data/kvs_showcase"
@@ -66,6 +67,8 @@ def _read_kvs(target, path: str) -> dict:
 def test_persistency_store_and_load_showcase(target):
     """Shows: set, list, get and remove keys with number, string, bool, array and object values.
 
+    Partially covers support_datatype_value: kvs_tool stores every number as f64, so only f64, bool, str, arr and obj
+    are covered here; the integer types i32..u64 are not.
     Each kvs_tool call is a new process, so every getkey reloads the values stored by earlier calls.
     """
     output = run_showcases(target, "Persistency KVS Store and Load")
@@ -133,8 +136,9 @@ def test_persistency_default_values_showcase(target):
     """
     output = run_showcases(target, "Persistency KVS Default Values")
     assert "Persistency default values: PASSED" in output, output
-    # Unset volume before the override, after reset, and the never-set language all read as defaults.
-    assert output.count("Key is default value!") == 3, output
+    # Unset volume before the override, after reset, and the never-set language and brightness all read as defaults.
+    assert output.count("Key is default value!") == 4, output
+    assert "Default Value: F64(0.8)" in output, f"Non-integer default brightness was not read:\n{output}"
     assert "Key 'volume' exists!" in output, f"Override of volume was not stored:\n{output}"
     assert "Key Value: F64(7.0)" in output, f"Override value was not read back:\n{output}"
 
@@ -160,8 +164,10 @@ def test_persistency_integrity_check_showcase(target):
     assert "Persistency integrity check: PASSED" in output, output
     assert "ValidationFailed" in output, f"Modified file was not rejected by the hash check:\n{output}"
 
-    exit_code, out = target.execute(f"{_KVS_TOOL} -d {_SHOWCASE_DIR}/integrity -o getkey -k speed")
-    assert exit_code != 0, f"kvs_tool opened the modified KVS file:\n{out.decode(errors='replace')}"
+    exit_code, out = target.execute(f"{_KVS_TOOL} -d {_SHOWCASE_DIR}/integrity -o getkey -k speed 2>&1")
+    out = out.decode(errors="replace")
+    assert exit_code != 0, f"kvs_tool opened the modified KVS file:\n{out}"
+    assert "ValidationFailed" in out, f"kvs_tool failed for another reason than the hash check:\n{out}"
 
 
 @add_test_properties(

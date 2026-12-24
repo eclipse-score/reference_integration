@@ -120,6 +120,7 @@ score_pkg_bundle(
     custom_layout = {
         "//showcases/standalone/configs:kvs_0_default.json": "etc/kvs_0_default.json",
         "//showcases/standalone/configs:kvs_0_default_hash": "etc/kvs_0_default.hash",
+        "//showcases/standalone/configs:kvs_counter_logging.json": "etc/logging.json",
     },
     package_dir = "standalone",
 )

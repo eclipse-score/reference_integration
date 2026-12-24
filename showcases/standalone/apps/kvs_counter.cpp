@@ -20,12 +20,14 @@
 
 #include "score/kvs/kvs.h"
 #include "score/kvs/kvs_builder.h"
+#include "score/mw/log/logger.h"
 
+#include <charconv>
 #include <chrono>
+#include <cstddef>
 #include <cstdint>
 #include <cstdlib>
 #include <fstream>
-#include <iostream>
 #include <memory>
 #include <sstream>
 #include <string>
@@ -38,6 +40,14 @@ namespace
 {
 constexpr const char* kKey{"counter"};
 
+// Log line text is built as one string: mw::log puts a space between streamed arguments, and the showcase
+// checks match "counter=<n>" exactly.
+const score::mw::log::Logger& Log()
+{
+    static const score::mw::log::Logger logger{"KVSC"};
+    return logger;
+}
+
 struct Instance
 {
     std::string id;
@@ -48,7 +58,23 @@ struct Instance
 
 int Fail(const std::string& tag, const std::string& what)
 {
-    std::cout << tag << " FAILED: " << what << std::endl;
+    Log().LogError() << (tag + " FAILED: " + what);
+    return EXIT_FAILURE;
+}
+
+// Parses a whole decimal argument; false on any other text or overflow, so a bad argument prints the usage.
+template <typename T>
+bool ParseNumber(const std::string& text, T& value)
+{
+    const auto* const end{text.data() + text.size()};
+    const auto result{std::from_chars(text.data(), end, value)};
+    return !text.empty() && (result.ec == std::errc{}) && (result.ptr == end);
+}
+
+int Usage()
+{
+    Log().LogError() << "usage: kvs_counter <dir> <instance_id>[,<instance_id>...] <iterations> <interval_ms> "
+                        "[--wait-after-flush]";
     return EXIT_FAILURE;
 }
 
@@ -65,14 +91,17 @@ int main(int argc, char** argv)
 {
     if ((argc != 5) && (argc != 6))
     {
-        std::cout << "usage: kvs_counter <dir> <instance_id>[,<instance_id>...] <iterations> <interval_ms> "
-                     "[--wait-after-flush]"
-                  << std::endl;
-        return EXIT_FAILURE;
+        return Usage();
     }
     const std::string dir{argv[1]};
-    const long iterations{std::stol(argv[3])};
-    const auto interval{std::chrono::milliseconds{std::stol(argv[4])}};
+    long iterations{0};
+    long interval_ms{0};
+    if (!ParseNumber(argv[3], iterations) || !ParseNumber(argv[4], interval_ms) || (iterations < 0) ||
+        (interval_ms < 0))
+    {
+        return Usage();
+    }
+    const auto interval{std::chrono::milliseconds{interval_ms}};
     const bool wait_after_flush{argc == 6};
     if (wait_after_flush && ((std::string{argv[5]} != "--wait-after-flush") || (iterations <= 0)))
     {
@@ -85,7 +114,12 @@ int main(int argc, char** argv)
     for (std::string id; std::getline(ids, id, ',');)
     {
         const std::string tag{"[kvs_counter instance=" + id + "]"};
-        auto built{score::kvs::KvsBuilder{std::stoul(id)}
+        std::size_t instance_id{0};
+        if (!ParseNumber(id, instance_id))
+        {
+            return Usage();
+        }
+        auto built{score::kvs::KvsBuilder{instance_id}
                        .WorkingDir(dir)
                        .Defaults(score::kvs::KvsDefaults::kIgnored)
                        .KvsLoad(score::kvs::KvsLoad::kOptional)
@@ -113,7 +147,7 @@ int main(int argc, char** argv)
             }
             instance.counter = std::get<std::int32_t>(value->GetValue());
         }
-        std::cout << instance.tag << " loaded counter=" << instance.counter << std::endl;
+        Log().LogInfo() << (instance.tag + " loaded counter=" + std::to_string(instance.counter));
     }
 
     for (long i{0}; (iterations == 0) || (i < iterations); ++i)
@@ -126,14 +160,14 @@ int main(int argc, char** argv)
             {
                 return Fail(instance.tag, "store counter");
             }
-            std::cout << instance.tag << " stored counter=" << instance.counter << std::endl;
+            Log().LogInfo() << (instance.tag + " stored counter=" + std::to_string(instance.counter));
         }
         std::this_thread::sleep_for(interval);
     }
 
     for (const auto& instance : instances)
     {
-        std::cout << instance.tag << " done counter=" << instance.counter << std::endl;
+        Log().LogInfo() << (instance.tag + " done counter=" + std::to_string(instance.counter));
         const std::string marker_path{dir + "/kvs_counter_" + instance.id};
         if (!WriteMarker(marker_path + (wait_after_flush ? ".ready" : ".done"), instance.counter))
         {
@@ -141,7 +175,7 @@ int main(int argc, char** argv)
         }
         if (wait_after_flush)
         {
-            std::cout << instance.tag << " checkpoint ready" << std::endl;
+            Log().LogInfo() << (instance.tag + " checkpoint ready");
         }
     }
     while (wait_after_flush)

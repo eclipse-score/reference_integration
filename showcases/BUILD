@@ -11,6 +11,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 load("@rules_pkg//pkg:mappings.bzl", "pkg_filegroup")
+load("@rules_python//python:defs.bzl", "py_library")
 load("//bazel_common:bundlers.bzl", "score_pkg_bundle")
 
 score_pkg_bundle(
@@ -74,4 +75,12 @@ pkg_filegroup(
     ],
     prefix = "showcases",
     visibility = ["//visibility:public"],
+)
+
+# Host test helper: runs a showcase shell script with fakes for the target binaries.
+py_library(
+    name = "script_test_support",
+    testonly = True,
+    srcs = ["script_test_support.py"],
+    visibility = ["//showcases:__subpackages__"],
 )

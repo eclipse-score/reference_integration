@@ -22,9 +22,11 @@ launch_manager_config(
 
 score_py_pytest(
     name = "test_recovery_sequence",
+    size = "small",
     srcs = ["test_recovery_sequence.py"],
     data = [":recovery_sequence.sh"],
     pytest_config = "//:pyproject.toml",
+    deps = ["//showcases:script_test_support"],
 )
 
 score_pkg_bundle(

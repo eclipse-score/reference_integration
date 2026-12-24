@@ -17,9 +17,11 @@ import re
 import pytest
 from attribute_plugin import add_test_properties
 
-_KVS_DIR = "/data/kvs_showcase"
+_KVS_DIR = "/data/kvs_pit"
 _KVS_TOOL = "/showcases/bin/kvs_tool"
 _KVS_COUNTER = "/showcases/bin/kvs_counter"
+# kvs_counter logs through mw::log; without this config it logs nothing to the console.
+_KVS_COUNTER_ENV = "export MW_LOG_CONFIG_FILE=/showcases/data/persistency/etc/logging.json;"
 
 
 class KnownDefect(AssertionError):
@@ -29,8 +31,8 @@ class KnownDefect(AssertionError):
 @pytest.mark.xfail(
     raises=KnownDefect,
     strict=True,
-    # Rust flush() still rotates snapshots in v1.1.0; link the Rust follow-up issue here once filed.
-    reason="https://github.com/eclipse-score/persistency/issues/436",
+    # Rust flush() still rotates snapshots in v1.1.0; follow-up to persistency#875.
+    reason="https://github.com/eclipse-score/persistency/issues/875",
 )
 @add_test_properties(
     partially_verifies=["feat_req__persistency__snapshot_create"],
@@ -74,12 +76,16 @@ def test_persistency_missing_hash_file_is_rejected(target):
     """
     kvs_dir = f"{_KVS_DIR}/missing_hash"
     tool = f"{_KVS_TOOL} -d {kvs_dir}"
-    exit_code, out = target.execute(
-        f"rm -rf {kvs_dir} && mkdir -p {kvs_dir} && {tool} -o setkey -k speed -p 42"
-        f" && rm {kvs_dir}/kvs_0_0.hash && {tool} -o getkey -k speed 2>&1"
+    setup_code, setup_out = target.execute(
+        f"rm -rf {kvs_dir} && mkdir -p {kvs_dir} && {tool} -o setkey -k speed -p 42 2>&1"
+        f" && rm {kvs_dir}/kvs_0_0.hash 2>&1"
     )
+    assert setup_code == 0, f"Setup failed:\n{setup_out.decode(errors='replace')}"
+    exit_code, out = target.execute(f"{tool} -o getkey -k speed 2>&1")
     output = out.decode(errors="replace")
-    if "Key 'speed' does not exist!" in output:
+    # "Read Key" is printed only after the KVS opened. kvs_tool then fails in is_value_default
+    # (KeyNotFound) before it can print "does not exist!", so detect the empty store by the open itself.
+    if "Read Key speed" in output and "Key 'speed' exists!" not in output:
         raise KnownDefect(f"KVS without hash file was opened as an empty store:\n{output}")
     assert exit_code != 0, f"KVS without hash file was opened:\n{output}"
     assert "Key 'speed' exists!" not in output, output
@@ -102,7 +108,7 @@ def test_persistency_second_process_cannot_open_instance(target):
     """
     kvs_dir = f"{_KVS_DIR}/single_process"
     exit_code, out = target.execute(
-        f"rm -rf {kvs_dir}; mkdir -p {kvs_dir};"
+        f"{_KVS_COUNTER_ENV} rm -rf {kvs_dir}; mkdir -p {kvs_dir};"
         f" {_KVS_COUNTER} {kvs_dir} 0 1 0 --wait-after-flush </dev/null >{kvs_dir}/holder.log 2>&1 & holder=$!;"
         f" n=0; while [ ! -f {kvs_dir}/kvs_counter_0.ready ] && [ $n -lt 10 ]; do n=$((n + 1)); sleep 1; done;"
         f" {_KVS_COUNTER} {kvs_dir} 0 1 0 2>&1; second=$?;"
@@ -148,7 +154,7 @@ def test_persistency_interrupted_store_keeps_data(target):
     kvs_dir = f"{_KVS_DIR}/interrupted_store"
     for attempt in range(20):
         _, out = target.execute(
-            f"rm -rf {kvs_dir}; mkdir -p {kvs_dir};"
+            f"{_KVS_COUNTER_ENV} rm -rf {kvs_dir}; mkdir -p {kvs_dir};"
             f" {_KVS_COUNTER} {kvs_dir} 0 0 0 </dev/null >{kvs_dir}/writer.log 2>&1 & writer=$!;"
             f" sleep 1; kill -KILL $writer; wait $writer; echo writer_exit=$?;"
             f' while read -r line; do case $line in *"stored counter="*) last=$line;; esac; done <{kvs_dir}/writer.log;'

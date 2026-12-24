@@ -13,10 +13,11 @@
 """Host test of recovery_sequence.sh with fakes for the target binaries. Time runs 20 times faster."""
 
 import shutil
-import subprocess
 from pathlib import Path
 
 import pytest
+
+from showcases.script_test_support import ScriptSandbox
 
 SCRIPT = Path(__file__).with_name("recovery_sequence.sh")
 SLEEP = shutil.which("sleep")
@@ -26,40 +27,34 @@ PASSED = "Lifecycle persistency recovery: PASSED"
 class TestRecoverySequence:
     @pytest.fixture(autouse=True)
     def setup(self, tmp_path):
-        root = self.root = tmp_path
-        bin_dir = root / "bin"
-        bin_dir.mkdir()
-        for tool in ["mkdir", "rm", "touch"]:
-            (bin_dir / tool).symlink_to(shutil.which(tool))
-        self.write_executable("bin/sleep", f"exec {SLEEP} $(printf '%d.%02d' $(($1 * 5 / 100)) $(($1 * 5 % 100)))\n")
-        self.write_executable("signal", f'echo "$1 $2" >> "{root}/events"\ntouch "{root}/killed"\n')
+        self.sandbox = ScriptSandbox(tmp_path, ["mkdir", "rm", "touch"])
+        self.sandbox.write_executable(
+            "bin/sleep", f"exec {SLEEP} $(printf '%d.%02d' $(($1 * 5 / 100)) $(($1 * 5 % 100)))\n"
+        )
+        self.fake_signal(f'touch "{tmp_path}/killed"')
         self.fake_kvs_tool('echo "Key Value: I32(6)"')
+        self.sandbox.install_script(
+            SCRIPT,
+            "sequence.sh",
+            {
+                "/data/kvs_showcase/lifecycle": "kvs",
+                "/usr/bin/launch_manager": "manager",
+                "/showcases/bin/lifecycle_signal.sh": "signal",
+                "/showcases/bin/kvs_tool": "kvs_tool",
+            },
+        )
 
-        script = SCRIPT.read_text()
-        for path, fake in {
-            "/data/kvs_showcase/lifecycle": "kvs",
-            "/usr/bin/launch_manager": "manager",
-            "/showcases/bin/lifecycle_signal.sh": "signal",
-            "/showcases/bin/kvs_tool": "kvs_tool",
-        }.items():
-            assert path in script
-            script = script.replace(path, str(root / fake))
-        (root / "sequence.sh").write_text(script)
-        self.env = {"PATH": str(bin_dir)}
-
-    def write_executable(self, name, content):
-        path = self.root / name
-        path.write_text("#!/bin/sh\n" + content)
-        path.chmod(0o755)
+    def fake_signal(self, command):
+        self.sandbox.write_executable("signal", f'echo "$1 $2" >> "{self.sandbox.root}/events"\n{command}\n')
 
     def fake_kvs_tool(self, command):
-        self.write_executable("kvs_tool", f'echo readback >> "{self.root}/events"\n{command}\n')
+        self.sandbox.write_executable("kvs_tool", f'echo readback >> "{self.sandbox.root}/events"\n{command}\n')
 
     def fake_manager(self, checkpoint_s=0, recovery_s=0, term_status=0):
         """Fake launch_manager whose writers finish after the given (scaled) seconds; exits with term_status on
         SIGTERM."""
-        root = self.root
-        self.write_executable(
+        root = self.sandbox.root
+        self.sandbox.write_executable(
             "manager",
             f"trap 'echo shutdown >> \"{root}/events\"; exit {term_status}' TERM\n"
             f"sleep {checkpoint_s}\n"
@@ -73,22 +68,12 @@ class TestRecoverySequence:
         )
 
     def run_sequence(self, expected_status):
-        result = subprocess.run(
-            ["/bin/sh", str(self.root / "sequence.sh")],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            text=True,
-            env=self.env,
-            timeout=30,
-            check=False,
-        )
-        assert result.returncode == expected_status, result.stdout
-        assert (PASSED in result.stdout) == (expected_status == 0), result.stdout
-        return result.stdout
+        output = self.sandbox.run("sequence.sh", expected_status)
+        assert (PASSED in output) == (expected_status == 0), output
+        return output
 
     def events(self):
-        path = self.root / "events"
-        return path.read_text().splitlines() if path.exists() else []
+        return self.sandbox.lines("events")
 
     # A slow checkpoint or a slow recovery (20 s each) delays the later steps instead of reordering them.
     @pytest.mark.parametrize(("checkpoint_s", "recovery_s"), [(0, 0), (20, 0), (0, 20)])
@@ -109,7 +94,7 @@ class TestRecoverySequence:
 
     def test_failed_kill_fails(self):
         self.fake_manager()
-        self.write_executable("signal", f'echo "$1 $2" >> "{self.root}/events"\nexit 1\n')
+        self.fake_signal("exit 1")
         assert "no KVS writer to kill" in self.run_sequence(1)
         assert "recovered" not in self.events()
         assert "readback" not in self.events()

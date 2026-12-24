@@ -10,6 +10,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
+load("@rules_python//python:defs.bzl", "py_binary")
 load("@score_baselibs//score/flatbuffers/bazel:tools.bzl", "serialize_buffer")
 
 exports_files([
@@ -23,6 +24,7 @@ exports_files([
     "hmac_rfc4231.kv",
     "aes_cbc_nist.kv",
     "kvs_0_default.json",
+    "kvs_counter_logging.json",
 ])
 
 serialize_buffer(

@@ -19,5 +19,8 @@ cc_binary(
     name = "kvs_counter",
     srcs = ["kvs_counter.cpp"],
     visibility = ["//showcases:__subpackages__"],
-    deps = ["@score_persistency//score/kvs"],
+    deps = [
+        "@score_baselibs//score/mw/log",
+        "@score_persistency//score/kvs",
+    ],
 )
