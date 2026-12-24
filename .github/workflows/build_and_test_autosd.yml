@@ -152,7 +152,7 @@ jobs:
           mv disk.qcow2.xz eclipse-autosd-bootc-qemu-${{ matrix.target }}.qcow2.xz
         working-directory: ./images/autosd
       - name: Store Image
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: eclipse-autosd-bootc-qemu-${{ matrix.target }}.qcow2.xz
           path: images/autosd/eclipse-autosd-bootc-qemu-${{ matrix.target }}.qcow2.xz
@@ -164,7 +164,7 @@ jobs:
           gzip -c bazel-bin/showcases/showcases_pkg_tar.tar > score-showcases-autosd-${{ matrix.target }}.tar.gz
       - name: Store platform and showcases packages
         if: github.event_name == 'release'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: score-release-autosd-${{ matrix.target }}
           path: |

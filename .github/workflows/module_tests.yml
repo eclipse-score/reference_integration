@@ -92,7 +92,7 @@ jobs:
         run: python3 scripts/module_tests.py run ${{ matrix.module }}
       - name: Upload test reports and coverage
         if: always()
-        uses: actions/upload-artifact@604373da6381bf24206979c74d06a550515601b9 # v4.4.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: module-tests-${{ matrix.module }}
           # The reports/ root keeps the <module>/ folder, so a merged download has one per module.
@@ -147,7 +147,7 @@ jobs:
         run: python3 scripts/module_tests.py codeql ${{ matrix.module }}
       - name: Upload CodeQL results
         if: always()
-        uses: actions/upload-artifact@604373da6381bf24206979c74d06a550515601b9 # v4.4.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: module-codeql-${{ matrix.module }}
           path: _module_codeql/reports/
@@ -201,7 +201,7 @@ jobs:
         run: python3 scripts/module_tests.py lint ${{ matrix.module }}
       - name: Upload lint results
         if: always()
-        uses: actions/upload-artifact@604373da6381bf24206979c74d06a550515601b9 # v4.4.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: module-lint-${{ matrix.module }}
           path: _module_lint/reports/
