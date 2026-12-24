@@ -63,7 +63,7 @@ jobs:
       # changes it (creation timestamp), so a re-run must not replace it.
       - name: Attach product SBOM to GitHub Release
         if: github.event_name == 'release'
-        uses: softprops/action-gh-release@v3.0.6
+        uses: softprops/action-gh-release@v3.1.0
         with:
           files: bazel-bin/sbom.spdx.json
           overwrite_files: false
