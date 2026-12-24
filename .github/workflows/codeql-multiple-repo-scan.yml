@@ -101,12 +101,12 @@ jobs:
           sarif_file: sarif-results/cpp.sarif
           category: "multi-repo-scan"
       - name: Upload SARIF results as artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: codeql-sarif-results
           path: sarif-results/
       - name: Upload HTML Report as artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: codeql-html-report
           path: codeql-report.html

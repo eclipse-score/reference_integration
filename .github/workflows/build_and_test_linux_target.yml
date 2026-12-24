@@ -62,7 +62,7 @@ jobs:
           gzip -c bazel-bin/deploy/platform_tar.tar > score-platform-linux-${ARCH}.tar.gz
           gzip -c bazel-bin/showcases/showcases_pkg_tar.tar > score-showcases-linux-${ARCH}.tar.gz
       - name: Store platform and showcases packages
-        uses: actions/upload-artifact@604373da6381bf24206979c74d06a550515601b9 # v4.4.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: score-release-linux-${{ matrix.arch }}
           path: |

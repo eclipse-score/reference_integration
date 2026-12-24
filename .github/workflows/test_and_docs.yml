@@ -108,7 +108,7 @@ jobs:
           bazel test --lockfile_mode=error --config=linux-x86_64 //platform_integration_tests:pit
       - name: Upload platform run DLT trace
         if: always()
-        uses: actions/upload-artifact@604373da6381bf24206979c74d06a550515601b9 # v4.4.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: platform-run-dlt-${{ github.event.pull_request.head.sha || github.sha }}
           path: bazel-testlogs/platform_integration_tests/platform_run/platform_run/test.outputs/platform_run.dlt
@@ -116,7 +116,7 @@ jobs:
           if-no-files-found: warn
       - name: Upload drive replay DLT trace
         if: always()
-        uses: actions/upload-artifact@604373da6381bf24206979c74d06a550515601b9 # v4.4.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: drive-replay-dlt-${{ github.event.pull_request.head.sha || github.sha }}
           path: bazel-testlogs/platform_integration_tests/drive_replay/drive_replay/test.outputs/drive_replay.dlt
@@ -183,7 +183,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Upload build tools SBOM (workflow artifact)
-        uses: actions/upload-artifact@604373da6381bf24206979c74d06a550515601b9 # v4.4.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: build-tools-sbom-${{ github.event.pull_request.head.sha || github.sha }}
           path: bazel-bin/build_tools_sbom.spdx.json
@@ -216,7 +216,7 @@ jobs:
           done
           tar -cf github-pages.tar _build
       - name: Upload documentation artifact
-        uses: actions/upload-artifact@604373da6381bf24206979c74d06a550515601b9 # v4.4.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: github-pages-${{ github.event.pull_request.head.sha || github.sha }}
           path: github-pages.tar
