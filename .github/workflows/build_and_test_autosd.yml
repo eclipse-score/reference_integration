@@ -14,16 +14,9 @@ name: AutoSD - Build & Integration Test
 on:
   release:
     types: [created]
-  pull_request:
-    types: [opened, reopened, synchronize]
-  merge_group:
-    types: [checks_requested]
-  push:
-    branches:
-      - main
-  # Called by unified_workflow.yml. The event triggers above stay until the unified pipeline is
-  # the required check (rollout stage D); inputs are empty for those standalone runs, and a
-  # non-empty resolved_inputs is what marks a called run.
+  # Called by unified_workflow.yml, which covers pull requests and pushes to main. The release
+  # trigger above stays until the pipeline publishes the release assets (rollout stage D); inputs
+  # are empty for those standalone runs, and a non-empty resolved_inputs is what marks a called run.
   workflow_call:
     inputs:
       fresh:

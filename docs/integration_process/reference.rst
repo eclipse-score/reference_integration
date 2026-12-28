@@ -51,19 +51,23 @@ declared in the workflows.
      - Your action
    * - `build_and_test_qnx.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_qnx.yml>`_
      - Builds the QNX x86_64 IFS and runs the platform integration tests on QEMU;
-       builds the QNX aarch64 IFS.
-     - **yes**
+       builds the QNX aarch64 IFS. Called by the unified pipeline; runs on its own only
+       for pull requests from forks and Dependabot (``pull_request_target``), which get
+       no QNX secrets in the pipeline.
+     - via the pipeline
      - none (graph-wide)
    * - `build_and_test_autosd.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_autosd.yml>`_
      - Builds the AutoSD bootc OCI images (``//images/autosd:bootc_qemu``,
        x86_64 and aarch64), switches an eclipse-autosd QEMU image to them with
        ``bootc switch`` and runs the showcases in it. On ``release`` events it
-       also packages the AutoSD release archives.
-     - **yes**
+       also packages the AutoSD release archives. Called by the unified pipeline; runs
+       on its own only for releases.
+     - via the pipeline
      - none (graph-wide)
    * - `build_and_test_ebclfsa.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_ebclfsa.yml>`_
-     - Builds the EBcLfSA image and runs the high-integrity safety tests.
-     - **yes**
+     - Builds the EBcLfSA image and runs the high-integrity safety tests. Called by the
+       unified pipeline; runs on its own only for releases.
+     - via the pipeline
      - none (graph-wide)
    * - `pr_description.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/pr_description.yml>`_
      - Checks the pull request title (Conventional Commits) and description.
@@ -94,12 +98,14 @@ declared in the workflows.
    * - `build_and_test_linux.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_linux.yml>`_
      - Builds the Linux x86_64 image and product SBOM and runs the unit tests of
        ``deploy/``; the Linux platform integration tests run in ``test_and_docs.yml``.
-     - no
+       Called by the unified pipeline; runs on its own only for releases and manual runs.
+     - via the pipeline
      - none (graph-wide)
    * - `build_and_test_linux_target.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_linux_target.yml>`_
      - Builds the Linux x86_64 and aarch64 release archives, runs the showcases from them on
-       stock Ubuntu and Debian containers and attaches them to releases.
-     - no
+       stock Ubuntu and Debian containers and attaches them to releases. Called by the
+       unified pipeline; runs on its own only for releases and manual runs.
+     - via the pipeline
      - none (graph-wide)
    * - `docs_check.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/docs_check.yml>`_
      - Fast documentation build with the shared ``cicd-workflows`` docs workflow,
@@ -384,12 +390,13 @@ Forks and the merge queue
   ``docs_publish.yml`` after the run (see `Documentation publishing`_).
 - The unified pipeline never runs under ``pull_request_target``, so it never runs fork
   code with secrets. Pull requests from branches of this repository get the secrets, as
-  their authors already have write access. For fork pull requests, the merge queue
-  is the first run with QNX, after review.
-- The previous workflows ``build_and_test_qnx.yml`` and ``test_and_docs.yml`` still
-  have their own ``pull_request_target`` trigger for standalone runs. It is removed
-  together with their other event triggers once the unified pipeline is the required
-  check (see `Migration status`_).
+  their authors already have write access.
+- QNX for fork and Dependabot pull requests therefore still comes from the standalone
+  ``pull_request_target`` run of ``build_and_test_qnx.yml``, whose jobs skip pull
+  requests from branches of this repository (the pipeline builds QNX for those). This
+  stays until a merge queue gives fork pull requests their first QNX run after review.
+  ``test_and_docs.yml`` also keeps its ``pull_request_target`` trigger until
+  documentation publishing moves over (see `Migration status`_).
 - Forks of this repository never publish, and GitHub disables scheduled workflows in
   forks.
 
@@ -399,10 +406,12 @@ Migration status
 The unified pipeline currently runs alongside the previous per-topic workflows as a
 non-required check and publishes nothing (``PUBLISHING_ENABLED: 'false'`` in both
 ``unified_workflow.yml`` and ``docs_publish.yml``), so the previous workflows remain the
-only ones that deploy documentation and upload release assets. Once it is required, the
-remaining event triggers of the ``build_and_test_*.yml`` and ``test_and_docs.yml``
-workflows will be removed and both ``PUBLISHING_ENABLED`` switches set to ``'true'`` in
-the same change.
+only ones that deploy documentation and upload release assets. The ``build_and_test_*.yml``
+workflows already run through the pipeline for pull requests and pushes to ``main``; on
+their own they only run for releases (and ``build_and_test_qnx.yml`` for fork and
+Dependabot pull requests, see `Forks and the merge queue`_). Once the pipeline is
+required, their ``release`` triggers and the event triggers of ``test_and_docs.yml`` will
+be removed and both ``PUBLISHING_ENABLED`` switches set to ``'true'`` in the same change.
 
 Already replaced by the unified pipeline and removed: ``format.yml``, ``copyright.yml``
 and ``bzlmod-lock.yml`` (``Common checks``), ``known_good_correct.yml``

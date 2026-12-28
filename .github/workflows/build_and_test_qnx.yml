@@ -14,14 +14,10 @@ name: QNX8 - Build & Integration Test
 on:
   pull_request_target:
     types: [opened, reopened, synchronize]
-  merge_group:
-    types: [checks_requested]
-  push:
-    branches:
-      - main
-  # Called by unified_workflow.yml. The event triggers above stay until the unified pipeline is
-  # the required check (rollout stage D); inputs are empty for those standalone runs, and a
-  # non-empty resolved_inputs is what marks a called run.
+  # Called by unified_workflow.yml, which covers pull requests, pushes to main and releases. The
+  # pull_request_target trigger above stays as long as there is no merge queue: it is the only QNX
+  # run for pull requests from forks, which get no secrets in the pipeline (see the jobs' if).
+  # Inputs are empty for standalone runs; a non-empty resolved_inputs marks a called run.
   workflow_call:
     inputs:
       fresh:
@@ -44,6 +40,10 @@ concurrency:
 jobs:
   qnx-build-x86_64:
     name: x86_64
+    # Standalone pull_request_target runs only for the pull requests the unified pipeline cannot
+    # build QNX for, because GitHub gives them no secrets there: forks and Dependabot.
+    if: >-
+      github.event_name != 'pull_request_target' || github.event.pull_request.head.repo.full_name != github.repository || github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ${{ vars.REPO_RUNNER_LABELS && fromJSON(vars.REPO_RUNNER_LABELS) || 'ubuntu-24.04' }}
     permissions:
       contents: read
@@ -157,6 +157,10 @@ jobs:
         run: sudo rm -rf /opt/score_qnx
   qnx-build-aarch64:
     name: aarch64
+    # Standalone pull_request_target runs only for the pull requests the unified pipeline cannot
+    # build QNX for, because GitHub gives them no secrets there: forks and Dependabot.
+    if: >-
+      github.event_name != 'pull_request_target' || github.event.pull_request.head.repo.full_name != github.repository || github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ${{ vars.REPO_RUNNER_LABELS && fromJSON(vars.REPO_RUNNER_LABELS) || 'ubuntu-24.04' }}
     permissions:
       contents: read
