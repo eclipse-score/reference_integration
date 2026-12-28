@@ -54,7 +54,7 @@ jobs:
       NOCACHE: ${{ inputs.fresh && '--nocache_test_results' || '' }}
     steps:
       - name: Clean disk space
-        uses: eclipse-score/more-disk-space@v1
+        uses: eclipse-score/more-disk-space@beee38c3b4426a7c43fdfeb2495d1af812179c3e # v1.3.0
       - name: Check QNX secrets
         env:
           HAS_LICENSE: ${{ secrets.SCORE_QNX_LICENSE != '' }}
@@ -169,7 +169,7 @@ jobs:
       GH_TOKEN: ${{ secrets.SCORE_BOT_QNX_PKG_PAT }}
     steps:
       - name: Clean disk space
-        uses: eclipse-score/more-disk-space@v1
+        uses: eclipse-score/more-disk-space@beee38c3b4426a7c43fdfeb2495d1af812179c3e # v1.3.0
       # Same checkout rules as the x86_64 job.
       - name: Checkout repository
         if: github.event_name != 'pull_request_target'

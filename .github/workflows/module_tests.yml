@@ -79,7 +79,7 @@ jobs:
         module: ${{ fromJSON(needs.modules.outputs.modules) }}
     steps:
       - name: Clean disk space
-        uses: eclipse-score/more-disk-space@v1.1
+        uses: eclipse-score/more-disk-space@beee38c3b4426a7c43fdfeb2495d1af812179c3e # v1.3.0
         with:
           level: 4
       # Called by unified_workflow.yml: the run's commit (github.sha), never the PR head.
@@ -154,7 +154,7 @@ jobs:
         module: ${{ fromJSON(needs.modules.outputs.codeql) }}
     steps:
       - name: Clean disk space
-        uses: eclipse-score/more-disk-space@v1.1
+        uses: eclipse-score/more-disk-space@beee38c3b4426a7c43fdfeb2495d1af812179c3e # v1.3.0
         with:
           level: 4
       # Called by unified_workflow.yml: the run's commit (github.sha), never the PR head.
@@ -224,7 +224,7 @@ jobs:
         module: ${{ fromJSON(needs.modules.outputs.lint) }}
     steps:
       - name: Clean disk space
-        uses: eclipse-score/more-disk-space@v1.1
+        uses: eclipse-score/more-disk-space@beee38c3b4426a7c43fdfeb2495d1af812179c3e # v1.3.0
         with:
           level: 4
       # Called by unified_workflow.yml: the run's commit (github.sha), never the PR head.
