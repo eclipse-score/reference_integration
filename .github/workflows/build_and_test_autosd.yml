@@ -167,12 +167,16 @@ jobs:
         working-directory: ./images/autosd
         env:
           SSH_PASSWORD: password
+      # Only releases publish the tested image (standalone release job and the unified pipeline's
+      # release-publish), and compressing it takes about 15 minutes per architecture.
       - name: Archive Modified Image
+        if: github.event_name == 'release'
         run: |
-          xz disk.qcow2
+          xz -T0 disk.qcow2
           mv disk.qcow2.xz eclipse-autosd-bootc-qemu-${{ matrix.target }}.qcow2.xz
         working-directory: ./images/autosd
       - name: Store Image
+        if: github.event_name == 'release'
         uses: actions/upload-artifact@v4
         with:
           name: eclipse-autosd-bootc-qemu-${{ matrix.target }}.qcow2.xz
