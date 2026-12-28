@@ -137,7 +137,7 @@ declared in the workflows.
    * - `on_repo_change.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/on_repo_change.yml>`_ /
        `unified_workflow.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/unified_workflow.yml>`_
      - Unified pipeline for pull requests, the merge queue, ``main`` and releases (check
-       ``CI / CI status``). Runs alongside the workflows above until it becomes the required check.
+       ``Pipeline / CI status``). Runs alongside the workflows above until it becomes the required check.
      - not yet
      - none
    * - `on_schedule.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/on_schedule.yml>`_
@@ -304,7 +304,7 @@ Pipeline stages
    fails the job. Both are switched off as long as
    ``PUBLISHING_ENABLED`` in ``unified_workflow.yml`` is ``'false'`` (see
    `Migration status`_).
-#. ``CI status`` (check name ``CI / CI status``) compares every job result with the
+#. ``CI status`` (check name ``Pipeline / CI status``) compares every job result with the
    required set. A required job that failed, was cancelled or was skipped fails the
    run. Intentional skips (QNX without secrets, publishers) are listed but do not
    fail it.

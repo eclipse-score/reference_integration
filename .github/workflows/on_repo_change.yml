@@ -13,8 +13,8 @@
 # Thin caller of unified_workflow.yml for pull requests, the merge queue, main and releases.
 # It passes no level or mode inputs: unified_workflow.yml derives them from the event
 # (pull_request=pr, merge_group=merge, push main=full, release=full_clean, always pinned).
-# PR and merge-queue runs share this job ID, so the required check is "CI / CI status" for both.
-name: Repository change CI
+# PR and merge-queue runs share this job ID, so the required check is "Pipeline / CI status" for both.
+name: CI
 on:
   pull_request:
     types: [opened, reopened, synchronize]
@@ -40,7 +40,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   ci:
-    name: CI
+    name: Pipeline
     uses: ./.github/workflows/unified_workflow.yml
     permissions:
       contents: write
