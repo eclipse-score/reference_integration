@@ -215,8 +215,9 @@ jobs:
   linux:
     name: Linux
     needs: [prepare, resolve]
+    # Ceiling only, see linux-target.
     permissions:
-      contents: read
+      contents: write
     uses: ./.github/workflows/build_and_test_linux.yml
     with:
       fresh: ${{ needs.prepare.outputs.fresh == 'true' }}
