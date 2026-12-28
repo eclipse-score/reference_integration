@@ -55,10 +55,12 @@ build:qnx-aarch64 --extra_toolchains=@score_qnx_aarch64_ifs_toolchain//:ifs-aarc
 
 build:linux-x86_64 --config=_common
 build:linux-x86_64 --config=unified
-# Fixed PATH for actions. Otherwise PATH is part of every action's cache key, so a CI job whose
-# setup steps change it (setup-uv, setup-python, ...) shares no disk cache entries with the others.
+# Fixed PATH for actions and tests. Otherwise PATH is part of every action's cache key, so a CI job
+# whose setup steps change it (setup-uv, setup-python, ...) shares no disk cache entries with the
+# others. This is Ubuntu's default PATH: --incompatible_strict_action_env would drop the sbin
+# directories, and tests call getcap and sysctl (score_kyron CIT).
 # score_sbom finds uvx in ~/.local/bin when it is not on this PATH.
-build:linux-x86_64 --incompatible_strict_action_env
+build:linux-x86_64 --action_env=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 # Vanilla Linux aarch64 (glibc >= 2.31, libstdc++ from GCC >= 12), e.g. Raspberry Pi OS 64-bit or Ubuntu arm64
 build:linux-aarch64 --config=_common
