@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Public API &#8212; Mw Com Doc 1.0.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/default_custom.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=64cc4de3f052d77215f0"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
+
+    <script src="../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../_static/documentation_options.js?v=8d563738"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
+    <script src="../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
+    <script src="../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
+    <script src="../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
+    <script src="../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'traceability_report/public_api';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Failure Modes" href="failure_modes.html" />
+    <link rel="prev" title="Feature Requirements" href="feature_requirements.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search documentation..."
+         aria-label="Search documentation..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+     
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Eclipse S-CORE</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../assumed_system.html">
+    Assumed System
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../software_arch.html">
+    Software Architectural Level
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../components.html">
+    Components
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Traceability
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/eclipse-score/communication" title="S-CORE GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">S-CORE GitHub</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../assumed_system.html">
+    Assumed System
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../software_arch.html">
+    Software Architectural Level
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../components.html">
+    Components
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Traceability
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/eclipse-score/communication" title="S-CORE GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">S-CORE GitHub</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tracing_policy.html">Tracing Policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="issues.html">Issues</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Requirements and Specification</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="assumed_system_requirements.html">Assumed System Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="feature_requirements.html">Feature Requirements</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Public API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="failure_modes.html">Failure Modes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="assumptions_of_use.html">Assumptions of Use</a></li>
+<li class="toctree-l1"><a class="reference internal" href="root_cause_assessments.html">Root Cause Assessments</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Verification and Validation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="root_causes.html">Root Causes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="unit_test.html">Unit Test</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Traceability Report</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Public API</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="public-api">
+<h1>Public API<a class="headerlink" href="#public-api" title="Link to this heading">#</a></h1>
+<p class="lobster-level-summary"><span class="sd-sphinx-override sd-badge sd-bg-danger sd-bg-text-danger">0.0% covered</span> <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">0 of 67 OK</span> <span class="sd-sphinx-override sd-badge sd-bg-danger sd-bg-text-danger">67 issues</span></p>
+<section class="lobster-group" id="issues-67">
+<h2>Issues (67)<a class="headerlink" href="#issues-67" title="Link to this heading">#</a></h2>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-8324b5a807093fe340f4d6e55ec529a567887a00" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_runtime_InitializeRuntime <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>score::mw::com::runtime::InitializeRuntime(in RuntimeConfiguration configuration)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:58</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-e56fd3ba905bd25aa26d9af6277bdbbe63c2f131" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_FindServiceHandler_operator_call <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>score::mw::com::FindServiceHandler&lt;ServiceHandleType&gt;::operator()(in ServiceHandleContainer handles, in FindServiceHandle handle)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:86</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-17d955de57b5f20edb2e8c182d175039db7c4589" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_SamplePtr_ReadSample <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>SampleType[0..1] score::mw::com::SamplePtr&lt;SampleType&gt;::ReadSample()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:107</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-4586c795cbe856a2bef6501ab1b43f7fdbe934ae" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_SamplePtr_Release <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>score::mw::com::SamplePtr&lt;SampleType&gt;::Release()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:108</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-284fa4ab021f974a5588e809972dea6d88df3e4e" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_SampleAllocateePtr_WriteSample <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>score::mw::com::SampleAllocateePtr&lt;SampleType&gt;::WriteSample(in SampleType[1] sample)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:116</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-9dfa88b8137bb29358738e94589957ff86ab65c5" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_SampleAllocateePtr_Release <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>score::mw::com::SampleAllocateePtr&lt;SampleType&gt;::Release()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:117</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-e25eb04b0f55d41bdf7dd9a87875518d0a86af10" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_TypeErasedSamplePtr_ReadSample <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>UntypedSampleMemory[0..1] score::mw::com::TypeErasedSamplePtr::ReadSample()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:131</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-3570a0b5841b39a445e887329149ed48b07a4ac2" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_TypeErasedSamplePtr_Release <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>score::mw::com::TypeErasedSamplePtr::Release()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:132</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-d4a34c85272a267fb86375bf16cbd74c01ca4db0" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_TypeErasedSampleAllocateePtr_WriteSample <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>score::mw::com::TypeErasedSampleAllocateePtr::WriteSample(in UntypedSampleMemory[1] sample)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:140</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-9e1c3d41044b73b53250080b3cfb287664bde16c" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_TypeErasedSampleAllocateePtr_Release <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>score::mw::com::TypeErasedSampleAllocateePtr::Release()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:141</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-558d509c9cbed96792611ebc04a2c517e7c27079" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_MethodReturnTypePtr_WriteSample <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>score::mw::com::MethodReturnTypePtr&lt;SignatureElement&gt;::WriteSample(in SignatureElement[1] sample)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:149</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-4f3878972614a2ea6861b4bc255a068e356dab8e" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_MethodReturnTypePtr_Release <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>score::mw::com::MethodReturnTypePtr&lt;SignatureElement&gt;::Release()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:150</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-abcb92a00fd71fb2e13df7756d477aac4972d65a" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_MethodInArgTypePtr_WriteSample <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>score::mw::com::MethodInArgTypePtr&lt;SignatureElement&gt;::WriteSample(in SignatureElement[1] sample)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:158</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-7f7a44bdf8d9c7d8f1b4b4ab40a856f2f90c4a2e" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_MethodInArgTypePtr_Release <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>score::mw::com::MethodInArgTypePtr&lt;SignatureElement&gt;::Release()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:159</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-c07e7ee1bd4a8b5032d2b86bc9488b280ce690be" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_Proxy_Create <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result&lt;Proxy&gt; score::mw::com::Proxy&lt;Interface&gt;::Create(in HandleType handle)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:189</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-586322f7e81e01416db16935ae992d6c7800df6f" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_Proxy_FindService <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result&lt;ServiceHandleContainer&lt;HandleType&gt;&gt; score::mw::com::Proxy&lt;Interface&gt;::FindService(in InstanceSpecifier specifier)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:190</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-7d1601247309fc9adfabf838731d1f4a70f29426" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_Proxy_StartFindService <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result&lt;FindServiceHandle&gt; score::mw::com::Proxy&lt;Interface&gt;::StartFindService(in FindServiceHandler handler, in InstanceSpecifier specifier)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:191</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-c71b0b1486c933ab197f97acd26203762b531f5f" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_Proxy_StopFindService <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result score::mw::com::Proxy&lt;Interface&gt;::StopFindService(in FindServiceHandle handle)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:192</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-0be981a3d3a360f4be0a341017b2822770063247" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_ProxyEvent_Subscribe <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result score::mw::com::ProxyEvent&lt;SampleType&gt;::Subscribe(in Integer max_sample_count)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:203</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-d0bcc43cfbedeb346674cac00a769fb052a99e19" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_ProxyEvent_Unsubscribe <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>score::mw::com::ProxyEvent&lt;SampleType&gt;::Unsubscribe()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:204</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-d1ee2e670e20470aea02a608fbdfa7109998f9b8" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_ProxyEvent_SetReceiveHandler <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result score::mw::com::ProxyEvent&lt;SampleType&gt;::SetReceiveHandler(in EventReceiveHandler handler)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:205</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-d2e1b6a542481f880db4c7f98ab65bc6a4e23ce0" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_ProxyEvent_UnsetReceiveHandler <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result score::mw::com::ProxyEvent&lt;SampleType&gt;::UnsetReceiveHandler()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:206</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-c6374c499b4c3c1c98127ecb077322458650a938" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_ProxyEvent_GetNewSamples <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result&lt;Integer&gt; score::mw::com::ProxyEvent&lt;SampleType&gt;::GetNewSamples(in SampleReceiver receiver, in Integer max_num_samples)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:207</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-f313407043b0070883f8a1d13f6b7f39a3aae953" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_ProxyFieldWithNotifier_Subscribe <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result score::mw::com::ProxyFieldWithNotifier&lt;FieldType&gt;::Subscribe(in Integer max_sample_count)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:215</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-969d4135639d2e139c086c5e677af944c02410c5" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_ProxyFieldWithNotifier_Unsubscribe <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>score::mw::com::ProxyFieldWithNotifier&lt;FieldType&gt;::Unsubscribe()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:216</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-7be26204e004aa5a2e07514dcddf24560835308b" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_ProxyFieldWithNotifier_SetReceiveHandler <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result score::mw::com::ProxyFieldWithNotifier&lt;FieldType&gt;::SetReceiveHandler(in EventReceiveHandler handler)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:217</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-a6f1f64f3f4468eb2a3117d494151ec95c3ea39c" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_ProxyFieldWithNotifier_UnsetReceiveHandler <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result score::mw::com::ProxyFieldWithNotifier&lt;FieldType&gt;::UnsetReceiveHandler()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:218</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-967adec7ccd5aef7c9d8d98853cccf568040ac3b" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_ProxyFieldWithNotifier_GetNewSamples <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result&lt;Integer&gt; score::mw::com::ProxyFieldWithNotifier&lt;FieldType&gt;::GetNewSamples(in SampleReceiver receiver, in Integer max_num_samples)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:219</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-95ea362a2b8731db5753f84ceb187849d5dee94e" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_ProxyFieldWithGetter_Get <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result&lt;MethodReturnTypePtr&gt; score::mw::com::ProxyFieldWithGetter&lt;FieldType&gt;::Get()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:227</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-ad3253bab845063f81975ed0a1b0cc3a6f4fa7ab" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_ProxyFieldWithSetter_Set <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result&lt;MethodReturnTypePtr&gt; score::mw::com::ProxyFieldWithSetter&lt;FieldType&gt;::Set(in FieldType new_field_value)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:235</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-8b4a3c50c588819f6895c9fdba5060a84e121bb1" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_ProxyMethodWithInArgs_Allocate <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result&lt;MethodInArgTypePtrs&gt; score::mw::com::ProxyMethodWithInArgs&lt;ArgTypes&gt;::Allocate()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:243</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-fd1f8e3a8aab5df3e53c49d300fe2c72dc37bcf4" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_ProxyMethodWithInArgs_Invoke <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result score::mw::com::ProxyMethodWithInArgs&lt;ArgTypes&gt;::Invoke(in MethodInArgTypePtr[1..*] args)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:244</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-aef88b51cb827130a4967efd27006ceb18af9ebf" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_ProxyMethodWithInArgsAndReturn_Allocate <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result&lt;MethodInArgTypePtrs&gt; score::mw::com::ProxyMethodWithInArgsAndReturn&lt;ReturnType, ArgTypes&gt;::Allocate()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:252</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-8870799c23d76faa2d0b078d909f574764ced422" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_ProxyMethodWithInArgsAndReturn_Invoke <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result&lt;MethodReturnTypePtr&gt; score::mw::com::ProxyMethodWithInArgsAndReturn&lt;ReturnType, ArgTypes&gt;::Invoke(in MethodInArgTypePtr[1..*] args)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:253</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-174f0c674342eef51e41901617e0d3f4b367e083" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_ProxyMethodWithReturnType_Invoke <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result&lt;MethodReturnTypePtr&gt; score::mw::com::ProxyMethodWithReturnType&lt;ReturnType&gt;::Invoke()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:261</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-8552d6ed64e83e29674267e1fa041d6baa589ed0" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_ProxyMethodWithoutInArgsOrReturn_Invoke <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result score::mw::com::ProxyMethodWithoutInArgsOrReturn::Invoke()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:269</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-a4f52af6305f7006e3e191a17e2a62ba70ee7976" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_EventReceiveHandler_operator_call <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>score::mw::com::EventReceiveHandler::operator()()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:277</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-213282373ebea261d9f2ce98397ac401456af6ce" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_SampleReceiver_operator_call <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>score::mw::com::SampleReceiver&lt;SampleType&gt;::operator()(in SamplePtr sample)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:281</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-ce35ff08992d10cf05747588a6d84a4c437eb538" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_Skeleton_Create <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result&lt;Skeleton&gt; score::mw::com::Skeleton&lt;Interface&gt;::Create(in InstanceSpecifier specifier)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:316</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-47b78c8734760798cdc63c73d11551fd986ff9f7" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_Skeleton_OfferService <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result score::mw::com::Skeleton&lt;Interface&gt;::OfferService()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:317</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-6a785d8872b9831285720e187a9310cf0c9ea000" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_Skeleton_StopOfferService <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>score::mw::com::Skeleton&lt;Interface&gt;::StopOfferService()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:318</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-fb74a28865672324042b7b75a37167ca98f4c7a7" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_SkeletonEvent_Allocate <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result&lt;SampleAllocateePtr&gt; score::mw::com::SkeletonEvent&lt;SampleType&gt;::Allocate()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:329</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-5878fd783f5ae23a1650a610cc72258ec6e19d12" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_SkeletonEvent_Send <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result score::mw::com::SkeletonEvent&lt;SampleType&gt;::Send(in SampleAllocateePtr sample)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:330</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-a0db5b98fba58a147e24ce36209b906e5db7beb5" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_SkeletonFieldWithNotifierOrGetter_Allocate <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result&lt;SampleAllocateePtr&gt; score::mw::com::SkeletonFieldWithNotifierOrGetter&lt;FieldType&gt;::Allocate()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:338</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-2126e1a64358f5e6d420a8fff42d3a330c9f908f" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_SkeletonFieldWithNotifierOrGetter_Update <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result score::mw::com::SkeletonFieldWithNotifierOrGetter&lt;FieldType&gt;::Update(in SampleAllocateePtr sample)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:339</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-e5422e670c308bedc9d7c56cfb7f89425e0c5fb7" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_SkeletonFieldWithSetter_Allocate <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result&lt;SampleAllocateePtr&gt; score::mw::com::SkeletonFieldWithSetter&lt;FieldType&gt;::Allocate()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:349</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-713cabf5d234c24d7f35267cd77eb1853ff91cc5" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_SkeletonFieldWithSetter_Update <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result score::mw::com::SkeletonFieldWithSetter&lt;FieldType&gt;::Update(in SampleAllocateePtr sample)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:350</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-cd39f06d2951ea5a41d33b4fb9a0d9a0c55b46be" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_SkeletonFieldWithSetter_RegisterSetHandler <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result score::mw::com::SkeletonFieldWithSetter&lt;FieldType&gt;::RegisterSetHandler(in SetHandler handler)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:351</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-a11343aa3fb857fb6b9e5bf0a4c76d3522a3385b" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_SkeletonMethod_RegisterHandler <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result score::mw::com::SkeletonMethod&lt;ReturnType, ArgTypes&gt;::RegisterHandler(in MethodHandler handler)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:359</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-1fb43f91610eaa12c4e070e2285f845d28fdd6b7" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_SetHandler_operator_call <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>score::mw::com::SetHandler&lt;FieldType&gt;::operator()(inout FieldType new_value)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:367</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-9775095f7d731045891312753a67aa8691d51d0e" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_MethodHandler_operator_call <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>score::mw::com::MethodHandler&lt;ReturnType, ArgTypes&gt;::operator()(out ReturnType return_value, in ArgTypes[1..*] args)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:371</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-e5aa3e52fa97d784377fd2be0d9a1749f3dddb1f" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_GenericProxy_Create <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result&lt;GenericProxy&gt; score::mw::com::GenericProxy::Create(in HandleType handle)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:400</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-e1483273dd9302bcb5cea6d40e370230a858b4b1" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_GenericProxy_FindService <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result&lt;ServiceHandleContainer&lt;HandleType&gt;&gt; score::mw::com::GenericProxy::FindService(in InstanceSpecifier specifier)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:401</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-796a9cd88fef049604d45e57a1c36901fee9689b" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_GenericProxy_StartFindService <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result&lt;FindServiceHandle&gt; score::mw::com::GenericProxy::StartFindService(in FindServiceHandler handler, in InstanceSpecifier specifier)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:402</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-400f53fd6552e3ba89cf19a74ff17a6c560067ce" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_GenericProxy_StopFindService <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result score::mw::com::GenericProxy::StopFindService(in FindServiceHandle handle)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:403</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-59882372fcd5da885edc61394b83a3de40fc16f2" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_GenericProxyEvent_Subscribe <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result score::mw::com::GenericProxyEvent::Subscribe(in Integer max_sample_count)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:411</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-6c5faec8125b9a2540a591446073b43ccc1e6ab6" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_GenericProxyEvent_Unsubscribe <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>score::mw::com::GenericProxyEvent::Unsubscribe()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:412</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-caf1f2450338beff188ba6a6462854e8c18e0232" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_GenericProxyEvent_SetReceiveHandler <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result score::mw::com::GenericProxyEvent::SetReceiveHandler(in EventReceiveHandler handler)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:413</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-0662a409aac82ede26c2fd52873e87ab92236f17" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_GenericProxyEvent_UnsetReceiveHandler <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result score::mw::com::GenericProxyEvent::UnsetReceiveHandler()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:414</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-62556a76a8b4c404005ae3400817089d3ba2cf4b" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_GenericProxyEvent_GetNewSamples <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result&lt;Integer&gt; score::mw::com::GenericProxyEvent::GetNewSamples(in TypeErasedSampleReceiver receiver, in Integer max_num_samples)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:415</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-1f3dfe618228ca3c4201472bdce1799ad6d664ec" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_TypeErasedSampleReceiver_operator_call <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>score::mw::com::TypeErasedSampleReceiver::operator()(in TypeErasedSamplePtr sample)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:423</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-21f3fc91c8fbb43e32519792e3f6c281d320bd50" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_GenericSkeleton_Create <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result&lt;GenericSkeleton&gt; score::mw::com::GenericSkeleton::Create(in InstanceSpecifier specifier, in GenericSkeletonServiceElementInfo service_elements)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:437</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-953d502388c72bc85852d33d00b090e052709199" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_GenericSkeleton_OfferService <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result score::mw::com::GenericSkeleton::OfferService()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:438</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-696683e9733c6f4beddb2c1256921a7feb5b6695" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_GenericSkeleton_StopOfferService <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>score::mw::com::GenericSkeleton::StopOfferService()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:439</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-23988ef9b1712225a71904981822c2c8e78b910a" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_GenericSkeletonEvent_Allocate <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result&lt;TypeErasedSampleAllocateePtr&gt; score::mw::com::GenericSkeletonEvent::Allocate()</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:447</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-74aca47bfaa98e3ebe7f92653ce6cb1caf1e2f4e" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_GenericSkeletonEvent_Send <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result score::mw::com::GenericSkeletonEvent::Send(in TypeErasedSampleAllocateePtr sample)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:448</span></code></p>
+</dd>
+</dl>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 lobster-item lobster-status-missing" id="lobster-item-e63b97d4ba3e1fa6cd9a197f9e823bccba98e60c" open="open">
+<summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
+<span class="sd-summary-text"><span class="sd-sphinx-override sd-badge sd-outline-danger sd-text-danger">MISSING</span> mw_com_api.score_mw_com_InstanceSpecifier_Create <span class="sd-sphinx-override sd-badge sd-outline-muted sd-text-muted">TRLC Apimethod</span></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<blockquote class="pull-quote">
+<div><p class="sd-card-text"><cite>Result&lt;InstanceSpecifier&gt; score::mw::com::InstanceSpecifier::Create(in String specifier)</cite></p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Traces to<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm lobster-issue-card lobster-issue-missing docutils">
+<div class="sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">missing reference to Failure Modes</p></li>
+</ul>
+</div>
+</div>
+</dd>
+<dt class="field-even">Source<span class="colon">:</span></dt>
+<dd class="field-even"><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">score/mw/com/dependability/architectural_design/static_design/public_api.puml:488</span></code></p>
+</dd>
+</dl>
+</div>
+</details></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="feature_requirements.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Feature Requirements</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="failure_modes.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Failure Modes</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#issues-67">Issues (67)</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/traceability_report/public_api.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
