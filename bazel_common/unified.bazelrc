@@ -20,6 +20,14 @@
 # code uses Android, so forcing it empty makes the rule emit an empty stub repo.
 common --repo_env=ANDROID_HOME=
 
+# Overcome stability issues when downloading external dependencies on GH Runners.
+# Kept here, not in .bazelrc, so the per-module test runs of scripts/module_tests.py get them too.
+common --experimental_repository_downloader_retries=10
+common --experimental_scale_timeouts=2.0
+common --http_connector_attempts=10
+common --http_connector_retry_max_timeout=30s
+common --http_timeout_scaling=4.0
+
 build:unified-base --host_platform=@score_bazel_platforms//:x86_64-linux-gcc_12.2.0-posix
 build:unified-base --platforms=@score_bazel_platforms//:x86_64-linux-gcc_12.2.0-posix
 build:unified-base --extra_toolchains=@unified_gcc_x86_64_toolchain//:x86_64-linux-gcc_12.2.0
