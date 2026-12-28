@@ -209,16 +209,6 @@ jobs:
       fresh: ${{ needs.prepare.outputs.fresh == 'true' }}
       resolved_inputs: resolved-inputs
     secrets: inherit
-  linux:
-    name: Linux
-    needs: [prepare, resolve]
-    # Ceiling only, see linux-target.
-    permissions:
-      contents: write
-    uses: ./.github/workflows/build_and_test_linux.yml
-    with:
-      fresh: ${{ needs.prepare.outputs.fresh == 'true' }}
-      resolved_inputs: resolved-inputs
   linux-target:
     name: Linux release archives
     needs: [prepare, resolve]
@@ -262,7 +252,7 @@ jobs:
       resolved_inputs: resolved-inputs
     secrets: inherit
   integration-tests:
-    name: Linux FIT, PIT and module integration tests
+    name: Linux FIT, PIT, module integration tests and SBOM
     needs: [prepare, resolve]
     runs-on: ubuntu-24.04
     permissions:
@@ -338,11 +328,30 @@ jobs:
           trust=--trust-cache
           [[ "${FRESH}" == true ]] && trust=""
           python ./scripts/quality_runners.py --integration-tests ${trust}
+      - name: Unit tests of deploy/
+        if: ${{ !cancelled() }}
+        run: bazel test --lockfile_mode=error --config=linux-x86_64 ${NOCACHE} //deploy/platform_info:platform_info_test
+      # score_sbom's license scan runs uvx inside Bazel actions. With the fixed action PATH of
+      # --config=linux-x86_64 it looks in ~/.local/bin, so link it there.
       - name: Install uv (required for SBOM license scanning)
         if: ${{ !cancelled() }}
         uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
         with:
           enable-cache: false
+      - name: Make uvx available to Bazel actions
+        if: ${{ !cancelled() }}
+        run: mkdir -p ~/.local/bin && ln -sf "$(command -v uvx)" ~/.local/bin/uvx
+      # The image and the showcases it lists are already built by the PIT above.
+      - name: Build product SBOM
+        if: ${{ !cancelled() }}
+        run: bazel build --lockfile_mode=error --config=linux-x86_64 //:sbom
+      - name: Upload product SBOM
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@604373da6381bf24206979c74d06a550515601b9 # v4.4.1
+        with:
+          name: sbom-spdx
+          path: bazel-bin/sbom.spdx.json
+          if-no-files-found: error
       - name: Build build tools SBOM
         if: ${{ !cancelled() }}
         run: bazel build --lockfile_mode=error //:build_tools_sbom
@@ -365,7 +374,7 @@ jobs:
   docs:
     name: Documentation
     # Consumes the Linux report producers; runs only when they all succeeded.
-    needs: [prepare, resolve, module-tests, linux, integration-tests]
+    needs: [prepare, resolve, module-tests, integration-tests]
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -500,7 +509,7 @@ jobs:
           if-no-files-found: error
   release-publish:
     name: Publish release assets
-    needs: [prepare, docs, module-tests, linux, linux-target, ebclfsa, autosd, qnx, integration-tests]
+    needs: [prepare, docs, module-tests, linux-target, ebclfsa, autosd, qnx, integration-tests]
     if: ${{ !failure() && !cancelled() && needs.prepare.outputs.publish_release == 'true' }}
     runs-on: ubuntu-24.04
     permissions:
@@ -584,7 +593,6 @@ jobs:
       - gate
       - resolve
       - module-tests
-      - linux
       - linux-target
       - ebclfsa
       - autosd

@@ -46,7 +46,7 @@ per-platform CI check.
      - x86_64
      - `images/linux_x86_64 <https://github.com/eclipse-score/reference_integration/tree/main/images/linux_x86_64>`_
      - Docker (`runners/docker_x86_64 <https://github.com/eclipse-score/reference_integration/tree/main/runners/docker_x86_64>`_)
-     - `build_and_test_linux.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_linux.yml>`_
+     - `unified_workflow.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/unified_workflow.yml>`_ (integration-test job)
    * - QNX 8
      - x86_64
      - `images/qnx_x86_64 <https://github.com/eclipse-score/reference_integration/tree/main/images/qnx_x86_64>`_
@@ -232,8 +232,9 @@ Every ``target_sw`` module of ``known_good.json`` is tracked in the SBOM by
 default; set ``"sbom": false`` on a module entry to leave it out. The generator
 of Step 1 writes the tracked modules to
 `bazel_common/score_sbom.MODULE.bazel <https://github.com/eclipse-score/reference_integration/blob/main/bazel_common/score_sbom.MODULE.bazel>`_.
-``//:sbom`` is built by ``build_and_test_linux.yml`` and attached to each
-release.
+``//:sbom`` is built by the integration-test job of the unified CI pipeline and
+attached to each release (by ``build_and_test_linux.yml`` until the pipeline publishes
+releases).
 
 .. _add_showcase:
 

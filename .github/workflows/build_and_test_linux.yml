@@ -15,36 +15,17 @@ on:
   workflow_dispatch:
   release:
     types: [created]
-  # Called by unified_workflow.yml, which covers pull requests and pushes to main. The release
-  # trigger above stays until the pipeline publishes the release assets (rollout stage D); inputs
-  # are empty for those standalone runs, and a non-empty resolved_inputs is what marks a called run.
-  workflow_call:
-    inputs:
-      fresh:
-        description: Build and test from scratch (no disk cache, no cached test results).
-        type: boolean
-        required: false
-        default: false
-      resolved_inputs:
-        description: >-
-          Name of the resolved-inputs artifact to restore. Set by unified_workflow.yml, which also marks the run as called; empty for standalone runs (committed files).
-        type: string
-        required: false
-        default: ''
-# Do not flood CI with unneeded previous runs in PR. Literal prefix and a per-run group when
-# called: inside a call github.workflow is the caller's name, and the leaves of one unified run
-# must not share a group with each other or with the caller.
+# Standalone for releases and manual runs only, until the unified pipeline publishes the release
+# assets (rollout stage D). The pipeline builds the image, the product SBOM and the deploy/ unit
+# tests in its integration-tests job.
 concurrency:
-  group: build-and-test-linux-${{ inputs.resolved_inputs != '' && github.run_id || github.event.pull_request.number }}
-  cancel-in-progress: ${{ inputs.resolved_inputs == '' && github.ref_name != 'main' && !startsWith(github.ref_name, 'release/') }}
+  group: build-and-test-linux-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   x86_64:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
-    env:
-      # full_clean: passed on the command line instead of touching ~/.bazelrc.
-      NOCACHE: ${{ inputs.fresh && '--nocache_test_results' || '' }}
     steps:
       - name: Clean disk space
         uses: eclipse-score/more-disk-space@beee38c3b4426a7c43fdfeb2495d1af812179c3e # v1.3.0
@@ -52,25 +33,23 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Restore resolved inputs
-        if: inputs.resolved_inputs != ''
-        uses: ./.github/actions/restore-resolved-inputs
-        with:
-          artifact: ${{ inputs.resolved_inputs }}
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - name: Setup Bazel
         uses: bazel-contrib/setup-bazel@0.19.2
         with:
           bazelisk-cache: true
-          # Literal cache name: inside a called workflow github.workflow is the caller's name.
-          disk-cache: ${{ inputs.fresh && 'false' || 'Linux - Build & Integration Test' }}
+          disk-cache: Linux - Build & Integration Test
           repository-cache: true
           cache-save: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
       - name: Install uv (required for SBOM license scanning)
         uses: astral-sh/setup-uv@v7
         with:
           enable-cache: false
+      # score_sbom runs uvx inside Bazel actions, which get a fixed PATH with
+      # --config=linux-x86_64; it then looks in ~/.local/bin.
+      - name: Make uvx available to Bazel actions
+        run: mkdir -p ~/.local/bin && ln -sf "$(command -v uvx)" ~/.local/bin/uvx
       - name: Build image and product SBOM
         run: |
           bazel build --lockfile_mode=error --config=linux-x86_64 --keep_going \
@@ -78,7 +57,7 @@ jobs:
             //:sbom
       - name: Unit tests
         run: |
-          bazel test --lockfile_mode=error --config=linux-x86_64 ${NOCACHE} //deploy/platform_info:platform_info_test
+          bazel test --lockfile_mode=error --config=linux-x86_64 //deploy/platform_info:platform_info_test
       - name: Upload test reports
         if: always()
         uses: ./.github/actions/collect-test-reports
@@ -92,9 +71,8 @@ jobs:
   release:
     name: Attach product SBOM to release
     needs: x86_64
-    # Standalone runs only; the unified pipeline publishes from its release-publish job. A separate
-    # job, so that only it holds contents: write.
-    if: github.event_name == 'release' && inputs.resolved_inputs == ''
+    # A separate job, so that only it holds contents: write.
+    if: github.event_name == 'release'
     runs-on: ubuntu-24.04
     permissions:
       contents: write

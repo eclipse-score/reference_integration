@@ -96,10 +96,11 @@ declared in the workflows.
      - release branches only
      - none
    * - `build_and_test_linux.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_linux.yml>`_
-     - Builds the Linux x86_64 image and product SBOM and runs the unit tests of
-       ``deploy/``; the Linux platform integration tests run in ``test_and_docs.yml``.
-       Called by the unified pipeline; runs on its own only for releases and manual runs.
-     - via the pipeline
+     - Builds the Linux x86_64 image and product SBOM, runs the unit tests of
+       ``deploy/`` and attaches the SBOM to releases. Runs only for releases and manual
+       runs until rollout stage D; the unified pipeline does the same in its
+       integration-test job.
+     - no
      - none (graph-wide)
    * - `build_and_test_linux_target.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_linux_target.yml>`_
      - Builds the Linux x86_64 and aarch64 release archives, runs the showcases from them on
@@ -248,8 +249,7 @@ Pipeline stages
        subgraph Intensive["Builds and tests (parallel)"]
            direction LR
            Modules["Module tests"]
-           Linux["Linux image,<br/>unit tests and SBOM"]
-           Integration["Linux FIT, PIT and<br/>module integration tests"]
+           Integration["Linux image, FIT, PIT,<br/>module integration tests,<br/>unit tests and SBOM"]
            Target["Linux release<br/>archives"]
            Ebclfsa["EB corbos Linux"]
            AutoSD["AutoSD"]
