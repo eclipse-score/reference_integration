@@ -145,6 +145,12 @@ declared in the workflows.
        The nightly schedule is currently deactivated.
      - no
      - none
+   * - `docs_publish.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/docs_publish.yml>`_
+     - Deploys the documentation built by a successful unified pipeline run to GitHub Pages,
+       including previews of fork pull requests (see `Documentation publishing`_).
+       Switched off until the unified pipeline is the required check.
+     - no
+     - none
 
 .. _unified_ci_pipeline:
 
@@ -168,8 +174,7 @@ thin callers:
      - ``pull_request`` (same repo and forks)
      - ``pr``
      - pinned
-     - documentation preview under ``pr-<number>/`` (same-repository pull requests;
-       fork pull requests download the ``github-pages-<sha>`` artifact of the run)
+     - documentation preview under ``pr-<number>/`` (by ``docs_publish.yml``)
    * - ``on_repo_change.yml``
      - ``merge_group``
      - ``merge``
@@ -179,12 +184,12 @@ thin callers:
      - ``push`` to ``main``
      - ``full``
      - pinned
-     - documentation (GitHub Pages)
+     - documentation under ``main/`` (by ``docs_publish.yml``)
    * - ``on_repo_change.yml``
      - ``release`` created
      - ``full_clean``
      - pinned
-     - documentation and release assets
+     - release assets; documentation under ``<tag>/`` (by ``docs_publish.yml``)
    * - ``on_schedule.yml``
      - ``schedule`` (02:30 UTC, currently deactivated)
      - ``full``
@@ -242,7 +247,7 @@ Pipeline stages
 
    flowchart TB
        Trigger(["Pull request · Merge queue · Push to main · Release · Nightly · Manual"])
-       Trigger --> Prepare["prepare<br/>Derive test level, known_good mode,<br/>QNX, publishing and required jobs"]
+       Trigger --> Prepare["prepare<br/>Derive test level, known_good mode,<br/>QNX, release publishing and required jobs"]
 
        subgraph Fast["Fast checks (parallel)"]
            direction LR
@@ -268,11 +273,12 @@ Pipeline stages
 
        Resolve --> Intensive
        Intensive --> Docs["docs<br/>Build documentation from<br/>test reports and coverage"]
-       Docs --> Publish["docs-deploy · release-publish<br/>(only when permitted)"]
+       Docs --> Publish["release-publish<br/>(releases, only when permitted)"]
        Publish --> Status["CI status<br/>Compare all job results<br/>with the required set"]
+       Status -. "workflow_run" .-> DocsPublish["docs_publish.yml (separate workflow)<br/>Deploy the documentation"]
 
 #. ``prepare`` (``scripts/prepare_pipeline.py``) derives the level, the known_good
-   mode, whether QNX runs, whether to publish and the list of required jobs. Every
+   mode, whether QNX runs, whether to publish release assets and the list of required jobs. Every
    job builds ``github.sha``: the PR merge commit, the merge-queue head or the pushed
    commit.
 #. Fast checks run in parallel on the committed candidate. The ``gate`` job requires
@@ -291,24 +297,51 @@ Pipeline stages
    FIT/PIT/module-integration-test job run in parallel, QNX only when its secrets are
    available (see above).
 #. ``docs`` builds the documentation from the uploaded test reports.
-#. ``docs-deploy`` and ``release-publish`` run only in
-   ``eclipse-score/reference_integration`` and only from artifacts of the same run.
-   ``docs-deploy`` publishes ``main/`` for ``push`` to ``main``, the tag folder for a
-   ``release`` and a ``pr-<number>/`` preview for pull requests from branches of this
-   repository. Fork pull requests get no deployed preview, because their token is
-   read-only. Their documentation is still built: download the ``github-pages-<sha>``
-   artifact (``github-pages.tar``) from the workflow run's summary page.
-   ``release-publish`` runs for ``release`` only and checks the downloaded assets
-   against an explicit list (Linux, EB corbos Linux and AutoSD packages, the AutoSD
-   images, the test-report ZIP, the build tools SBOM and the product SBOM): a missing or
-   unexpected asset fails the job. The product SBOM ``sbom.spdx.json`` is never replaced once
-   attached, because consumers pin its sha256. Both are switched off as long as
-   ``PUBLISHING_ENABLED`` in ``unified_workflow.yml`` is ``'false'`` (see
-   `Migration status`_).
+#. ``release-publish`` runs for ``release`` only, only in
+   ``eclipse-score/reference_integration`` and only from artifacts of the same run. It
+   checks the downloaded assets against an explicit list (Linux, EB corbos Linux and
+   AutoSD packages, the AutoSD images, the test-report ZIP, the build tools SBOM and the
+   product SBOM): a missing or unexpected asset fails the job. The product SBOM
+   ``sbom.spdx.json`` is never replaced once attached, because consumers pin its sha256.
+   It is switched off as long as ``PUBLISHING_ENABLED`` in ``unified_workflow.yml`` is
+   ``'false'`` (see `Migration status`_).
 #. ``CI status`` (check name ``Pipeline / CI status``) compares every job result with the
    required set. A required job that failed, was cancelled or was skipped fails the
-   run. Intentional skips (QNX without secrets, publishers) are listed but do not
-   fail it.
+   run. Intentional skips (QNX without secrets, ``release-publish``) are listed but do
+   not fail it.
+
+The pipeline deploys no documentation itself; see `Documentation publishing`_.
+
+Documentation publishing
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+``docs_publish.yml`` runs on ``workflow_run`` after every completed run of
+``on_repo_change.yml`` (workflow name ``CI``) and deploys the ``github-pages-<sha>``
+artifact of a successful run to the ``gh-pages`` branch and GitHub Pages:
+
+- ``pull_request``: ``pr-<number>/``, plus a comment with the preview link on the pull
+  request. This covers pull requests from branches of this repository, from forks and
+  from Dependabot alike. The pull request is looked up by the run's head commit, so a
+  run that was overtaken by a newer push publishes nothing.
+- ``push`` to ``main``: ``main/``.
+- ``release``: ``<tag>/``. The tag must still point at the commit of the CI run.
+- ``merge_group``, and failed or cancelled runs: nothing.
+
+It runs from the default branch's copy of the workflow with a write token, after the
+CI run and separate from it, and never checks out or runs code of the run's commit: it
+only unpacks the static documentation archive, rejecting anything other than regular
+files and directories below ``_build/``. That is what lets fork pull requests, whose
+own CI run has a read-only token, get a deployed preview without giving their code
+write access. GitHub triggers ``workflow_run`` only from the default branch, so a
+change to ``docs_publish.yml`` takes effect once it is merged. A failed deployment
+shows up as a failed run of ``docs_publish.yml``; it is not part of ``CI status``.
+
+Deployments share the ``docs-publish`` concurrency group with ``test_and_docs.yml`` and
+the daily maintenance workflow (``daily.yml``), which cleans up old documentation
+versions: all of them push to ``gh-pages``, so they run one at a time, and waiting
+deploys are queued instead of cancelled. ``docs_publish.yml`` has its own
+``PUBLISHING_ENABLED`` switch, which must equal the one in ``unified_workflow.yml``
+(``//scripts:prepare_pipeline_tests`` checks that).
 
 Artifacts
 ^^^^^^^^^
@@ -337,7 +370,7 @@ Artifacts
      - ``release-publish``
    * - ``github-pages-<sha>``
      - ``docs``
-     - ``docs-deploy``
+     - ``docs_publish.yml``
 
 Test report artifacts keep the ``bazel-testlogs/``-relative layout
 (``external/<repo>+/.../test.xml``), because the documentation's source code linker
@@ -353,21 +386,20 @@ Caller contract
 use ``secrets: inherit``. It uses ``SCORE_QNX_LICENSE``, ``SCORE_QNX_USER``,
 ``SCORE_QNX_PASSWORD``, ``SCORE_BOT_QNX_PKG_PAT`` and ``UBUNTU_SNAPSHOT_MIRROR_URL``
 when they are available. Callers grant
-the maximum permissions (``contents: write``, ``pages: write``, ``id-token: write``,
-``pull-requests: write``). Every job in the pipeline declares its own minimum, and jobs
-that run candidate code get ``contents: read``. Concurrency of a pipeline run is
-defined in the callers. The ``build_and_test_*.yml`` leaves keep a concurrency group
-for their standalone runs; when called, their group is unique per run. ``docs-deploy``
-shares the ``docs-publish`` group with the daily maintenance workflow (``daily.yml``),
-which cleans up old documentation versions: both push to ``gh-pages``, so they run one
-at a time, and waiting deploys are queued instead of cancelled.
+the maximum permissions, ``contents: write`` (for the release jobs). GitHub checks the
+permissions every nested job requests against that grant, even for jobs that are
+skipped. Every job in the pipeline declares its own minimum, and jobs that run
+candidate code get ``contents: read``. Concurrency of a pipeline run is defined in the
+callers. The ``build_and_test_*.yml`` leaves keep a concurrency group for their
+standalone runs; when called, their group is unique per run.
 
 Forks and the merge queue
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
 - Fork pull requests run at the ``pr`` level with a read-only token and no secrets.
   They skip QNX, and module tests use the public Ubuntu snapshots instead of the
-  ``UBUNTU_SNAPSHOT_MIRROR_URL`` mirror.
+  ``UBUNTU_SNAPSHOT_MIRROR_URL`` mirror. Their documentation preview is deployed by
+  ``docs_publish.yml`` after the run (see `Documentation publishing`_).
 - The unified pipeline never runs under ``pull_request_target``, so it never runs fork
   code with secrets. Pull requests from branches of this repository get the secrets, as
   their authors already have write access. For fork pull requests, the merge queue
@@ -383,12 +415,13 @@ Migration status
 ^^^^^^^^^^^^^^^^
 
 The unified pipeline currently runs alongside the previous per-topic workflows as a
-non-required check and publishes nothing (``PUBLISHING_ENABLED: 'false'``), so the
-previous workflows remain the only ones that deploy documentation and upload release
-assets. Once it is required, the event triggers of the
+non-required check and publishes nothing (``PUBLISHING_ENABLED: 'false'`` in both
+``unified_workflow.yml`` and ``docs_publish.yml``), so the previous workflows remain the
+only ones that deploy documentation and upload release assets. Once it is required, the
+event triggers of the
 ``build_and_test_*.yml``, ``test_and_docs.yml``, ``format.yml``, ``copyright.yml``,
 ``internal_tests.yml``, ``known_good_correct.yml`` and ``bzlmod-lock.yml`` workflows
-will be removed and ``PUBLISHING_ENABLED`` set to ``'true'`` in the same change.
+will be removed and both ``PUBLISHING_ENABLED`` switches set to ``'true'`` in the same change.
 ``reusable_smoke-test.yml``, ``reusable_integration-build.yml`` and
 ``test_integration.yml`` have been removed.
 
