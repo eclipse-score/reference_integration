@@ -13,7 +13,7 @@
 # The unified CI pipeline. It has no event triggers of its own: on_repo_change.yml (pull_request,
 # merge_group, push to main, release) and on_schedule.yml (schedule, workflow_dispatch) call it.
 # Inside a called workflow github.event_name is the caller's event, so the `prepare` job derives
-# the test level, the known_good mode, QNX and publishing from it. Only schedule and
+# the test level, the known_good mode, QNX and release publishing from it. Only schedule and
 # workflow_dispatch runs honor the inputs; repository events ignore them. (For pull_request and
 # merge_group this file itself comes from the candidate commit, so that is a guard against
 # inputs, not against edits to the pipeline.)
@@ -54,8 +54,9 @@ permissions:
 env:
   UPSTREAM_REPOSITORY: eclipse-score/reference_integration
   # Rollout switch: while the previous workflows still publish, this pipeline must not (two
-  # deployers would race on gh-pages and on the release assets). Set to 'true' together with
-  # removing their event triggers (rollout stage D).
+  # deployers would race on the release assets). Set to 'true' together with removing their event
+  # triggers (rollout stage D), and together with the same switch in docs_publish.yml, which
+  # deploys the documentation this pipeline builds.
   PUBLISHING_ENABLED: 'false'
 jobs:
   # ---------------------------------------------------------------------------------------------
@@ -72,7 +73,6 @@ jobs:
       module_override: ${{ steps.decide.outputs.module_override }}
       run_qnx: ${{ steps.decide.outputs.run_qnx }}
       fresh: ${{ steps.decide.outputs.fresh }}
-      publish_docs: ${{ steps.decide.outputs.publish_docs }}
       publish_release: ${{ steps.decide.outputs.publish_release }}
       expected_jobs: ${{ steps.decide.outputs.expected_jobs }}
       optional_jobs: ${{ steps.decide.outputs.optional_jobs }}
@@ -92,13 +92,12 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           REF: ${{ github.ref }}
           SHA: ${{ github.sha }}
-          PR_HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
           IN_LEVEL: ${{ inputs.test_level }}
           IN_MODE: ${{ inputs.known_good_mode }}
           IN_OVERRIDE: ${{ inputs.module_override }}
           # Only presence is exposed, never the values.
           HAS_QNX_SECRETS: ${{ secrets.SCORE_QNX_LICENSE != '' && secrets.SCORE_QNX_USER != '' && secrets.SCORE_QNX_PASSWORD != '' && secrets.SCORE_BOT_QNX_PKG_PAT != '' }}
-        # See scripts/prepare_pipeline.py for the rules (levels, QNX, publishing, input validation).
+        # See scripts/prepare_pipeline.py for the rules (levels, QNX, release publishing, input validation).
         run: python3 scripts/prepare_pipeline.py
   # Formatting (//:format.check), copyright (the pre-commit hook) and the Bzlmod lockfile checks
   # (bazel mod tidy, bazel mod deps --lockfile_mode=error), as one job of the shared PR checks.
@@ -492,6 +491,8 @@ jobs:
             cp -r "$report/dependable_element_docs/." "_build/modules/$module/dependable_element/"
           done
           tar -cf github-pages.tar _build
+      # docs_publish.yml deploys this artifact after the run (github-pages-* of the run; name and
+      # archive layout are its contract). Fork PRs can download it from the run's summary page.
       - name: Upload documentation artifact
         uses: actions/upload-artifact@604373da6381bf24206979c74d06a550515601b9 # v4.4.1
         with:
@@ -499,135 +500,6 @@ jobs:
           path: github-pages.tar
           retention-days: 3
           if-no-files-found: error
-  docs-deploy:
-    name: Deploy documentation to GitHub Pages
-    # Waits for every required job; !failure() also covers jobs skipped because an ancestor failed.
-    # push to main deploys main/, a release its tag folder, a same-repository PR pr-<number>/
-    # (fork PRs have a read-only token: no deployed preview, they download the github-pages-<sha>
-    # artifact of the run instead).
-    needs: [prepare, docs, module-tests, linux, linux-target, ebclfsa, autosd, qnx, integration-tests]
-    if: ${{ !failure() && !cancelled() && needs.prepare.outputs.publish_docs == 'true' }}
-    runs-on: ${{ vars.REPO_RUNNER_LABELS && fromJSON(vars.REPO_RUNNER_LABELS) || 'ubuntu-24.04' }}
-    # Same group as daily.yml and the docs-deploy job in test_and_docs.yml: all of them push to
-    # gh-pages, so they must not run concurrently. queue: max keeps every waiting deploy pending
-    # instead of cancelling it, which would fail the required status check.
-    concurrency:
-      group: docs-publish
-      cancel-in-progress: false
-      queue: max
-    permissions:
-      pages: write
-      id-token: write
-      contents: write
-      pull-requests: write # PR preview comment
-    steps:
-      - name: Ensure gh-pages branch exists with initial files
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-        run: |
-          set -e
-          if ! git ls-remote --exit-code --heads "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" gh-pages; then
-            echo "gh-pages branch does not exist. Creating it..."
-            git clone --depth=1 "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" repo
-            cd repo
-            git fetch origin main --depth=1
-            AUTHOR_NAME=$(git log origin/main -1 --pretty=format:'%an')
-            AUTHOR_EMAIL=$(git log origin/main -1 --pretty=format:'%ae')
-            git config user.name "$AUTHOR_NAME"
-            git config user.email "$AUTHOR_EMAIL"
-            git checkout --orphan gh-pages
-            git rm -rf . || true
-            REPO_NAME=$(basename "${REPO}")
-            OWNER_NAME="${REPO%%/*}"
-            printf '[\n  {\n    "version": "main",\n    "url": "https://%s.github.io/%s/main/"\n  }\n]\n' "${OWNER_NAME}" "${REPO_NAME}" > versions.json
-            cat > index.html <<'HTML'
-          <!DOCTYPE html>
-          <html lang="en">
-          <head>
-              <meta charset="UTF-8">
-              <meta http-equiv="refresh" content="0; URL=main/">
-              <title>Redirecting...</title>
-          </head>
-          <body>
-              <p>If you are not redirected, <a href="main/">click here</a>.</p>
-          </body>
-          </html>
-          HTML
-            touch .nojekyll
-            git add versions.json index.html .nojekyll
-            git commit -m "Initialize gh-pages branch with versions.json and index.html"
-            git push origin gh-pages
-            cd ..
-            rm -rf repo
-          else
-            echo "gh-pages branch exists. Skipping creation."
-          fi
-      - name: Checkout repository
-        # Only the deploy action runs here, no code from the checkout. Same-repository PRs, main
-        # and releases of the upstream repository only.
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Download documentation artifact
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: github-pages-${{ github.sha }}
-      - name: Untar documentation artifact
-        run: mkdir -p extracted_docs && tar -xf github-pages.tar -C extracted_docs
-      - name: Deploy 🚀
-        id: pages-deployment
-        uses: eclipse-score/cicd-workflows/.github/actions/deploy-versioned-pages@335ec0298156144158177c0450320732c9315a98 # main, 2026-11-20
-        with:
-          source_folder: extracted_docs/_build
-          # Only push to gh-pages and comment on the PR; the steps below deploy Pages.
-          deployment_type: legacy
-      # deploy-versioned-pages deploys with actions/deploy-pages, whose build version is always
-      # GITHUB_SHA, e.g. the same commit for a release tagged on main's HEAD as for its push run.
-      # Pages can drop a deployment that reuses the build version of an earlier one, and
-      # deploy-pages then polls the earlier deployment and reports success. Deploy with the gh-pages commit as build version, which
-      # changes whenever the site does, and by artifact ID, so a re-run is not stopped by the
-      # previous attempt's artifact.
-      - name: Checkout gh-pages branch
-        id: gh-pages
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: gh-pages
-          path: gh-pages-content
-      - name: Upload Pages artifact
-        id: pages-artifact
-        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
-        with:
-          path: gh-pages-content
-      - name: Deploy to GitHub Pages
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-        env:
-          ARTIFACT_ID: ${{ steps.pages-artifact.outputs.artifact_id }}
-          BUILD_VERSION: ${{ steps.gh-pages.outputs.commit }}
-        with:
-          script: |
-            const { data: created } = await github.request('POST /repos/{owner}/{repo}/pages/deployments', {
-              ...context.repo,
-              artifact_id: Number(process.env.ARTIFACT_ID),
-              pages_build_version: process.env.BUILD_VERSION,
-              oidc_token: await core.getIDToken(),
-            });
-            const id = created.id || created.status_url.split('/').pop();
-            core.info(`Created Pages deployment ${id} for build version ${process.env.BUILD_VERSION}`);
-            const failed = ['deployment_failed', 'deployment_content_failed', 'deployment_cancelled', 'deployment_lost'];
-            const deadline = Date.now() + 10 * 60 * 1000;
-            while (Date.now() < deadline) {
-              await new Promise((resolve) => setTimeout(resolve, 5000));
-              let status;
-              try {
-                ({ data: { status } } = await github.request('GET /repos/{owner}/{repo}/pages/deployments/{id}', { ...context.repo, id }));
-              } catch (error) {
-                core.warning(`Getting the Pages deployment status failed, retrying: ${error.message}`);
-                continue;
-              }
-              core.info(`Pages deployment status: ${status}`);
-              if (status === 'succeed') return;
-              if (failed.includes(status)) return core.setFailed(`Pages deployment ${id} ended with ${status}`);
-            }
-            core.setFailed(`Pages deployment ${id} did not finish within 10 minutes`);
   release-publish:
     name: Publish release assets
     needs: [prepare, docs, module-tests, linux, linux-target, ebclfsa, autosd, qnx, integration-tests]
@@ -721,7 +593,6 @@ jobs:
       - qnx
       - integration-tests
       - docs
-      - docs-deploy
       - release-publish
     runs-on: ubuntu-24.04
     permissions: {}

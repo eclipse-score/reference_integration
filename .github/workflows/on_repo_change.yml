@@ -26,12 +26,10 @@ on:
   release:
     types: [created]
 # Maximum for the whole graph; every job in unified_workflow.yml declares its own minimum.
-# Fork pull requests get a read-only token regardless.
+# Fork pull requests get a read-only token regardless. contents: write is for the release jobs;
+# the documentation is deployed by docs_publish.yml, so no pages, id-token or pull-requests here.
 permissions:
   contents: write
-  pages: write
-  id-token: write
-  pull-requests: write
 # Only pull request runs are cancelled by newer pushes. Every other run gets its own group: with a
 # shared group GitHub keeps only one pending run and cancels the one it replaces, even with
 # cancel-in-progress: false, so quick successive pushes to main would skip commits.
@@ -44,8 +42,5 @@ jobs:
     uses: ./.github/workflows/unified_workflow.yml
     permissions:
       contents: write
-      pages: write
-      id-token: write
-      pull-requests: write
     # Fork and Dependabot PRs receive no secrets; the pipeline then skips QNX.
     secrets: inherit

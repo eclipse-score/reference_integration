@@ -24,7 +24,9 @@ from prepare_pipeline import BASE_JOBS, OPTIONAL_JOBS, ConfigError, Context, der
 UPSTREAM = "eclipse-score/reference_integration"
 SHA = "a" * 40
 # Not resolved: under Bazel this file is a runfiles symlink, and the workflow sits next to it there.
-UNIFIED_WORKFLOW = Path(__file__).parents[2] / ".github" / "workflows" / "unified_workflow.yml"
+WORKFLOWS = Path(__file__).parents[2] / ".github" / "workflows"
+UNIFIED_WORKFLOW = WORKFLOWS / "unified_workflow.yml"
+DOCS_PUBLISH_WORKFLOW = WORKFLOWS / "docs_publish.yml"
 
 
 @pytest.fixture
@@ -40,24 +42,18 @@ def ctx(event, ref="refs/heads/main", **kwargs):
 
 
 @pytest.mark.parametrize(
-    ("context", "level", "fresh", "docs", "release"),
+    ("context", "level", "fresh", "release"),
     [
-        (ctx("pull_request", "refs/pull/1/merge", pr_head_repository=UPSTREAM), "pr", False, True, False),
-        (ctx("pull_request", "refs/pull/1/merge", pr_head_repository="someone/fork"), "pr", False, False, False),
-        (ctx("merge_group", "refs/heads/gh-readonly-queue/main/pr-1"), "merge", False, False, False),
-        (ctx("push"), "full", False, True, False),
-        (ctx("release", "refs/tags/v1"), "full_clean", True, True, True),
-        (ctx("schedule"), "full", False, False, False),
+        (ctx("pull_request", "refs/pull/1/merge"), "pr", False, False),
+        (ctx("merge_group", "refs/heads/gh-readonly-queue/main/pr-1"), "merge", False, False),
+        (ctx("push"), "full", False, False),
+        (ctx("release", "refs/tags/v1"), "full_clean", True, True),
+        (ctx("schedule"), "full", False, False),
     ],
 )
-def test_event_matrix(known_good, context, level, fresh, docs, release):
+def test_event_matrix(known_good, context, level, fresh, release):
     config = derive(context, known_good)
-    assert (config.test_level, config.fresh, config.publish_docs, config.publish_release) == (
-        level,
-        fresh,
-        docs,
-        release,
-    )
+    assert (config.test_level, config.fresh, config.publish_release) == (level, fresh, release)
     assert config.known_good_mode == ("latest" if context.event == "schedule" else "pinned")
 
 
@@ -74,22 +70,30 @@ def test_inputs_are_ignored_for_repository_events(known_good, event):
 @pytest.mark.parametrize(
     "context",
     [
-        ctx("push", publishing_enabled=False),
         ctx("release", "refs/tags/v1", publishing_enabled=False),
-        ctx("pull_request", "refs/pull/1/merge", pr_head_repository=UPSTREAM, publishing_enabled=False),
-        ctx("push", repository="someone/reference_integration", has_qnx_secrets=False),
+        ctx("release", "refs/tags/v1", repository="someone/reference_integration", has_qnx_secrets=False),
     ],
 )
 def test_nothing_is_published_when_disabled_or_outside_upstream(known_good, context):
     config = derive(context, known_good)
-    assert not config.publish_docs
     assert not config.publish_release
-    assert not {"docs-deploy", "release-publish"} & set(config.expected_jobs)
+    assert "release-publish" not in config.expected_jobs
 
 
-def test_publishers_are_expected_jobs(known_good):
+def test_release_publisher_is_an_expected_job(known_good):
     config = derive(ctx("release", "refs/tags/v1"), known_good)
-    assert config.expected_jobs == [*BASE_JOBS, "qnx", "docs-deploy", "release-publish"]
+    assert config.expected_jobs == [*BASE_JOBS, "qnx", "release-publish"]
+
+
+def _publishing_switch(workflow: Path) -> str:
+    match = re.search(r"^  PUBLISHING_ENABLED: '(true|false)'$", workflow.read_text(), re.M)
+    assert match, f"no PUBLISHING_ENABLED in {workflow.name}"
+    return match.group(1)
+
+
+def test_publishing_switches_match():
+    # Docs (docs_publish.yml) and release assets (unified_workflow.yml) move over together.
+    assert _publishing_switch(DOCS_PUBLISH_WORKFLOW) == _publishing_switch(UNIFIED_WORKFLOW)
 
 
 def test_base_and_optional_jobs_are_disjoint():
@@ -119,7 +123,7 @@ def test_missing_secrets_fail_from_merge_level_in_upstream(known_good, event):
 def test_missing_secrets_in_fork_repository_skip_qnx(known_good):
     config = derive(ctx("push", repository="someone/reference_integration", has_qnx_secrets=False), known_good)
     assert not config.run_qnx
-    assert not config.publish_docs
+    assert not config.publish_release
 
 
 def test_dispatch_inputs(known_good):
@@ -239,7 +243,7 @@ def _status_script(workflow: str) -> str:
         ({}, True),
         ({"linux": "failure"}, False),
         ({"docs": "skipped"}, False),
-        ({"qnx": "skipped", "docs-deploy": "skipped", "release-publish": "skipped"}, True),
+        ({"qnx": "skipped", "release-publish": "skipped"}, True),
         ({"qnx": "failure"}, False),
     ],
 )

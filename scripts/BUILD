@@ -41,7 +41,10 @@ py_library(
 score_py_pytest(
     name = "prepare_pipeline_tests",
     srcs = ["tests/test_prepare_pipeline.py"],
-    data = ["//:.github/workflows/unified_workflow.yml"],
+    data = [
+        "//:.github/workflows/docs_publish.yml",
+        "//:.github/workflows/unified_workflow.yml",
+    ],
     pytest_config = "//:pyproject.toml",
     deps = [":prepare_pipeline"],
 )

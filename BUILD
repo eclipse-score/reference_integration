@@ -54,7 +54,9 @@ setup_starpls(
 use_format_targets()
 
 exports_files([
-    # Read by //scripts:prepare_pipeline_tests (job lists in sync with the status job).
+    # Read by //scripts:prepare_pipeline_tests (job lists in sync with the status job, and the
+    # publishing switches of both workflows).
+    ".github/workflows/docs_publish.yml",
     ".github/workflows/unified_workflow.yml",
     "MODULE.bazel",
     "MODULE.bazel.lock",

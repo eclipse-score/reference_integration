@@ -38,9 +38,6 @@ on:
 # disabled for schedule/workflow_dispatch in unified_workflow.yml's prepare job.
 permissions:
   contents: write
-  pages: write
-  id-token: write
-  pull-requests: write
 # One run at a time. GitHub keeps only one pending run per group: a third dispatch while one
 # runs and one waits cancels the waiting one.
 concurrency:
@@ -52,9 +49,6 @@ jobs:
     uses: ./.github/workflows/unified_workflow.yml
     permissions:
       contents: write
-      pages: write
-      id-token: write
-      pull-requests: write
     with:
       test_level: ${{ inputs.test_level || 'full' }}
       known_good_mode: ${{ inputs.known_good_mode || 'latest' }}

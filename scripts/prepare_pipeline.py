@@ -27,10 +27,9 @@ Rules:
 - schedule and workflow_dispatch (on_schedule.yml) honor the inputs, after validating them.
 - QNX runs whenever its secrets are available. From the merge level up it is mandatory in the
   upstream repository, so missing secrets fail instead of silently dropping QNX.
-- Publishing depends only on the event and the repository, never on the level or an input, and
-  only happens while PUBLISHING_ENABLED is "true" (set in unified_workflow.yml). Documentation is
-  published for push to main, releases and pull requests from branches of the upstream
-  repository (preview under pr-<number>/); release assets for releases only.
+- Release assets are published for releases in the upstream repository only, and only while
+  PUBLISHING_ENABLED is "true" (set in unified_workflow.yml); never depending on the level or an
+  input. Documentation is published outside the pipeline, by docs_publish.yml.
 
 Standard library only, so it runs on a bare runner before any setup.
 """
@@ -69,7 +68,7 @@ BASE_JOBS = (
 )
 # Jobs that run only for some events. Every other dependency of the status job must be in
 # BASE_JOBS; the status job fails on a job that is in neither list.
-OPTIONAL_JOBS = ("qnx", "docs-deploy", "release-publish")
+OPTIONAL_JOBS = ("qnx", "release-publish")
 
 
 class ConfigError(Exception):
@@ -82,7 +81,6 @@ class Context:
     repository: str
     ref: str
     sha: str
-    pr_head_repository: str = ""
     test_level: str = ""
     known_good_mode: str = ""
     module_override: str = ""
@@ -97,7 +95,6 @@ class Context:
             repository=env.get("REPOSITORY", ""),
             ref=env.get("REF", ""),
             sha=env.get("SHA", ""),
-            pr_head_repository=env.get("PR_HEAD_REPOSITORY", ""),
             test_level=env.get("IN_LEVEL", ""),
             known_good_mode=env.get("IN_MODE", ""),
             module_override=env.get("IN_OVERRIDE", ""),
@@ -114,7 +111,6 @@ class Config:
     module_override: str
     run_qnx: bool
     fresh: bool
-    publish_docs: bool
     publish_release: bool
     expected_jobs: list[str]
     notices: list[str] = field(default_factory=list)
@@ -126,7 +122,6 @@ class Config:
             "module_override": self.module_override,
             "run_qnx": _flag(self.run_qnx),
             "fresh": _flag(self.fresh),
-            "publish_docs": _flag(self.publish_docs),
             "publish_release": _flag(self.publish_release),
             "expected_jobs": json.dumps(self.expected_jobs, separators=(",", ":")),
             "optional_jobs": json.dumps(OPTIONAL_JOBS, separators=(",", ":")),
@@ -194,21 +189,11 @@ def derive(ctx: Context, known_good: Path = Path("known_good.json")) -> Config:
             )
         notices.append("QNX secrets are not available to this run; skipping the QNX build.")
 
-    publish = ctx.publishing_enabled and upstream
-    same_repo_pr = ctx.event == "pull_request" and ctx.pr_head_repository == ctx.repository
-    publish_docs = publish and (ctx.event in ("push", "release") or same_repo_pr)
-    publish_release = publish and ctx.event == "release"
-    if ctx.event == "pull_request" and publish and not same_repo_pr:
-        notices.append(
-            "Pull requests from forks get no deployed documentation preview (read-only token); "
-            "download the github-pages-<sha> artifact of this run instead."
-        )
+    publish_release = ctx.publishing_enabled and upstream and ctx.event == "release"
 
     expected = list(BASE_JOBS)
     if run_qnx:
         expected.append("qnx")
-    if publish_docs:
-        expected.append("docs-deploy")
     if publish_release:
         expected.append("release-publish")
 
@@ -218,7 +203,6 @@ def derive(ctx: Context, known_good: Path = Path("known_good.json")) -> Config:
         module_override=override,
         run_qnx=run_qnx,
         fresh=level == "full_clean",
-        publish_docs=publish_docs,
         publish_release=publish_release,
         expected_jobs=expected,
         notices=notices,
@@ -234,7 +218,7 @@ def summary(ctx: Context, config: Config) -> str:
         ("Commit", f"`{ctx.sha}`"),
         ("QNX", _flag(config.run_qnx)),
         ("Fresh build", _flag(config.fresh)),
-        ("Publish docs / release", f"{_flag(config.publish_docs)} / {_flag(config.publish_release)}"),
+        ("Publish release", _flag(config.publish_release)),
     ]
     lines = ["## Pipeline configuration", "", "| Setting | Value |", "|---|---|"]
     lines += [f"| {name} | {value} |" for name, value in rows]
