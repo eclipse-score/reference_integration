@@ -93,13 +93,26 @@ jobs:
         with:
           name: sbom-spdx
           path: bazel-bin/sbom.spdx.json
+  release:
+    name: Attach product SBOM to release
+    needs: x86_64
+    # Standalone runs only; the unified pipeline publishes from its release-publish job. A separate
+    # job, so that only it holds contents: write.
+    if: github.event_name == 'release' && inputs.resolved_inputs == ''
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Download product SBOM
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sbom-spdx
       # Published once per release: consumers pin its sha256, and every rebuild
       # changes it (creation timestamp), so a re-run must not replace it.
       - name: Attach product SBOM to GitHub Release
-        if: github.event_name == 'release'
         uses: softprops/action-gh-release@v3.1.0
         with:
-          files: bazel-bin/sbom.spdx.json
+          files: sbom.spdx.json
           overwrite_files: false
           fail_on_unmatched_files: true
         env:
