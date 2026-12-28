@@ -948,10 +948,11 @@ lint jobs of the modules listed in <code class="docutils literal notranslate"><s
 <td><p>none</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_linux.yml">build_and_test_linux.yml</a></p></td>
-<td><p>Builds the Linux x86_64 image and product SBOM and runs the unit tests of
-<code class="docutils literal notranslate"><span class="pre">deploy/</span></code>; the Linux platform integration tests run in <code class="docutils literal notranslate"><span class="pre">test_and_docs.yml</span></code>.
-Called by the unified pipeline; runs on its own only for releases and manual runs.</p></td>
-<td><p>via the pipeline</p></td>
+<td><p>Builds the Linux x86_64 image and product SBOM, runs the unit tests of
+<code class="docutils literal notranslate"><span class="pre">deploy/</span></code> and attaches the SBOM to releases. Runs only for releases and manual
+runs until rollout stage D; the unified pipeline does the same in its
+integration-test job.</p></td>
+<td><p>no</p></td>
 <td><p>none (graph-wide)</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_linux_target.yml">build_and_test_linux_target.yml</a></p></td>
@@ -1038,7 +1039,7 @@ thin callers:</p>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">on_repo_change.yml</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">push</span></code> to <code class="docutils literal notranslate"><span class="pre">main</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">full</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">merge</span></code></p></td>
 <td><p>pinned</p></td>
 <td><p>documentation under <code class="docutils literal notranslate"><span class="pre">main/</span></code> (by <code class="docutils literal notranslate"><span class="pre">docs_publish.yml</span></code>)</p></td>
 </tr>
@@ -1050,13 +1051,13 @@ thin callers:</p>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">on_schedule.yml</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">schedule</span></code> (02:30 UTC, currently deactivated)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">full</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">merge</span></code></p></td>
 <td><p>latest</p></td>
 <td><p>none</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">on_schedule.yml</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">workflow_dispatch</span></code></p></td>
-<td><p>choice, default <code class="docutils literal notranslate"><span class="pre">full</span></code></p></td>
+<td><p>choice, default <code class="docutils literal notranslate"><span class="pre">merge</span></code></p></td>
 <td><p>choice, default latest</p></td>
 <td><p>none</p></td>
 </tr>
@@ -1065,26 +1066,23 @@ thin callers:</p>
 </div>
 <section id="test-levels">
 <h4><span class="section-number">10.1.1.1. </span>Test levels<a class="headerlink" href="#test-levels" title="Link to this heading">#</a></h4>
-<p>The levels are cumulative: <code class="docutils literal notranslate"><span class="pre">pr</span></code> &lt; <code class="docutils literal notranslate"><span class="pre">merge</span></code> &lt; <code class="docutils literal notranslate"><span class="pre">full</span></code> &lt; <code class="docutils literal notranslate"><span class="pre">full_clean</span></code>.</p>
+<p>The levels are cumulative: <code class="docutils literal notranslate"><span class="pre">pr</span></code> &lt; <code class="docutils literal notranslate"><span class="pre">merge</span></code> &lt; <code class="docutils literal notranslate"><span class="pre">full_clean</span></code>.</p>
 <ul class="simple">
 <li><p><strong>pr</strong>: fast checks (common checks for format, copyright and the Bzlmod lockfile,
 internal tooling tests, known_good consistency), module unit/coverage tests and module
 static analysis (CodeQL, lint), Linux FIT/PIT and module integration tests, Linux image
 and SBOM, Linux release archives on stock distributions, EB corbos Linux and AutoSD,
 documentation build.</p></li>
-<li><p><strong>merge</strong>: <code class="docutils literal notranslate"><span class="pre">pr</span></code> on the merge-queue candidate, where QNX is mandatory. Test results
-may come from the Bazel cache.</p></li>
-<li><p><strong>full</strong>: reserved for future expansion. Today it runs exactly what <code class="docutils literal notranslate"><span class="pre">merge</span></code> runs.</p></li>
-<li><p><strong>full_clean</strong>: <code class="docutils literal notranslate"><span class="pre">full</span></code> built and tested from scratch. Disk caches are neither
+<li><p><strong>merge</strong>: <code class="docutils literal notranslate"><span class="pre">pr</span></code> with QNX mandatory, for the merge-queue candidate, <code class="docutils literal notranslate"><span class="pre">main</span></code> and
+scheduled or manual runs. Test results may come from the Bazel cache.</p></li>
+<li><p><strong>full_clean</strong>: <code class="docutils literal notranslate"><span class="pre">merge</span></code> built and tested from scratch, for releases. Disk caches are neither
 restored nor saved in any job. Every <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">test</span></code> call additionally gets
 <code class="docutils literal notranslate"><span class="pre">--nocache_test_results</span></code> on its command line (the Linux, QNX and integration-test
 jobs, <code class="docutils literal notranslate"><span class="pre">scripts/module_tests.py</span> <span class="pre">run</span> <span class="pre">--nocache-test-results</span></code> and
 <code class="docutils literal notranslate"><span class="pre">scripts/quality_runners.py</span></code> without <code class="docutils literal notranslate"><span class="pre">--trust-cache</span></code>). The AutoSD, EB corbos Linux
 and Linux release-archive jobs only build with Bazel and test outside of it, so for
-them the disabled disk cache is what makes the run clean. The QNX job, which may run
-on a persistent self-hosted runner, also runs <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">clean</span> <span class="pre">--expunge</span></code> first, so no
-output base or local action cache survives from an earlier run. <code class="docutils literal notranslate"><span class="pre">~/.bazelrc</span></code> is
-never modified for this, because it persists on self-hosted runners.</p></li>
+them the disabled disk cache is what makes the run clean. All jobs run on
+GitHub-hosted runners, so no output base survives from an earlier run.</p></li>
 </ul>
 <p>The QNX x86_64 image and PIT and the QNX aarch64 image run whenever the QNX secrets
 (<code class="docutils literal notranslate"><span class="pre">SCORE_QNX_LICENSE</span></code>, <code class="docutils literal notranslate"><span class="pre">SCORE_QNX_USER</span></code>, <code class="docutils literal notranslate"><span class="pre">SCORE_QNX_PASSWORD</span></code>,
@@ -1105,7 +1103,7 @@ secrets, and branch authors already have write access.</p>
 <pre  class="mermaid">
         flowchart TB
     Trigger([&quot;Pull request · Merge queue · Push to main · Release · Nightly · Manual&quot;])
-    Trigger --&gt; Prepare[&quot;prepare&lt;br/&gt;Derive test level, known_good mode,&lt;br/&gt;QNX, release publishing and required jobs&quot;]
+    Trigger --&gt; Prepare[&quot;prepare&lt;br/&gt;Derive test level, known_good mode,&lt;br/&gt;QNX and release publishing&quot;]
 
     subgraph Fast[&quot;Fast checks (parallel)&quot;]
         direction LR
@@ -1121,8 +1119,7 @@ secrets, and branch authors already have write access.</p>
     subgraph Intensive[&quot;Builds and tests (parallel)&quot;]
         direction LR
         Modules[&quot;Module tests&quot;]
-        Linux[&quot;Linux image,&lt;br/&gt;unit tests and SBOM&quot;]
-        Integration[&quot;Linux FIT, PIT and&lt;br/&gt;module integration tests&quot;]
+        Integration[&quot;Linux image, FIT, PIT,&lt;br/&gt;module integration tests,&lt;br/&gt;unit tests and SBOM&quot;]
         Target[&quot;Linux release&lt;br/&gt;archives&quot;]
         Ebclfsa[&quot;EB corbos Linux&quot;]
         AutoSD[&quot;AutoSD&quot;]
@@ -1132,11 +1129,11 @@ secrets, and branch authors already have write access.</p>
     Resolve --&gt; Intensive
     Intensive --&gt; Docs[&quot;docs&lt;br/&gt;Build documentation from&lt;br/&gt;test reports and coverage&quot;]
     Docs --&gt; Publish[&quot;release-publish&lt;br/&gt;(releases, only when permitted)&quot;]
-    Publish --&gt; Status[&quot;CI status&lt;br/&gt;Compare all job results&lt;br/&gt;with the required set&quot;]
+    Publish --&gt; Status[&quot;CI status&lt;br/&gt;Fail on any failed, cancelled&lt;br/&gt;or unexpectedly skipped job&quot;]
     Status -. &quot;workflow_run&quot; .-&gt; DocsPublish[&quot;docs_publish.yml (separate workflow)&lt;br/&gt;Deploy the documentation&quot;]
     </pre><ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">prepare</span></code> (<code class="docutils literal notranslate"><span class="pre">scripts/prepare_pipeline.py</span></code>) derives the level, the known_good
-mode, whether QNX runs, whether to publish release assets and the list of required jobs. Every
+mode, whether QNX runs and whether to publish release assets. Every
 job builds <code class="docutils literal notranslate"><span class="pre">github.sha</span></code>: the PR merge commit, the merge-queue head or the pushed
 commit.</p></li>
 <li><p>Fast checks run in parallel on the committed candidate. The <code class="docutils literal notranslate"><span class="pre">gate</span></code> job requires
@@ -1163,10 +1160,10 @@ product SBOM): a missing or unexpected asset fails the job. The product SBOM
 <code class="docutils literal notranslate"><span class="pre">sbom.spdx.json</span></code> is never replaced once attached, because consumers pin its sha256.
 It is switched off as long as <code class="docutils literal notranslate"><span class="pre">PUBLISHING_ENABLED</span></code> in <code class="docutils literal notranslate"><span class="pre">unified_workflow.yml</span></code> is
 <code class="docutils literal notranslate"><span class="pre">'false'</span></code> (see <a class="reference internal" href="#migration-status">Migration status</a>).</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">CI</span> <span class="pre">status</span></code> (check name <code class="docutils literal notranslate"><span class="pre">Pipeline</span> <span class="pre">/</span> <span class="pre">CI</span> <span class="pre">status</span></code>) compares every job result with the
-required set. A required job that failed, was cancelled or was skipped fails the
-run. Intentional skips (QNX without secrets, <code class="docutils literal notranslate"><span class="pre">release-publish</span></code>) are listed but do
-not fail it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CI</span> <span class="pre">status</span></code> (check name <code class="docutils literal notranslate"><span class="pre">Pipeline</span> <span class="pre">/</span> <span class="pre">CI</span> <span class="pre">status</span></code>) needs every other job and fails
+the run if any of them failed or was cancelled, or was skipped without being one of
+the intentional skips listed in the job (QNX without secrets, <code class="docutils literal notranslate"><span class="pre">release-publish</span></code>
+outside releases). <code class="docutils literal notranslate"><span class="pre">//scripts:prepare_pipeline_tests</span></code> checks that it needs every job.</p></li>
 </ol>
 <p>The pipeline deploys no documentation itself; see <a class="reference internal" href="#documentation-publishing">Documentation publishing</a>.</p>
 </section>
