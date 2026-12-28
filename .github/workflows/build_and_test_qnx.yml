@@ -44,7 +44,7 @@ jobs:
     # build QNX for, because GitHub gives them no secrets there: forks and Dependabot.
     if: >-
       github.event_name != 'pull_request_target' || github.event.pull_request.head.repo.full_name != github.repository || github.event.pull_request.user.login == 'dependabot[bot]'
-    runs-on: ${{ vars.REPO_RUNNER_LABELS && fromJSON(vars.REPO_RUNNER_LABELS) || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     env:
@@ -148,7 +148,7 @@ jobs:
     # build QNX for, because GitHub gives them no secrets there: forks and Dependabot.
     if: >-
       github.event_name != 'pull_request_target' || github.event.pull_request.head.repo.full_name != github.repository || github.event.pull_request.user.login == 'dependabot[bot]'
-    runs-on: ${{ vars.REPO_RUNNER_LABELS && fromJSON(vars.REPO_RUNNER_LABELS) || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     env:

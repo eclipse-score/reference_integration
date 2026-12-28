@@ -95,7 +95,7 @@ jobs:
     name: Deploy ${{ needs.target.outputs.folder }}
     needs: target
     if: needs.target.outputs.folder != ''
-    runs-on: ${{ vars.REPO_RUNNER_LABELS && fromJSON(vars.REPO_RUNNER_LABELS) || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     # Same group as daily.yml and the docs-deploy job in test_and_docs.yml: all of them push to
     # gh-pages, so they must not run concurrently. queue: max keeps every waiting deploy pending
     # instead of cancelling it.

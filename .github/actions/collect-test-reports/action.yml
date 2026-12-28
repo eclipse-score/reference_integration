@@ -34,7 +34,7 @@ runs:
           echo "::warning::No bazel-testlogs in this workspace; uploading nothing."
           exit 0
         fi
-        # find + cp instead of rsync, which self-hosted runners may not have.
+        # find + cp: keeps the folder layout without needing rsync.
         cd bazel-testlogs/
         find -L . -type f \( -name test.xml -o -name test.log -o -name coverage.dat \) \
           -exec cp -L --parents -t "${OUT}/" {} +
