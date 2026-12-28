@@ -65,22 +65,6 @@ declared in the workflows.
      - Builds the EBcLfSA image and runs the high-integrity safety tests.
      - **yes**
      - none (graph-wide)
-   * - `known_good_correct.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/known_good_correct.yml>`_
-     - Fails if the generated Bazel fragments drift from ``known_good.json``.
-     - **yes**
-     - commit step 1.2 output
-   * - `bzlmod-lock.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/bzlmod-lock.yml>`_
-     - Verifies ``MODULE.bazel.lock`` is consistent with the module graph.
-     - **yes**
-     - update lockfile if it fails
-   * - `format.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/format.yml>`_
-     - Runs the code-formatting checks.
-     - **yes**
-     - run the format targets
-   * - `copyright.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/copyright.yml>`_
-     - Checks the copyright headers of this repository's files.
-     - **yes**
-     - add the header to new files
    * - `pr_description.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/pr_description.yml>`_
      - Checks the pull request title (Conventional Commits) and description.
      - **yes**
@@ -117,10 +101,6 @@ declared in the workflows.
        stock Ubuntu and Debian containers and attaches them to releases.
      - no
      - none (graph-wide)
-   * - `internal_tests.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/internal_tests.yml>`_
-     - Runs the integration tooling tests (``//:internal_tests``).
-     - no
-     - only if you change scripts
    * - `docs_check.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/docs_check.yml>`_
      - Fast documentation build with the shared ``cicd-workflows`` docs workflow,
        to surface warnings early; publishes nothing.
@@ -137,9 +117,11 @@ declared in the workflows.
    * - `on_repo_change.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/on_repo_change.yml>`_ /
        `unified_workflow.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/unified_workflow.yml>`_
      - Unified pipeline for pull requests, the merge queue, ``main`` and releases (check
-       ``Pipeline / CI status``). Runs alongside the workflows above until it becomes the required check.
+       ``Pipeline / CI status``). It alone runs the formatting, copyright and Bzlmod lockfile
+       checks (``Common checks``), the ``known_good.json`` consistency check and the
+       integration tooling tests (``//:internal_tests``), and calls the build workflows above.
      - not yet
-     - none
+     - fix the format, copyright header, lockfile or generated files if they fail
    * - `on_schedule.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/on_schedule.yml>`_
      - Manual run of the unified pipeline, by default against the latest module ``main`` branches.
        The nightly schedule is currently deactivated.
@@ -418,12 +400,15 @@ The unified pipeline currently runs alongside the previous per-topic workflows a
 non-required check and publishes nothing (``PUBLISHING_ENABLED: 'false'`` in both
 ``unified_workflow.yml`` and ``docs_publish.yml``), so the previous workflows remain the
 only ones that deploy documentation and upload release assets. Once it is required, the
-event triggers of the
-``build_and_test_*.yml``, ``test_and_docs.yml``, ``format.yml``, ``copyright.yml``,
-``internal_tests.yml``, ``known_good_correct.yml`` and ``bzlmod-lock.yml`` workflows
-will be removed and both ``PUBLISHING_ENABLED`` switches set to ``'true'`` in the same change.
-``reusable_smoke-test.yml``, ``reusable_integration-build.yml`` and
-``test_integration.yml`` have been removed.
+remaining event triggers of the ``build_and_test_*.yml`` and ``test_and_docs.yml``
+workflows will be removed and both ``PUBLISHING_ENABLED`` switches set to ``'true'`` in
+the same change.
+
+Already replaced by the unified pipeline and removed: ``format.yml``, ``copyright.yml``
+and ``bzlmod-lock.yml`` (``Common checks``), ``known_good_correct.yml``
+(``known_good.json matches Bazel``), ``internal_tests.yml`` (``Internal tooling
+tests``), ``reusable_smoke-test.yml``, ``reusable_integration-build.yml`` and
+``test_integration.yml``.
 
 .. _reports:
 

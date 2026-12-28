@@ -1,5 +1,5 @@
 ---
-description: "Use when adding a module, bumping a module's hash/version, or otherwise changing bazel_dep/git_override/single_version_override entries in MODULE.bazel or the generated bazel_common/*.MODULE.bazel files. Covers refreshing and committing MODULE.bazel.lock so the Bzlmod Lockfile Check CI job doesn't fail."
+description: "Use when adding a module, bumping a module's hash/version, or otherwise changing bazel_dep/git_override/single_version_override entries in MODULE.bazel or the generated bazel_common/*.MODULE.bazel files. Covers refreshing and committing MODULE.bazel.lock so the lockfile check of the CI pipeline (Common checks job) doesn't fail."
 applyTo: "MODULE.bazel,MODULE.bazel.lock,bazel_common/*.MODULE.bazel,known_good.json"
 ---
 
@@ -27,9 +27,9 @@ Commit `MODULE.bazel.lock` together with the change that caused it to go stale.
 
 ## Why this matters / how CI catches a forgotten refresh
 
-The **Bzlmod Lockfile Check** CI job (`bzlmod-lock.yml`, merge-queue gating) verifies
-`MODULE.bazel.lock` is consistent with the module graph and fails the PR if it's out
-of sync. It's easy to forget this step because the build often still works locally
+The **Common checks** job of the CI pipeline (`common-checks` in `unified_workflow.yml`)
+runs `bazel mod tidy` and `bazel mod deps --lockfile_mode=error`, so it fails the PR if
+`MODULE.bazel.lock` is out of sync with the module graph. It's easy to forget this step because the build often still works locally
 with a stale lockfile (Bazel just re-resolves in memory) — the drift only surfaces
 in CI or for other contributors doing a clean checkout.
 
