@@ -13,6 +13,7 @@
 """Unit tests for the pre-release version selection, report and known_good.json update."""
 
 import datetime as dt
+import json
 import sys
 from pathlib import Path
 
@@ -125,27 +126,46 @@ def test_tag_at_picks_highest_tag_on_commit_across_pages():
         update_module_latest_release.repo_tags.cache_clear()
 
 
-def test_apply_versions_touches_only_version_and_timestamp(tmp_path):
+def test_apply_versions_touches_only_version(tmp_path):
     path = tmp_path / "known_good.json"
     path.write_text(
         '{\n    "modules": {\n        "target_sw": {\n'
-        '            "score_a": {\n                "repo": "r",\n                "hash": "abc",\n'
+        '            "score_a": {\n                "repo": "r",\n                "version": "abc1234",\n'
         '                "metadata": {\n                    "langs": [\n                        "cpp"\n'
         "                    ]\n                }\n            },\n"
         '            "score_b": {\n                "version": "0.1.0"\n            },\n'
-        '            "score_c": {\n                "hash": "def"\n            }\n'
-        '        }\n    },\n    "timestamp": "2026-01-01T00:00:00Z"\n}'
+        '            "score_c": {\n                "version": "def1234"\n            }\n'
+        "        }\n    }\n}"
     )
     releases = [
-        Release("score_a", "target_sw", "o/a", "main", "abc", "1.0.0"),
+        Release("score_a", "target_sw", "o/a", "main", "abc1234", "1.0.0"),
         Release("score_b", "target_sw", "o/b", "main", "0.1.0", "0.2.0"),
-        Release("score_c", "target_sw", "o/c", "main", "def", "2.0.0", kept=True),
+        Release("score_c", "target_sw", "o/c", "main", "def1234", "2.0.0", kept=True),
     ]
     releases[1].use_head, releases[1].head_sha = True, "fedcba98"
     apply_versions(path, releases)
     text = path.read_text()
     assert '"repo": "r",\n                "version": "1.0.0",\n                "metadata"' in text
-    assert '"hash": "fedcba98"' in text
-    assert '"hash": "def"' in text
+    assert '"score_b": {\n                "version": "fedcba98"\n            }' in text
+    assert '"version": "def1234"' in text
     assert "rust_coverage_config" not in text
     assert not text.endswith("\n")
+    assert "timestamp" not in text
+
+
+def test_apply_versions_keeps_key_position_between_release_and_hash(tmp_path):
+    path = tmp_path / "known_good.json"
+    entry = {"repo": "r", "metadata": {"langs": ["cpp"]}, "version": "0.1.0", "bazel_patches": ["//p:a.patch"]}
+    path.write_text(json.dumps({"modules": {"target_sw": {"score_a": entry}}}, indent=4))
+
+    to_head = Release("score_a", "target_sw", "o/a", "main", "0.1.0", "0.2.0")
+    to_head.use_head, to_head.head_sha = True, "fedcba9876543210fedcba9876543210fedcba98"
+    apply_versions(path, [to_head])
+    module = json.loads(path.read_text())["modules"]["target_sw"]["score_a"]
+    assert list(module) == ["repo", "metadata", "version", "bazel_patches"]
+    assert module["version"] == "fedcba9876543210fedcba9876543210fedcba98"
+
+    apply_versions(path, [Release("score_a", "target_sw", "o/a", "main", "fedcba98", "0.2.0")])
+    module = json.loads(path.read_text())["modules"]["target_sw"]["score_a"]
+    assert list(module) == ["repo", "metadata", "version", "bazel_patches"]
+    assert module["version"] == "0.2.0"

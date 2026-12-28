@@ -227,12 +227,13 @@ shows how an image consumes the bundle.
 
 **4. Add it to the product SBOM.** List the deployed target in ``targets`` of
 the ``sbom(name = "sbom")`` rule in the top-level
-`BUILD <https://github.com/eclipse-score/reference_integration/blob/main/BUILD>`_,
-and your module in ``sbom.tracked_modules`` of ``known_good.json`` and in
+`BUILD <https://github.com/eclipse-score/reference_integration/blob/main/BUILD>`_.
+Every ``target_sw`` module of ``known_good.json`` is tracked in the SBOM by
+default; set ``"sbom": false`` on a module entry to leave it out. The generator
+of Step 1 writes the tracked modules to
 `bazel_common/score_sbom.MODULE.bazel <https://github.com/eclipse-score/reference_integration/blob/main/bazel_common/score_sbom.MODULE.bazel>`_.
-The generator of Step 1 does not write that file yet, so keep both lists in
-sync by hand. ``//:sbom`` is built by ``build_and_test_linux.yml`` and attached
-to each release.
+``//:sbom`` is built by ``build_and_test_linux.yml`` and attached to each
+release.
 
 .. _add_showcase:
 

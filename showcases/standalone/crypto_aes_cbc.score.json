@@ -1,0 +1,23 @@
+{
+    "name": "Crypto AES-CBC Encryption",
+    "description": "Generates an ephemeral AES-256-CBC key, encrypts a fixed plaintext and decrypts it back to verify round-trip correctness. Also runs a NIST SP 800-38A F.2.5 known-answer test against a published test vector.",
+    "apps": [
+        {
+            "path": "/usr/bin/crypto/crypto_daemon",
+            "args": [],
+            "env": {
+                "CRYPTO_CONFIG_FILE": "/showcases/data/crypto/crypto_daemon_key_slots.bin"
+            }
+        },
+        {
+            "path": "/showcases/bin/run_crypto_clients.sh",
+            "args": [
+                "/showcases/bin/crypto_aes_cbc_example"
+            ],
+            "env": {
+                "MW_LOG_CONFIG_FILE": "/showcases/data/crypto/etc/logging.json"
+            },
+            "delay": 3
+        }
+    ]
+}

@@ -32,7 +32,7 @@ sh_binary(
 
 oci_image(
     name = "image",
-    base = "@ubuntu_22_04_linux_amd64",
+    base = "@ref_int_ubuntu_24_04_linux_amd64",
     tars = [
         "//deploy:platform_tar",
         "//showcases:showcases_pkg_tar",

@@ -35,18 +35,18 @@ import os
 import re
 import sys
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, List
 
 # Importable both as a package module (from the tests and the py_library) and runnable as a
 # plain script from the repo root, which is how CI invokes it.
 try:
-    from known_good.models import Module
+    from known_good.models import Module, is_commit_hash
     from known_good.models.known_good import KnownGood, load_known_good
 except ImportError:
     _HERE = str(Path(__file__).resolve().parent)
     if _HERE not in sys.path:
         sys.path.insert(0, _HERE)
-    from models import Module  # noqa: E402
+    from models import Module, is_commit_hash  # noqa: E402
     from models.known_good import KnownGood, load_known_good  # noqa: E402
 
 # Configure logging
@@ -83,7 +83,7 @@ def generate_git_override_blocks(modules: List[Module], repo_commit_dict: Dict[s
         patch_strip_line = "    patch_strip = 1,\n" if patches_lines else ""
 
         if module.version:
-            # If version is provided, use bazel_dep with single_version_override
+            # A release version: bazel_dep with single_version_override
             block = (
                 f'bazel_dep(name = "{module.name}")\n'
                 "single_version_override(\n"
@@ -103,8 +103,8 @@ def generate_git_override_blocks(modules: List[Module], repo_commit_dict: Dict[s
                 )
                 continue
 
-            # Validate commit hash format (7-40 hex characters)
-            if not re.match(r"^[a-fA-F0-9]{7,40}$", commit):
+            # An override from the command line must be a commit hash as well
+            if not is_commit_hash(commit):
                 logging.warning(
                     "Skipping module %s with invalid commit hash: %s",
                     module.name,
@@ -112,7 +112,7 @@ def generate_git_override_blocks(modules: List[Module], repo_commit_dict: Dict[s
                 )
                 continue
 
-            # If no version, use bazel_dep with git_override
+            # A commit hash: bazel_dep with git_override
             # Only include patch_strip if there are patches to apply
             block = (
                 f'bazel_dep(name = "{module.name}")\n'
@@ -147,8 +147,16 @@ def generate_local_override_blocks(modules: List[Module]) -> List[str]:
     return blocks
 
 
-def generate_sbom_module_content(tracked_modules: List[str], timestamp: Optional[str]) -> str:
-    """Generate the SBOM extension configuration from known-good target modules."""
+def generate_sbom_module_content(known_good: KnownGood) -> str:
+    """Generate score_sbom.MODULE.bazel: every target_sw module not opted out with "sbom": false.
+
+    Args:
+            known_good: Parsed known_good.json.
+
+    Returns:
+            Content of score_sbom.MODULE.bazel
+    """
+    tracked = [name for name, module in known_good.target_sw.items() if module.sbom]
     header = (
         "# *******************************************************************************\n"
         "# Copyright (c) 2026 Contributors to the Eclipse Foundation\n"
@@ -162,11 +170,11 @@ def generate_sbom_module_content(tracked_modules: List[str], timestamp: Optional
         "#\n"
         "# SPDX-License-Identifier: Apache-2.0\n"
         "# *******************************************************************************\n"
-        "# Generated from known_good.json" + (f" at {timestamp}" if timestamp else "") + "\n"
+        "# Generated from known_good.json\n"
         "# Do not edit manually - use scripts/known_good/update_module_from_known_good.py\n\n"
     )
     blocks = ['sbom_ext = use_extension("@score_sbom//:extensions.bzl", "sbom_metadata")']
-    blocks.extend(f'sbom_ext.track_module(name = "{module}")' for module in tracked_modules)
+    blocks.extend(f'sbom_ext.track_module(name = "{name}")' for name in tracked)
     blocks.append('use_repo(sbom_ext, "sbom_metadata")')
     return header + "\n".join(blocks) + "\n"
 
@@ -188,26 +196,27 @@ LICENSE_HEADER = (
 )
 
 
-def generated_banner(timestamp: str) -> str:
-    """Return the 'do not edit' banner naming the generator, for a generated file."""
-    return (
-        f"# Generated from known_good.json at {timestamp}\n"
-        "# Do not edit manually - use scripts/known_good/update_module_from_known_good.py"
-        " --known known_good.json --output-dir-modules bazel_common\n"
-        "\n"
-    )
+# The 'do not edit' banner naming the generator, for a generated file. It carries no timestamp,
+# so regenerating from an unchanged known_good.json leaves the generated files unchanged.
+GENERATED_BANNER = (
+    "# Generated from known_good.json\n"
+    "# Do not edit manually - use scripts/known_good/update_module_from_known_good.py"
+    " --known known_good.json --output-dir-modules bazel_common\n"
+    "\n"
+)
 
 
-def generate_docs_bundles_content(known_good: KnownGood, timestamp: Optional[str] = None) -> str:
+def generate_docs_bundles_content(known_good: KnownGood) -> str:
     """Generate docs_bundles.bzl: the docs() bundle mounts for the combined docs site.
 
     Unlike the other generated artifacts this one spans every group, since ref_int builds a
     single Sphinx site: each group's modules mount under that group's section (see
-    DOCS_SECTION_BY_GROUP). Modules are mounted unless they opt out with ``"docs": false``.
+    DOCS_SECTION_BY_GROUP). Whether a module is mounted follows its docs setting, whose default
+    depends on the group: target_sw modules opt out with ``"docs": {"enabled": false}``, tooling
+    modules opt in with ``"docs": {"enabled": true}``.
 
     Args:
             known_good: Parsed known_good.json.
-            timestamp: known_good.json timestamp, for the generated banner.
 
     Returns:
             Content of docs_bundles.bzl
@@ -226,7 +235,7 @@ def generate_docs_bundles_content(known_good: KnownGood, timestamp: Optional[str
                 raise SystemExit(
                     f"Module {module.name} is in group '{group_name}', which has no docs section. "
                     f"Add it to DOCS_SECTION_BY_GROUP in {Path(__file__).name} (alongside a matching "
-                    f"docs/<section>/index.rst), or set '\"docs\": false' for the group's modules."
+                    f'docs/<section>/index.rst), or set \'"docs": {{"enabled": false}}\' for the group\'s modules.'
                 )
 
             bundle = module.docs.bundle or f"@{module.name}//:docs_bundle"
@@ -240,20 +249,16 @@ def generate_docs_bundles_content(known_good: KnownGood, timestamp: Optional[str
             mounted_by[mount_at] = module.name
 
             lines = ["    {", f'        "bundle": "{bundle}",', f'        "mount_at": "{mount_at}",']
-            if module.docs.attach_to:
-                lines.append(f'        "attach_to": "{module.docs.attach_to}",')
             lines.append("    },")
             entries.append("\n".join(lines) + "\n")
 
     if not entries:
-        raise SystemExit("No modules to mount: every module in known_good.json has 'docs': false")
-
-    header = LICENSE_HEADER
-    if timestamp:
-        header += generated_banner(timestamp)
+        raise SystemExit("No modules to mount: no module in known_good.json has its docs mounted")
 
     return (
-        header + "# Documentation bundle mounts for the docs() macro in the root BUILD file.\n"
+        LICENSE_HEADER
+        + GENERATED_BANNER
+        + "# Documentation bundle mounts for the docs() macro in the root BUILD file.\n"
         "DOCS_BUNDLES = [\n" + "".join(entries) + "]\n"
     )
 
@@ -262,14 +267,10 @@ def generate_file_content(
     args: argparse.Namespace,
     modules: List[Module],
     repo_commit_dict: Dict[str, str],
-    timestamp: Optional[str] = None,
     file_type: str = "module",
 ) -> str:
     """Generate the complete content for score_modules.MODULE.bazel."""
-    header = LICENSE_HEADER
-
-    if timestamp:
-        header += generated_banner(timestamp)
+    header = LICENSE_HEADER + GENERATED_BANNER
     if file_type == "module":
         if args.override_type == "git":
             blocks = generate_git_override_blocks(modules, repo_commit_dict)
@@ -398,9 +399,7 @@ Note:
         output_path_modules = os.path.join(output_dir_modules, output_filename)
 
         # Generate file content of MODULE files
-        content_module = generate_file_content(
-            args, modules, repo_commit_dict, known_good.timestamp, file_type="module"
-        )
+        content_module = generate_file_content(args, modules, repo_commit_dict, file_type="module")
 
         if args.dry_run:
             print(f"\nDry run: would write to {output_path_modules}\n")
@@ -415,8 +414,23 @@ Note:
             total_module_count += len(modules)
             print(f"Generated {output_path_modules} with {len(modules)} {args.override_type}_override entries")
 
+    # Generate score_sbom.MODULE.bazel once, covering the target_sw modules tracked in the SBOM.
+    content_sbom = generate_sbom_module_content(known_good)
+    output_path_sbom = os.path.join(output_dir_modules, "score_sbom.MODULE.bazel")
+
+    if args.dry_run:
+        print(f"\nDry run: would write to {output_path_sbom}\n")
+        print("---- BEGIN GENERATED CONTENT FOR SBOM ----")
+        print(content_sbom)
+        print("---- END GENERATED CONTENT FOR SBOM ----")
+    else:
+        with open(output_path_sbom, "w", encoding="utf-8") as f:
+            f.write(content_sbom)
+        generated_files.append(output_path_sbom)
+        print(f"Generated {output_path_sbom}")
+
     # Generate docs_bundles.bzl once, covering every group's documentation mounts.
-    content_docs_bundles = generate_docs_bundles_content(known_good, known_good.timestamp)
+    content_docs_bundles = generate_docs_bundles_content(known_good)
     output_dir_docs_bundles = os.path.abspath(args.output_dir_docs_bundles)
     output_path_docs_bundles = os.path.join(output_dir_docs_bundles, "docs_bundles.bzl")
 

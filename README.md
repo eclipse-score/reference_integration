@@ -240,6 +240,9 @@ bazel test --config=linux-x86_64 //platform_integration_tests:pit --test_output=
 # Run all PIT on the QNX image (QEMU)
 bazel test --config=itf-qnx-x86_64 //platform_integration_tests:pit --test_output=streamed
 
+# Run all PIT on a QNX aarch64 board over SSH (see platform_integration_tests/README.md)
+BOARD_HOST=<board> bazel test --config=itf-qnx-aarch64-board //platform_integration_tests:pit --test_output=streamed
+
 # Run all FIT tests (Rust + C++)
 bazel test --config=linux-x86_64 //feature_integration_tests/test_cases:fit --test_output=streamed
 

@@ -28,6 +28,8 @@ pip.parse(
     python_version = PYTHON_VERSION,
     requirements_lock = "//feature_integration_tests/test_cases:requirements.txt.lock",
 )
+
+# Python environment for the reference integration tooling scripts.
 pip.parse(
     envsubst = ["PIP_INDEX_URL"],
     extra_pip_args = ["--index-url=${PIP_INDEX_URL:-https://pypi.org/simple/}"],

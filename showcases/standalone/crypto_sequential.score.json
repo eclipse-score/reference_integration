@@ -1,0 +1,22 @@
+{
+    "name": "Crypto Sequential Hashing",
+    "description": "Starts crypto_daemon and runs hashing_example twice to verify the daemon keeps serving a second client after the first disconnects.",
+    "apps": [
+        {
+            "path": "/usr/bin/crypto/crypto_daemon",
+            "args": [],
+            "env": {
+                "CRYPTO_CONFIG_FILE": "/showcases/data/crypto/crypto_daemon_minimal.bin"
+            }
+        },
+        {
+            "path": "/showcases/bin/run_crypto_clients.sh",
+            "args": [
+                "/showcases/bin/hashing_example",
+                "/showcases/bin/hashing_example"
+            ],
+            "env": {},
+            "delay": 3
+        }
+    ]
+}

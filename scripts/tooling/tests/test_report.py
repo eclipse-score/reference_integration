@@ -34,10 +34,6 @@ class TestGenerateReportStructure:
     def test_contains_title(self, minimal_known_good):
         assert "Integration Dashboard" in generate_report(minimal_known_good, TEMPLATE_DIR)
 
-    def test_contains_timestamp(self, minimal_known_good):
-        html = generate_report(minimal_known_good, TEMPLATE_DIR)
-        assert "2026-01-01T00:00:00+00:00Z" in html
-
     def test_contains_module_json(self, minimal_known_good):
         html = generate_report(minimal_known_good, TEMPLATE_DIR)
         assert "score_baselibs" in html
@@ -60,7 +56,7 @@ class TestGenerateReportStructure:
         assert entry["group"] == "target_sw"
         assert entry["repo"] == "https://github.com/eclipse-score/baselibs.git"
         assert entry["owner_repo"] == "eclipse-score/baselibs"
-        assert entry["hash"] == "abc123def456abc123def456abc123def456abc123"
+        assert entry["hash"] == "abc123def456abc123def456abc123def456abcd"
         assert entry["branch"] == "main"
         assert entry["version"] is None
 
@@ -166,10 +162,10 @@ class TestGenerateReportEdgeCases:
             "score_crates",
             {
                 "repo": "https://github.com/eclipse-score/score-crates.git",
-                "hash": "deadbeef",
+                "version": "deadbeef",
             },
         )
-        kg = KnownGood(modules={"tooling": {"score_crates": module}}, timestamp="")
+        kg = KnownGood(modules={"tooling": {"score_crates": module}})
         html = generate_report(kg, TEMPLATE_DIR)
         match = re.search(r"const MODULES\s*=\s*(\[.*?\]);", html, re.DOTALL)
         entry = json.loads(match.group(1))[0]
@@ -180,17 +176,17 @@ class TestGenerateReportEdgeCases:
             "custom_mod",
             {
                 "repo": "https://gitlab.com/some/repo.git",
-                "hash": "abc",
+                "version": "1.0.0",
             },
         )
-        kg = KnownGood(modules={"g": {"custom_mod": module}}, timestamp="")
+        kg = KnownGood(modules={"g": {"custom_mod": module}})
         html = generate_report(kg, TEMPLATE_DIR)
         match = re.search(r"const MODULES\s*=\s*(\[.*?\]);", html, re.DOTALL)
         entry = json.loads(match.group(1))[0]
         assert entry["owner_repo"] is None
 
     def test_empty_modules(self):
-        kg = KnownGood(modules={}, timestamp="2026-01-01")
+        kg = KnownGood(modules={})
         html = generate_report(kg, TEMPLATE_DIR)
         match = re.search(r"const MODULES\s*=\s*(\[.*?\]);", html, re.DOTALL)
         assert json.loads(match.group(1)) == []

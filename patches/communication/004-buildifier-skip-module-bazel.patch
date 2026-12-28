@@ -1,0 +1,12 @@
+diff --git a/tools/lint/linters.bzl b/tools/lint/linters.bzl
+index b292f5075..dff6823de 100644
+--- a/tools/lint/linters.bzl
++++ b/tools/lint/linters.bzl
+@@ -127,6 +127,7 @@ def use_ruff_targets(fix_name = "ruff.fix", check_name = "ruff.check"):
+ # CLion generates (gitignored) .bzl files in .clwb that would fail local runs.
+ BUILDIFIER_EXCLUDE_PATTERNS = [
+     "./.clwb/*",
++    "./MODULE.bazel",
+ ]
+ 
+ def use_buildifier_targets(fix_name = "buildifier.fix", check_name = "buildifier.check"):

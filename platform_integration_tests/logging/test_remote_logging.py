@@ -31,7 +31,9 @@ CAPTURE_DURATION_SECONDS = 25
 APP_ID = "DR"
 CTX_ID = "STAT"
 
-_QNX_DATAROUTER_CHECK_CMD = "/proc/boot/pidin | /proc/boot/grep datarouter"
+# The QNX image keeps pidin and grep in /proc/boot, which is not on its PATH.
+# A board image may keep them elsewhere on its PATH.
+_QNX_DATAROUTER_CHECK_CMD = "export PATH=/proc/boot:$PATH; pidin | grep datarouter"
 _LINUX_DATAROUTER_CHECK_CMD = "ps -ef | grep datarouter | grep -v grep"
 
 # pathspace ability provides the datarouter access to the `procnto` pathname prefix space

@@ -25,11 +25,11 @@ Use this as a final review before opening your pull request:
      - Done when…
    * - 1 · Add module (register, regenerate, patches)
      - module entry added under ``modules.target_sw`` with ``repo`` +
-       ``version`` (or ``hash``); ``update_module_from_known_good.py`` ran,
+       ``version`` (a release or a commit hash); ``update_module_from_known_good.py`` ran,
        ``MODULE.bazel.lock`` refreshed and both committed; patches referenced if
        needed; ``known_good_correct`` and ``bzlmod-lock`` checks green.
    * - 2 · Documentation
-     - mounted automatically from ``known_good.json`` (no ``"docs": false``);
+     - mounted automatically from ``known_good.json`` (no ``"docs": {"enabled": false}``);
        ``bazel run //:docs`` shows the module in its section.
    * - 3 · Unit tests (default platform)
      - ``metadata.test_args`` set; ``module_tests.py run <module>`` passes
@@ -52,9 +52,9 @@ Use this as a final review before opening your pull request:
        integration tests under ``feature_integration_tests`` where needed.
    * - 7 · Reporting
      - module listed in the unit-test summary; its module verification report
-       linked in ``docs/verification_report/modules/index.rst``; added to
-       ``COVERAGE_MODULES`` once its integrated version supports
-       ``coverage_tool``.
+       linked in ``docs/verification_report/modules/index.rst``;
+       ``metadata.coverage`` not ``false`` once its integrated version
+       supports ``coverage_tool``.
    * - 8 · Code quality
      - ``//quality/static_analysis:codeql`` (C++) and ``build:lint`` provided
        by the module and listed in ``metadata.static_analysis``; ``CodeQL`` and

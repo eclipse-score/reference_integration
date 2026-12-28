@@ -93,7 +93,7 @@ jobs:
         with:
           artifact: ${{ inputs.resolved_inputs }}
       - name: Setup Bazel with shared caching
-        uses: bazel-contrib/setup-bazel@0.19.1
+        uses: bazel-contrib/setup-bazel@0.19.2
         with:
           # Literal cache name: inside a called workflow github.workflow is the caller's name.
           disk-cache: ${{ inputs.fresh && 'false' || 'QNX8 - Build & Integration Test' }}
@@ -185,7 +185,7 @@ jobs:
         with:
           artifact: ${{ inputs.resolved_inputs }}
       - name: Setup Bazel with shared caching
-        uses: bazel-contrib/setup-bazel@0.19.1
+        uses: bazel-contrib/setup-bazel@0.19.2
         with:
           # Literal cache name: inside a called workflow github.workflow is the caller's name.
           disk-cache: ${{ inputs.fresh && 'false' || 'QNX8 - Build & Integration Test-aarch64' }}

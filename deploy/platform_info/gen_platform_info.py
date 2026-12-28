@@ -26,9 +26,9 @@ def main(known_good_path: str, header_path: str) -> None:
 
     modules = []
     for name, module in sorted(known_good["modules"]["target_sw"].items()):
-        version = module.get("version") or module.get("hash")
+        version = module.get("version")
         if not version:
-            sys.exit(f"{known_good_path}: module {name} has neither 'version' nor 'hash'")
+            sys.exit(f"{known_good_path}: module {name} has no 'version'")
         modules.append((name, version))
 
     entries = "\n".join(f"    ModuleEntry{{{_cpp_string(n)}, {_cpp_string(v)}}}," for n, v in modules)
@@ -47,8 +47,6 @@ struct ModuleEntry
     std::string_view name;
     std::string_view version;
 }};
-
-inline constexpr std::string_view kKnownGoodTimestamp{{{_cpp_string(known_good.get("timestamp", ""))}}};
 
 inline constexpr std::array<ModuleEntry, {len(modules)}U> kModules{{{{
 {entries}

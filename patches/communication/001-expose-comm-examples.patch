@@ -3,7 +3,7 @@ mw_com config to the reference integration showcase bundle; they replace the
 removed com-api-example. The visibility guard golden lists the now-public binaries.
 
 diff --git a/quality/visibility_guard/public_targets.golden b/quality/visibility_guard/public_targets.golden
-index be9bc4b..9cd8e42 100644
+index 6fd7e1707..0d930c62f 100644
 --- a/quality/visibility_guard/public_targets.golden
 +++ b/quality/visibility_guard/public_targets.golden
 @@ -53,6 +53,8 @@
@@ -16,31 +16,31 @@ index be9bc4b..9cd8e42 100644
  //score/mw/com/performance_benchmarks/macro_benchmark/config_generator:config_generator_rule.bzl
  //score/mw/com/performance_benchmarks/macro_benchmark:logging.json
 diff --git a/score/mw/com/doc/tutorial/rust/chapter_3/BUILD b/score/mw/com/doc/tutorial/rust/chapter_3/BUILD
-index c4b9137..47d4e9b 100644
+index c4b913731..c060a7f20 100644
 --- a/score/mw/com/doc/tutorial/rust/chapter_3/BUILD
 +++ b/score/mw/com/doc/tutorial/rust/chapter_3/BUILD
-@@ -32,6 +32,7 @@ rust_binary(
-         "@score_baselibs//score/log_rust/score_log",
-         "@score_communication_crate_index//:clap",
-     ],
+@@ -25,6 +25,7 @@ rust_binary(
+         "MW_LOG_CONFIG_FILE": "score/mw/com/doc/tutorial/rust/common/etc/logging.json",
+     },
+     features = ["link_std_cpp_lib"],
 +    visibility = ["//visibility:public"],
- )
- 
- filegroup(
+     deps = [
+         "//score/mw/com/doc/tutorial/rust/common",
+         "//score/mw/com/doc/tutorial/rust/common/com-api-gen",
 diff --git a/score/mw/com/doc/tutorial/rust/chapter_4/BUILD b/score/mw/com/doc/tutorial/rust/chapter_4/BUILD
-index cc4b171..2f8dd99 100644
+index cc4b171f7..838f165b6 100644
 --- a/score/mw/com/doc/tutorial/rust/chapter_4/BUILD
 +++ b/score/mw/com/doc/tutorial/rust/chapter_4/BUILD
-@@ -32,6 +32,7 @@ rust_binary(
-         "@score_baselibs//score/log_rust/score_log",
-         "@score_communication_crate_index//:clap",
-     ],
+@@ -25,6 +25,7 @@ rust_binary(
+         "MW_LOG_CONFIG_FILE": "score/mw/com/doc/tutorial/rust/common/etc/logging.json",
+     },
+     features = ["link_std_cpp_lib"],
 +    visibility = ["//visibility:public"],
- )
- 
- filegroup(
+     deps = [
+         "//score/mw/com/doc/tutorial/rust/common",
+         "//score/mw/com/doc/tutorial/rust/common/com-api-gen",
 diff --git a/score/mw/com/doc/tutorial/rust/common/BUILD b/score/mw/com/doc/tutorial/rust/common/BUILD
-index 72cc7c9..bbcaf34 100644
+index 72cc7c9ec..bbcaf3467 100644
 --- a/score/mw/com/doc/tutorial/rust/common/BUILD
 +++ b/score/mw/com/doc/tutorial/rust/common/BUILD
 @@ -52,3 +52,7 @@ filegroup(

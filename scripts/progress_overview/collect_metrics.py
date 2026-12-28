@@ -41,6 +41,8 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DATA_FILE = REPO_ROOT / "docs" / "releases" / "progress_overview_data.json"
 API = "https://api.github.com"
+# A known_good.json "version" of this form is a commit hash, anything else a release version.
+COMMIT_HASH = re.compile(r"^[0-9a-fA-F]{7,40}$")
 REF_INT = "eclipse-score/reference_integration"
 
 SCORE_REPO = "eclipse-score/score"
@@ -456,9 +458,14 @@ def release_pins(cache, release=None):
             if repo is None:
                 continue
             entry = next((flat[k] for k in keys if k in flat), None)
-            sha = entry.get("hash") if entry else None
-            if not sha and entry and entry.get("version"):
-                sha = resolve_tag(repo, f"v{entry['version']}") or resolve_tag(repo, entry["version"])
+            # "version" is a release version or a commit hash.
+            ref = entry.get("version") if entry else None
+            if ref and COMMIT_HASH.match(ref):
+                sha = ref
+            elif ref:
+                sha = resolve_tag(repo, f"v{ref}") or resolve_tag(repo, ref)
+            else:
+                sha = None
             if not sha:
                 ensure_clone(repo, cache)
                 sha = (

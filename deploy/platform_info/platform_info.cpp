@@ -26,7 +26,7 @@ namespace
 
 constexpr bool GeneratedDataFits() noexcept
 {
-    if ((generated::kModules.size() > kMaxModules) || (generated::kKnownGoodTimestamp.size() >= kTimestampSize))
+    if (generated::kModules.size() > kMaxModules)
     {
         return false;
     }
@@ -77,8 +77,7 @@ std::optional<std::uint32_t> Crc32Of(const PlatformInfo& info) noexcept
     }
 
     score::hash::Crc32IeeeHashCalculator crc{};
-    bool ok = Feed(crc, info.known_good_timestamp).has_value() &&
-              crc.Update({count_bytes.data(), count_bytes.size()}).has_value();
+    bool ok = crc.Update({count_bytes.data(), count_bytes.size()}).has_value();
     for (const auto& module : info.modules)
     {
         ok = ok && Feed(crc, module.name).has_value() && Feed(crc, module.version).has_value();
@@ -119,7 +118,6 @@ bool IsListedBefore(const PlatformInfo& info, const std::size_t index) noexcept
 PlatformInfo MakePlatformInfo() noexcept
 {
     PlatformInfo info{};
-    CopyTo(info.known_good_timestamp, generated::kKnownGoodTimestamp);
     info.module_count = static_cast<std::uint32_t>(generated::kModules.size());
     for (std::size_t i = 0U; i < generated::kModules.size(); ++i)
     {
@@ -132,7 +130,7 @@ PlatformInfo MakePlatformInfo() noexcept
 
 bool IsValid(const PlatformInfo& info) noexcept
 {
-    if ((info.module_count > kMaxModules) || !IsTerminated(info.known_good_timestamp))
+    if (info.module_count > kMaxModules)
     {
         return false;
     }
@@ -149,8 +147,7 @@ bool IsValid(const PlatformInfo& info) noexcept
 
 std::string ToString(const PlatformInfo& info)
 {
-    std::string text{"known_good "};
-    text.append(View(info.known_good_timestamp));
+    std::string text{"modules:"};
     for (std::size_t i = 0U; i < info.module_count; ++i)
     {
         text.append("\n  ").append(View(info.modules[i].name)).append(" ").append(View(info.modules[i].version));
@@ -161,14 +158,6 @@ std::string ToString(const PlatformInfo& info)
 std::string Compare(const PlatformInfo& expected, const PlatformInfo& actual)
 {
     std::string differences{};
-    if (View(expected.known_good_timestamp) != View(actual.known_good_timestamp))
-    {
-        differences.append("known_good: expected ")
-            .append(View(expected.known_good_timestamp))
-            .append(", platform has ")
-            .append(View(actual.known_good_timestamp))
-            .append("\n");
-    }
     for (std::size_t i = 0U; i < expected.module_count; ++i)
     {
         const auto& wanted = expected.modules[i];

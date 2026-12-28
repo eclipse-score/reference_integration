@@ -30,7 +30,6 @@ class KnownGood:
     """
 
     modules: Dict[str, Dict[str, Module]]
-    timestamp: str
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> KnownGood:
@@ -38,7 +37,7 @@ class KnownGood:
         for group_name, group_modules in data.get("modules", {}).items():
             if isinstance(group_modules, dict):
                 parsed[group_name] = {m.name: m for m in Module.parse_modules(group_modules)}
-        return cls(modules=parsed, timestamp=data.get("timestamp", ""))
+        return cls(modules=parsed)
 
 
 def load_known_good(path: Path) -> KnownGood:
