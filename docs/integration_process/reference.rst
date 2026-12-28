@@ -170,7 +170,7 @@ thin callers:
      - none
    * - ``on_repo_change.yml``
      - ``push`` to ``main``
-     - ``full``
+     - ``merge``
      - pinned
      - documentation under ``main/`` (by ``docs_publish.yml``)
    * - ``on_repo_change.yml``
@@ -180,29 +180,28 @@ thin callers:
      - release assets; documentation under ``<tag>/`` (by ``docs_publish.yml``)
    * - ``on_schedule.yml``
      - ``schedule`` (02:30 UTC, currently deactivated)
-     - ``full``
+     - ``merge``
      - latest
      - none
    * - ``on_schedule.yml``
      - ``workflow_dispatch``
-     - choice, default ``full``
+     - choice, default ``merge``
      - choice, default latest
      - none
 
 Test levels
 ^^^^^^^^^^^
 
-The levels are cumulative: ``pr`` < ``merge`` < ``full`` < ``full_clean``.
+The levels are cumulative: ``pr`` < ``merge`` < ``full_clean``.
 
 - **pr**: fast checks (common checks for format, copyright and the Bzlmod lockfile,
   internal tooling tests, known_good consistency), module unit/coverage tests and module
   static analysis (CodeQL, lint), Linux FIT/PIT and module integration tests, Linux image
   and SBOM, Linux release archives on stock distributions, EB corbos Linux and AutoSD,
   documentation build.
-- **merge**: ``pr`` on the merge-queue candidate, where QNX is mandatory. Test results
-  may come from the Bazel cache.
-- **full**: reserved for future expansion. Today it runs exactly what ``merge`` runs.
-- **full_clean**: ``full`` built and tested from scratch. Disk caches are neither
+- **merge**: ``pr`` with QNX mandatory, for the merge-queue candidate, ``main`` and
+  scheduled or manual runs. Test results may come from the Bazel cache.
+- **full_clean**: ``merge`` built and tested from scratch, for releases. Disk caches are neither
   restored nor saved in any job. Every ``bazel test`` call additionally gets
   ``--nocache_test_results`` on its command line (the Linux, QNX and integration-test
   jobs, ``scripts/module_tests.py run --nocache-test-results`` and
@@ -233,7 +232,7 @@ Pipeline stages
 
    flowchart TB
        Trigger(["Pull request · Merge queue · Push to main · Release · Nightly · Manual"])
-       Trigger --> Prepare["prepare<br/>Derive test level, known_good mode,<br/>QNX, release publishing and required jobs"]
+       Trigger --> Prepare["prepare<br/>Derive test level, known_good mode,<br/>QNX and release publishing"]
 
        subgraph Fast["Fast checks (parallel)"]
            direction LR
@@ -260,11 +259,11 @@ Pipeline stages
        Resolve --> Intensive
        Intensive --> Docs["docs<br/>Build documentation from<br/>test reports and coverage"]
        Docs --> Publish["release-publish<br/>(releases, only when permitted)"]
-       Publish --> Status["CI status<br/>Compare all job results<br/>with the required set"]
+       Publish --> Status["CI status<br/>Fail on any failed, cancelled<br/>or unexpectedly skipped job"]
        Status -. "workflow_run" .-> DocsPublish["docs_publish.yml (separate workflow)<br/>Deploy the documentation"]
 
 #. ``prepare`` (``scripts/prepare_pipeline.py``) derives the level, the known_good
-   mode, whether QNX runs, whether to publish release assets and the list of required jobs. Every
+   mode, whether QNX runs and whether to publish release assets. Every
    job builds ``github.sha``: the PR merge commit, the merge-queue head or the pushed
    commit.
 #. Fast checks run in parallel on the committed candidate. The ``gate`` job requires
@@ -291,10 +290,10 @@ Pipeline stages
    ``sbom.spdx.json`` is never replaced once attached, because consumers pin its sha256.
    It is switched off as long as ``PUBLISHING_ENABLED`` in ``unified_workflow.yml`` is
    ``'false'`` (see `Migration status`_).
-#. ``CI status`` (check name ``Pipeline / CI status``) compares every job result with the
-   required set. A required job that failed, was cancelled or was skipped fails the
-   run. Intentional skips (QNX without secrets, ``release-publish``) are listed but do
-   not fail it.
+#. ``CI status`` (check name ``Pipeline / CI status``) needs every other job and fails
+   the run if any of them failed or was cancelled, or was skipped without being one of
+   the intentional skips listed in the job (QNX without secrets, ``release-publish``
+   outside releases). ``//scripts:prepare_pipeline_tests`` checks that it needs every job.
 
 The pipeline deploys no documentation itself; see `Documentation publishing`_.
 

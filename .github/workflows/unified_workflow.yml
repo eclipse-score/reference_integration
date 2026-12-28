@@ -18,11 +18,11 @@
 # merge_group this file itself comes from the candidate commit, so that is a guard against
 # inputs, not against edits to the pipeline.)
 #
-# Test levels (cumulative): pr < merge < full < full_clean.
+# Test levels (cumulative): pr < merge < full_clean.
 #   pr          pull requests
-#   merge       merge-queue candidate; QNX is mandatory in the upstream repository
-#   full        reserved for future expansion; currently identical to merge
-#   full_clean  full, built and tested from scratch (no disk cache, no cached test results)
+#   merge       merge queue, push to main, schedule/dispatch default; QNX is mandatory in the
+#               upstream repository
+#   full_clean  releases: merge, built and tested from scratch (no disk cache, no cached test results)
 #
 # QNX (x86_64 image and PIT, aarch64 image) runs whenever the QNX secrets are available to the run: PRs from
 # branches of this repository yes, fork and Dependabot PRs no (GitHub gives them no secrets).
@@ -74,8 +74,6 @@ jobs:
       run_qnx: ${{ steps.decide.outputs.run_qnx }}
       fresh: ${{ steps.decide.outputs.fresh }}
       publish_release: ${{ steps.decide.outputs.publish_release }}
-      expected_jobs: ${{ steps.decide.outputs.expected_jobs }}
-      optional_jobs: ${{ steps.decide.outputs.optional_jobs }}
     steps:
       - name: Checkout pipeline script and known_good.json
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -600,16 +598,17 @@ jobs:
       - name: Evaluate job results
         env:
           NEEDS: ${{ toJSON(needs) }}
-          EXPECTED: ${{ needs.prepare.outputs.expected_jobs }}
-          OPTIONAL: ${{ needs.prepare.outputs.optional_jobs }}
           PREPARE_RESULT: ${{ needs.prepare.result }}
+          # Jobs that are skipped on purpose for some runs: QNX without its secrets and
+          # release-publish outside releases. Any other skip means a condition is wrong.
+          SKIPPABLE: '["qnx", "release-publish"]'
           LEVEL: ${{ needs.prepare.outputs.test_level }}
           MODE: ${{ needs.prepare.outputs.known_good_mode }}
           SHA: ${{ github.sha }}
           EVENT: ${{ github.event_name }}
         run: |
           set -euo pipefail
-          if [[ "${PREPARE_RESULT}" != success || -z "${EXPECTED}" ]]; then
+          if [[ "${PREPARE_RESULT}" != success ]]; then
             echo "::error::prepare finished with '${PREPARE_RESULT}'; the pipeline configuration is unknown."
             exit 1
           fi
@@ -619,37 +618,25 @@ jobs:
             echo ""
             echo "Event \`${EVENT}\`, level \`${LEVEL}\`, known_good \`${MODE}\`, SHA \`${SHA}\`"
             echo ""
-            echo "| Job | Result | Required |"
-            echo "|---|---|---|"
+            echo "| Job | Result |"
+            echo "|---|---|"
           } >> "${GITHUB_STEP_SUMMARY}"
-          # prepare is checked above through PREPARE_RESULT; it is in neither job list.
+          # prepare is checked above. A job that an earlier failure skipped is reported too.
           for job in $(jq -r 'keys[] | select(. != "prepare")' <<<"${NEEDS}"); do
             result="$(jq -r --arg j "${job}" '.[$j].result' <<<"${NEEDS}")"
-            if jq -e --arg j "${job}" 'index($j) != null' <<<"${EXPECTED}" >/dev/null; then
-              required=yes
-              if [[ "${result}" != success ]]; then
-                echo "::error::Required job '${job}' finished with '${result}'"
-                fail=1
-              fi
-            elif ! jq -e --arg j "${job}" 'index($j) != null' <<<"${OPTIONAL}" >/dev/null; then
-              required="unknown"
-              echo "::error::Job '${job}' is neither in BASE_JOBS nor in OPTIONAL_JOBS of scripts/prepare_pipeline.py"
-              fail=1
-            else
-              # Intentionally skipped for this event (QNX on PRs, publishers). Anything that ran
-              # anyway must not have failed.
-              required="no (not run for this event)"
-              if [[ "${result}" != skipped && "${result}" != success ]]; then
+            case "${result}" in
+              success) ;;
+              skipped)
+                if ! jq -e --arg j "${job}" 'index($j) != null' <<<"${SKIPPABLE}" >/dev/null; then
+                  echo "::error::Job '${job}' was skipped"
+                  fail=1
+                fi
+                ;;
+              *)
                 echo "::error::Job '${job}' finished with '${result}'"
                 fail=1
-              fi
-            fi
-            echo "| ${job} | ${result} | ${required} |" >> "${GITHUB_STEP_SUMMARY}"
-          done
-          for job in $(jq -r '.[]' <<<"${EXPECTED}"); do
-            if ! jq -e --arg j "${job}" 'has($j)' <<<"${NEEDS}" >/dev/null; then
-              echo "::error::Expected job '${job}' is not a dependency of the status job"
-              fail=1
-            fi
+                ;;
+            esac
+            echo "| ${job} | ${result} |" >> "${GITHUB_STEP_SUMMARY}"
           done
           exit "${fail}"

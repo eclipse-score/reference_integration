@@ -19,7 +19,7 @@ import textwrap
 from pathlib import Path
 
 import pytest
-from prepare_pipeline import BASE_JOBS, OPTIONAL_JOBS, ConfigError, Context, derive, main
+from prepare_pipeline import ConfigError, Context, derive, main
 
 UPSTREAM = "eclipse-score/reference_integration"
 SHA = "a" * 40
@@ -46,9 +46,9 @@ def ctx(event, ref="refs/heads/main", **kwargs):
     [
         (ctx("pull_request", "refs/pull/1/merge"), "pr", False, False),
         (ctx("merge_group", "refs/heads/gh-readonly-queue/main/pr-1"), "merge", False, False),
-        (ctx("push"), "full", False, False),
+        (ctx("push"), "merge", False, False),
         (ctx("release", "refs/tags/v1"), "full_clean", True, True),
-        (ctx("schedule"), "full", False, False),
+        (ctx("schedule"), "merge", False, False),
     ],
 )
 def test_event_matrix(known_good, context, level, fresh, release):
@@ -77,12 +77,6 @@ def test_inputs_are_ignored_for_repository_events(known_good, event):
 def test_nothing_is_published_when_disabled_or_outside_upstream(known_good, context):
     config = derive(context, known_good)
     assert not config.publish_release
-    assert "release-publish" not in config.expected_jobs
-
-
-def test_release_publisher_is_an_expected_job(known_good):
-    config = derive(ctx("release", "refs/tags/v1"), known_good)
-    assert config.expected_jobs == [*BASE_JOBS, "qnx", "release-publish"]
 
 
 def _publishing_switch(workflow: Path) -> str:
@@ -96,21 +90,15 @@ def test_publishing_switches_match():
     assert _publishing_switch(DOCS_PUBLISH_WORKFLOW) == _publishing_switch(UNIFIED_WORKFLOW)
 
 
-def test_base_and_optional_jobs_are_disjoint():
-    assert not set(BASE_JOBS) & set(OPTIONAL_JOBS)
-
-
 def test_qnx_runs_when_secrets_are_available(known_good):
     config = derive(ctx("pull_request", "refs/pull/1/merge"), known_good)
     assert config.run_qnx
-    assert config.expected_jobs == [*BASE_JOBS, "qnx"]
 
 
 @pytest.mark.parametrize("repository", [UPSTREAM, "someone/reference_integration"])
 def test_pr_without_secrets_skips_qnx(known_good, repository):
     config = derive(ctx("pull_request", "refs/pull/1/merge", repository=repository, has_qnx_secrets=False), known_good)
     assert not config.run_qnx
-    assert "qnx" not in config.expected_jobs
     assert config.notices
 
 
@@ -187,8 +175,6 @@ def test_main_writes_outputs_and_summary(tmp_path, known_good, capsys):
     outputs = dict(line.split("=", 1) for line in output.read_text().splitlines())
     assert outputs["test_level"] == "pr"
     assert outputs["run_qnx"] == "false"
-    assert json.loads(outputs["expected_jobs"]) == list(BASE_JOBS)
-    assert json.loads(outputs["optional_jobs"]) == list(OPTIONAL_JOBS)
     assert "| Test level | `pr` |" in summary.read_text()
     assert "::notice::" in capsys.readouterr().out
 
@@ -217,14 +203,21 @@ def _job_ids(workflow: str) -> set[str]:
     return set(re.findall(r"^  ([A-Za-z0-9_-]+):\s*$", jobs, re.M))
 
 
-def test_status_job_needs_exactly_the_known_jobs():
+def test_status_job_needs_every_other_job():
+    # A job missing from the status job's needs would never be checked.
     workflow = UNIFIED_WORKFLOW.read_text()
-    assert _job_needs(workflow, "status") == {"prepare", *BASE_JOBS, *OPTIONAL_JOBS}
+    assert _job_needs(workflow, "status") == _job_ids(workflow) - {"status"}
 
 
-def test_every_pipeline_job_is_known():
+def _skippable(workflow: str) -> list[str]:
+    match = re.search(r"^          SKIPPABLE: '(\[.*\])'$", workflow, re.M)
+    assert match, "SKIPPABLE not found in the status job"
+    return json.loads(match.group(1))
+
+
+def test_skippable_jobs_exist():
     workflow = UNIFIED_WORKFLOW.read_text()
-    assert _job_ids(workflow) == {"prepare", "status", *BASE_JOBS, *OPTIONAL_JOBS}
+    assert set(_skippable(workflow)) <= _job_ids(workflow)
 
 
 def _status_script(workflow: str) -> str:
@@ -238,28 +231,28 @@ def _status_script(workflow: str) -> str:
 
 @pytest.mark.skipif(not (shutil.which("bash") and shutil.which("jq")), reason="needs bash and jq")
 @pytest.mark.parametrize(
-    ("results", "succeeds"),
+    ("results", "prepare", "succeeds"),
     [
-        ({}, True),
-        ({"linux": "failure"}, False),
-        ({"docs": "skipped"}, False),
-        ({"qnx": "skipped", "release-publish": "skipped"}, True),
-        ({"qnx": "failure"}, False),
+        ({}, "success", True),
+        ({"qnx": "skipped", "release-publish": "skipped"}, "success", True),
+        ({"linux": "failure"}, "success", False),
+        ({"linux": "cancelled"}, "success", False),
+        ({"docs": "skipped"}, "success", False),
+        ({"qnx": "failure"}, "success", False),
+        ({}, "failure", False),
     ],
 )
-def test_status_job_evaluation(tmp_path, results, succeeds):
+def test_status_job_evaluation(tmp_path, results, prepare, succeeds):
     workflow = UNIFIED_WORKFLOW.read_text()
     needs = {job: {"result": "success"} for job in _job_needs(workflow, "status")}
     needs.update({job: {"result": result} for job, result in results.items()})
-    expected = [*BASE_JOBS] + [job for job in OPTIONAL_JOBS if job not in results]
     # bash and jq may live outside /usr/bin (Homebrew, Nix): put their directories first.
     tool_dirs = [os.path.dirname(shutil.which(tool)) for tool in ("bash", "jq")]
     env = {
         "PATH": os.pathsep.join(dict.fromkeys([*tool_dirs, "/usr/bin", "/bin"])),
         "NEEDS": json.dumps(needs),
-        "EXPECTED": json.dumps(expected),
-        "OPTIONAL": json.dumps(OPTIONAL_JOBS),
-        "PREPARE_RESULT": "success",
+        "SKIPPABLE": json.dumps(_skippable(workflow)),
+        "PREPARE_RESULT": prepare,
         **{name: "x" for name in ("EVENT", "LEVEL", "MODE", "SHA")},
         "GITHUB_STEP_SUMMARY": str(tmp_path / "summary.md"),
     }

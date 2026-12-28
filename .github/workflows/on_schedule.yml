@@ -20,10 +20,10 @@ on:
   workflow_dispatch:
     inputs:
       test_level:
-        description: Test level (cumulative pr < merge < full < full_clean)
+        description: Test level (cumulative pr < merge < full_clean)
         type: choice
-        options: [pr, merge, full, full_clean]
-        default: full
+        options: [pr, merge, full_clean]
+        default: merge
       known_good_mode:
         description: Module graph (pinned = known_good.json, latest = module mains, override = one module)
         type: choice
@@ -50,7 +50,7 @@ jobs:
     permissions:
       contents: write
     with:
-      test_level: ${{ inputs.test_level || 'full' }}
+      test_level: ${{ inputs.test_level || 'merge' }}
       known_good_mode: ${{ inputs.known_good_mode || 'latest' }}
       module_override: ${{ inputs.module_override || '' }}
     secrets: inherit

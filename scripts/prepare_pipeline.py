@@ -25,6 +25,8 @@ Rules:
   edit them like any other file. That grants nothing extra, because fork pull requests run with a
   read-only token and without secrets, and branch authors already have write access.
 - schedule and workflow_dispatch (on_schedule.yml) honor the inputs, after validating them.
+- Levels: pr (pull requests), merge (push to main, schedule/dispatch default; QNX mandatory) and
+  full_clean (releases; merge built and tested from scratch).
 - QNX runs whenever its secrets are available. From the merge level up it is mandatory in the
   upstream repository, so missing secrets fail instead of silently dropping QNX.
 - Release assets are published for releases in the upstream repository only, and only while
@@ -45,30 +47,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 UPSTREAM_REPOSITORY = "eclipse-score/reference_integration"
-LEVELS = ("pr", "merge", "full", "full_clean")
+LEVELS = ("pr", "merge", "full_clean")
 MODES = ("pinned", "latest", "override")
 # Used with fullmatch: `$` would also accept a trailing newline, which would corrupt $GITHUB_OUTPUT.
 OVERRIDE_RE = re.compile(r"([A-Za-z0-9_]+)@(https://[A-Za-z0-9.-]+/[A-Za-z0-9._/-]+\.git@)?([0-9a-f]{40})")
-
-# Jobs of unified_workflow.yml that every run requires. The status job's `needs` must be exactly
-# prepare + BASE_JOBS + OPTIONAL_JOBS; tests/test_prepare_pipeline.py enforces that.
-BASE_JOBS = (
-    "common-checks",
-    "internal-tests",
-    "known-good",
-    "gate",
-    "resolve",
-    "module-tests",
-    "linux",
-    "linux-target",
-    "ebclfsa",
-    "autosd",
-    "integration-tests",
-    "docs",
-)
-# Jobs that run only for some events. Every other dependency of the status job must be in
-# BASE_JOBS; the status job fails on a job that is in neither list.
-OPTIONAL_JOBS = ("qnx", "release-publish")
 
 
 class ConfigError(Exception):
@@ -112,7 +94,6 @@ class Config:
     run_qnx: bool
     fresh: bool
     publish_release: bool
-    expected_jobs: list[str]
     notices: list[str] = field(default_factory=list)
 
     def outputs(self) -> dict[str, str]:
@@ -123,8 +104,6 @@ class Config:
             "run_qnx": _flag(self.run_qnx),
             "fresh": _flag(self.fresh),
             "publish_release": _flag(self.publish_release),
-            "expected_jobs": json.dumps(self.expected_jobs, separators=(",", ":")),
-            "optional_jobs": json.dumps(OPTIONAL_JOBS, separators=(",", ":")),
         }
 
 
@@ -147,14 +126,14 @@ def _level_and_mode(ctx: Context, known_good: Path) -> tuple[str, str, str]:
         return "merge", "pinned", ""
     if ctx.event == "push":
         if ctx.ref == "refs/heads/main":
-            return "full", "pinned", ""
+            return "merge", "pinned", ""
         raise ConfigError(f"push to {ctx.ref} is not a supported pipeline trigger")
     if ctx.event == "release":
         return "full_clean", "pinned", ""
     if ctx.event not in ("schedule", "workflow_dispatch"):
         raise ConfigError(f"event '{ctx.event}' is not a supported pipeline trigger")
 
-    level = ctx.test_level or "full"
+    level = ctx.test_level or "merge"
     mode = ctx.known_good_mode or "latest"
     if level not in LEVELS:
         raise ConfigError(f"invalid test_level '{level}'")
@@ -191,12 +170,6 @@ def derive(ctx: Context, known_good: Path = Path("known_good.json")) -> Config:
 
     publish_release = ctx.publishing_enabled and upstream and ctx.event == "release"
 
-    expected = list(BASE_JOBS)
-    if run_qnx:
-        expected.append("qnx")
-    if publish_release:
-        expected.append("release-publish")
-
     return Config(
         test_level=level,
         known_good_mode=mode,
@@ -204,7 +177,6 @@ def derive(ctx: Context, known_good: Path = Path("known_good.json")) -> Config:
         run_qnx=run_qnx,
         fresh=level == "full_clean",
         publish_release=publish_release,
-        expected_jobs=expected,
         notices=notices,
     )
 
