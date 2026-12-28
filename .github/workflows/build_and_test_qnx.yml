@@ -50,7 +50,7 @@ jobs:
     env:
       # Read access to eclipse-score/qnx_sdp_pkg for the QNX SDP release asset
       GH_TOKEN: ${{ secrets.SCORE_BOT_QNX_PKG_PAT }}
-      # full_clean: passed on the command line; ~/.bazelrc would persist on self-hosted runners.
+      # full_clean: passed on the command line instead of touching ~/.bazelrc.
       NOCACHE: ${{ inputs.fresh && '--nocache_test_results' || '' }}
     steps:
       - name: Clean disk space
@@ -100,11 +100,6 @@ jobs:
           repository-cache: true
           bazelisk-cache: true
           cache-save: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
-      # full_clean: on a persistent self-hosted runner the output base (and its local action
-      # cache) survives between runs, so disabling the disk cache alone is not a clean build.
-      - name: Remove the Bazel output base
-        if: inputs.fresh
-        run: bazel clean --expunge
       - name: Prepare QNX license
         env:
           SCORE_QNX_LICENSE: ${{ secrets.SCORE_QNX_LICENSE }}
@@ -126,14 +121,6 @@ jobs:
       - name: Allow unprivileged user namespaces
         run: |
           sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0
-      # The persistent self-hosted runner keeps the output base between runs. Without this, a run
-      # whose build fails (tests skipped) would upload the previous run's test reports.
-      - name: Remove test logs of earlier runs
-        if: ${{ !inputs.fresh }}
-        run: |
-          set -euo pipefail
-          output_path="$(bazel info output_path)"
-          rm -rf "${output_path}"/*/testlogs
       - name: Build with QNX toolchain
         id: build
         env:
@@ -196,10 +183,6 @@ jobs:
           repository-cache: true
           bazelisk-cache: true
           cache-save: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
-      # full_clean: see the x86_64 job.
-      - name: Remove the Bazel output base
-        if: inputs.fresh
-        run: bazel clean --expunge
       - name: Prepare QNX license
         env:
           SCORE_QNX_LICENSE: ${{ secrets.SCORE_QNX_LICENSE }}

@@ -208,10 +208,8 @@ The levels are cumulative: ``pr`` < ``merge`` < ``full`` < ``full_clean``.
   jobs, ``scripts/module_tests.py run --nocache-test-results`` and
   ``scripts/quality_runners.py`` without ``--trust-cache``). The AutoSD, EB corbos Linux
   and Linux release-archive jobs only build with Bazel and test outside of it, so for
-  them the disabled disk cache is what makes the run clean. The QNX job, which may run
-  on a persistent self-hosted runner, also runs ``bazel clean --expunge`` first, so no
-  output base or local action cache survives from an earlier run. ``~/.bazelrc`` is
-  never modified for this, because it persists on self-hosted runners.
+  them the disabled disk cache is what makes the run clean. All jobs run on
+  GitHub-hosted runners, so no output base survives from an earlier run.
 
 The QNX x86_64 image and PIT and the QNX aarch64 image run whenever the QNX secrets
 (``SCORE_QNX_LICENSE``, ``SCORE_QNX_USER``, ``SCORE_QNX_PASSWORD``,
