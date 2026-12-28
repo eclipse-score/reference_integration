@@ -608,6 +608,12 @@ jobs:
         with:
           name: build-tools-sbom-${{ github.sha }}
           path: release-assets
+      # Kept apart from release-assets: it is uploaded without --clobber (see below).
+      - name: Download product SBOM
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sbom-spdx
+          path: release-sbom
       - name: Check release assets
         env:
           ZIP_NAME: ${{ github.event.repository.name }}_test_reports.zip
@@ -629,14 +635,24 @@ jobs:
             printf '%s\n' "${expected[@]}" | grep -qxF -- "${f}" \
               || { echo "::error::Unexpected release asset ${f}"; missing=1; }
           done
-          ls -l release-assets
+          [ -f release-sbom/sbom.spdx.json ] || { echo "::error::Missing release asset sbom.spdx.json"; missing=1; }
+          ls -l release-assets release-sbom
           exit "${missing}"
       - name: Upload assets to the release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "${RELEASE_TAG}" release-assets/* --clobber
+        run: |
+          set -euo pipefail
+          gh release upload "${RELEASE_TAG}" release-assets/* --clobber
+          # The product SBOM is published once per release: consumers pin its sha256, and every
+          # rebuild changes it (creation timestamp), so a re-run must not replace it.
+          if gh release view "${RELEASE_TAG}" --json assets --jq '.assets[].name' | grep -qxF sbom.spdx.json; then
+            echo "sbom.spdx.json is already attached to ${RELEASE_TAG}; keeping it."
+          else
+            gh release upload "${RELEASE_TAG}" release-sbom/sbom.spdx.json
+          fi
   status:
     name: CI status
     if: always()

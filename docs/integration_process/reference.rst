@@ -300,8 +300,9 @@ Pipeline stages
    artifact (``github-pages.tar``) from the workflow run's summary page.
    ``release-publish`` runs for ``release`` only and checks the downloaded assets
    against an explicit list (Linux, EB corbos Linux and AutoSD packages, the AutoSD
-   images, the test-report ZIP and the build tools SBOM): a missing or unexpected asset
-   fails the job. Both are switched off as long as
+   images, the test-report ZIP, the build tools SBOM and the product SBOM): a missing or
+   unexpected asset fails the job. The product SBOM ``sbom.spdx.json`` is never replaced once
+   attached, because consumers pin its sha256. Both are switched off as long as
    ``PUBLISHING_ENABLED`` in ``unified_workflow.yml`` is ``'false'`` (see
    `Migration status`_).
 #. ``CI status`` (check name ``Pipeline / CI status``) compares every job result with the
