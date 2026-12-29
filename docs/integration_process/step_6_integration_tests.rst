@@ -91,8 +91,8 @@ console output (``platform_integration_tests/platform_info``), files on the targ
 (``platform_integration_tests/persistency``) or recorded DLT traffic
 (``platform_integration_tests/platform_run``).
 
-The PITs run for the Linux image in
-`test_and_docs.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/test_and_docs.yml>`_
+The PITs run for the Linux image in the integration-test job of
+`unified_workflow.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/unified_workflow.yml>`_
 and for the QNX image in
 `build_and_test_qnx.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_qnx.yml>`_:
 
@@ -112,7 +112,7 @@ Implement scenarios for your feature in Rust or C++ under
 ``feature_integration_tests/test_scenarios`` and the pytest cases that run them
 under ``feature_integration_tests/test_cases/tests/<feature>``. Each test links
 the feature requirement it verifies with ``add_test_properties``. The FITs run in
-``test_and_docs.yml`` on the Linux host:
+the same job on the Linux host:
 
 .. code-block:: bash
 
@@ -134,7 +134,7 @@ in ``known_good.json``:
        "integration_test_config": ["flaky_test_attempts=3"]
    }
 
-``test_and_docs.yml`` runs them on the Linux host for every module that declares
+The same job runs them on the Linux host for every module that declares
 them:
 
 .. code-block:: bash

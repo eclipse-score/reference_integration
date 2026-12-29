@@ -93,8 +93,8 @@ the JUnit ``test.xml`` files, the coverage export (if enabled), the
 ``report`` turns all module reports into the unit-test and coverage summaries of
 the verification report (Step 7).
 
-In CI, ``module_tests.yml`` is called from the ``test_and_docs`` workflow
-(`test_and_docs.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/test_and_docs.yml>`_),
+In CI, ``module_tests.yml`` is called from the unified CI pipeline
+(`unified_workflow.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/unified_workflow.yml>`_),
 which then builds the documentation with the results (see :ref:`ci_checks`).
 It can also be started on its own via ``workflow_dispatch``. The same workflow
 runs the static analyses of Step 8 the same way, as ``CodeQL <module>`` and

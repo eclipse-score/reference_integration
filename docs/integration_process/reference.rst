@@ -60,13 +60,12 @@ declared in the workflows.
      - Builds the AutoSD bootc OCI images (``//images/autosd:bootc_qemu``,
        x86_64 and aarch64), switches an eclipse-autosd QEMU image to them with
        ``bootc switch`` and runs the showcases in it. On ``release`` events it
-       also packages the AutoSD release archives. Called by the unified pipeline; runs
-       on its own only for releases.
+       also packages the AutoSD release archives. Called by the unified pipeline.
      - via the pipeline
      - none (graph-wide)
    * - `build_and_test_ebclfsa.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_ebclfsa.yml>`_
      - Builds the EBcLfSA image and runs the high-integrity safety tests. Called by the
-       unified pipeline; runs on its own only for releases.
+       unified pipeline.
      - via the pipeline
      - none (graph-wide)
    * - `pr_description.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/pr_description.yml>`_
@@ -79,33 +78,20 @@ declared in the workflows.
        per-module CodeQL jobs of ``module_tests.yml``.
      - **yes**
      - none
-   * - `test_and_docs.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/test_and_docs.yml>`_
-     - Calls ``module_tests.yml`` (module unit tests and coverage), runs the
-       feature, Linux platform and module integration tests, builds the docs
-       and reports and publishes them to Pages.
-     - **yes**
-     - ``metadata`` in Step 1, docs in Step 2, reports in Step 7
    * - `module_tests.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/module_tests.yml>`_
      - One job per ``target_sw`` module: its own unit tests (and coverage)
        against the integration's dependency set (Step 3), plus the CodeQL and
        lint jobs of the modules listed in ``metadata.static_analysis`` (Step 8).
-     - via ``test_and_docs.yml``
+     - via the pipeline
      - set ``metadata.test_args`` and ``metadata.static_analysis``
    * - `check_release_approvals.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/check_release_approvals.yml>`_
      - Enforces required approvals on PRs targeting ``releases/*`` branches.
      - release branches only
      - none
-   * - `build_and_test_linux.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_linux.yml>`_
-     - Builds the Linux x86_64 image and product SBOM, runs the unit tests of
-       ``deploy/`` and attaches the SBOM to releases. Runs only for releases and manual
-       runs until rollout stage D; the unified pipeline does the same in its
-       integration-test job.
-     - no
-     - none (graph-wide)
    * - `build_and_test_linux_target.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_linux_target.yml>`_
      - Builds the Linux x86_64 and aarch64 release archives, runs the showcases from them on
-       stock Ubuntu and Debian containers and attaches them to releases. Called by the
-       unified pipeline; runs on its own only for releases and manual runs.
+       stock Ubuntu and Debian containers; on ``release`` events it also packages them for
+       the release. Called by the unified pipeline; runs on its own only for manual runs.
      - via the pipeline
      - none (graph-wide)
    * - `docs_check.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/docs_check.yml>`_
@@ -137,7 +123,6 @@ declared in the workflows.
    * - `docs_publish.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/docs_publish.yml>`_
      - Deploys the documentation built by a successful unified pipeline run to GitHub Pages,
        including previews of fork pull requests (see `Documentation publishing`_).
-       Switched off until the unified pipeline is the required check.
      - no
      - none
 
@@ -288,8 +273,8 @@ Pipeline stages
    AutoSD packages, the AutoSD images, the test-report ZIP, the build tools SBOM and the
    product SBOM): a missing or unexpected asset fails the job. The product SBOM
    ``sbom.spdx.json`` is never replaced once attached, because consumers pin its sha256.
-   It is switched off as long as ``PUBLISHING_ENABLED`` in ``unified_workflow.yml`` is
-   ``'false'`` (see `Migration status`_).
+   It is switched off when ``PUBLISHING_ENABLED`` in ``unified_workflow.yml`` is
+   ``'false'``.
 #. ``CI status`` (check name ``Pipeline / CI status``) needs every other job and fails
    the run if any of them failed or was cancelled, or was skipped without being one of
    the intentional skips listed in the job (QNX without secrets, ``release-publish``
@@ -321,9 +306,9 @@ write access. GitHub triggers ``workflow_run`` only from the default branch, so 
 change to ``docs_publish.yml`` takes effect once it is merged. A failed deployment
 shows up as a failed run of ``docs_publish.yml``; it is not part of ``CI status``.
 
-Deployments share the ``docs-publish`` concurrency group with ``test_and_docs.yml`` and
-the daily maintenance workflow (``daily.yml``), which cleans up old documentation
-versions: all of them push to ``gh-pages``, so they run one at a time, and waiting
+Deployments share the ``docs-publish`` concurrency group with the daily maintenance
+workflow (``daily.yml``), which cleans up old documentation versions: both push to
+``gh-pages``, so they run one at a time, and waiting
 deploys are queued instead of cancelled. ``docs_publish.yml`` has its own
 ``PUBLISHING_ENABLED`` switch, which must equal the one in ``unified_workflow.yml``
 (``//scripts:prepare_pipeline_tests`` checks that).
@@ -392,29 +377,25 @@ Forks and the merge queue
   ``pull_request_target`` run of ``build_and_test_qnx.yml``, whose jobs skip pull
   requests from branches of this repository (the pipeline builds QNX for those). This
   stays until a merge queue gives fork pull requests their first QNX run after review.
-  ``test_and_docs.yml`` also keeps its ``pull_request_target`` trigger until
-  documentation publishing moves over (see `Migration status`_).
 - Forks of this repository never publish, and GitHub disables scheduled workflows in
   forks.
 
 Migration status
 ^^^^^^^^^^^^^^^^
 
-The unified pipeline currently runs alongside the previous per-topic workflows as a
-non-required check and publishes nothing (``PUBLISHING_ENABLED: 'false'`` in both
-``unified_workflow.yml`` and ``docs_publish.yml``), so the previous workflows remain the
-only ones that deploy documentation and upload release assets. The ``build_and_test_*.yml``
-workflows already run through the pipeline for pull requests and pushes to ``main``; on
-their own they only run for releases (and ``build_and_test_qnx.yml`` for fork and
-Dependabot pull requests, see `Forks and the merge queue`_). Once the pipeline is
-required, their ``release`` triggers and the event triggers of ``test_and_docs.yml`` will
-be removed and both ``PUBLISHING_ENABLED`` switches set to ``'true'`` in the same change.
+The unified pipeline publishes the documentation (through ``docs_publish.yml``) and the
+release assets (``PUBLISHING_ENABLED: 'true'`` in both ``unified_workflow.yml`` and
+``docs_publish.yml``). The ``build_and_test_*.yml`` workflows no longer run on their own
+for releases; only ``build_and_test_qnx.yml`` still runs on its own, for fork and
+Dependabot pull requests (see `Forks and the merge queue`_). It is not a required check
+yet.
 
 Already replaced by the unified pipeline and removed: ``format.yml``, ``copyright.yml``
 and ``bzlmod-lock.yml`` (``Common checks``), ``known_good_correct.yml``
 (``known_good.json matches Bazel``), ``internal_tests.yml`` (``Internal tooling
-tests``), ``reusable_smoke-test.yml``, ``reusable_integration-build.yml`` and
-``test_integration.yml``.
+tests``), ``reusable_smoke-test.yml``, ``reusable_integration-build.yml``,
+``test_integration.yml``, ``test_and_docs.yml`` (``Code Quality & Documentation``) and
+``build_and_test_linux.yml``.
 
 .. _reports:
 
@@ -422,7 +403,7 @@ Reports
 -------
 
 The consolidated outputs published by the integration. They are built by
-``test_and_docs.yml`` and rendered into the documentation site.
+the ``docs`` job of the unified pipeline and rendered into the documentation site.
 
 .. list-table::
    :header-rows: 1
