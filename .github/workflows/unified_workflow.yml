@@ -206,6 +206,8 @@ jobs:
     uses: ./.github/workflows/module_tests.yml
     with:
       fresh: ${{ needs.prepare.outputs.fresh == 'true' }}
+      # Pull requests only check that the CodeQL setup still builds; the queries run from merge up.
+      codeql_database_only: ${{ needs.prepare.outputs.test_level == 'pr' }}
       resolved_inputs: resolved-inputs
     secrets: inherit
   linux-target:

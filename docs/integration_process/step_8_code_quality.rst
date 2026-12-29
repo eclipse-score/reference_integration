@@ -48,6 +48,12 @@ module and analysis:
    test configs plus the integration's LLVM toolchain (the hermetic GCC cannot be
    traced). For C++ modules.
 
+   On pull requests the job only runs the traced build into a CodeQL database
+   (``--database-only``), which shows that the setup still works, and evaluates no
+   query; the status table shows it as *database only* and there are no CodeQL
+   findings. The full analysis runs for ``main``, scheduled and manual runs and
+   releases.
+
 ``lint`` — job ``Lint <module>``
    ``python3 scripts/module_tests.py lint <module>`` builds the module's
    ``--config=lint`` with ``--output_groups=rules_lint_machine`` and collects the

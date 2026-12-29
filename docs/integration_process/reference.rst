@@ -176,11 +176,13 @@ The levels are cumulative: ``pr`` < ``merge`` < ``full_clean``.
 
 - **pr**: fast checks (common checks for format, copyright and the Bzlmod lockfile,
   internal tooling tests, known_good consistency), module unit/coverage tests and module
-  static analysis (CodeQL, lint), Linux FIT/PIT and module integration tests, Linux image
+  static analysis (lint, and for CodeQL only the traced build into a database, without
+  evaluating the queries), Linux FIT/PIT and module integration tests, Linux image
   and SBOM, Linux release archives on stock distributions, EB corbos Linux and AutoSD,
   documentation build.
-- **merge**: ``pr`` with QNX mandatory, for the merge-queue candidate, ``main`` and
-  scheduled or manual runs. Test results may come from the Bazel cache.
+- **merge**: ``pr`` with QNX mandatory and the full CodeQL analysis, for the merge-queue
+  candidate, ``main`` and scheduled or manual runs. Test results may come from the Bazel
+  cache.
 - **full_clean**: ``merge`` built and tested from scratch, for releases. Disk caches are neither
   restored nor saved in any job. Every ``bazel test`` call additionally gets
   ``--nocache_test_results`` on its command line (the Linux, QNX and integration-test

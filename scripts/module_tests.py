@@ -14,6 +14,7 @@
 
   run <module>      test <module> at its known_good commit with those versions forced
   codeql <module>   run <module>'s //quality/static_analysis:codeql target the same way
+                    (--database-only: only the traced build into a CodeQL database, no queries)
   lint <module>     build the SARIF reports of <module>'s --config=lint the same way
   list-static-analysis-modules  print the codeql and lint job matrices as GitHub Actions outputs
   report <dir>      write the verification report's unit test, coverage and static analysis summaries
@@ -463,6 +464,8 @@ CODEQL_TARGET = "//quality/static_analysis:codeql"
 LINT_CONFIG = "lint"
 # The statically linked hermetic GCC cannot be traced by CodeQL, ref_int's LLVM toolchain can.
 LLVM_TOOLCHAIN = "--extra_toolchains=@unified_llvm_toolchain//:cc-toolchain-x86_64-linux"
+# Status of a CodeQL run with --database-only: the traced build worked, no query was evaluated.
+DATABASE_ONLY_LABEL = "✅ database only"
 
 
 def sarif_findings(reports: list[Path]) -> int:
@@ -487,8 +490,11 @@ def test_configs(module) -> list[str]:
     ]
 
 
-def codeql_command(module, wrapper: Path, results: Path) -> list[str]:
-    """Run the module's CodeQL target; its traced build gets ref_int's platform and LLVM toolchain."""
+def codeql_command(module, wrapper: Path, results: Path, database: Path | None = None) -> list[str]:
+    """Run the module's CodeQL target; its traced build gets ref_int's platform and LLVM toolchain.
+
+    With ``database``, only the traced build into that CodeQL database runs, no query.
+    """
     configs = [*test_configs(module), "unified-base"]
     if "rust" in module.metadata.langs:
         configs.append("unified-rust")
@@ -504,6 +510,7 @@ def codeql_command(module, wrapper: Path, results: Path) -> list[str]:
         f"--bazel-arg={LLVM_TOOLCHAIN}",
         f"--output-dir={results}",
         f"--output-prefix={module.name}",
+        *([f"--database={database}", "--phase=create-database"] if database else []),
     ]
 
 
@@ -556,8 +563,9 @@ def _target_module(args: argparse.Namespace, tool: str):
     return known, module
 
 
-def _write_result(out: Path, tool: str, exit_code: int, findings: int) -> None:
-    (out / f"{tool}_result.json").write_text(json.dumps({"exit_code": exit_code, "findings": findings}) + "\n")
+def _write_result(out: Path, tool: str, exit_code: int, findings: int | None, analyzed: bool = True) -> None:
+    result = {"exit_code": exit_code, "findings": findings, "analyzed": analyzed}
+    (out / f"{tool}_result.json").write_text(json.dumps(result) + "\n")
 
 
 def _pinning_summary(pinned: dict, unpinned: list[str], dropped: list[str]) -> list[str]:
@@ -577,6 +585,17 @@ def codeql(args: argparse.Namespace) -> int:
         rc.write("common --lockfile_mode=update\n")
 
     results = out / "codeql"
+    if args.database_only:
+        # Outside the reports, which are uploaded; removed again, it is only built to check the setup.
+        database = work / f"{module.name}.codeql_db"
+        exit_code, _ = streamed(codeql_command(module, work / "bin" / "bazel", results, database), workspace, env)
+        shutil.rmtree(database, ignore_errors=True)
+        _write_result(out, "codeql", exit_code, None, analyzed=False)
+        summary = [f"## {module.name}: CodeQL database exit code {exit_code}", ""]
+        summary += ["- database only: the traced build was checked, no query was evaluated"]
+        append_to_step_summary("\n".join(summary + _pinning_summary(pinned, unpinned, dropped)) + "\n")
+        return exit_code
+
     exit_code, _ = streamed(codeql_command(module, work / "bin" / "bazel", results), workspace, env)
     sarif = results / f"{module.name}.sarif"
     findings = 0
@@ -628,7 +647,10 @@ def static_analysis_row(reports: Path, tools: list[str]) -> dict:
         result_file = reports / f"{tool}_result.json"
         result = json.loads(result_file.read_text()) if result_file.is_file() else {"exit_code": 1}
         failed = failed or result["exit_code"] != 0
-        row[tool] = STATUS_LABELS["FAILED" if result["exit_code"] else "pass"]
+        if result["exit_code"]:
+            row[tool] = STATUS_LABELS["FAILED"]
+        else:
+            row[tool] = STATUS_LABELS["pass"] if result.get("analyzed", True) else DATABASE_ONLY_LABEL
     return row | {"exit_code": int(failed)}
 
 
@@ -723,6 +745,11 @@ def main() -> int:
     codeql_parser = sub.add_parser("codeql")
     codeql_parser.add_argument("module")
     codeql_parser.add_argument("--work-dir", type=Path, default=REF_INT / "_module_codeql")
+    codeql_parser.add_argument(
+        "--database-only",
+        action="store_true",
+        help="only create the CodeQL database (checks the traced build), do not evaluate the queries",
+    )
     codeql_parser.set_defaults(func=codeql)
     lint_parser = sub.add_parser("lint")
     lint_parser.add_argument("module")

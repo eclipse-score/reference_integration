@@ -23,6 +23,12 @@ on:
         type: boolean
         required: false
         default: false
+      codeql_database_only:
+        description: >-
+          CodeQL jobs only create the database, which checks the traced build, and evaluate no query. Set by unified_workflow.yml for pull requests; the full analysis runs for main and releases.
+        type: boolean
+        required: false
+        default: false
       resolved_inputs:
         description: >-
           Name of the resolved-inputs artifact to restore. Set by unified_workflow.yml, which also marks the run as called; empty for standalone runs (committed files).
@@ -131,7 +137,8 @@ jobs:
           MODULE: ${{ matrix.module }}
           # full_clean: passed to the module's bazel call instead of touching ~/.bazelrc.
           NOCACHE: ${{ inputs.fresh && matrix.kind == 'tests' && '--nocache-test-results' || '' }}
-        run: python3 scripts/module_tests.py "${COMMAND}" "${MODULE}" ${NOCACHE}
+          DATABASE_ONLY: ${{ inputs.codeql_database_only && matrix.kind == 'codeql' && '--database-only' || '' }}
+        run: python3 scripts/module_tests.py "${COMMAND}" "${MODULE}" ${NOCACHE} ${DATABASE_ONLY}
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@604373da6381bf24206979c74d06a550515601b9 # v4.4.1
