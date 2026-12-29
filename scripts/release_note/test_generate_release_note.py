@@ -10,8 +10,12 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
-"""Unit tests for the module names of the release note, taken from known_good.json."""
+"""Unit tests for the module names (from known_good.json) and the asset links of the release note."""
 
+from pathlib import Path
+
+import generate_release_note as grn
+import pytest
 from generate_release_note import display_name, display_names
 
 
@@ -42,3 +46,13 @@ def test_a_renamed_module_takes_the_current_name_of_its_new_key():
 
 def test_without_display_name_the_name_derives_from_the_key():
     assert display_name("score_test_scenarios", {}, {}) == "Test Scenarios"
+
+
+@pytest.mark.parametrize(
+    ("workflow", "asset"), [(platform.workflow, asset) for platform in grn.PLATFORMS for asset in platform.assets]
+)
+def test_the_current_workflows_upload_every_asset(monkeypatch, workflow, asset):
+    """Otherwise the note silently loses the download link."""
+    # Not resolved: under Bazel this file is a runfiles symlink, and the workflows sit next to it there.
+    monkeypatch.setattr(grn, "REPO_ROOT", Path(__file__).parents[2])
+    assert grn._uploads(None, workflow, asset)

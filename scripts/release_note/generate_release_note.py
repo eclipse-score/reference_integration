@@ -102,7 +102,7 @@ class Platform:
     arch: str
     requires: str  # path that must exist at the release ref, else the platform is not part of the release
     comment: str
-    assets: tuple[str, ...] = ()  # GitHub release assets, uploaded by `workflow` when the release is created
+    assets: tuple[str, ...] = ()  # GitHub release assets, built by `workflow` when the release is created
     workflow: str = ""
     build: tuple[HowTo, ...] = ()  # Artifacts column of a platform without assets
     links: tuple[tuple[str, tuple[HowTo, ...]], ...] = ()  # (label, how-to candidates), appended to the comment
@@ -113,6 +113,8 @@ class Platform:
         return f"{self.os} {self.arch}" + (" (Experimental)" if self.experimental else "")
 
 
+# Its release-publish job uploads the assets that the platform workflows build.
+PIPELINE_WORKFLOW = ".github/workflows/unified_workflow.yml"
 LINUX_WORKFLOW = ".github/workflows/build_and_test_linux_target.yml"
 LINUX_COMMENT = (
     "Two archives: the S-CORE platform components and the showcases. Unpack both into ``/`` and run "
@@ -517,12 +519,16 @@ def milestone_date(release: str) -> str:
 
 
 def _uploads(ref: str | None, workflow: str, asset: str) -> bool:
-    """Whether the workflow at the ref uploads the asset to the GitHub release."""
+    """Whether the workflow at the ref builds the asset and it is uploaded to the GitHub release.
+
+    The unified pipeline uploads it; up to v1.0 each platform workflow uploaded its own.
+    """
     if not _exists(ref, workflow):
         return False
     text = _read(ref, workflow)
     pattern = ARCH_IN_ASSET.sub(lambda _: ARCH_IN_WORKFLOW, re.escape(asset))
-    return "gh release upload" in text and re.search(pattern, text) is not None
+    pipeline = _read(ref, PIPELINE_WORKFLOW) if _exists(ref, PIPELINE_WORKFLOW) else ""
+    return "gh release upload" in text + pipeline and re.search(pattern, text) is not None
 
 
 def release_assets(release: str) -> frozenset[str] | None:
@@ -561,7 +567,7 @@ def render_images(release: str, ref: str | None, final: bool) -> str:
         artifacts = []
         for asset in p.assets:
             if not _uploads(ref, p.workflow, asset):
-                print(f"warning: {p.workflow} does not upload {asset}; update PLATFORMS", file=sys.stderr)
+                print(f"warning: {p.workflow} does not build {asset}, or nothing uploads it", file=sys.stderr)
             elif published is not None and asset not in published:
                 print(f"warning: release {release} has no asset {asset}", file=sys.stderr)
             else:

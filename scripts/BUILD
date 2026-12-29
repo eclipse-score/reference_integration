@@ -66,6 +66,12 @@ score_py_pytest(
 score_py_pytest(
     name = "release_note_tests",
     srcs = ["release_note/test_generate_release_note.py"],
+    data = [
+        "//:.github/workflows/build_and_test_autosd.yml",
+        "//:.github/workflows/build_and_test_ebclfsa.yml",
+        "//:.github/workflows/build_and_test_linux_target.yml",
+        "//:.github/workflows/unified_workflow.yml",
+    ],
     pytest_config = "//:pyproject.toml",
     deps = [":release_note"],
 )
