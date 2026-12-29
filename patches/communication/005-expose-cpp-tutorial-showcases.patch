@@ -1,0 +1,256 @@
+Expose the C++ tutorial chapter apps (provider_app/consumer_app of chapters 1, 3, 5-8
+and 10), the mw_com configs they run with, and a header-only C++ view of the Rust
+tutorial Vehicle interface to the reference integration communication showcases.
+rules_pkg becomes a regular dependency, as the tutorial packages load it. The
+visibility guard golden lists the now-public targets.
+
+diff --git a/MODULE.bazel b/MODULE.bazel
+index 7726562..620acbd 100644
+--- a/MODULE.bazel
++++ b/MODULE.bazel
+@@ -384,7 +384,8 @@ pip.parse(
+ use_repo(pip, "review_checklists_dependencies")
+ 
+ bazel_dep(name = "rules_oci", version = "2.2.7", dev_dependency = True)
+-bazel_dep(name = "rules_pkg", version = "1.2.0", dev_dependency = True)
++# Not a dev dependency: the C++ tutorial packages load it and are built by the reference integration.
++bazel_dep(name = "rules_pkg", version = "1.2.0")
+ 
+ http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+ 
+diff --git a/quality/visibility_guard/public_targets.golden b/quality/visibility_guard/public_targets.golden
+index 79d6b50..13aa66f 100644
+--- a/quality/visibility_guard/public_targets.golden
++++ b/quality/visibility_guard/public_targets.golden
+@@ -53,8 +53,23 @@
+ //score/mw/com/dependability:mw_com_doc_needs
+ //score/mw/com/dependability:mw_com_index
+ //score/mw/com/dependability:mw_com_rst
++//score/mw/com/doc/tutorial/chapter_10:consumer_app
++//score/mw/com/doc/tutorial/chapter_10:provider_app
++//score/mw/com/doc/tutorial/chapter_1:consumer_app
++//score/mw/com/doc/tutorial/chapter_1:provider_app
++//score/mw/com/doc/tutorial/chapter_3:consumer_app
++//score/mw/com/doc/tutorial/chapter_3:provider_app
++//score/mw/com/doc/tutorial/chapter_5:consumer_app
++//score/mw/com/doc/tutorial/chapter_5:provider_app
++//score/mw/com/doc/tutorial/chapter_6:consumer_app
++//score/mw/com/doc/tutorial/chapter_6:provider_app
++//score/mw/com/doc/tutorial/chapter_7:consumer_app
++//score/mw/com/doc/tutorial/chapter_7:provider_app
++//score/mw/com/doc/tutorial/chapter_8:consumer_app
++//score/mw/com/doc/tutorial/chapter_8:provider_app
+ //score/mw/com/doc/tutorial/rust/chapter_3:producer_app
+ //score/mw/com/doc/tutorial/rust/chapter_4:consumer_app
++//score/mw/com/doc/tutorial/rust/common/com-api-gen:vehicle_gen_interface
+ //score/mw/com/impl/configuration/converter:json_to_flatbuffer_rule.bzl
+ //score/mw/com/performance_benchmarks/macro_benchmark/config_generator:config_generator_rule.bzl
+ //score/mw/com/performance_benchmarks/macro_benchmark:logging.json
+diff --git a/score/mw/com/doc/tutorial/chapter_1/BUILD b/score/mw/com/doc/tutorial/chapter_1/BUILD
+index 6344704..d5151cc 100644
+--- a/score/mw/com/doc/tutorial/chapter_1/BUILD
++++ b/score/mw/com/doc/tutorial/chapter_1/BUILD
+@@ -35,6 +35,7 @@ cc_binary(
+         ":service_interface",
+         "//score/mw/com",
+     ],
++    visibility = ["//visibility:public"],
+ )
+ 
+ cc_binary(
+@@ -48,6 +49,7 @@ cc_binary(
+         ":service_interface",
+         "//score/mw/com",
+     ],
++    visibility = ["//visibility:public"],
+ )
+ 
+ pkg_application(
+diff --git a/score/mw/com/doc/tutorial/chapter_10/BUILD b/score/mw/com/doc/tutorial/chapter_10/BUILD
+index 138eb7a..fd1a89f 100644
+--- a/score/mw/com/doc/tutorial/chapter_10/BUILD
++++ b/score/mw/com/doc/tutorial/chapter_10/BUILD
+@@ -35,6 +35,7 @@ cc_binary(
+         ":service_interface",
+         "//score/mw/com",
+     ],
++    visibility = ["//visibility:public"],
+ )
+ 
+ cc_binary(
+@@ -49,6 +50,7 @@ cc_binary(
+         "//score/mw/com",
+         "@score_baselibs//score/string_manipulation/arguments",
+     ],
++    visibility = ["//visibility:public"],
+ )
+ 
+ pkg_application(
+diff --git a/score/mw/com/doc/tutorial/chapter_3/BUILD b/score/mw/com/doc/tutorial/chapter_3/BUILD
+index 0698790..b4c9be5 100644
+--- a/score/mw/com/doc/tutorial/chapter_3/BUILD
++++ b/score/mw/com/doc/tutorial/chapter_3/BUILD
+@@ -35,6 +35,7 @@ cc_binary(
+         ":service_interface",
+         "//score/mw/com",
+     ],
++    visibility = ["//visibility:public"],
+ )
+ 
+ cc_binary(
+@@ -49,6 +50,7 @@ cc_binary(
+         "//score/mw/com",
+         "@score_baselibs//score/json",
+     ],
++    visibility = ["//visibility:public"],
+ )
+ 
+ pkg_application(
+@@ -112,3 +114,9 @@ filegroup(
+     ]),
+     visibility = ["//score/mw/com/doc/tutorial:__pkg__"],
+ )
++
++# Exposed for the reference integration communication showcases.
++exports_files([
++    "consumer/mw_com_config.json",
++    "provider/mw_com_config.json",
++])
+diff --git a/score/mw/com/doc/tutorial/chapter_5/BUILD b/score/mw/com/doc/tutorial/chapter_5/BUILD
+index 0d09417..b25dc28 100644
+--- a/score/mw/com/doc/tutorial/chapter_5/BUILD
++++ b/score/mw/com/doc/tutorial/chapter_5/BUILD
+@@ -35,6 +35,7 @@ cc_binary(
+         ":service_interface",
+         "//score/mw/com",
+     ],
++    visibility = ["//visibility:public"],
+ )
+ 
+ cc_binary(
+@@ -49,6 +50,7 @@ cc_binary(
+         "//score/mw/com",
+         "@score_baselibs//score/json",
+     ],
++    visibility = ["//visibility:public"],
+ )
+ 
+ pkg_application(
+@@ -112,3 +114,9 @@ filegroup(
+     ]),
+     visibility = ["//score/mw/com/doc/tutorial:__pkg__"],
+ )
++
++# Exposed for the reference integration communication showcases.
++exports_files([
++    "consumer/mw_com_config.json",
++    "provider/mw_com_config.json",
++])
+diff --git a/score/mw/com/doc/tutorial/chapter_6/BUILD b/score/mw/com/doc/tutorial/chapter_6/BUILD
+index 66fdc11..f01e51e 100644
+--- a/score/mw/com/doc/tutorial/chapter_6/BUILD
++++ b/score/mw/com/doc/tutorial/chapter_6/BUILD
+@@ -35,6 +35,7 @@ cc_binary(
+         ":service_interface",
+         "//score/mw/com",
+     ],
++    visibility = ["//visibility:public"],
+ )
+ 
+ cc_binary(
+@@ -48,6 +49,7 @@ cc_binary(
+         "//score/mw/com",
+         "@score_baselibs//score/string_manipulation/arguments",
+     ],
++    visibility = ["//visibility:public"],
+ )
+ 
+ pkg_application(
+@@ -135,3 +137,10 @@ filegroup(
+     ]),
+     visibility = ["//score/mw/com/doc/tutorial:__pkg__"],
+ )
++
++# Exposed for the reference integration communication showcases.
++exports_files([
++    "consumer/client_1/mw_com_config.json",
++    "consumer/client_2/mw_com_config.json",
++    "provider/mw_com_config.json",
++])
+diff --git a/score/mw/com/doc/tutorial/chapter_7/BUILD b/score/mw/com/doc/tutorial/chapter_7/BUILD
+index 1739f25..5ffc81e 100644
+--- a/score/mw/com/doc/tutorial/chapter_7/BUILD
++++ b/score/mw/com/doc/tutorial/chapter_7/BUILD
+@@ -35,6 +35,7 @@ cc_binary(
+         ":service_interface",
+         "//score/mw/com",
+     ],
++    visibility = ["//visibility:public"],
+ )
+ 
+ cc_binary(
+@@ -49,6 +50,7 @@ cc_binary(
+         "//score/mw/com",
+         "@score_baselibs//score/json",
+     ],
++    visibility = ["//visibility:public"],
+ )
+ 
+ pkg_application(
+@@ -112,3 +114,9 @@ filegroup(
+     ]),
+     visibility = ["//score/mw/com/doc/tutorial:__pkg__"],
+ )
++
++# Exposed for the reference integration communication showcases.
++exports_files([
++    "consumer/mw_com_config.json",
++    "provider/mw_com_config.json",
++])
+diff --git a/score/mw/com/doc/tutorial/chapter_8/BUILD b/score/mw/com/doc/tutorial/chapter_8/BUILD
+index 764e8b0..10b809b 100644
+--- a/score/mw/com/doc/tutorial/chapter_8/BUILD
++++ b/score/mw/com/doc/tutorial/chapter_8/BUILD
+@@ -35,6 +35,7 @@ cc_binary(
+         ":service_interface",
+         "//score/mw/com",
+     ],
++    visibility = ["//visibility:public"],
+ )
+ 
+ cc_binary(
+@@ -49,6 +50,7 @@ cc_binary(
+         "//score/mw/com",
+         "@score_baselibs//score/json",
+     ],
++    visibility = ["//visibility:public"],
+ )
+ 
+ pkg_application(
+@@ -112,3 +114,9 @@ filegroup(
+     ]),
+     visibility = ["//score/mw/com/doc/tutorial:__pkg__"],
+ )
++
++# Exposed for the reference integration communication showcases.
++exports_files([
++    "consumer/mw_com_config.json",
++    "provider/mw_com_config.json",
++])
+diff --git a/score/mw/com/doc/tutorial/rust/common/com-api-gen/BUILD b/score/mw/com/doc/tutorial/rust/common/com-api-gen/BUILD
+index 50863eb..ab86ef7 100644
+--- a/score/mw/com/doc/tutorial/rust/common/com-api-gen/BUILD
++++ b/score/mw/com/doc/tutorial/rust/common/com-api-gen/BUILD
+@@ -44,3 +44,12 @@ filegroup(
+     srcs = ["com_api_gen.rs"],
+     visibility = ["//score/mw/com/doc/tutorial/rust/common:__pkg__"],
+ )
++
++# Header-only view of the Vehicle interface, without the Rust FFI registration in
++# vehicle_gen.cpp, so a pure C++ provider can serve it to the Rust tutorial consumer.
++cc_library(
++    name = "vehicle_gen_interface",
++    hdrs = ["vehicle_gen.h"],
++    visibility = ["//visibility:public"],
++    deps = ["//score/mw/com"],
++)
