@@ -1,0 +1,36 @@
+diff --git a/MODULE.bazel b/MODULE.bazel
+index 18c96ba..1294041 100644
+--- a/MODULE.bazel
++++ b/MODULE.bazel
+@@ -268,3 +268,5 @@ bazel_dep(name = "score_itf", version = "0.7.0", dev_dependency = True)
+ 
+ # Provide the tools from the devcontainer to Bazel
+ bazel_dep(name = "score_devcontainer", version = "1.13.0")
++
++bazel_dep(name = "score_tools", version = "0.0.5", dev_dependency = True)
+diff --git a/quality/static_analysis/BUILD b/quality/static_analysis/BUILD
+new file mode 100644
+index 0000000..1ecdd77
+--- /dev/null
++++ b/quality/static_analysis/BUILD
+@@ -0,0 +1,20 @@
++# *******************************************************************************
++# Copyright (c) 2026 Contributors to the Eclipse Foundation
++#
++# See the NOTICE file(s) distributed with this work for additional
++# information regarding copyright ownership.
++#
++# This program and the accompanying materials are made available under the
++# terms of the Apache License Version 2.0 which is available at
++# https://www.apache.org/licenses/LICENSE-2.0
++#
++# SPDX-License-Identifier: Apache-2.0
++# *******************************************************************************
++load("@score_tools//codeql:defs.bzl", "codeql_analysis")
++
++# CodeQL MISRA C++ analysis of a traced build: bazel run //quality/static_analysis:codeql
++codeql_analysis(
++    name = "codeql",
++    targets = ["//score/..."],
++    keep_going = True,
++)
