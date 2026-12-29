@@ -29,6 +29,80 @@ score_pkg_bundle(
     package_dir = "standalone",
 )
 
+exports_files(["com_run_bounded.sh"])
+
+# C++ provider of the Rust tutorial Vehicle interface, consumed by the Rust
+# tutorial consumer (//showcases/standalone:comm, /showcases/bin/consumer_app).
+cc_binary(
+    name = "com_vehicle_provider",
+    srcs = ["apps/com_vehicle_provider.cpp"],
+    deps = [
+        "@score_baselibs//score/string_manipulation/arguments",
+        "@score_communication//score/mw/com",
+        "@score_communication//score/mw/com/doc/tutorial/rust/common/com-api-gen:vehicle_gen_interface",
+    ],
+)
+
+# mw::com feature showcases built from the C++ tutorial chapters
+# (see comm_tutorial.score.json). Every C++ chapter names its apps
+# provider_app/consumer_app, so they are not placed in the shared bin/ but next
+# to the config they read: data/comm_tutorial/<case>/<role>/. Apps without a
+# --service_instance_manifest argument read ./etc/mw_com_config.json relative to
+# their working directory.
+_TUTORIAL = "@score_communication//score/mw/com/doc/tutorial"
+
+score_pkg_bundle(
+    name = "comm_tutorial",
+    bins = [
+        ":com_run_bounded.sh",
+        ":com_vehicle_provider",
+    ],
+    config_data = ["//showcases/standalone:comm_tutorial.score.json"],
+    custom_layout = {
+        # Methods (request/response): chapter 8.
+        _TUTORIAL + "/chapter_8:provider_app": "method/provider/provider_app",
+        _TUTORIAL + "/chapter_8:provider/mw_com_config.json": "method/provider/etc/mw_com_config.json",
+        _TUTORIAL + "/chapter_8:consumer_app": "method/consumer/consumer_app",
+        _TUTORIAL + "/chapter_8:consumer/mw_com_config.json": "method/consumer/etc/mw_com_config.json",
+        # Event-driven reception (receive handler callback): chapter 5.
+        _TUTORIAL + "/chapter_5:provider_app": "event_callback/provider/provider_app",
+        _TUTORIAL + "/chapter_5:provider/mw_com_config.json": "event_callback/provider/etc/mw_com_config.json",
+        _TUTORIAL + "/chapter_5:consumer_app": "event_callback/consumer/consumer_app",
+        _TUTORIAL + "/chapter_5:consumer/mw_com_config.json": "event_callback/consumer/etc/mw_com_config.json",
+        # Fields with update notifications: chapter 7.
+        _TUTORIAL + "/chapter_7:provider_app": "field/provider/provider_app",
+        _TUTORIAL + "/chapter_7:provider/mw_com_config.json": "field/provider/etc/mw_com_config.json",
+        _TUTORIAL + "/chapter_7:consumer_app": "field/consumer/consumer_app",
+        _TUTORIAL + "/chapter_7:consumer/mw_com_config.json": "field/consumer/etc/mw_com_config.json",
+        # Access control per service instance: chapter 10 apps, configs adapted to uid 0
+        # (the showcases run as root).
+        _TUTORIAL + "/chapter_10:provider_app": "acl/provider_app",
+        _TUTORIAL + "/chapter_10:consumer_app": "acl/consumer_app",
+        "//showcases/standalone/configs:com_acl_provider.json": "acl/etc/mw_com_config.json",
+        "//showcases/standalone/configs:com_acl_consumer_allowed.json": "acl/etc/consumer_allowed.json",
+        "//showcases/standalone/configs:com_acl_consumer_denied.json": "acl/etc/consumer_denied.json",
+        # Multiple service instances, find-any discovery: chapter 3.
+        _TUTORIAL + "/chapter_3:provider_app": "multi_instance/provider/provider_app",
+        _TUTORIAL + "/chapter_3:provider/mw_com_config.json": "multi_instance/provider/etc/mw_com_config.json",
+        _TUTORIAL + "/chapter_3:consumer_app": "multi_instance/consumer/consumer_app",
+        _TUTORIAL + "/chapter_3:consumer/mw_com_config.json": "multi_instance/consumer/etc/mw_com_config.json",
+        # Queue (sample slot) sizing: chapter 6, one consumer binary run from two config dirs.
+        _TUTORIAL + "/chapter_6:provider_app": "queues/provider/provider_app",
+        _TUTORIAL + "/chapter_6:provider/mw_com_config.json": "queues/provider/etc/mw_com_config.json",
+        _TUTORIAL + "/chapter_6:consumer_app": "queues/consumer_app",
+        _TUTORIAL + "/chapter_6:consumer/client_1/mw_com_config.json": "queues/client_1/etc/mw_com_config.json",
+        _TUTORIAL + "/chapter_6:consumer/client_2/mw_com_config.json": "queues/client_2/etc/mw_com_config.json",
+        # Tracing enabled in the mw::com configuration: chapter 1 apps.
+        _TUTORIAL + "/chapter_1:provider_app": "tracing/provider_app",
+        _TUTORIAL + "/chapter_1:consumer_app": "tracing/consumer_app",
+        "//showcases/standalone/configs:com_tracing_mw_com_config.json": "tracing/etc/mw_com_config.json",
+        "//showcases/standalone/configs:com_tracing_filter_config.json": "tracing/etc/comtrace_filter_config.json",
+        # One console logging config for all apps, passed via MW_LOG_CONFIG_FILE.
+        "//showcases/standalone/configs:com_tutorial_logging.json": "etc/logging.json",
+    },
+    package_dir = "standalone",
+)
+
 score_pkg_bundle(
     name = "kyron",
     bins = [

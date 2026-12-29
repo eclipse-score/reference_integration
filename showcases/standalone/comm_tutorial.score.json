@@ -1,0 +1,308 @@
+[
+    {
+        "name": "Communication Method Call Example",
+        "description": "Request/response communication: a C++ consumer calls the methods of a calculator service (copy and zero-copy call) and the provider answers each request (mw::com tutorial chapter 8)",
+        "apps": [
+            {
+                "path": "/showcases/bin/com_run_bounded.sh",
+                "args": [
+                    "10",
+                    "/showcases/data/comm_tutorial/method/provider/provider_app"
+                ],
+                "env": {
+                    "MW_LOG_CONFIG_FILE": "/showcases/data/comm_tutorial/etc/logging.json"
+                },
+                "dir": "/showcases/data/comm_tutorial/method/provider"
+            },
+            {
+                "path": "/showcases/bin/com_run_bounded.sh",
+                "args": [
+                    "8",
+                    "/showcases/data/comm_tutorial/method/consumer/consumer_app"
+                ],
+                "env": {
+                    "MW_LOG_CONFIG_FILE": "/showcases/data/comm_tutorial/etc/logging.json"
+                },
+                "dir": "/showcases/data/comm_tutorial/method/consumer",
+                "delay": 1
+            }
+        ]
+    },
+    {
+        "name": "Communication Event Callback Example",
+        "description": "Event data notification: the consumer registers a receive handler and is called back for each new event sample instead of polling (mw::com tutorial chapter 5)",
+        "apps": [
+            {
+                "path": "/showcases/bin/com_run_bounded.sh",
+                "args": [
+                    "12",
+                    "/showcases/data/comm_tutorial/event_callback/provider/provider_app"
+                ],
+                "env": {
+                    "MW_LOG_CONFIG_FILE": "/showcases/data/comm_tutorial/etc/logging.json"
+                },
+                "dir": "/showcases/data/comm_tutorial/event_callback/provider"
+            },
+            {
+                "path": "/showcases/bin/com_run_bounded.sh",
+                "args": [
+                    "9",
+                    "/showcases/data/comm_tutorial/event_callback/consumer/consumer_app"
+                ],
+                "env": {
+                    "MW_LOG_CONFIG_FILE": "/showcases/data/comm_tutorial/etc/logging.json"
+                },
+                "dir": "/showcases/data/comm_tutorial/event_callback/consumer",
+                "delay": 1
+            }
+        ]
+    },
+    {
+        "name": "Communication Field Notification Example",
+        "description": "Fields: the provider sets initial tire-pressure field values before offering and updates them later; the consumer is notified of every field update (mw::com tutorial chapter 7)",
+        "apps": [
+            {
+                "path": "/showcases/bin/com_run_bounded.sh",
+                "args": [
+                    "30",
+                    "/showcases/data/comm_tutorial/field/provider/provider_app"
+                ],
+                "env": {
+                    "MW_LOG_CONFIG_FILE": "/showcases/data/comm_tutorial/etc/logging.json"
+                },
+                "dir": "/showcases/data/comm_tutorial/field/provider"
+            },
+            {
+                "path": "/showcases/bin/com_run_bounded.sh",
+                "args": [
+                    "27",
+                    "/showcases/data/comm_tutorial/field/consumer/consumer_app"
+                ],
+                "env": {
+                    "MW_LOG_CONFIG_FILE": "/showcases/data/comm_tutorial/etc/logging.json"
+                },
+                "dir": "/showcases/data/comm_tutorial/field/consumer",
+                "delay": 1
+            }
+        ]
+    },
+    {
+        "name": "Communication Access Control Example",
+        "description": "Per service instance access control: the provider restricts consumers (allowedConsumer) and each consumer restricts accepted providers (allowedProvider). The consumer that accepts the provider uid receives data; the consumer that only accepts uid 777 rejects the provider and cannot create a proxy (mw::com tutorial chapter 10)",
+        "apps": [
+            {
+                "path": "/showcases/bin/com_run_bounded.sh",
+                "args": [
+                    "10",
+                    "/showcases/data/comm_tutorial/acl/provider_app"
+                ],
+                "env": {
+                    "MW_LOG_CONFIG_FILE": "/showcases/data/comm_tutorial/etc/logging.json"
+                },
+                "dir": "/showcases/data/comm_tutorial/acl"
+            },
+            {
+                "path": "/showcases/bin/com_run_bounded.sh",
+                "args": [
+                    "7",
+                    "/showcases/data/comm_tutorial/acl/consumer_app",
+                    "--service_instance_manifest",
+                    "./etc/consumer_allowed.json"
+                ],
+                "env": {
+                    "MW_LOG_CONFIG_FILE": "/showcases/data/comm_tutorial/etc/logging.json"
+                },
+                "dir": "/showcases/data/comm_tutorial/acl",
+                "delay": 1
+            },
+            {
+                "path": "/showcases/bin/com_run_bounded.sh",
+                "args": [
+                    "--expect-output",
+                    "Failed to create HelloWorldProxy",
+                    "6",
+                    "/showcases/data/comm_tutorial/acl/consumer_app",
+                    "--service_instance_manifest",
+                    "./etc/consumer_denied.json"
+                ],
+                "env": {
+                    "MW_LOG_CONFIG_FILE": "/showcases/data/comm_tutorial/etc/logging.json"
+                },
+                "dir": "/showcases/data/comm_tutorial/acl"
+            }
+        ]
+    },
+    {
+        "name": "Communication Multi Language Example",
+        "description": "Cross-language communication: a C++ provider offers the Vehicle service and the Rust tutorial consumer receives its tire-pressure samples over shared memory",
+        "apps": [
+            {
+                "path": "/showcases/bin/com_vehicle_provider",
+                "args": [
+                    "--service_instance_manifest",
+                    "/showcases/data/comm/etc/mw_com_config.json"
+                ],
+                "env": {
+                    "MW_LOG_CONFIG_FILE": "/showcases/data/comm_tutorial/etc/logging.json"
+                },
+                "dir": "/showcases/data/comm"
+            },
+            {
+                "path": "/showcases/bin/consumer_app",
+                "args": [
+                    "-s",
+                    "/showcases/data/comm/etc/mw_com_config.json"
+                ],
+                "env": {},
+                "dir": "/showcases/data/comm",
+                "delay": 1
+            }
+        ]
+    },
+    {
+        "name": "Communication Multiple Service Instances Example",
+        "description": "Service instances: the provider offers three instances of the same service, one every 5 s; the consumer uses find-any discovery and subscribes to each instance as it appears (mw::com tutorial chapter 3)",
+        "apps": [
+            {
+                "path": "/showcases/bin/com_run_bounded.sh",
+                "args": [
+                    "16",
+                    "/showcases/data/comm_tutorial/multi_instance/provider/provider_app"
+                ],
+                "env": {
+                    "MW_LOG_CONFIG_FILE": "/showcases/data/comm_tutorial/etc/logging.json"
+                },
+                "dir": "/showcases/data/comm_tutorial/multi_instance/provider"
+            },
+            {
+                "path": "/showcases/bin/com_run_bounded.sh",
+                "args": [
+                    "14",
+                    "/showcases/data/comm_tutorial/multi_instance/consumer/consumer_app"
+                ],
+                "env": {
+                    "MW_LOG_CONFIG_FILE": "/showcases/data/comm_tutorial/etc/logging.json"
+                },
+                "dir": "/showcases/data/comm_tutorial/multi_instance/consumer",
+                "delay": 1
+            }
+        ]
+    },
+    {
+        "name": "Communication Queue Sizing Example",
+        "description": "Configurable queues: two consumers hold up to 4 and 5 samples; with numberOfSampleSlots = 10 (4 + 5 + 1) the provider never runs out of slots (mw::com tutorial chapter 6)",
+        "apps": [
+            {
+                "path": "/showcases/bin/com_run_bounded.sh",
+                "args": [
+                    "10",
+                    "/showcases/data/comm_tutorial/queues/provider/provider_app"
+                ],
+                "env": {
+                    "MW_LOG_CONFIG_FILE": "/showcases/data/comm_tutorial/etc/logging.json"
+                },
+                "dir": "/showcases/data/comm_tutorial/queues/provider"
+            },
+            {
+                "path": "/showcases/bin/com_run_bounded.sh",
+                "args": [
+                    "7",
+                    "/showcases/data/comm_tutorial/queues/consumer_app",
+                    "4"
+                ],
+                "env": {
+                    "MW_LOG_CONFIG_FILE": "/showcases/data/comm_tutorial/etc/logging.json"
+                },
+                "dir": "/showcases/data/comm_tutorial/queues/client_1",
+                "delay": 1
+            },
+            {
+                "path": "/showcases/bin/com_run_bounded.sh",
+                "args": [
+                    "6",
+                    "/showcases/data/comm_tutorial/queues/consumer_app",
+                    "5"
+                ],
+                "env": {
+                    "MW_LOG_CONFIG_FILE": "/showcases/data/comm_tutorial/etc/logging.json"
+                },
+                "dir": "/showcases/data/comm_tutorial/queues/client_2",
+                "delay": 1
+            }
+        ]
+    },
+    {
+        "name": "Communication Queue Overflow Example",
+        "description": "Configurable queues: the consumers request 5 and 6 samples, more than the 10 sample slots the provider configured, so the second Subscribe() is rejected with a slot overflow (mw::com tutorial chapter 6)",
+        "apps": [
+            {
+                "path": "/showcases/bin/com_run_bounded.sh",
+                "args": [
+                    "9",
+                    "/showcases/data/comm_tutorial/queues/provider/provider_app"
+                ],
+                "env": {
+                    "MW_LOG_CONFIG_FILE": "/showcases/data/comm_tutorial/etc/logging.json"
+                },
+                "dir": "/showcases/data/comm_tutorial/queues/provider"
+            },
+            {
+                "path": "/showcases/bin/com_run_bounded.sh",
+                "args": [
+                    "6",
+                    "/showcases/data/comm_tutorial/queues/consumer_app",
+                    "5"
+                ],
+                "env": {
+                    "MW_LOG_CONFIG_FILE": "/showcases/data/comm_tutorial/etc/logging.json"
+                },
+                "dir": "/showcases/data/comm_tutorial/queues/client_1",
+                "delay": 1
+            },
+            {
+                "path": "/showcases/bin/com_run_bounded.sh",
+                "args": [
+                    "--expect-output",
+                    "Failed to subscribe with max_sample_count = 6",
+                    "5",
+                    "/showcases/data/comm_tutorial/queues/consumer_app",
+                    "6"
+                ],
+                "env": {
+                    "MW_LOG_CONFIG_FILE": "/showcases/data/comm_tutorial/etc/logging.json"
+                },
+                "dir": "/showcases/data/comm_tutorial/queues/client_2",
+                "delay": 1
+            }
+        ]
+    },
+    {
+        "name": "Communication Tracing Example",
+        "description": "Tracing: producer and consumer run with tracing enabled in mw_com_config.json and a trace filter for the HelloWorld \"message\" event, so mw::com sets up its trace points while the event is exchanged (mw::com tutorial chapter 1)",
+        "apps": [
+            {
+                "path": "/showcases/bin/com_run_bounded.sh",
+                "args": [
+                    "6",
+                    "/showcases/data/comm_tutorial/tracing/provider_app"
+                ],
+                "env": {
+                    "MW_LOG_CONFIG_FILE": "/showcases/data/comm_tutorial/etc/logging.json"
+                },
+                "dir": "/showcases/data/comm_tutorial/tracing"
+            },
+            {
+                "path": "/showcases/bin/com_run_bounded.sh",
+                "args": [
+                    "4",
+                    "/showcases/data/comm_tutorial/tracing/consumer_app"
+                ],
+                "env": {
+                    "MW_LOG_CONFIG_FILE": "/showcases/data/comm_tutorial/etc/logging.json"
+                },
+                "dir": "/showcases/data/comm_tutorial/tracing",
+                "delay": 1
+            }
+        ]
+    }
+]
