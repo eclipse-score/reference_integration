@@ -59,6 +59,369 @@
     <script src="../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
     <script src="../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs";
+
+
+import elkLayouts from "https://cdn.jsdelivr.net/npm/@mermaid-js/layout-elk@0.2.0/dist/mermaid-layout-elk.esm.min.mjs"
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (true) {
+                                        addZoomToSvgs(d3.selectAll(".mermaid").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (true) {
+        const mermaids_to_add_zoom = -1 === -1 ? mermaids_active.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll(".mermaid").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (true) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+mermaid.registerLayoutLoaders(elkLayouts);
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'integration_process/reference';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
@@ -532,42 +895,26 @@ declared in the workflows.</p>
 <tbody>
 <tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_qnx.yml">build_and_test_qnx.yml</a></p></td>
 <td><p>Builds the QNX x86_64 IFS and runs the platform integration tests on QEMU;
-builds the QNX aarch64 IFS.</p></td>
-<td><p><strong>yes</strong></p></td>
+builds the QNX aarch64 IFS. Called by the unified pipeline; runs on its own only
+for pull requests from forks and Dependabot (<code class="docutils literal notranslate"><span class="pre">pull_request_target</span></code>), which get
+no QNX secrets in the pipeline.</p></td>
+<td><p>via the pipeline</p></td>
 <td><p>none (graph-wide)</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_autosd.yml">build_and_test_autosd.yml</a></p></td>
 <td><p>Builds the AutoSD bootc OCI images (<code class="docutils literal notranslate"><span class="pre">//images/autosd:bootc_qemu</span></code>,
 x86_64 and aarch64), switches an eclipse-autosd QEMU image to them with
 <code class="docutils literal notranslate"><span class="pre">bootc</span> <span class="pre">switch</span></code> and runs the showcases in it. On <code class="docutils literal notranslate"><span class="pre">release</span></code> events it
-also packages the AutoSD release archives.</p></td>
-<td><p><strong>yes</strong></p></td>
+also packages the AutoSD release archives. Called by the unified pipeline; runs
+on its own only for releases.</p></td>
+<td><p>via the pipeline</p></td>
 <td><p>none (graph-wide)</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_ebclfsa.yml">build_and_test_ebclfsa.yml</a></p></td>
-<td><p>Builds the EBcLfSA image and runs the high-integrity safety tests.</p></td>
-<td><p><strong>yes</strong></p></td>
+<td><p>Builds the EBcLfSA image and runs the high-integrity safety tests. Called by the
+unified pipeline; runs on its own only for releases.</p></td>
+<td><p>via the pipeline</p></td>
 <td><p>none (graph-wide)</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/known_good_correct.yml">known_good_correct.yml</a></p></td>
-<td><p>Fails if the generated Bazel fragments drift from <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code>.</p></td>
-<td><p><strong>yes</strong></p></td>
-<td><p>commit step 1.2 output</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/bzlmod-lock.yml">bzlmod-lock.yml</a></p></td>
-<td><p>Verifies <code class="docutils literal notranslate"><span class="pre">MODULE.bazel.lock</span></code> is consistent with the module graph.</p></td>
-<td><p><strong>yes</strong></p></td>
-<td><p>update lockfile if it fails</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/format.yml">format.yml</a></p></td>
-<td><p>Runs the code-formatting checks.</p></td>
-<td><p><strong>yes</strong></p></td>
-<td><p>run the format targets</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/copyright.yml">copyright.yml</a></p></td>
-<td><p>Checks the copyright headers of this repository’s files.</p></td>
-<td><p><strong>yes</strong></p></td>
-<td><p>add the header to new files</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/pr_description.yml">pr_description.yml</a></p></td>
 <td><p>Checks the pull request title (Conventional Commits) and description.</p></td>
@@ -601,51 +948,357 @@ lint jobs of the modules listed in <code class="docutils literal notranslate"><s
 <td><p>none</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_linux.yml">build_and_test_linux.yml</a></p></td>
-<td><p>Builds the Linux x86_64 image and product SBOM and runs the unit tests of
-<code class="docutils literal notranslate"><span class="pre">deploy/</span></code>; the Linux platform integration tests run in <code class="docutils literal notranslate"><span class="pre">test_and_docs.yml</span></code>.</p></td>
+<td><p>Builds the Linux x86_64 image and product SBOM, runs the unit tests of
+<code class="docutils literal notranslate"><span class="pre">deploy/</span></code> and attaches the SBOM to releases. Runs only for releases and manual
+runs until rollout stage D; the unified pipeline does the same in its
+integration-test job.</p></td>
 <td><p>no</p></td>
 <td><p>none (graph-wide)</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_linux_target.yml">build_and_test_linux_target.yml</a></p></td>
 <td><p>Builds the Linux x86_64 and aarch64 release archives, runs the showcases from them on
-stock Ubuntu and Debian containers and attaches them to releases.</p></td>
-<td><p>no</p></td>
+stock Ubuntu and Debian containers and attaches them to releases. Called by the
+unified pipeline; runs on its own only for releases and manual runs.</p></td>
+<td><p>via the pipeline</p></td>
 <td><p>none (graph-wide)</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/internal_tests.yml">internal_tests.yml</a></p></td>
-<td><p>Runs the integration tooling tests (<code class="docutils literal notranslate"><span class="pre">//scripts/tooling:tooling_tests</span></code>).</p></td>
-<td><p>no</p></td>
-<td><p>only if you change scripts</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/docs_check.yml">docs_check.yml</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/docs_check.yml">docs_check.yml</a></p></td>
 <td><p>Fast documentation build with the shared <code class="docutils literal notranslate"><span class="pre">cicd-workflows</span></code> docs workflow,
 to surface warnings early; publishes nothing.</p></td>
 <td><p>no</p></td>
 <td><p>fix docs warnings</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/daily.yml">daily.yml</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/daily.yml">daily.yml</a></p></td>
 <td><p>Scheduled maintenance from <code class="docutils literal notranslate"><span class="pre">cicd-workflows</span></code> (e.g. stale pull requests).</p></td>
 <td><p>no</p></td>
 <td><p>none</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/drive_replay_preview.yml">drive_replay_preview.yml</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/drive_replay_preview.yml">drive_replay_preview.yml</a></p></td>
 <td><p>Temporary preview of the drive replay showcase.</p></td>
 <td><p>no</p></td>
 <td><p>none</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/test_integration.yml">test_integration.yml</a> /
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/reusable_smoke-test.yml">reusable_smoke-test.yml</a> /
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/reusable_integration-build.yml">reusable_integration-build.yml</a></p></td>
-<td><p>Smoke-test / reusable build of the latest module <code class="docutils literal notranslate"><span class="pre">main</span></code> branches.</p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/on_repo_change.yml">on_repo_change.yml</a> /
+<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/unified_workflow.yml">unified_workflow.yml</a></p></td>
+<td><p>Unified pipeline for pull requests, the merge queue, <code class="docutils literal notranslate"><span class="pre">main</span></code> and releases (check
+<code class="docutils literal notranslate"><span class="pre">Pipeline</span> <span class="pre">/</span> <span class="pre">CI</span> <span class="pre">status</span></code>). It alone runs the formatting, copyright and Bzlmod lockfile
+checks (<code class="docutils literal notranslate"><span class="pre">Common</span> <span class="pre">checks</span></code>), the <code class="docutils literal notranslate"><span class="pre">known_good.json</span></code> consistency check and the
+integration tooling tests (<code class="docutils literal notranslate"><span class="pre">//:internal_tests</span></code>), and calls the build workflows above.</p></td>
+<td><p>not yet</p></td>
+<td><p>fix the format, copyright header, lockfile or generated files if they fail</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/on_schedule.yml">on_schedule.yml</a></p></td>
+<td><p>Manual run of the unified pipeline, by default against the latest module <code class="docutils literal notranslate"><span class="pre">main</span></code> branches.
+The nightly schedule is currently deactivated.</p></td>
+<td><p>no</p></td>
+<td><p>none</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/docs_publish.yml">docs_publish.yml</a></p></td>
+<td><p>Deploys the documentation built by a successful unified pipeline run to GitHub Pages,
+including previews of fork pull requests (see <a class="reference internal" href="#documentation-publishing">Documentation publishing</a>).
+Switched off until the unified pipeline is the required check.</p></td>
 <td><p>no</p></td>
 <td><p>none</p></td>
 </tr>
 </tbody>
 </table>
 </div>
+<section id="unified-ci-pipeline">
+<span id="id2"></span><h3><span class="section-number">10.1.1. </span>Unified CI pipeline<a class="headerlink" href="#unified-ci-pipeline" title="Link to this heading">#</a></h3>
+<p>All CI runs through one reusable pipeline, <code class="docutils literal notranslate"><span class="pre">.github/workflows/unified_workflow.yml</span></code>.
+It has no event triggers of its own (<code class="docutils literal notranslate"><span class="pre">workflow_call</span></code> only) and is called by two
+thin callers:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 14.0%" />
+<col style="width: 26.0%" />
+<col style="width: 14.0%" />
+<col style="width: 14.0%" />
+<col style="width: 32.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Caller</p></th>
+<th class="head"><p>Event</p></th>
+<th class="head"><p>Test level</p></th>
+<th class="head"><p>known_good</p></th>
+<th class="head"><p>Publishing</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">on_repo_change.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pull_request</span></code> (same repo and forks)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pr</span></code></p></td>
+<td><p>pinned</p></td>
+<td><p>documentation preview under <code class="docutils literal notranslate"><span class="pre">pr-&lt;number&gt;/</span></code> (by <code class="docutils literal notranslate"><span class="pre">docs_publish.yml</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">on_repo_change.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">merge_group</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">merge</span></code></p></td>
+<td><p>pinned</p></td>
+<td><p>none</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">on_repo_change.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">push</span></code> to <code class="docutils literal notranslate"><span class="pre">main</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">merge</span></code></p></td>
+<td><p>pinned</p></td>
+<td><p>documentation under <code class="docutils literal notranslate"><span class="pre">main/</span></code> (by <code class="docutils literal notranslate"><span class="pre">docs_publish.yml</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">on_repo_change.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">release</span></code> created</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">full_clean</span></code></p></td>
+<td><p>pinned</p></td>
+<td><p>release assets; documentation under <code class="docutils literal notranslate"><span class="pre">&lt;tag&gt;/</span></code> (by <code class="docutils literal notranslate"><span class="pre">docs_publish.yml</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">on_schedule.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">schedule</span></code> (02:30 UTC, currently deactivated)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">merge</span></code></p></td>
+<td><p>latest</p></td>
+<td><p>none</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">on_schedule.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">workflow_dispatch</span></code></p></td>
+<td><p>choice, default <code class="docutils literal notranslate"><span class="pre">merge</span></code></p></td>
+<td><p>choice, default latest</p></td>
+<td><p>none</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="test-levels">
+<h4><span class="section-number">10.1.1.1. </span>Test levels<a class="headerlink" href="#test-levels" title="Link to this heading">#</a></h4>
+<p>The levels are cumulative: <code class="docutils literal notranslate"><span class="pre">pr</span></code> &lt; <code class="docutils literal notranslate"><span class="pre">merge</span></code> &lt; <code class="docutils literal notranslate"><span class="pre">full_clean</span></code>.</p>
+<ul class="simple">
+<li><p><strong>pr</strong>: fast checks (common checks for format, copyright and the Bzlmod lockfile,
+internal tooling tests, known_good consistency), module unit/coverage tests and module
+static analysis (CodeQL, lint), Linux FIT/PIT and module integration tests, Linux image
+and SBOM, Linux release archives on stock distributions, EB corbos Linux and AutoSD,
+documentation build.</p></li>
+<li><p><strong>merge</strong>: <code class="docutils literal notranslate"><span class="pre">pr</span></code> with QNX mandatory, for the merge-queue candidate, <code class="docutils literal notranslate"><span class="pre">main</span></code> and
+scheduled or manual runs. Test results may come from the Bazel cache.</p></li>
+<li><p><strong>full_clean</strong>: <code class="docutils literal notranslate"><span class="pre">merge</span></code> built and tested from scratch, for releases. Disk caches are neither
+restored nor saved in any job. Every <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">test</span></code> call additionally gets
+<code class="docutils literal notranslate"><span class="pre">--nocache_test_results</span></code> on its command line (the Linux, QNX and integration-test
+jobs, <code class="docutils literal notranslate"><span class="pre">scripts/module_tests.py</span> <span class="pre">run</span> <span class="pre">--nocache-test-results</span></code> and
+<code class="docutils literal notranslate"><span class="pre">scripts/quality_runners.py</span></code> without <code class="docutils literal notranslate"><span class="pre">--trust-cache</span></code>). The AutoSD, EB corbos Linux
+and Linux release-archive jobs only build with Bazel and test outside of it, so for
+them the disabled disk cache is what makes the run clean. All jobs run on
+GitHub-hosted runners, so no output base survives from an earlier run.</p></li>
+</ul>
+<p>The QNX x86_64 image and PIT and the QNX aarch64 image run whenever the QNX secrets
+(<code class="docutils literal notranslate"><span class="pre">SCORE_QNX_LICENSE</span></code>, <code class="docutils literal notranslate"><span class="pre">SCORE_QNX_USER</span></code>, <code class="docutils literal notranslate"><span class="pre">SCORE_QNX_PASSWORD</span></code>,
+<code class="docutils literal notranslate"><span class="pre">SCORE_BOT_QNX_PKG_PAT</span></code>) are available to the run. Pull requests from branches of
+this repository therefore build QNX; fork and Dependabot pull requests, which GitHub
+gives no secrets, skip it. From the <code class="docutils literal notranslate"><span class="pre">merge</span></code> level up, missing secrets fail the run
+in <code class="docutils literal notranslate"><span class="pre">eclipse-score/reference_integration</span></code> instead of silently dropping QNX.</p>
+<p>For <code class="docutils literal notranslate"><span class="pre">pull_request</span></code>, <code class="docutils literal notranslate"><span class="pre">merge_group</span></code>, <code class="docutils literal notranslate"><span class="pre">push</span></code> and <code class="docutils literal notranslate"><span class="pre">release</span></code> the <code class="docutils literal notranslate"><span class="pre">prepare</span></code> job
+derives the level from the event and ignores all workflow inputs. Inputs are honored
+for <code class="docutils literal notranslate"><span class="pre">schedule</span></code> and <code class="docutils literal notranslate"><span class="pre">workflow_dispatch</span></code> only. This guards against inputs, not
+against edits: for <code class="docutils literal notranslate"><span class="pre">pull_request</span></code> and <code class="docutils literal notranslate"><span class="pre">merge_group</span></code> the pipeline itself comes from
+the candidate commit, so a change can modify it like any other file. That grants
+nothing extra, because fork pull requests run with a read-only token and without
+secrets, and branch authors already have write access.</p>
+</section>
+<section id="pipeline-stages">
+<h4><span class="section-number">10.1.1.2. </span>Pipeline stages<a class="headerlink" href="#pipeline-stages" title="Link to this heading">#</a></h4>
+<pre  class="mermaid">
+        flowchart TB
+    Trigger([&quot;Pull request · Merge queue · Push to main · Release · Nightly · Manual&quot;])
+    Trigger --&gt; Prepare[&quot;prepare&lt;br/&gt;Derive test level, known_good mode,&lt;br/&gt;QNX and release publishing&quot;]
+
+    subgraph Fast[&quot;Fast checks (parallel)&quot;]
+        direction LR
+        Common[&quot;Common checks&lt;br/&gt;(format, copyright,&lt;br/&gt;Bzlmod lockfile)&quot;]
+        Internal[&quot;Internal tooling tests&quot;]
+        KnownGood[&quot;known_good consistency&quot;]
+    end
+
+    Prepare --&gt; Fast
+    Fast --&gt; Gate[&quot;gate&lt;br/&gt;All fast checks passed&quot;]
+    Gate --&gt; Resolve[&quot;resolve&lt;br/&gt;Resolve the module graph once&lt;br/&gt;(pinned · latest · override)&quot;]
+
+    subgraph Intensive[&quot;Builds and tests (parallel)&quot;]
+        direction LR
+        Modules[&quot;Module tests&quot;]
+        Integration[&quot;Linux image, FIT, PIT,&lt;br/&gt;module integration tests,&lt;br/&gt;unit tests and SBOM&quot;]
+        Target[&quot;Linux release&lt;br/&gt;archives&quot;]
+        Ebclfsa[&quot;EB corbos Linux&quot;]
+        AutoSD[&quot;AutoSD&quot;]
+        Qnx[&quot;QNX&lt;br/&gt;(if secrets available)&quot;]
+    end
+
+    Resolve --&gt; Intensive
+    Intensive --&gt; Docs[&quot;docs&lt;br/&gt;Build documentation from&lt;br/&gt;test reports and coverage&quot;]
+    Docs --&gt; Publish[&quot;release-publish&lt;br/&gt;(releases, only when permitted)&quot;]
+    Publish --&gt; Status[&quot;CI status&lt;br/&gt;Fail on any failed, cancelled&lt;br/&gt;or unexpectedly skipped job&quot;]
+    Status -. &quot;workflow_run&quot; .-&gt; DocsPublish[&quot;docs_publish.yml (separate workflow)&lt;br/&gt;Deploy the documentation&quot;]
+    </pre><ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">prepare</span></code> (<code class="docutils literal notranslate"><span class="pre">scripts/prepare_pipeline.py</span></code>) derives the level, the known_good
+mode, whether QNX runs and whether to publish release assets. Every
+job builds <code class="docutils literal notranslate"><span class="pre">github.sha</span></code>: the PR merge commit, the merge-queue head or the pushed
+commit.</p></li>
+<li><p>Fast checks run in parallel on the committed candidate. The <code class="docutils literal notranslate"><span class="pre">gate</span></code> job requires
+all of them. The common checks and the internal tooling tests call the shared
+<code class="docutils literal notranslate"><span class="pre">on-pr.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">bazel.yml</span></code> workflows of
+<a class="reference external" href="https://github.com/eclipse-score/cicd-workflows">eclipse-score/cicd-workflows</a>;
+the common checks run formatting, copyright and the Bzlmod lockfile checks one
+after another in a single job.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">resolve</span></code> resolves the module graph once: <code class="docutils literal notranslate"><span class="pre">pinned</span></code> uses the committed files,
+<code class="docutils literal notranslate"><span class="pre">latest</span></code> the module <code class="docutils literal notranslate"><span class="pre">main</span></code> branches (<code class="docutils literal notranslate"><span class="pre">scripts/known_good/update_module_latest.py</span></code>),
+<code class="docutils literal notranslate"><span class="pre">override</span></code> one module (<code class="docutils literal notranslate"><span class="pre">scripts/known_good/override_known_good_repo.py</span></code>). It
+regenerates the Bazel fragments and the lockfile and uploads them as the
+<code class="docutils literal notranslate"><span class="pre">resolved-inputs</span></code> artifact. Every later job restores it before setting up Bazel
+and builds with <code class="docutils literal notranslate"><span class="pre">--lockfile_mode=error</span></code>.</p></li>
+<li><p>The execution leaves (<code class="docutils literal notranslate"><span class="pre">build_and_test_*.yml</span></code>, <code class="docutils literal notranslate"><span class="pre">module_tests.yml</span></code>) and the Linux
+FIT/PIT/module-integration-test job run in parallel, QNX only when its secrets are
+available (see above).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">docs</span></code> builds the documentation from the uploaded test reports.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">release-publish</span></code> runs for <code class="docutils literal notranslate"><span class="pre">release</span></code> only, only in
+<code class="docutils literal notranslate"><span class="pre">eclipse-score/reference_integration</span></code> and only from artifacts of the same run. It
+checks the downloaded assets against an explicit list (Linux, EB corbos Linux and
+AutoSD packages, the AutoSD images, the test-report ZIP, the build tools SBOM and the
+product SBOM): a missing or unexpected asset fails the job. The product SBOM
+<code class="docutils literal notranslate"><span class="pre">sbom.spdx.json</span></code> is never replaced once attached, because consumers pin its sha256.
+It is switched off as long as <code class="docutils literal notranslate"><span class="pre">PUBLISHING_ENABLED</span></code> in <code class="docutils literal notranslate"><span class="pre">unified_workflow.yml</span></code> is
+<code class="docutils literal notranslate"><span class="pre">'false'</span></code> (see <a class="reference internal" href="#migration-status">Migration status</a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CI</span> <span class="pre">status</span></code> (check name <code class="docutils literal notranslate"><span class="pre">Pipeline</span> <span class="pre">/</span> <span class="pre">CI</span> <span class="pre">status</span></code>) needs every other job and fails
+the run if any of them failed or was cancelled, or was skipped without being one of
+the intentional skips listed in the job (QNX without secrets, <code class="docutils literal notranslate"><span class="pre">release-publish</span></code>
+outside releases). <code class="docutils literal notranslate"><span class="pre">//scripts:prepare_pipeline_tests</span></code> checks that it needs every job.</p></li>
+</ol>
+<p>The pipeline deploys no documentation itself; see <a class="reference internal" href="#documentation-publishing">Documentation publishing</a>.</p>
+</section>
+<section id="documentation-publishing">
+<h4><span class="section-number">10.1.1.3. </span>Documentation publishing<a class="headerlink" href="#documentation-publishing" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">docs_publish.yml</span></code> runs on <code class="docutils literal notranslate"><span class="pre">workflow_run</span></code> after every completed run of
+<code class="docutils literal notranslate"><span class="pre">on_repo_change.yml</span></code> (workflow name <code class="docutils literal notranslate"><span class="pre">CI</span></code>) and deploys the <code class="docutils literal notranslate"><span class="pre">github-pages-&lt;sha&gt;</span></code>
+artifact of a successful run to the <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch and GitHub Pages:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pull_request</span></code>: <code class="docutils literal notranslate"><span class="pre">pr-&lt;number&gt;/</span></code>, plus a comment with the preview link on the pull
+request. This covers pull requests from branches of this repository, from forks and
+from Dependabot alike. The pull request is looked up by the run’s head commit, so a
+run that was overtaken by a newer push publishes nothing.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">push</span></code> to <code class="docutils literal notranslate"><span class="pre">main</span></code>: <code class="docutils literal notranslate"><span class="pre">main/</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">release</span></code>: <code class="docutils literal notranslate"><span class="pre">&lt;tag&gt;/</span></code>. The tag must still point at the commit of the CI run.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">merge_group</span></code>, and failed or cancelled runs: nothing.</p></li>
+</ul>
+<p>It runs from the default branch’s copy of the workflow with a write token, after the
+CI run and separate from it, and never checks out or runs code of the run’s commit: it
+only unpacks the static documentation archive, rejecting anything other than regular
+files and directories below <code class="docutils literal notranslate"><span class="pre">_build/</span></code>. That is what lets fork pull requests, whose
+own CI run has a read-only token, get a deployed preview without giving their code
+write access. GitHub triggers <code class="docutils literal notranslate"><span class="pre">workflow_run</span></code> only from the default branch, so a
+change to <code class="docutils literal notranslate"><span class="pre">docs_publish.yml</span></code> takes effect once it is merged. A failed deployment
+shows up as a failed run of <code class="docutils literal notranslate"><span class="pre">docs_publish.yml</span></code>; it is not part of <code class="docutils literal notranslate"><span class="pre">CI</span> <span class="pre">status</span></code>.</p>
+<p>Deployments share the <code class="docutils literal notranslate"><span class="pre">docs-publish</span></code> concurrency group with <code class="docutils literal notranslate"><span class="pre">test_and_docs.yml</span></code> and
+the daily maintenance workflow (<code class="docutils literal notranslate"><span class="pre">daily.yml</span></code>), which cleans up old documentation
+versions: all of them push to <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code>, so they run one at a time, and waiting
+deploys are queued instead of cancelled. <code class="docutils literal notranslate"><span class="pre">docs_publish.yml</span></code> has its own
+<code class="docutils literal notranslate"><span class="pre">PUBLISHING_ENABLED</span></code> switch, which must equal the one in <code class="docutils literal notranslate"><span class="pre">unified_workflow.yml</span></code>
+(<code class="docutils literal notranslate"><span class="pre">//scripts:prepare_pipeline_tests</span></code> checks that).</p>
+</section>
+<section id="artifacts">
+<h4><span class="section-number">10.1.1.4. </span>Artifacts<a class="headerlink" href="#artifacts" title="Link to this heading">#</a></h4>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 33.0%" />
+<col style="width: 33.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Artifact</p></th>
+<th class="head"><p>Producer</p></th>
+<th class="head"><p>Consumers</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">resolved-inputs</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">resolve</span></code></p></td>
+<td><p>every Bazel job</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">module-tests-&lt;module&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">module-codeql-&lt;module&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">module-lint-&lt;module&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">module_tests.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docs</span></code>, release ZIP</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test-reports-&lt;suite&gt;-&lt;platform&gt;</span></code></p></td>
+<td><p>Linux, QNX and integration-test jobs</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docs</span></code>, release ZIP</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test-reports-zip</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docs</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">release-publish</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">build-tools-sbom-&lt;sha&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">score-release-*</span></code>, AutoSD images</p></td>
+<td><p>build jobs</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">release-publish</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">github-pages-&lt;sha&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docs</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docs_publish.yml</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Test report artifacts keep the <code class="docutils literal notranslate"><span class="pre">bazel-testlogs/</span></code>-relative layout
+(<code class="docutils literal notranslate"><span class="pre">external/&lt;repo&gt;+/.../test.xml</span></code>), because the documentation’s source code linker
+and the release ZIP depend on it. Linux reports are the documentation evidence; QNX
+reports are kept in a separate artifact.</p>
+</section>
+<section id="caller-contract">
+<h4><span class="section-number">10.1.1.5. </span>Caller contract<a class="headerlink" href="#caller-contract" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">unified_workflow.yml</span></code> accepts the inputs <code class="docutils literal notranslate"><span class="pre">test_level</span></code>, <code class="docutils literal notranslate"><span class="pre">known_good_mode</span></code> and
+<code class="docutils literal notranslate"><span class="pre">module_override</span></code> (<code class="docutils literal notranslate"><span class="pre">&lt;module&gt;&#64;&lt;sha&gt;</span></code> or <code class="docutils literal notranslate"><span class="pre">&lt;module&gt;&#64;&lt;repo_url&gt;&#64;&lt;sha&gt;</span></code>);
+<code class="docutils literal notranslate"><span class="pre">on_repo_change.yml</span></code> passes no inputs. It declares no secrets, because both callers
+use <code class="docutils literal notranslate"><span class="pre">secrets:</span> <span class="pre">inherit</span></code>. It uses <code class="docutils literal notranslate"><span class="pre">SCORE_QNX_LICENSE</span></code>, <code class="docutils literal notranslate"><span class="pre">SCORE_QNX_USER</span></code>,
+<code class="docutils literal notranslate"><span class="pre">SCORE_QNX_PASSWORD</span></code>, <code class="docutils literal notranslate"><span class="pre">SCORE_BOT_QNX_PKG_PAT</span></code> and <code class="docutils literal notranslate"><span class="pre">UBUNTU_SNAPSHOT_MIRROR_URL</span></code>
+when they are available. Callers grant
+the maximum permissions, <code class="docutils literal notranslate"><span class="pre">contents:</span> <span class="pre">write</span></code> (for the release jobs). GitHub checks the
+permissions every nested job requests against that grant, even for jobs that are
+skipped. Every job in the pipeline declares its own minimum, and jobs that run
+candidate code get <code class="docutils literal notranslate"><span class="pre">contents:</span> <span class="pre">read</span></code>. Concurrency of a pipeline run is defined in the
+callers. The <code class="docutils literal notranslate"><span class="pre">build_and_test_*.yml</span></code> leaves keep a concurrency group for their
+standalone runs; when called, their group is unique per run.</p>
+</section>
+<section id="forks-and-the-merge-queue">
+<h4><span class="section-number">10.1.1.6. </span>Forks and the merge queue<a class="headerlink" href="#forks-and-the-merge-queue" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p>Fork pull requests run at the <code class="docutils literal notranslate"><span class="pre">pr</span></code> level with a read-only token and no secrets.
+They skip QNX, and module tests use the public Ubuntu snapshots instead of the
+<code class="docutils literal notranslate"><span class="pre">UBUNTU_SNAPSHOT_MIRROR_URL</span></code> mirror. Their documentation preview is deployed by
+<code class="docutils literal notranslate"><span class="pre">docs_publish.yml</span></code> after the run (see <a class="reference internal" href="#documentation-publishing">Documentation publishing</a>).</p></li>
+<li><p>The unified pipeline never runs under <code class="docutils literal notranslate"><span class="pre">pull_request_target</span></code>, so it never runs fork
+code with secrets. Pull requests from branches of this repository get the secrets, as
+their authors already have write access.</p></li>
+<li><p>QNX for fork and Dependabot pull requests therefore still comes from the standalone
+<code class="docutils literal notranslate"><span class="pre">pull_request_target</span></code> run of <code class="docutils literal notranslate"><span class="pre">build_and_test_qnx.yml</span></code>, whose jobs skip pull
+requests from branches of this repository (the pipeline builds QNX for those). This
+stays until a merge queue gives fork pull requests their first QNX run after review.
+<code class="docutils literal notranslate"><span class="pre">test_and_docs.yml</span></code> also keeps its <code class="docutils literal notranslate"><span class="pre">pull_request_target</span></code> trigger until
+documentation publishing moves over (see <a class="reference internal" href="#migration-status">Migration status</a>).</p></li>
+<li><p>Forks of this repository never publish, and GitHub disables scheduled workflows in
+forks.</p></li>
+</ul>
+</section>
+<section id="migration-status">
+<h4><span class="section-number">10.1.1.7. </span>Migration status<a class="headerlink" href="#migration-status" title="Link to this heading">#</a></h4>
+<p>The unified pipeline currently runs alongside the previous per-topic workflows as a
+non-required check and publishes nothing (<code class="docutils literal notranslate"><span class="pre">PUBLISHING_ENABLED:</span> <span class="pre">'false'</span></code> in both
+<code class="docutils literal notranslate"><span class="pre">unified_workflow.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">docs_publish.yml</span></code>), so the previous workflows remain the
+only ones that deploy documentation and upload release assets. The <code class="docutils literal notranslate"><span class="pre">build_and_test_*.yml</span></code>
+workflows already run through the pipeline for pull requests and pushes to <code class="docutils literal notranslate"><span class="pre">main</span></code>; on
+their own they only run for releases (and <code class="docutils literal notranslate"><span class="pre">build_and_test_qnx.yml</span></code> for fork and
+Dependabot pull requests, see <a class="reference internal" href="#forks-and-the-merge-queue">Forks and the merge queue</a>). Once the pipeline is
+required, their <code class="docutils literal notranslate"><span class="pre">release</span></code> triggers and the event triggers of <code class="docutils literal notranslate"><span class="pre">test_and_docs.yml</span></code> will
+be removed and both <code class="docutils literal notranslate"><span class="pre">PUBLISHING_ENABLED</span></code> switches set to <code class="docutils literal notranslate"><span class="pre">'true'</span></code> in the same change.</p>
+<p>Already replaced by the unified pipeline and removed: <code class="docutils literal notranslate"><span class="pre">format.yml</span></code>, <code class="docutils literal notranslate"><span class="pre">copyright.yml</span></code>
+and <code class="docutils literal notranslate"><span class="pre">bzlmod-lock.yml</span></code> (<code class="docutils literal notranslate"><span class="pre">Common</span> <span class="pre">checks</span></code>), <code class="docutils literal notranslate"><span class="pre">known_good_correct.yml</span></code>
+(<code class="docutils literal notranslate"><span class="pre">known_good.json</span> <span class="pre">matches</span> <span class="pre">Bazel</span></code>), <code class="docutils literal notranslate"><span class="pre">internal_tests.yml</span></code> (<code class="docutils literal notranslate"><span class="pre">Internal</span> <span class="pre">tooling</span>
+<span class="pre">tests</span></code>), <code class="docutils literal notranslate"><span class="pre">reusable_smoke-test.yml</span></code>, <code class="docutils literal notranslate"><span class="pre">reusable_integration-build.yml</span></code> and
+<code class="docutils literal notranslate"><span class="pre">test_integration.yml</span></code>.</p>
+</section>
+</section>
 </section>
 <section id="reports">
-<span id="id2"></span><h2><span class="section-number">10.2. </span>Reports<a class="headerlink" href="#reports" title="Link to this heading">#</a></h2>
+<span id="id3"></span><h2><span class="section-number">10.2. </span>Reports<a class="headerlink" href="#reports" title="Link to this heading">#</a></h2>
 <p>The consolidated outputs published by the integration. They are built by
 <code class="docutils literal notranslate"><span class="pre">test_and_docs.yml</span></code> and rendered into the documentation site.</p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -751,7 +1404,19 @@ the detailed HTML report per module is in its <code class="docutils literal notr
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ci-checks">10.1. CI checks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ci-checks">10.1. CI checks</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#unified-ci-pipeline">10.1.1. Unified CI pipeline</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#test-levels">10.1.1.1. Test levels</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pipeline-stages">10.1.1.2. Pipeline stages</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation-publishing">10.1.1.3. Documentation publishing</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#artifacts">10.1.1.4. Artifacts</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#caller-contract">10.1.1.5. Caller contract</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#forks-and-the-merge-queue">10.1.1.6. Forks and the merge queue</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#migration-status">10.1.1.7. Migration status</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reports">10.2. Reports</a></li>
 </ul>
   </nav></div>

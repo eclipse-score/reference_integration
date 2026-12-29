@@ -580,19 +580,15 @@ module; do not rely on it for a new module. Its SARIF
 (<code class="docutils literal notranslate"><span class="pre">codeql-sarif-results</span></code>) and HTML report (<code class="docutils literal notranslate"><span class="pre">codeql-html-report</span></code>) are
 artifacts of the workflow run; the SARIF is also uploaded to GitHub code
 scanning.</p></li>
-<li><p><strong>Formatting checks</strong> (all languages) —
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/format.yml">format.yml</a> runs the shared S-CORE
-formatter (a reusable workflow from
-<a class="reference external" href="https://github.com/eclipse-score/cicd-workflows">cicd-workflows</a>) on the
-files of this repository, e.g. your showcase and tests, and fails if any file
-is not formatted.</p></li>
-<li><p><strong>Copyright check</strong> —
-<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/copyright.yml">copyright.yml</a>
-runs <code class="docutils literal notranslate"><span class="pre">cr_checker</span></code> from <code class="docutils literal notranslate"><span class="pre">score_tooling</span></code> and fails on files of this
-repository without a copyright header.</p></li>
+<li><p><strong>Formatting and copyright checks</strong> — the <code class="docutils literal notranslate"><span class="pre">Common</span> <span class="pre">checks</span></code> job of the unified CI
+pipeline (<a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/unified_workflow.yml">unified_workflow.yml</a>,
+a reusable workflow from <a class="reference external" href="https://github.com/eclipse-score/cicd-workflows">cicd-workflows</a>)
+runs the shared S-CORE formatter (<code class="docutils literal notranslate"><span class="pre">//:format.check</span></code>) on the files of this repository,
+e.g. your showcase and tests, and the pre-commit hooks, among them <code class="docutils literal notranslate"><span class="pre">cr_checker</span></code> from
+<code class="docutils literal notranslate"><span class="pre">score_tooling</span></code>. It fails if a file is not formatted or has no copyright header.</p></li>
 </ul>
-<p>The formatting and copyright checks pass or fail directly on the workflow run,
-with the offending files shown in the job log.</p>
+<p>These checks pass or fail directly on the pipeline run, with the offending files shown
+in the job log.</p>
 </section>
 </section>
 
