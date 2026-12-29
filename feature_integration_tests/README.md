@@ -2,7 +2,7 @@
 
 This directory contains Feature Integration Tests for the S-CORE project. It includes Python test cases that orchestrate test scenarios implemented in Rust and C++ to validate that features work together correctly.
 
-Feature Integration Tests (FIT) answer **"does the feature behave correctly?"**: white-box tests against the module APIs, currently on the Linux host only. They check specific behaviour in depth and verify feature requirements. Whether the integrated platform runs on the real images is checked by the Platform Integration Tests in [`platform_integration_tests/`](../platform_integration_tests); see [Step 6 of the integration process](../docs/integration_process/step_6_integration_tests.rst).
+Feature Integration Tests (FIT) answer **"does the feature behave correctly?"**: white-box tests against the module APIs, on the Linux host and on the QNX aarch64 image in QEMU. They check specific behaviour in depth and verify feature requirements. Whether the integrated platform runs on the real images is checked by the Platform Integration Tests in [`platform_integration_tests/`](../platform_integration_tests); see [Step 6 of the integration process](../docs/integration_process/step_6_integration_tests.rst).
 
 ## Structure
 
@@ -15,7 +15,7 @@ Feature Integration Tests (FIT) answer **"does the feature behave correctly?"**:
 - `test_scenarios/` — Test scenario implementations
   - `rust/` — Rust-based test scenarios
   - `cpp/` — C++-based test scenarios
-- `configs/` — Configuration files for ITF execution (DLT, QEMU bridge, etc.), used by the platform integration tests
+- `configs/` — Configuration files for ITF execution (DLT, QEMU bridge, etc.), used by the platform integration tests and by the FITs on QNX
 
 ## Running Tests
 
@@ -33,6 +33,14 @@ To run specific test suites:
 bazel test //feature_integration_tests/test_cases:fit_rust
 bazel test --config=linux-x86_64 //feature_integration_tests/test_cases:fit_cpp
 ```
+
+To run them on the QNX aarch64 image in QEMU (prerequisites: see [Build and run showcases on QNX aarch64](../README.md#build-and-run-showcases-on-qnx-aarch64)):
+
+```sh
+bazel test --config=itf-qnx-aarch64 //feature_integration_tests/test_cases:fit_qnx
+```
+
+Pytest runs on the host. `FitScenario` runs the scenario executable on the image and copies the content of `temp_dir` there and back, so a scenario must take its file paths from `temp_dir`.
 
 ## Quick try
 

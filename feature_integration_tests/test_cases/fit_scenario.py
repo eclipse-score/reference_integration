@@ -10,6 +10,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
+import shlex
 import shutil
 from pathlib import Path
 from typing import Generator
@@ -85,16 +86,61 @@ class FitScenario(Scenario):
         self,
         command: list[str],
         execution_timeout: float,
+        request: pytest.FixtureRequest,
         *args,
         **kwargs,
     ) -> ScenarioResult:
-        result = self._run_command(command, execution_timeout, args, kwargs)
+        if request.config.pluginmanager.hasplugin("score.itf.plugins.qemu"):
+            result = self._run_on_target(request, command, execution_timeout)
+        else:
+            result = self._run_command(command, execution_timeout, args, kwargs)
         success = result.return_code == ResultCode.SUCCESS and not result.hang
         if self.expect_command_failure() and success:
             raise RuntimeError(f"Command execution succeeded unexpectedly: {result=}")
         if not self.expect_command_failure() and not success:
             raise RuntimeError(f"Command execution failed unexpectedly: {result=}")
         return result
+
+    def _run_on_target(
+        self, request: pytest.FixtureRequest, command: list[str], execution_timeout: float
+    ) -> ScenarioResult:
+        """
+        Execute test scenario executable on the ITF target.
+        The content of 'temp_dir' is copied to the target before the run and back after it.
+
+        Parameters
+        ----------
+        request : FixtureRequest
+            Test request built-in fixture.
+        command : list[str]
+            Command to invoke, with host paths.
+        execution_timeout : float
+            Test execution timeout in seconds.
+        """
+        target = request.getfixturevalue("target")
+        # The executables do not fit on the RAM disk behind /data. /tmp is shared memory, which has no directories.
+        executable = f"/tmp/{Path(command[0]).name}"
+        remote_command = shlex.join([executable, *command[1:]])
+        temp_dir = request.getfixturevalue("temp_dir") if "temp_dir" in request.fixturenames else None
+
+        with target.ssh() as ssh, target.sftp(ssh) as sftp:
+            if not sftp.exists(executable):
+                sftp.upload(command[0], executable)
+                assert ssh.execute_command(f"chmod +x {executable}") == 0
+            if temp_dir:
+                remote_dir = f"/data/{temp_dir.name}"
+                remote_command = remote_command.replace(str(temp_dir), remote_dir)
+                assert ssh.execute_command(f"mkdir -p {remote_dir}") == 0
+                sftp.upload_dir(temp_dir, remote_dir)
+
+            return_code, stdout, stderr = ssh.execute_command_output(remote_command, max_exec_time=execution_timeout)
+
+            if temp_dir:
+                sftp.download_dir(remote_dir, temp_dir)
+                assert ssh.execute_command(f"rm -rf {remote_dir}") == 0
+
+        # ITF returns -1 when the command exceeds its time limit.
+        return ScenarioResult("".join(stdout), "".join(stderr), return_code, hang=return_code == -1)
 
     @pytest.fixture(scope="class")
     def logs_target(self, target_path: Path, logs: LogContainer) -> LogContainer:

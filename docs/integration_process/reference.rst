@@ -50,10 +50,10 @@ declared in the workflows.
      - Gating
      - Your action
    * - `build_and_test_qnx.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_qnx.yml>`_
-     - Builds the QNX x86_64 and aarch64 IFS and runs the platform integration tests
-       on them in QEMU. Called by the unified pipeline; runs on its own only
-       for pull requests from forks and Dependabot (``pull_request_target``), which get
-       no QNX secrets in the pipeline.
+     - Builds the QNX x86_64 and aarch64 IFS and runs the platform integration tests on
+       them in QEMU, on aarch64 also the feature integration tests. Called by the
+       unified pipeline; runs on its own only for pull requests from forks and
+       Dependabot (``pull_request_target``), which get no QNX secrets in the pipeline.
      - via the pipeline
      - none (graph-wide)
    * - `build_and_test_autosd.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_autosd.yml>`_

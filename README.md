@@ -198,6 +198,9 @@ BOARD_HOST=<board> bazel test --config=itf-qnx-aarch64-board //platform_integrat
 # Run all FIT tests (Rust + C++)
 bazel test --config=linux-x86_64 //feature_integration_tests/test_cases:fit --test_output=streamed
 
+# Run all FIT on the QNX aarch64 image (QEMU)
+bazel test --config=itf-qnx-aarch64 //feature_integration_tests/test_cases:fit_qnx --test_output=streamed
+
 # Run only Rust scenarios listing
 bazel run //feature_integration_tests/test_scenarios/rust:rust_test_scenarios -- --list-scenarios
 ```

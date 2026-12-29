@@ -50,6 +50,10 @@ alias(
         "@platforms//cpu:aarch64": "//images/qnx_aarch64:image",
         "@platforms//cpu:x86_64": "//images/qnx_x86_64:image",
     }),
+    visibility = [
+        "//feature_integration_tests:__subpackages__",
+        "//platform_integration_tests:__subpackages__",
+    ],
 )
 
 alias(
@@ -58,6 +62,10 @@ alias(
         "@platforms//cpu:aarch64": "//feature_integration_tests/configs:qemu_bridge_config_aarch64.json",
         "@platforms//cpu:x86_64": "//feature_integration_tests/configs:qemu_bridge_config.json",
     }),
+    visibility = [
+        "//feature_integration_tests:__subpackages__",
+        "//platform_integration_tests:__subpackages__",
+    ],
 )
 
 py_library(
