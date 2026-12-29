@@ -21,11 +21,11 @@ py_itf_test(
                 "--docker-image-bootstrap=$(location //images/linux_x86_64:image_load)",
                 "--docker-image=score_showcases:latest",
             ],
-            "//platform_integration_tests:config_qnx_x86_64": [
-                "--qemu-config=$(location //feature_integration_tests/configs:qemu_bridge_config.json)",
-                "--qemu-image=$(location //images/qnx_x86_64:image)",
+            "//platform_integration_tests:config_qnx_qemu": [
+                "--qemu-config=$(location //platform_integration_tests:qemu_config)",
+                "--qemu-image=$(location //platform_integration_tests:qnx_image)",
             ],
-            "//platform_integration_tests:config_qnx_aarch64": [],
+            "//platform_integration_tests:config_qnx_board": [],
         },
         no_match_error = "Unsupported platform",
     ),
@@ -33,21 +33,21 @@ py_itf_test(
         "//platform_integration_tests:config_linux_x86_64": [
             "//images/linux_x86_64:image_load",
         ],
-        "//platform_integration_tests:config_qnx_x86_64": [
-            "//feature_integration_tests/configs:qemu_bridge_config.json",
-            "//images/qnx_x86_64:image",
+        "//platform_integration_tests:config_qnx_qemu": [
+            "//platform_integration_tests:qemu_config",
+            "//platform_integration_tests:qnx_image",
         ],
-        "//platform_integration_tests:config_qnx_aarch64": [],
+        "//platform_integration_tests:config_qnx_board": [],
     }),
     plugins = select(
         {
             "//platform_integration_tests:config_linux_x86_64": [
                 "@score_itf//score/itf/plugins:docker_plugin",
             ],
-            "//platform_integration_tests:config_qnx_x86_64": [
+            "//platform_integration_tests:config_qnx_qemu": [
                 "@score_itf//score/itf/plugins:qemu_plugin",
             ],
-            "//platform_integration_tests:config_qnx_aarch64": [
+            "//platform_integration_tests:config_qnx_board": [
                 "//runners/board_aarch64:board_plugin",
             ],
         },
@@ -66,7 +66,7 @@ py_itf_test(
     ],
     # The board runs ITF's native API through its target file. The other platforms use the legacy plugins above.
     target = select({
-        "//platform_integration_tests:config_qnx_aarch64": "//runners/board_aarch64",
+        "//platform_integration_tests:config_qnx_board": "//runners/board_aarch64",
         "//conditions:default": None,
     }),
     deps = [
@@ -87,13 +87,13 @@ py_itf_test(
                 "--docker-image-bootstrap=$(location //images/linux_x86_64:image_load)",
                 "--docker-image=score_showcases:latest",
             ],
-            "//platform_integration_tests:config_qnx_x86_64": [
-                "--dlt-config=$(location //feature_integration_tests/configs:dlt_config_qnx_x86_64.json)",
-                "--qemu-config=$(location //feature_integration_tests/configs:qemu_bridge_config.json)",
-                "--qemu-image=$(location //images/qnx_x86_64:image)",
+            "//platform_integration_tests:config_qnx_qemu": [
+                "--dlt-config=$(location //feature_integration_tests/configs:dlt_config_qnx_qemu.json)",
+                "--qemu-config=$(location //platform_integration_tests:qemu_config)",
+                "--qemu-image=$(location //platform_integration_tests:qnx_image)",
             ],
-            "//platform_integration_tests:config_qnx_aarch64": [
-                "--dlt-config=$(location //feature_integration_tests/configs:dlt_config_qnx_aarch64.json)",
+            "//platform_integration_tests:config_qnx_board": [
+                "--dlt-config=$(location //feature_integration_tests/configs:dlt_config_qnx_board.json)",
             ],
         },
         no_match_error = "Unsupported platform",
@@ -103,13 +103,13 @@ py_itf_test(
             "//feature_integration_tests/configs:dlt_config_x86_64.json",
             "//images/linux_x86_64:image_load",
         ],
-        "//platform_integration_tests:config_qnx_x86_64": [
-            "//feature_integration_tests/configs:dlt_config_qnx_x86_64.json",
-            "//feature_integration_tests/configs:qemu_bridge_config.json",
-            "//images/qnx_x86_64:image",
+        "//platform_integration_tests:config_qnx_qemu": [
+            "//feature_integration_tests/configs:dlt_config_qnx_qemu.json",
+            "//platform_integration_tests:qemu_config",
+            "//platform_integration_tests:qnx_image",
         ],
-        "//platform_integration_tests:config_qnx_aarch64": [
-            "//feature_integration_tests/configs:dlt_config_qnx_aarch64.json",
+        "//platform_integration_tests:config_qnx_board": [
+            "//feature_integration_tests/configs:dlt_config_qnx_board.json",
         ],
     }) + ["conftest.py"],
     plugins = select(
@@ -118,11 +118,11 @@ py_itf_test(
                 "@score_itf//score/itf/plugins:dlt_plugin",
                 "@score_itf//score/itf/plugins:docker_plugin",
             ],
-            "//platform_integration_tests:config_qnx_x86_64": [
+            "//platform_integration_tests:config_qnx_qemu": [
                 "@score_itf//score/itf/plugins:dlt_plugin",
                 "@score_itf//score/itf/plugins:qemu_plugin",
             ],
-            "//platform_integration_tests:config_qnx_aarch64": [
+            "//platform_integration_tests:config_qnx_board": [
                 "//runners/board_aarch64:board_plugin",
                 "@score_itf//score/itf/plugins:dlt_plugin",
             ],
@@ -138,7 +138,7 @@ py_itf_test(
     ],
     # The board runs ITF's native API through its target file. The other platforms use the legacy plugins above.
     target = select({
-        "//platform_integration_tests:config_qnx_aarch64": "//runners/board_aarch64",
+        "//platform_integration_tests:config_qnx_board": "//runners/board_aarch64",
         "//conditions:default": None,
     }),
     deps = [
@@ -158,13 +158,13 @@ py_itf_test(
                 "--docker-image-bootstrap=$(location //images/linux_x86_64:image_load)",
                 "--docker-image=score_showcases:latest",
             ],
-            "//platform_integration_tests:config_qnx_x86_64": [
-                "--dlt-config=$(location //feature_integration_tests/configs:dlt_config_qnx_x86_64.json)",
-                "--qemu-config=$(location //feature_integration_tests/configs:qemu_bridge_config.json)",
-                "--qemu-image=$(location //images/qnx_x86_64:image)",
+            "//platform_integration_tests:config_qnx_qemu": [
+                "--dlt-config=$(location //feature_integration_tests/configs:dlt_config_qnx_qemu.json)",
+                "--qemu-config=$(location //platform_integration_tests:qemu_config)",
+                "--qemu-image=$(location //platform_integration_tests:qnx_image)",
             ],
-            "//platform_integration_tests:config_qnx_aarch64": [
-                "--dlt-config=$(location //feature_integration_tests/configs:dlt_config_qnx_aarch64.json)",
+            "//platform_integration_tests:config_qnx_board": [
+                "--dlt-config=$(location //feature_integration_tests/configs:dlt_config_qnx_board.json)",
             ],
         },
         no_match_error = "Unsupported platform",
@@ -174,13 +174,13 @@ py_itf_test(
             "//feature_integration_tests/configs:dlt_config_x86_64.json",
             "//images/linux_x86_64:image_load",
         ],
-        "//platform_integration_tests:config_qnx_x86_64": [
-            "//feature_integration_tests/configs:dlt_config_qnx_x86_64.json",
-            "//feature_integration_tests/configs:qemu_bridge_config.json",
-            "//images/qnx_x86_64:image",
+        "//platform_integration_tests:config_qnx_qemu": [
+            "//feature_integration_tests/configs:dlt_config_qnx_qemu.json",
+            "//platform_integration_tests:qemu_config",
+            "//platform_integration_tests:qnx_image",
         ],
-        "//platform_integration_tests:config_qnx_aarch64": [
-            "//feature_integration_tests/configs:dlt_config_qnx_aarch64.json",
+        "//platform_integration_tests:config_qnx_board": [
+            "//feature_integration_tests/configs:dlt_config_qnx_board.json",
         ],
     }) + ["conftest.py"],
     plugins = select(
@@ -189,11 +189,11 @@ py_itf_test(
                 "@score_itf//score/itf/plugins:dlt_plugin",
                 "@score_itf//score/itf/plugins:docker_plugin",
             ],
-            "//platform_integration_tests:config_qnx_x86_64": [
+            "//platform_integration_tests:config_qnx_qemu": [
                 "@score_itf//score/itf/plugins:dlt_plugin",
                 "@score_itf//score/itf/plugins:qemu_plugin",
             ],
-            "//platform_integration_tests:config_qnx_aarch64": [
+            "//platform_integration_tests:config_qnx_board": [
                 "//runners/board_aarch64:board_plugin",
                 "@score_itf//score/itf/plugins:dlt_plugin",
             ],
@@ -209,7 +209,7 @@ py_itf_test(
     ],
     # The board runs ITF's native API through its target file. The other platforms use the legacy plugins above.
     target = select({
-        "//platform_integration_tests:config_qnx_aarch64": "//runners/board_aarch64",
+        "//platform_integration_tests:config_qnx_board": "//runners/board_aarch64",
         "//conditions:default": None,
     }),
 )

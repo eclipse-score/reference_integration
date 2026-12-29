@@ -57,7 +57,6 @@ per-platform CI check.
      - `images/qnx_aarch64 <https://github.com/eclipse-score/reference_integration/tree/main/images/qnx_aarch64>`_
      - QEMU (`runners/qemu_aarch64 <https://github.com/eclipse-score/reference_integration/tree/main/runners/qemu_aarch64>`_)
      - `build_and_test_qnx.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_qnx.yml>`_
-       (build only)
    * - Red Hat AutoSD
      - x86_64, aarch64
      - `images/autosd <https://github.com/eclipse-score/reference_integration/tree/main/images/autosd>`_

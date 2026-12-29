@@ -50,8 +50,8 @@ integration, see :ref:`module_integration_tests`.
      - Scenario binaries written in Rust/C++ against the module's public API,
        driven by pytest
    * - Where
-     - Linux x86_64 image (Docker) and QNX x86_64 image (QEMU), via ITF
-     - Linux host
+     - Linux x86_64 image (Docker) and QNX x86_64 and aarch64 images (QEMU), via ITF
+     - Linux host and QNX aarch64 image (QEMU), via ITF
    * - Verifies
      - Stakeholder requirements (``stkh_req__…``)
      - Feature requirements (``feat_req__…``)
@@ -60,7 +60,7 @@ integration, see :ref:`module_integration_tests`.
      - `feature_integration_tests/ <https://github.com/eclipse-score/reference_integration/tree/main/feature_integration_tests>`_
    * - Bazel target
      - ``//platform_integration_tests:pit``
-     - ``//feature_integration_tests/test_cases:fit``
+     - ``//feature_integration_tests/test_cases:fit`` (Linux) and ``:fit_qnx``
 
 Platform integration tests
 --------------------------
@@ -93,15 +93,16 @@ console output (``platform_integration_tests/platform_info``), files on the targ
 
 The PITs run for the Linux image in the integration-test job of
 `unified_workflow.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/unified_workflow.yml>`_
-and for the QNX image in
+and for the QNX images in
 `build_and_test_qnx.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_qnx.yml>`_:
 
 .. code-block:: bash
 
    # Linux x86_64 image (Docker)
    bazel test --config=linux-x86_64 //platform_integration_tests:pit
-   # QNX image, booted under QEMU
+   # QNX images, booted under QEMU
    bazel test --config=itf-qnx-x86_64 //platform_integration_tests:pit
+   bazel test --config=itf-qnx-aarch64 //platform_integration_tests:pit
    # QNX aarch64 board over SSH, see platform_integration_tests/README.md
    BOARD_HOST=<board> bazel test --config=itf-qnx-aarch64-board //platform_integration_tests:pit
 
@@ -112,11 +113,14 @@ Implement scenarios for your feature in Rust or C++ under
 ``feature_integration_tests/test_scenarios`` and the pytest cases that run them
 under ``feature_integration_tests/test_cases/tests/<feature>``. Each test links
 the feature requirement it verifies with ``add_test_properties``. The FITs run in
-the same job on the Linux host:
+the same jobs as the PITs, on the Linux host and on the QNX aarch64 image:
 
 .. code-block:: bash
 
+   # Linux host
    bazel test --config=linux-x86_64 //feature_integration_tests/test_cases:fit
+   # QNX aarch64 image, booted under QEMU
+   bazel test --config=itf-qnx-aarch64 //feature_integration_tests/test_cases:fit_qnx
 
 .. _module_integration_tests:
 
@@ -134,8 +138,8 @@ in ``known_good.json``:
        "integration_test_config": ["flaky_test_attempts=3"]
    }
 
-The same job runs them on the Linux host for every module that declares
-them:
+The integration-test job of ``unified_workflow.yml`` runs them on the Linux host for
+every module that declares them:
 
 .. code-block:: bash
 
@@ -150,6 +154,7 @@ step runs before the docs build.
 
 .. note::
 
-   **Planned consolidation.** The FITs and the module integration tests run only
-   on the Linux host and the PITs only on the Linux x86_64 and QNX x86_64 images.
+   **Planned consolidation.** The module integration tests run only on the Linux
+   host, the FITs only there and on the QNX aarch64 image, and the PITs only on the
+   Linux x86_64 and QNX images.
    They should run against **all target images**.

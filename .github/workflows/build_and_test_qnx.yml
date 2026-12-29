@@ -154,6 +154,8 @@ jobs:
     env:
       # Read access to eclipse-score/qnx_sdp_pkg for the QNX SDP release asset
       GH_TOKEN: ${{ secrets.SCORE_BOT_QNX_PKG_PAT }}
+      # full_clean: passed on the command line instead of touching ~/.bazelrc.
+      NOCACHE: ${{ inputs.fresh && '--nocache_test_results' || '' }}
     steps:
       - name: Clean disk space
         uses: eclipse-score/more-disk-space@beee38c3b4426a7c43fdfeb2495d1af812179c3e # v1.3.0
@@ -192,12 +194,33 @@ jobs:
           LICENSE_DIR="/opt/score_qnx/license"
           sudo mkdir -p "${LICENSE_DIR}"
           echo "${SCORE_QNX_LICENSE}" | base64 --decode | sudo tee "${LICENSE_DIR}/licenses" >/dev/null
+      - name: Install qemu
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system
       - name: Allow unprivileged user namespaces
         run: |
           sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0
       - name: Build with QNX toolchain
+        id: build
         run: |
           bazel build --lockfile_mode=error --config qnx-aarch64 //images/qnx_aarch64:image
+      # The runner has no KVM for aarch64, so QEMU emulates the CPU.
+      - name: Run platform integration tests
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          bazel test --lockfile_mode=error --config=itf-qnx-aarch64 ${NOCACHE} //platform_integration_tests:pit
+      - name: Run feature integration tests
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          bazel test --lockfile_mode=error --config=itf-qnx-aarch64 ${NOCACHE} //feature_integration_tests/test_cases:fit_qnx
+      - name: Upload test reports
+        # Not for pull_request_target: those runs check out the PR head, which may predate this
+        # local action.
+        if: always() && github.event_name != 'pull_request_target'
+        uses: ./.github/actions/collect-test-reports
+        with:
+          name: test-reports-pit-qnx-aarch64
       - name: Cleanup QNX license
         if: always()
         run: sudo rm -rf /opt/score_qnx

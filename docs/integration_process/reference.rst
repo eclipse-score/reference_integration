@@ -50,10 +50,10 @@ declared in the workflows.
      - Gating
      - Your action
    * - `build_and_test_qnx.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_qnx.yml>`_
-     - Builds the QNX x86_64 IFS and runs the platform integration tests on QEMU;
-       builds the QNX aarch64 IFS. Called by the unified pipeline; runs on its own only
-       for pull requests from forks and Dependabot (``pull_request_target``), which get
-       no QNX secrets in the pipeline.
+     - Builds the QNX x86_64 and aarch64 IFS and runs the platform integration tests on
+       them in QEMU, on aarch64 also the feature integration tests. Called by the
+       unified pipeline; runs on its own only for pull requests from forks and
+       Dependabot (``pull_request_target``), which get no QNX secrets in the pipeline.
      - via the pipeline
      - none (graph-wide)
    * - `build_and_test_autosd.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_autosd.yml>`_
@@ -196,7 +196,7 @@ The levels are cumulative: ``pr`` < ``merge`` < ``full_clean``.
   them the disabled disk cache is what makes the run clean. All jobs run on
   GitHub-hosted runners, so no output base survives from an earlier run.
 
-The QNX x86_64 image and PIT and the QNX aarch64 image run whenever the QNX secrets
+The QNX x86_64 and aarch64 images and their PIT run whenever the QNX secrets
 (``SCORE_QNX_LICENSE``, ``SCORE_QNX_USER``, ``SCORE_QNX_PASSWORD``,
 ``SCORE_BOT_QNX_PKG_PAT``) are available to the run. Pull requests from branches of
 this repository therefore build QNX; fork and Dependabot pull requests, which GitHub

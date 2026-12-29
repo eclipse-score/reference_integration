@@ -23,23 +23,48 @@ config_setting(
     ],
 )
 
+# QNX PITs boot the image of the target architecture in QEMU ...
 config_setting(
-    name = "config_qnx_x86_64",
+    name = "config_qnx_qemu",
     constraint_values = [
         "@platforms//os:qnx",
-        "@platforms//cpu:x86_64",
         "@score_bazel_platforms//runtime_es:posix",
     ],
 )
 
-# QNX aarch64 selects the board runner: a board that boots its own image (//runners/board_aarch64).
-# The PITs have no other runner for QNX aarch64.
+# ... unless --config=itf-qnx-aarch64-board selects a board that boots its own image (//runners/board_aarch64).
+# Bazel prefers this setting over config_qnx_qemu because it is the more specific one.
 config_setting(
-    name = "config_qnx_aarch64",
+    name = "config_qnx_board",
     constraint_values = [
         "@platforms//os:qnx",
         "@platforms//cpu:aarch64",
         "@score_bazel_platforms//runtime_es:posix",
+    ],
+    define_values = {"pit_runner": "board"},
+)
+
+alias(
+    name = "qnx_image",
+    actual = select({
+        "@platforms//cpu:aarch64": "//images/qnx_aarch64:image",
+        "@platforms//cpu:x86_64": "//images/qnx_x86_64:image",
+    }),
+    visibility = [
+        "//feature_integration_tests:__subpackages__",
+        "//platform_integration_tests:__subpackages__",
+    ],
+)
+
+alias(
+    name = "qemu_config",
+    actual = select({
+        "@platforms//cpu:aarch64": "//feature_integration_tests/configs:qemu_bridge_config_aarch64.json",
+        "@platforms//cpu:x86_64": "//feature_integration_tests/configs:qemu_bridge_config.json",
+    }),
+    visibility = [
+        "//feature_integration_tests:__subpackages__",
+        "//platform_integration_tests:__subpackages__",
     ],
 )
 
