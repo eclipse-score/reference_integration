@@ -72,12 +72,6 @@ declared in the workflows.
      - Checks the pull request title (Conventional Commits) and description.
      - **yes**
      - fix title or description
-   * - `codeql-multiple-repo-scan.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/codeql-multiple-repo-scan.yml>`_
-     - *Legacy:* multi-repository CodeQL MISRA C++ scan without a build across
-       all repositories pinned in ``known_good.json``; superseded by the
-       per-module CodeQL jobs of ``module_tests.yml``.
-     - **yes**
-     - none
    * - `module_tests.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/module_tests.yml>`_
      - One job per ``target_sw`` module: its own unit tests (and coverage)
        against the integration's dependency set (Step 3), plus the CodeQL and
@@ -396,8 +390,9 @@ Already replaced by the unified pipeline and removed: ``format.yml``, ``copyrigh
 and ``bzlmod-lock.yml`` (``Common checks``), ``known_good_correct.yml``
 (``known_good.json matches Bazel``), ``internal_tests.yml`` (``Internal tooling
 tests``), ``reusable_smoke-test.yml``, ``reusable_integration-build.yml``,
-``test_integration.yml``, ``test_and_docs.yml`` (``Code Quality & Documentation``) and
-``build_and_test_linux.yml``.
+``test_integration.yml``, ``test_and_docs.yml`` (``Code Quality & Documentation``),
+``build_and_test_linux.yml`` and ``codeql-multiple-repo-scan.yml`` (``CodeQL - Multi-Repo
+Source Scan``, replaced by the per-module CodeQL jobs).
 
 .. _reports:
 

@@ -64,25 +64,6 @@ py_binary(
     deps = [":cli"],
 )
 
-# Workflow scripts as executables
-py_binary(
-    name = "checkout_repos",
-    srcs = ["cli/workflow/checkout_repos.py"],
-    main = "cli/workflow/checkout_repos.py",
-    visibility = ["//visibility:public"],
-    deps = [
-        ":cli",
-        ":lib",
-    ] + all_requirements,
-)
-
-py_binary(
-    name = "recategorize_guidelines",
-    srcs = ["cli/workflow/recategorize_guidelines.py"],
-    main = "cli/workflow/recategorize_guidelines.py",
-    visibility = ["//visibility:public"],
-)
-
 # Tests target
 score_py_pytest(
     name = "tooling_tests",
