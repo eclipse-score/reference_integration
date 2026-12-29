@@ -290,7 +290,8 @@
                     "//patches/crypto:001-bazel-cpp-toolchains-1.1.0-qnx-sdp-pkg.patch",
                     "//patches/crypto:002-module-specific-quick-start-label.patch",
                     "//patches/crypto:003-expose-hashing-example.patch",
-                    "//patches/crypto:004-maturity-experimental.patch"
+                    "//patches/crypto:004-maturity-experimental.patch",
+                    "//patches/crypto:005-static-analysis-contract.patch"
                 ],
                 "metadata": {
                     "code_root_path": "//score/...",
@@ -304,6 +305,9 @@
                     "test_args": [
                         "--config=x86_64-linux",
                         "//score/..."
+                    ],
+                    "static_analysis": [
+                        "codeql"
                     ]
                 },
                 "pin_version": true
@@ -354,7 +358,8 @@
                 "repo": "https://github.com/eclipse-score/diagnostics.git",
                 "version": "0.6.1",
                 "bazel_patches": [
-                    "//patches/diagnostics:001-maturity-experimental.patch"
+                    "//patches/diagnostics:001-maturity-experimental.patch",
+                    "//patches/diagnostics:002-static-analysis-contract.patch"
                 ],
                 "metadata": {
                     "code_root_path": "//score/...",
@@ -370,7 +375,10 @@
                         "//tests/...",
                         "//score/..."
                     ],
-                    "coverage": false
+                    "coverage": false,
+                    "static_analysis": [
+                        "codeql"
+                    ]
                 }
             }
         },

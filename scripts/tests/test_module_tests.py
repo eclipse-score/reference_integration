@@ -114,6 +114,13 @@ def test_codeql_command_runs_the_module_target_with_ref_int_platform_and_llvm(tm
     assert command[-2:] == [f"--output-dir={tmp_path}", "--output-prefix=score_mod"]
 
 
+def test_codeql_command_with_a_database_only_creates_it(tmp_path):
+    command = codeql_command(_lint_module(), Path("/w/bin/bazel"), tmp_path, tmp_path / "db")
+    assert command[:5] == ["bazel", "run", "--lockfile_mode=update", "//quality/static_analysis:codeql", "--"]
+    assert command[-2:] == [f"--database={tmp_path / 'db'}", "--phase=create-database"]
+    assert "--phase=create-database" not in codeql_command(_lint_module(), Path("/w/bin/bazel"), tmp_path)
+
+
 def test_lint_command_uses_the_module_lint_config_with_sarif_flags(tmp_path):
     command = lint_command(_lint_module(), tmp_path / "targets.txt")
     assert command[:2] == ["bazel", "build"]
@@ -410,6 +417,25 @@ def test_report_lists_static_analysis_and_hands_the_sarif_to_the_docs(tmp_path, 
     assert [p.relative_to(collected).as_posix() for p in collected.rglob("*")] == [
         "score_time+",
         "score_time+/codeql.sarif",
+    ]
+
+
+def test_report_shows_a_database_only_codeql_run_as_not_analysed(tmp_path, monkeypatch):
+    _known_good(monkeypatch, _module("score_time", ["codeql"]), _module("score_bad", ["codeql"]))
+    monkeypatch.setattr("module_tests.REF_INT", tmp_path)
+    reports = tmp_path / "reports"
+    for name, exit_code in (("score_time", 0), ("score_bad", 1)):
+        (reports / name).mkdir(parents=True)
+        (reports / name / "codeql_result.json").write_text(
+            f'{{"exit_code": {exit_code}, "findings": null, "analyzed": false}}'
+        )
+
+    assert report(SimpleNamespace(reports_dir=reports, out_dir=tmp_path / "summaries")) == 0
+
+    rows = (tmp_path / "summaries" / "static_analysis_summary.md").read_text().splitlines()[4:]
+    assert rows == [
+        "| score_time | ✅ pass | ✅ database only |  |",
+        "| score_bad | ❌ FAILED | ❌ FAILED |  |",
     ]
 
 

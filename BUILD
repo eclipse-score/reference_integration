@@ -150,8 +150,6 @@ sbom(
     targets = [
         "//:docs",
         "//feature_integration_tests/test_scenarios/cpp:cpp_test_scenarios",
-        "//scripts/tooling:checkout_repos",
-        "//scripts/tooling:recategorize_guidelines",
         "//scripts/tooling:tooling",
         "@score_docs_as_code//src:plantuml",
     ],

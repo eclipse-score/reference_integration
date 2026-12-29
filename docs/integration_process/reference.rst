@@ -72,12 +72,6 @@ declared in the workflows.
      - Checks the pull request title (Conventional Commits) and description.
      - **yes**
      - fix title or description
-   * - `codeql-multiple-repo-scan.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/codeql-multiple-repo-scan.yml>`_
-     - *Legacy:* multi-repository CodeQL MISRA C++ scan without a build across
-       all repositories pinned in ``known_good.json``; superseded by the
-       per-module CodeQL jobs of ``module_tests.yml``.
-     - **yes**
-     - none
    * - `module_tests.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/module_tests.yml>`_
      - One job per ``target_sw`` module: its own unit tests (and coverage)
        against the integration's dependency set (Step 3), plus the CodeQL and
@@ -182,11 +176,13 @@ The levels are cumulative: ``pr`` < ``merge`` < ``full_clean``.
 
 - **pr**: fast checks (common checks for format, copyright and the Bzlmod lockfile,
   internal tooling tests, known_good consistency), module unit/coverage tests and module
-  static analysis (CodeQL, lint), Linux FIT/PIT and module integration tests, Linux image
+  static analysis (lint, and for CodeQL only the traced build into a database, without
+  evaluating the queries), Linux FIT/PIT and module integration tests, Linux image
   and SBOM, Linux release archives on stock distributions, EB corbos Linux and AutoSD,
   documentation build.
-- **merge**: ``pr`` with QNX mandatory, for the merge-queue candidate, ``main`` and
-  scheduled or manual runs. Test results may come from the Bazel cache.
+- **merge**: ``pr`` with QNX mandatory and the full CodeQL analysis, for the merge-queue
+  candidate, ``main`` and scheduled or manual runs. Test results may come from the Bazel
+  cache.
 - **full_clean**: ``merge`` built and tested from scratch, for releases. Disk caches are neither
   restored nor saved in any job. Every ``bazel test`` call additionally gets
   ``--nocache_test_results`` on its command line (the Linux, QNX and integration-test
@@ -396,8 +392,9 @@ Already replaced by the unified pipeline and removed: ``format.yml``, ``copyrigh
 and ``bzlmod-lock.yml`` (``Common checks``), ``known_good_correct.yml``
 (``known_good.json matches Bazel``), ``internal_tests.yml`` (``Internal tooling
 tests``), ``reusable_smoke-test.yml``, ``reusable_integration-build.yml``,
-``test_integration.yml``, ``test_and_docs.yml`` (``Code Quality & Documentation``) and
-``build_and_test_linux.yml``.
+``test_integration.yml``, ``test_and_docs.yml`` (``Code Quality & Documentation``),
+``build_and_test_linux.yml`` and ``codeql-multiple-repo-scan.yml`` (``CodeQL - Multi-Repo
+Source Scan``, replaced by the per-module CodeQL jobs).
 
 .. _reports:
 

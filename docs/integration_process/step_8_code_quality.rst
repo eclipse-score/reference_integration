@@ -48,6 +48,12 @@ module and analysis:
    test configs plus the integration's LLVM toolchain (the hermetic GCC cannot be
    traced). For C++ modules.
 
+   On pull requests the job only runs the traced build into a CodeQL database
+   (``--database-only``), which shows that the setup still works, and evaluates no
+   query; the status table shows it as *database only* and there are no CodeQL
+   findings. The full analysis runs for ``main``, scheduled and manual runs and
+   releases.
+
 ``lint`` — job ``Lint <module>``
    ``python3 scripts/module_tests.py lint <module>`` builds the module's
    ``--config=lint`` with ``--output_groups=rules_lint_machine`` and collects the
@@ -97,16 +103,6 @@ the per-module status table
 Further checks
 --------------
 
-* **CodeQL multi-repo scan** (C++, *legacy*) —
-  `codeql-multiple-repo-scan.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/codeql-multiple-repo-scan.yml>`_
-  checks out every repository pinned in ``known_good.json`` and runs CodeQL
-  without a build (``build-mode: none``) with the **MISRA C++ coding
-  standards** pack across all of them. It is superseded by the per-module
-  ``codeql`` analysis above, which analyses a traced build and reports per
-  module; do not rely on it for a new module. Its SARIF
-  (``codeql-sarif-results``) and HTML report (``codeql-html-report``) are
-  artifacts of the workflow run; the SARIF is also uploaded to GitHub code
-  scanning.
 * **Formatting and copyright checks** — the ``Common checks`` job of the unified CI
   pipeline (`unified_workflow.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/unified_workflow.yml>`_,
   a reusable workflow from `cicd-workflows <https://github.com/eclipse-score/cicd-workflows>`_)
