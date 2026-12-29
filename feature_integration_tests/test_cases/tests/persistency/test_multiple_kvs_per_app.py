@@ -17,7 +17,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from fit_scenario import FitScenario, temp_dir_common
+from fit_scenario import FitScenario, read_file_on_target, temp_dir_common
+from score.itf.plugins.core import Target
 from test_properties import add_test_properties
 from testing_utils import LogContainer
 
@@ -53,10 +54,10 @@ class TestMultipleInstanceIds(FitScenario):
     @pytest.fixture(scope="class")
     def temp_dir(
         self,
-        tmp_path_factory: pytest.TempPathFactory,
+        target: Target,
         version: str,
     ) -> Generator[Path, None, None]:
-        yield from temp_dir_common(tmp_path_factory, self.__class__.__name__, version)
+        yield from temp_dir_common(target, self.__class__.__name__, version)
 
     @pytest.fixture(scope="class")
     def test_config(
@@ -95,6 +96,7 @@ class TestMultipleInstanceIds(FitScenario):
 
     def test_kvs_write_results(
         self,
+        target: Target,
         temp_dir: Path,
         kvs_key: str,
         kvs_value_1: float,
@@ -102,10 +104,10 @@ class TestMultipleInstanceIds(FitScenario):
     ):
         # Verify KVS Instance(1)
         kvs1_file = temp_dir / "kvs_1_0.json"
-        data1 = json.loads(kvs1_file.read_text())
+        data1 = json.loads(read_file_on_target(target, kvs1_file))
         assert data1["v"][kvs_key]["v"] == kvs_value_1
 
         # Verify KVS Instance(2)
         kvs2_file = temp_dir / "kvs_2_0.json"
-        data2 = json.loads(kvs2_file.read_text())
+        data2 = json.loads(read_file_on_target(target, kvs2_file))
         assert data2["v"][kvs_key]["v"] == kvs_value_2

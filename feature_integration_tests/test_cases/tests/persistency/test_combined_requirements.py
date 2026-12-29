@@ -29,6 +29,7 @@ from persistency_scenario import (
     read_kvs_snapshot,
     verify_kvs_snapshot_hash,
 )
+from score.itf.plugins.core import Target
 from test_properties import add_test_properties
 from testing_utils import ScenarioResult
 
@@ -74,13 +75,13 @@ class TestAllTypesWithUtf8Keys(PersistencyScenario):
             },
         }
 
-    def test_value_types_persisted(self, results: ScenarioResult, temp_dir: Path) -> None:
+    def test_value_types_persisted(self, results: ScenarioResult, target: Target, temp_dir: Path) -> None:
         """
         Each key must carry the correct KVS type tag in the snapshot,
         confirming that value type information survives the flush cycle.
         """
         assert results.return_code == ResultCode.SUCCESS
-        snapshot = read_kvs_snapshot(temp_dir, 1)
+        snapshot = read_kvs_snapshot(target, temp_dir, 1)
 
         assert snapshot["ascii_i32"]["t"] == "i32"
         assert snapshot["ascii_i32"]["v"] == -321
@@ -97,10 +98,10 @@ class TestAllTypesWithUtf8Keys(PersistencyScenario):
         assert snapshot["ascii_null"]["t"] == "null"
         assert snapshot["ascii_null"]["v"] is None
 
-    def test_snapshot_hash_matches_content(self, results: ScenarioResult, temp_dir: Path) -> None:
+    def test_snapshot_hash_matches_content(self, results: ScenarioResult, target: Target, temp_dir: Path) -> None:
         """Verify the hash file matches the Adler-32 of the snapshot JSON after normalization."""
         assert results.return_code == ResultCode.SUCCESS
-        verify_kvs_snapshot_hash(temp_dir, instance_id=1, snapshot_id=0)
+        verify_kvs_snapshot_hash(target, temp_dir, instance_id=1, snapshot_id=0)
 
 
 # ---------------------------------------------------------------------------
@@ -137,9 +138,10 @@ class TestPartialOverrideSnapshot(PersistencyScenario):
         return "persistency.default_values.partial_override"
 
     @pytest.fixture(scope="class")
-    def defaults_file(self, temp_dir: Path) -> Path:
+    def defaults_file(self, target: Target, temp_dir: Path) -> Path:
         """Create defaults for all three keys."""
         return create_kvs_defaults_file(
+            target,
             temp_dir,
             1,
             {key: ("f64", self._DEFAULT_VALUE) for key in self._KEYS},
@@ -158,13 +160,13 @@ class TestPartialOverrideSnapshot(PersistencyScenario):
             },
         }
 
-    def test_only_overridden_key_in_snapshot(self, results: ScenarioResult, temp_dir: Path) -> None:
+    def test_only_overridden_key_in_snapshot(self, results: ScenarioResult, target: Target, temp_dir: Path) -> None:
         """
         The snapshot must contain exactly partial_key_1 (the explicitly set key).
         partial_key_0 and partial_key_2 were never written, so they must be absent.
         """
         assert results.return_code == ResultCode.SUCCESS
-        snapshot = read_kvs_snapshot(temp_dir, 1)
+        snapshot = read_kvs_snapshot(target, temp_dir, 1)
 
         # Explicitly overridden key must be present with the override value.
         assert "partial_key_1" in snapshot, "Overridden key must be present in snapshot"
@@ -174,10 +176,10 @@ class TestPartialOverrideSnapshot(PersistencyScenario):
         assert "partial_key_0" not in snapshot, "Default-only key partial_key_0 must be absent from snapshot"
         assert "partial_key_2" not in snapshot, "Default-only key partial_key_2 must be absent from snapshot"
 
-    def test_snapshot_hash_matches_content(self, results: ScenarioResult, temp_dir: Path) -> None:
+    def test_snapshot_hash_matches_content(self, results: ScenarioResult, target: Target, temp_dir: Path) -> None:
         """Verify the hash file matches the Adler-32 of the snapshot JSON after normalization."""
         assert results.return_code == ResultCode.SUCCESS
-        verify_kvs_snapshot_hash(temp_dir, instance_id=1, snapshot_id=0)
+        verify_kvs_snapshot_hash(target, temp_dir, instance_id=1, snapshot_id=0)
 
     def test_default_values_accessible(self, results: ScenarioResult, logs_info_level: Any) -> None:
         """
@@ -238,9 +240,10 @@ class TestUtf8KeysWithDefaults(PersistencyScenario):
         return "persistency.utf8_defaults"
 
     @pytest.fixture(scope="class")
-    def defaults_file(self, temp_dir: Path) -> Path:
+    def defaults_file(self, target: Target, temp_dir: Path) -> Path:
         """Create defaults using printable-ASCII key names."""
         return create_kvs_defaults_file(
+            target,
             temp_dir,
             1,
             {
@@ -262,27 +265,27 @@ class TestUtf8KeysWithDefaults(PersistencyScenario):
             },
         }
 
-    def test_emoji_override_persisted(self, results: ScenarioResult, temp_dir: Path) -> None:
+    def test_emoji_override_persisted(self, results: ScenarioResult, target: Target, temp_dir: Path) -> None:
         """
         The explicitly overridden punctuation key must appear in the snapshot
         with the override value, confirming that punctuated key names survive the
         full round-trip through the defaults file and snapshot storage.
         """
         assert results.return_code == ResultCode.SUCCESS
-        snapshot = read_kvs_snapshot(temp_dir, 1)
+        snapshot = read_kvs_snapshot(target, temp_dir, 1)
 
         assert self._KEY_PUNCT in snapshot, (
             f"Overridden punctuation key '{self._KEY_PUNCT}' must be present in snapshot"
         )
         assert isclose(snapshot[self._KEY_PUNCT]["v"], self._OVERRIDE_VALUE, abs_tol=1e-4)
 
-    def test_default_only_utf8_keys_absent(self, results: ScenarioResult, temp_dir: Path) -> None:
+    def test_default_only_utf8_keys_absent(self, results: ScenarioResult, target: Target, temp_dir: Path) -> None:
         """
         Keys that were not explicitly overridden must remain absent from
         the snapshot, demonstrating that defaults do not pollute persisted storage.
         """
         assert results.return_code == ResultCode.SUCCESS
-        snapshot = read_kvs_snapshot(temp_dir, 1)
+        snapshot = read_kvs_snapshot(target, temp_dir, 1)
 
         assert self._KEY_ASCII not in snapshot, (
             f"Default-only ASCII key '{self._KEY_ASCII}' must be absent from snapshot"
@@ -291,10 +294,10 @@ class TestUtf8KeysWithDefaults(PersistencyScenario):
             f"Default-only space key '{self._KEY_SPACE}' must be absent from snapshot"
         )
 
-    def test_snapshot_hash_matches_content(self, results: ScenarioResult, temp_dir: Path) -> None:
+    def test_snapshot_hash_matches_content(self, results: ScenarioResult, target: Target, temp_dir: Path) -> None:
         """Verify the hash file matches the Adler-32 of the snapshot JSON after normalization."""
         assert results.return_code == ResultCode.SUCCESS
-        verify_kvs_snapshot_hash(temp_dir, instance_id=1, snapshot_id=0)
+        verify_kvs_snapshot_hash(target, temp_dir, instance_id=1, snapshot_id=0)
 
     def test_utf8_default_values_accessible(self, results: ScenarioResult, logs_info_level: Any) -> None:
         """
@@ -342,9 +345,10 @@ class TestUtf8DefaultValueGet(PersistencyScenario):
         return "persistency.utf8_default_value_get"
 
     @pytest.fixture(scope="class")
-    def defaults_file(self, temp_dir: Path) -> Path:
+    def defaults_file(self, target: Target, temp_dir: Path) -> Path:
         """Provision a default value behind a punctuation key."""
         return create_kvs_defaults_file(
+            target,
             temp_dir,
             1,
             {self._GET_KEY: ("f64", self._GET_DEFAULT_VALUE)},
@@ -362,19 +366,19 @@ class TestUtf8DefaultValueGet(PersistencyScenario):
             },
         }
 
-    def test_utf8_default_value_readable(self, results: ScenarioResult, temp_dir: Path) -> None:
+    def test_utf8_default_value_readable(self, results: ScenarioResult, target: Target, temp_dir: Path) -> None:
         """
         The ASCII probe key written by the scenario must equal the punctuation key's
         default, confirming that get_value works correctly with punctuated default keys.
         """
         assert results.return_code == ResultCode.SUCCESS
-        snapshot = read_kvs_snapshot(temp_dir, 1)
+        snapshot = read_kvs_snapshot(target, temp_dir, 1)
         assert "result_key" in snapshot, "Probe key 'result_key' must be present in snapshot"
         assert isclose(snapshot["result_key"]["v"], self._GET_DEFAULT_VALUE, abs_tol=1e-4), (
             f"Expected probe key value ≈ {self._GET_DEFAULT_VALUE}, got {snapshot['result_key']['v']}"
         )
 
-    def test_snapshot_hash_matches_content(self, results: ScenarioResult, temp_dir: Path) -> None:
+    def test_snapshot_hash_matches_content(self, results: ScenarioResult, target: Target, temp_dir: Path) -> None:
         """Verify the hash file matches the Adler-32 of the snapshot JSON after normalization."""
         assert results.return_code == ResultCode.SUCCESS
-        verify_kvs_snapshot_hash(temp_dir, instance_id=1, snapshot_id=0)
+        verify_kvs_snapshot_hash(target, temp_dir, instance_id=1, snapshot_id=0)

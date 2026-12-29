@@ -178,7 +178,7 @@ The image boots only in QEMU. A real board, such as a Raspberry Pi, boots the im
 Two kinds of integration tests run with Bazel:
 
 - **Platform Integration Tests (PIT) — does it run on the platform?** Black-box tests on the real images (Linux, QNX). They show that the integrated platform starts and runs end to end, and verify stakeholder requirements.
-- **Feature Integration Tests (FIT) — does the feature behave correctly?** White-box tests against the module APIs, currently on the Linux host only. They check specific behaviour in depth and verify feature requirements.
+- **Feature Integration Tests (FIT) — does the feature behave correctly?** White-box tests against the module APIs, on Linux (Docker) and on the QNX aarch64 image (QEMU). They check specific behaviour in depth and verify feature requirements.
 
 See [Step 6 of the integration process](docs/integration_process/step_6_integration_tests.rst) for details. Common examples:
 
@@ -195,11 +195,11 @@ bazel test --config=itf-qnx-aarch64 //platform_integration_tests:pit --test_outp
 # Run all PIT on a QNX aarch64 board over SSH (see platform_integration_tests/README.md)
 BOARD_HOST=<board> bazel test --config=itf-qnx-aarch64-board //platform_integration_tests:pit --test_output=streamed
 
-# Run all FIT tests (Rust + C++)
+# Run all FIT tests (Rust + C++) on Linux (Docker)
 bazel test --config=linux-x86_64 //feature_integration_tests/test_cases:fit --test_output=streamed
 
 # Run all FIT on the QNX aarch64 image (QEMU)
-bazel test --config=itf-qnx-aarch64 //feature_integration_tests/test_cases:fit_qnx --test_output=streamed
+bazel test --config=itf-qnx-aarch64 //feature_integration_tests/test_cases:fit --test_output=streamed
 
 # Run only Rust scenarios listing
 bazel run //feature_integration_tests/test_scenarios/rust:rust_test_scenarios -- --list-scenarios

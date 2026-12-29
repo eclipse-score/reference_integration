@@ -10,10 +10,10 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
-load("@pip_score_venv_test//:requirements.bzl", "all_requirements", "requirement")
+load("@pip_score_venv_test//:requirements.bzl", "requirement")
+load("@rules_oci//oci:defs.bzl", "oci_load")
 load("@rules_python//python:pip.bzl", "compile_pip_requirements")
 load("@score_itf//:defs.bzl", "py_itf_test")
-load("@score_tooling//python_basics:defs.bzl", "score_py_pytest")
 
 exports_files(["requirements.txt.lock"])
 
@@ -37,47 +37,71 @@ compile_pip_requirements(
     ],
 )
 
-# Tests targets
-score_py_pytest(
-    name = "fit_rust",
-    srcs = glob(["tests/**/*.py"]),
-    args = [
-        "-m rust",
-        "--traces=all",
-        "--rust-target-path=$(rootpath //feature_integration_tests/test_scenarios/rust:rust_test_scenarios)",
-    ],
-    data = [
-        "conftest.py",
-        "fit_scenario.py",
-        "persistency_scenario.py",
-        "test_properties.py",
-        "//feature_integration_tests/test_scenarios/rust:rust_test_scenarios",
-    ],
-    env = {
-        "RUST_BACKTRACE": "1",
-    },
-    pytest_config = "//:pyproject.toml",
-    deps = all_requirements,
+# The Linux target: a plain container, the tests upload the scenario executables to it.
+oci_load(
+    name = "fit_image_load",
+    image = "@ref_int_ubuntu_24_04_linux_amd64",
+    repo_tags = ["score_fit:latest"],
 )
 
-score_py_pytest(
-    name = "fit_cpp",
-    srcs = glob(["tests/**/*.py"]),
-    args = [
-        "-m cpp",
-        "--traces=all",
-        "--cpp-target-path=$(rootpath //feature_integration_tests/test_scenarios/cpp:cpp_test_scenarios)",
-    ],
-    data = [
-        "conftest.py",
-        "fit_scenario.py",
-        "persistency_scenario.py",
-        "test_properties.py",
-        "//feature_integration_tests/test_scenarios/cpp:cpp_test_scenarios",
-    ],
-    pytest_config = "//:pyproject.toml",
-    deps = all_requirements,
-)
+# Tests targets: fit_rust and fit_cpp.
+# Pytest runs on the host, the scenarios run on the ITF target: a Docker container on Linux, the QNX image in QEMU.
+[
+    py_itf_test(
+        name = "fit_" + lang,
+        srcs = glob(["tests/**/*.py"]),
+        args = [
+            "-m " + lang,
+            # ITF hides captured output, so do not capture the traces.
+            "-s",
+            "--traces=all",
+            "--{lang}-target-path=$(location //feature_integration_tests/test_scenarios/{lang}:{lang}_test_scenarios)".format(lang = lang),
+            # Session scope for the target fixture, which the class-scoped fixtures need.
+            "--keep-target",
+        ] + select({
+            "@platforms//os:qnx": [
+                # The emulated aarch64 CPU is slow.
+                "--default-execution-timeout=30",
+                "--qemu-config=$(location //platform_integration_tests:qemu_config)",
+                "--qemu-image=$(location //platform_integration_tests:qnx_image)",
+            ],
+            "//conditions:default": [
+                "--docker-image-bootstrap=$(location :fit_image_load)",
+                "--docker-image=score_fit:latest",
+            ],
+        }),
+        data = [
+            "conftest.py",
+            "fit_scenario.py",
+            "persistency_scenario.py",
+            "test_properties.py",
+            "//feature_integration_tests/test_scenarios/{lang}:{lang}_test_scenarios".format(lang = lang),
+        ] + select({
+            "@platforms//os:qnx": [
+                "//platform_integration_tests:qemu_config",
+                "//platform_integration_tests:qnx_image",
+            ],
+            "//conditions:default": [":fit_image_load"],
+        }),
+        plugins = ["@score_itf//score/itf/plugins:attribute_plugin"] + select({
+            "@platforms//os:qnx": ["@score_itf//score/itf/plugins:qemu_plugin"],
+            "//conditions:default": ["@score_itf//score/itf/plugins:docker_plugin"],
+        }),
+        pytest_config = "//:pyproject.toml",
+        target_compatible_with = select({
+            "@platforms//os:qnx": [],
+            "//conditions:default": [
+                "@platforms//cpu:x86_64",
+                "@platforms//os:linux",
+            ],
+        }),
+        deps = [requirement("testing-utils")],
+    )
+    for lang in [
+        "cpp",
+        "rust",
+    ]
+]
 
 test_suite(
     name = "fit",
@@ -85,39 +109,4 @@ test_suite(
         ":fit_cpp",
         ":fit_rust",
     ],
-)
-
-# The same test cases on the QNX image in QEMU: pytest runs on the host, the scenarios run on the image.
-# One target for both languages, so the image boots once.
-py_itf_test(
-    name = "fit_qnx",
-    srcs = glob(["tests/**/*.py"]),
-    args = [
-        "--traces=all",
-        "--rust-target-path=$(location //feature_integration_tests/test_scenarios/rust:rust_test_scenarios)",
-        "--cpp-target-path=$(location //feature_integration_tests/test_scenarios/cpp:cpp_test_scenarios)",
-        # The emulated aarch64 CPU is slow.
-        "--default-execution-timeout=30",
-        # Session scope for the target fixture, which the class-scoped fixtures need.
-        "--keep-target",
-        "--qemu-config=$(location //platform_integration_tests:qemu_config)",
-        "--qemu-image=$(location //platform_integration_tests:qnx_image)",
-    ],
-    data = [
-        "conftest.py",
-        "fit_scenario.py",
-        "persistency_scenario.py",
-        "test_properties.py",
-        "//feature_integration_tests/test_scenarios/cpp:cpp_test_scenarios",
-        "//feature_integration_tests/test_scenarios/rust:rust_test_scenarios",
-        "//platform_integration_tests:qemu_config",
-        "//platform_integration_tests:qnx_image",
-    ],
-    plugins = [
-        "@score_itf//score/itf/plugins:attribute_plugin",
-        "@score_itf//score/itf/plugins:qemu_plugin",
-    ],
-    pytest_config = "//:pyproject.toml",
-    tags = ["manual"],
-    deps = [requirement("testing-utils")],
 )
