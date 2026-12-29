@@ -197,13 +197,13 @@ module graph, which changes the set of resolved dependencies. Running ``bazel
 mod deps`` with ``--lockfile_mode=update`` re-resolves the graph and writes the
 new dependencies into `MODULE.bazel.lock <https://github.com/eclipse-score/reference_integration/blob/main/MODULE.bazel.lock>`_. Committing
 an up-to-date lockfile keeps the dependency resolution reproducible for everyone
-and is required by the ``Bzlmod Lockfile Check`` CI job (see section 1.4), which
-fails if the committed lockfile is out of sync with the module graph.
+and is required by the Bzlmod lockfile check of the CI pipeline (see section 1.4),
+which fails if the committed lockfile is out of sync with the module graph.
 
 Commit the regenerated files together with the ``known_good.json`` change. CI
 verifies that the generated files are in sync with the JSON (see the
-``known_good_correct`` workflow), so a manual edit that drifts from the JSON
-will fail.
+``known_good.json matches Bazel`` job in section 1.4), so a manual edit that drifts from
+the JSON will fail.
 
 .. _patches:
 
@@ -229,8 +229,8 @@ patches also apply to the module's unit-test run in Step 3.
 1.4 CI checks that the module was added correctly
 -------------------------------------------------
 
-Once the changes above are pushed, two **gating** CI jobs verify that the module
-was wired in consistently. They do not build your module's code — they only
+Once the changes above are pushed, two jobs of the unified CI pipeline verify that the
+module was wired in consistently. They do not build your module's code — they only
 check that the generated metadata is in sync with ``known_good.json``:
 
 .. list-table::
@@ -240,17 +240,18 @@ check that the generated metadata is in sync with ``known_good.json``:
    * - Check (workflow)
      - What it verifies
      - Fix if it fails
-   * - Known Good Matches Bazel
-       (`known_good_correct.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/known_good_correct.yml>`_)
+   * - known_good.json matches Bazel
+       (job ``known-good`` of `unified_workflow.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/unified_workflow.yml>`_)
      - Re-runs ``update_module_from_known_good.py`` and fails if the generated
        files differ from what you committed — i.e. ``known_good.json`` and the
        generated ``*.MODULE.bazel`` / ``docs_bundles.bzl`` are out of sync.
      - re-run step 1.2 and commit the regenerated files
-   * - Bzlmod Lockfile Check
-       (`bzlmod-lock.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/bzlmod-lock.yml>`_)
-     - Verifies ``MODULE.bazel.lock`` is consistent with the updated module
-       graph (your new ``bazel_dep`` / ``git_override``).
+   * - Common checks
+       (job ``common-checks`` of `unified_workflow.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/unified_workflow.yml>`_)
+     - Among the formatting and copyright checks, verifies ``MODULE.bazel.lock`` is
+       consistent with the updated module graph (your new ``bazel_dep`` /
+       ``git_override``).
      - refresh and commit ``MODULE.bazel.lock``
 
-Both jobs run in the merge queue, so they must be green before the pull request
-can be merged. The full catalogue of checks is under :ref:`ci_checks`.
+Both jobs run on every pull request, shown as ``CI / Pipeline / ...`` checks. The full
+catalogue of checks is under :ref:`ci_checks`.

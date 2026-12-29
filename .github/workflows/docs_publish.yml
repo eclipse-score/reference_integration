@@ -1,0 +1,289 @@
+# *******************************************************************************
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This program and the accompanying materials are made available under the
+# terms of the Apache License Version 2.0 which is available at
+# https://www.apache.org/licenses/LICENSE-2.0
+#
+# SPDX-License-Identifier: Apache-2.0
+# *******************************************************************************
+# Publishes the documentation that a successful run of on_repo_change.yml ("CI") built:
+#   pull_request        -> pr-<number>/ plus a comment on the pull request
+#   push to main        -> main/
+#   release             -> <tag>/
+#   merge_group, failed or cancelled runs -> nothing
+#
+# It runs after the CI run, from the default branch's copy of this file, with a write token, and
+# never executes code of the run's commit: it only unpacks the static github-pages artifact, as
+# data. That is why it also works for fork and Dependabot pull requests, whose own CI run has a
+# read-only token. GitHub triggers workflow_run only from the default branch, so a change to this
+# file takes effect once it is merged.
+name: Publish documentation
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+permissions: {}
+env:
+  UPSTREAM_REPOSITORY: eclipse-score/reference_integration
+  # Rollout switch, same value as in unified_workflow.yml (scripts/tests/test_prepare_pipeline.py
+  # checks that they match): while test_and_docs.yml still deploys the documentation, this
+  # workflow must not, or both would race on gh-pages. Set to 'true' in rollout stage D.
+  PUBLISHING_ENABLED: 'false'
+jobs:
+  target:
+    name: Determine target folder
+    if: >-
+      github.event.workflow_run.conclusion == 'success' && contains(fromJSON('["pull_request", "push", "release"]'), github.event.workflow_run.event)
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      folder: ${{ steps.target.outputs.folder }}
+      pr_number: ${{ steps.target.outputs.pr_number }}
+    steps:
+      - name: Determine target folder
+        id: target
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_EVENT: ${{ github.event.workflow_run.event }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_REPOSITORY: ${{ github.event.workflow_run.head_repository.full_name }}
+        run: |
+          set -euo pipefail
+          if [[ "${PUBLISHING_ENABLED}" != true || "${GH_REPO}" != "${UPSTREAM_REPOSITORY}" ]]; then
+            echo "::notice::Publishing is off (PUBLISHING_ENABLED='${PUBLISHING_ENABLED}', repository ${GH_REPO})."
+            exit 0
+          fi
+          pr_number=""
+          case "${RUN_EVENT}" in
+            pull_request)
+              # workflow_run lists no pull requests for forks, so look the PR up by its head. A PR
+              # that was updated since has a newer CI run, which publishes instead.
+              numbers="$(gh api --paginate "repos/${GH_REPO}/pulls?state=open&per_page=100" \
+                | jq -r --arg sha "${HEAD_SHA}" --arg repo "${HEAD_REPOSITORY}" \
+                  '.[] | select(.head.sha == $sha and .head.repo.full_name == $repo) | .number')"
+              if [[ ! "${numbers}" =~ ^[0-9]+$ ]]; then
+                echo "::notice::No single open pull request has head ${HEAD_SHA}; it was updated or closed since this CI run."
+                exit 0
+              fi
+              pr_number="${numbers}"
+              folder="pr-${pr_number}"
+              ;;
+            push)
+              [[ "${HEAD_BRANCH}" == main ]] || { echo "::error::Unexpected push run on '${HEAD_BRANCH}'"; exit 1; }
+              folder=main
+              ;;
+            release)
+              # For release runs head_branch is the tag. It must still point at the run's commit.
+              [[ "${HEAD_BRANCH}" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || { echo "::error::Unexpected tag name '${HEAD_BRANCH}'"; exit 1; }
+              tag_sha="$(gh api "repos/${GH_REPO}/commits/${HEAD_BRANCH}" --jq .sha)"
+              [[ "${tag_sha}" == "${HEAD_SHA}" ]] || { echo "::error::Tag ${HEAD_BRANCH} is at ${tag_sha}, the CI run at ${HEAD_SHA}"; exit 1; }
+              folder="${HEAD_BRANCH}"
+              ;;
+          esac
+          echo "Publishing to ${folder}/"
+          echo "folder=${folder}" >> "${GITHUB_OUTPUT}"
+          echo "pr_number=${pr_number}" >> "${GITHUB_OUTPUT}"
+  deploy:
+    name: Deploy ${{ needs.target.outputs.folder }}
+    needs: target
+    if: needs.target.outputs.folder != ''
+    runs-on: ubuntu-24.04
+    # Same group as daily.yml and the docs-deploy job in test_and_docs.yml: all of them push to
+    # gh-pages, so they must not run concurrently. queue: max keeps every waiting deploy pending
+    # instead of cancelling it.
+    concurrency:
+      group: docs-publish
+      cancel-in-progress: false
+      queue: max
+    permissions:
+      actions: read # artifact of the CI run
+      contents: write # gh-pages
+      pages: write
+      id-token: write
+      pull-requests: write # preview comment
+    env:
+      FOLDER: ${{ needs.target.outputs.folder }}
+      PR_NUMBER: ${{ needs.target.outputs.pr_number }}
+    steps:
+      - name: Ensure gh-pages branch exists with initial files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -e
+          if ! git ls-remote --exit-code --heads "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" gh-pages; then
+            echo "gh-pages branch does not exist. Creating it..."
+            git clone --depth=1 "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" repo
+            cd repo
+            git fetch origin main --depth=1
+            AUTHOR_NAME=$(git log origin/main -1 --pretty=format:'%an')
+            AUTHOR_EMAIL=$(git log origin/main -1 --pretty=format:'%ae')
+            git config user.name "$AUTHOR_NAME"
+            git config user.email "$AUTHOR_EMAIL"
+            git checkout --orphan gh-pages
+            git rm -rf . || true
+            REPO_NAME=$(basename "${REPO}")
+            OWNER_NAME="${REPO%%/*}"
+            printf '[\n  {\n    "version": "main",\n    "url": "https://%s.github.io/%s/main/"\n  }\n]\n' "${OWNER_NAME}" "${REPO_NAME}" > versions.json
+            cat > index.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+              <meta charset="UTF-8">
+              <meta http-equiv="refresh" content="0; URL=main/">
+              <title>Redirecting...</title>
+          </head>
+          <body>
+              <p>If you are not redirected, <a href="main/">click here</a>.</p>
+          </body>
+          </html>
+          HTML
+            touch .nojekyll
+            git add versions.json index.html .nojekyll
+            git commit -m "Initialize gh-pages branch with versions.json and index.html"
+            git push origin gh-pages
+            cd ..
+            rm -rf repo
+          else
+            echo "gh-pages branch exists. Skipping creation."
+          fi
+      # The default branch, not the CI run's commit: the deploy action needs a repository, and
+      # nothing from the run's commit is checked out or run here.
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Download documentation artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          # A pull_request run names it after the merge commit, not after head_sha.
+          pattern: github-pages-*
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          path: docs-artifact
+          merge-multiple: true
+      - name: Unpack documentation artifact
+        # The archive may come from a run of fork code: unpack it as data only. Regular files and
+        # directories under _build/, nothing else (no links, devices, absolute or .. paths).
+        run: |
+          python3 -I - docs-artifact/github-pages.tar extracted_docs <<'EOF'
+          import pathlib
+          import sys
+          import tarfile
+
+          archive, dest = sys.argv[1], sys.argv[2]
+          with tarfile.open(archive) as tar:
+              members = tar.getmembers()
+              for member in members:
+                  parts = pathlib.PurePosixPath(member.name).parts
+                  if not (member.isfile() or member.isdir()):
+                      sys.exit(f"{member.name}: only regular files and directories are allowed")
+                  if not parts or parts[0] != "_build" or ".." in parts:
+                      sys.exit(f"{member.name}: not below _build/")
+              tar.extractall(dest, members=members, filter="data")
+          EOF
+      - name: Prepare the deploy folder and versions.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p deploy_root version_root
+          cp -a extracted_docs/_build/. deploy_root/
+          # Ensure that the folder is not treated as a Jekyll site.
+          touch deploy_root/.nojekyll
+          gh api -H "Accept: application/vnd.github.raw" "repos/${GH_REPO}/contents/versions.json?ref=gh-pages" > versions.json \
+            || { echo "versions.json not found on gh-pages, starting empty"; echo '[]' > versions.json; }
+          if jq -e --arg version "${FOLDER}" 'map(select(.version == $version)) | length > 0' versions.json > /dev/null; then
+            echo "Version '${FOLDER}' already exists in versions.json"
+          else
+            url="https://${GH_REPO%%/*}.github.io/${GH_REPO#*/}/${FOLDER}/"
+            jq --arg version "${FOLDER}" --arg url "${url}" '. + [{"version": $version, "url": $url}]' versions.json > version_root/versions.json
+          fi
+          [ -f version_root/versions.json ] || mv versions.json version_root/
+          cat version_root/versions.json
+      # Same layout as eclipse-score/cicd-workflows' deploy-versioned-pages, which cannot be used
+      # here: it derives the target folder from github.event_name, which is workflow_run.
+      - name: Push documentation to gh-pages
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
+        with:
+          folder: deploy_root
+          target-folder: ${{ env.FOLDER }}
+          clean: true
+          clean-exclude: .nojekyll
+      - name: Push versions.json to gh-pages
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
+        with:
+          folder: version_root
+          clean: false
+      # Deploy with the gh-pages commit as Pages build version, which changes whenever the site
+      # does, and by artifact ID, so a re-run is not stopped by the previous attempt's artifact.
+      # actions/deploy-pages would use GITHUB_SHA, which for workflow_run is main's HEAD for every
+      # deployment, and Pages can drop a deployment that reuses an earlier build version while
+      # still reporting success.
+      - name: Checkout gh-pages branch
+        id: gh-pages
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: gh-pages
+          path: gh-pages-content
+      - name: Upload Pages artifact
+        id: pages-artifact
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: gh-pages-content
+      - name: Deploy to GitHub Pages
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          ARTIFACT_ID: ${{ steps.pages-artifact.outputs.artifact_id }}
+          BUILD_VERSION: ${{ steps.gh-pages.outputs.commit }}
+        with:
+          script: |
+            const { data: created } = await github.request('POST /repos/{owner}/{repo}/pages/deployments', {
+              ...context.repo,
+              artifact_id: Number(process.env.ARTIFACT_ID),
+              pages_build_version: process.env.BUILD_VERSION,
+              oidc_token: await core.getIDToken(),
+            });
+            const id = created.id || created.status_url.split('/').pop();
+            core.info(`Created Pages deployment ${id} for build version ${process.env.BUILD_VERSION}`);
+            const failed = ['deployment_failed', 'deployment_content_failed', 'deployment_cancelled', 'deployment_lost'];
+            const deadline = Date.now() + 10 * 60 * 1000;
+            while (Date.now() < deadline) {
+              await new Promise((resolve) => setTimeout(resolve, 5000));
+              let status;
+              try {
+                ({ data: { status } } = await github.request('GET /repos/{owner}/{repo}/pages/deployments/{id}', { ...context.repo, id }));
+              } catch (error) {
+                core.warning(`Getting the Pages deployment status failed, retrying: ${error.message}`);
+                continue;
+              }
+              core.info(`Pages deployment status: ${status}`);
+              if (status === 'succeed') return;
+              if (failed.includes(status)) return core.setFailed(`Pages deployment ${id} ended with ${status}`);
+            }
+            core.setFailed(`Pages deployment ${id} did not finish within 10 minutes`);
+      - name: Find preview comment
+        if: env.PR_NUMBER != ''
+        id: comment
+        uses: peter-evans/find-comment@b30e6a3c0ed37e7c023ccd3f1db5c6c0b0c23aad # v4.0.0
+        with:
+          issue-number: ${{ env.PR_NUMBER }}
+          comment-author: 'github-actions[bot]'
+          body-includes: The created documentation from the pull request
+      - name: Comment on the pull request with the preview URL
+        if: env.PR_NUMBER != '' && steps.comment.outputs.comment-id == ''
+        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
+        with:
+          issue-number: ${{ env.PR_NUMBER }}
+          body: |
+            The created documentation from the pull request is available at: [docu-html](https://${{ github.event.repository.owner.login }}.github.io/${{ github.event.repository.name }}/${{ env.FOLDER }})
+          reactions: rocket

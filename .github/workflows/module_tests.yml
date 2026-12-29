@@ -17,6 +17,18 @@
 name: Module Tests
 on:
   workflow_call:
+    inputs:
+      fresh:
+        description: Test from scratch (no disk cache, no cached test results).
+        type: boolean
+        required: false
+        default: false
+      resolved_inputs:
+        description: >-
+          Name of the resolved-inputs artifact to restore. Set by unified_workflow.yml, which also marks the run as called; empty for standalone runs (committed files).
+        type: string
+        required: false
+        default: ''
     secrets:
       UBUNTU_SNAPSHOT_MIRROR_URL:
         description: Optional StableBuild mirror tag used before snapshot.ubuntu.com (see the Bazel downloader step).
@@ -29,45 +41,85 @@ jobs:
     name: List modules
     runs-on: ubuntu-24.04
     outputs:
-      modules: ${{ steps.modules.outputs.modules }}
-      codeql: ${{ steps.modules.outputs.codeql }}
-      lint: ${{ steps.modules.outputs.lint }}
+      matrix: ${{ steps.modules.outputs.matrix }}
     steps:
+      # Called by unified_workflow.yml: the run's commit (github.sha), never the PR head.
       - name: Checkout repository
+        if: inputs.resolved_inputs != ''
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Legacy call from test_and_docs.yml (pull_request_target); removed in rollout stage D.
+      - name: Checkout repository (legacy)
+        if: inputs.resolved_inputs == ''
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.head_ref || github.event.pull_request.head.ref || github.ref }}
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           allow-unsafe-pr-checkout: true
+      - name: Restore resolved inputs
+        if: inputs.resolved_inputs != ''
+        uses: ./.github/actions/restore-resolved-inputs
+        with:
+          artifact: ${{ inputs.resolved_inputs }}
+      # One matrix entry per job: the unit tests of every target_sw module, plus one entry per
+      # static analysis (codeql, lint) of the modules that list it in metadata.static_analysis.
       - name: List modules
         id: modules
         run: |
-          echo "modules=$(jq -c '.modules.target_sw | keys' known_good.json)" >> "$GITHUB_OUTPUT"
-          python3 scripts/module_tests.py list-static-analysis-modules >> "$GITHUB_OUTPUT"
-  test:
-    name: Test ${{ matrix.module }}
+          set -euo pipefail
+          analyses="$(python3 scripts/module_tests.py list-static-analysis-modules)"
+          jq -rcn \
+            --argjson tests "$(jq -c '.modules.target_sw | keys' known_good.json)" \
+            --argjson codeql "$(sed -n 's/^codeql=//p' <<< "${analyses}")" \
+            --argjson lint "$(sed -n 's/^lint=//p' <<< "${analyses}")" '
+              [ ($tests[] | {kind: "tests", title: "Test \(.)", module: ., command: "run"}),
+                ($codeql[] | {kind: "codeql", title: "CodeQL \(.)", module: ., command: "codeql"}),
+                ($lint[] | {kind: "lint", title: "Lint \(.)", module: ., command: "lint"}) ]
+              | "matrix=\(tojson)"' >> "${GITHUB_OUTPUT}"
+  module:
+    # Same check names as before the merge into one job: "Test <module>", "CodeQL <module>",
+    # "Lint <module>".
+    name: ${{ matrix.title }}
     needs: modules
     runs-on: ubuntu-24.04
+    timeout-minutes: ${{ matrix.kind == 'tests' && 360 || 240 }}
     strategy:
       fail-fast: false
       matrix:
-        module: ${{ fromJSON(needs.modules.outputs.modules) }}
+        include: ${{ fromJSON(needs.modules.outputs.matrix) }}
     steps:
       - name: Clean disk space
-        uses: eclipse-score/more-disk-space@v1.1
+        uses: eclipse-score/more-disk-space@beee38c3b4426a7c43fdfeb2495d1af812179c3e # v1.3.0
         with:
           level: 4
+      # Called by unified_workflow.yml: the run's commit (github.sha), never the PR head.
       - name: Checkout repository
+        if: inputs.resolved_inputs != ''
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Legacy call from test_and_docs.yml (pull_request_target); removed in rollout stage D.
+      - name: Checkout repository (legacy)
+        if: inputs.resolved_inputs == ''
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.head_ref || github.event.pull_request.head.ref || github.ref }}
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           allow-unsafe-pr-checkout: true
+      - name: Restore resolved inputs
+        if: inputs.resolved_inputs != ''
+        uses: ./.github/actions/restore-resolved-inputs
+        with:
+          artifact: ${{ inputs.resolved_inputs }}
       - name: Setup Bazel
         uses: bazel-contrib/setup-bazel@0.19.2
         with:
           bazelisk-cache: true
-          disk-cache: ${{ github.workflow }}-${{ matrix.module }}
+          # Literal cache names (the former value of github.workflow when called from
+          # test_and_docs.yml; inside a called workflow github.workflow is the caller's name):
+          # "...-<module>" for the tests, "...-codeql-<module>" and "...-lint-<module>" otherwise.
+          disk-cache: ${{ inputs.fresh && 'false' || format('Code Quality & Documentation-{0}{1}', matrix.kind != 'tests' && format('{0}-', matrix.kind) || '', matrix.module) }}
           repository-cache: true
           cache-save: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
       - name: Configure optional Ubuntu snapshot mirror for Bazel downloader
@@ -88,121 +140,21 @@ jobs:
             echo "rewrite snapshot.ubuntu.com/ubuntu/(.*) snapshot.ubuntu.com/ubuntu/\$1"
           } > "${cfg}"
           echo "common --downloader_config=${cfg}" >> "${HOME}/.bazelrc"
-      - name: Run module tests
-        run: python3 scripts/module_tests.py run ${{ matrix.module }}
-      - name: Upload test reports and coverage
-        if: always()
-        uses: actions/upload-artifact@604373da6381bf24206979c74d06a550515601b9 # v4.4.1
-        with:
-          name: module-tests-${{ matrix.module }}
-          # The reports/ root keeps the <module>/ folder, so a merged download has one per module.
-          path: _module_tests/reports/
-          if-no-files-found: warn
-  codeql:
-    name: CodeQL ${{ matrix.module }}
-    needs: modules
-    if: ${{ needs.modules.outputs.codeql != '[]' }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 240
-    strategy:
-      fail-fast: false
-      matrix:
-        module: ${{ fromJSON(needs.modules.outputs.codeql) }}
-    steps:
-      - name: Clean disk space
-        uses: eclipse-score/more-disk-space@v1.1
-        with:
-          level: 4
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.head_ref || github.event.pull_request.head.ref || github.ref }}
-          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
-          allow-unsafe-pr-checkout: true
-      - name: Setup Bazel
-        uses: bazel-contrib/setup-bazel@0.19.2
-        with:
-          bazelisk-cache: true
-          disk-cache: ${{ github.workflow }}-codeql-${{ matrix.module }}
-          repository-cache: true
-          cache-save: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
-      - name: Configure optional Ubuntu snapshot mirror for Bazel downloader
+      # run: the module's unit tests; codeql: its //quality/static_analysis:codeql target;
+      # lint: the SARIF reports of its --config=lint. See scripts/module_tests.py.
+      - name: Run ${{ matrix.command }} for ${{ matrix.module }}
         env:
-          UBUNTU_SNAPSHOT_MIRROR_URL: ${{ secrets.UBUNTU_SNAPSHOT_MIRROR_URL }}
-        run: |
-          # Same as in the test job: the modules' sysroots come from snapshot.ubuntu.com.
-          if [[ -z "${UBUNTU_SNAPSHOT_MIRROR_URL}" ]]; then
-            echo "No Ubuntu snapshot mirror configured; using snapshot.ubuntu.com."
-            exit 0
-          fi
-          mirror="${UBUNTU_SNAPSHOT_MIRROR_URL}.debmirror.stablebuild.com/2026-04-01T10:40:01Z"
-          cfg="${RUNNER_TEMP}/ubuntu.downloader_config"
-          {
-            echo "rewrite snapshot.ubuntu.com/ubuntu/[^/]*/(.*) ${mirror}/archive.ubuntu.com/ubuntu/\$1"
-            echo "rewrite snapshot.ubuntu.com/ubuntu/[^/]*/(.*) ${mirror}/ports.ubuntu.com/\$1"
-            echo "rewrite snapshot.ubuntu.com/ubuntu/(.*) snapshot.ubuntu.com/ubuntu/\$1"
-          } > "${cfg}"
-          echo "common --downloader_config=${cfg}" >> "${HOME}/.bazelrc"
-      - name: CodeQL (//quality/static_analysis:codeql of the module)
-        run: python3 scripts/module_tests.py codeql ${{ matrix.module }}
-      - name: Upload CodeQL results
+          COMMAND: ${{ matrix.command }}
+          MODULE: ${{ matrix.module }}
+          # full_clean: passed to the module's bazel call instead of touching ~/.bazelrc.
+          NOCACHE: ${{ inputs.fresh && matrix.kind == 'tests' && '--nocache-test-results' || '' }}
+        run: python3 scripts/module_tests.py "${COMMAND}" "${MODULE}" ${NOCACHE}
+      - name: Upload results
         if: always()
         uses: actions/upload-artifact@604373da6381bf24206979c74d06a550515601b9 # v4.4.1
         with:
-          name: module-codeql-${{ matrix.module }}
-          path: _module_codeql/reports/
-          if-no-files-found: warn
-  lint:
-    name: Lint ${{ matrix.module }}
-    needs: modules
-    if: ${{ needs.modules.outputs.lint != '[]' }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 240
-    strategy:
-      fail-fast: false
-      matrix:
-        module: ${{ fromJSON(needs.modules.outputs.lint) }}
-    steps:
-      - name: Clean disk space
-        uses: eclipse-score/more-disk-space@v1.1
-        with:
-          level: 4
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.head_ref || github.event.pull_request.head.ref || github.ref }}
-          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
-          allow-unsafe-pr-checkout: true
-      - name: Setup Bazel
-        uses: bazel-contrib/setup-bazel@0.19.2
-        with:
-          bazelisk-cache: true
-          disk-cache: ${{ github.workflow }}-lint-${{ matrix.module }}
-          repository-cache: true
-          cache-save: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
-      - name: Configure optional Ubuntu snapshot mirror for Bazel downloader
-        env:
-          UBUNTU_SNAPSHOT_MIRROR_URL: ${{ secrets.UBUNTU_SNAPSHOT_MIRROR_URL }}
-        run: |
-          # Same as in the test job: the modules' sysroots come from snapshot.ubuntu.com.
-          if [[ -z "${UBUNTU_SNAPSHOT_MIRROR_URL}" ]]; then
-            echo "No Ubuntu snapshot mirror configured; using snapshot.ubuntu.com."
-            exit 0
-          fi
-          mirror="${UBUNTU_SNAPSHOT_MIRROR_URL}.debmirror.stablebuild.com/2026-04-01T10:40:01Z"
-          cfg="${RUNNER_TEMP}/ubuntu.downloader_config"
-          {
-            echo "rewrite snapshot.ubuntu.com/ubuntu/[^/]*/(.*) ${mirror}/archive.ubuntu.com/ubuntu/\$1"
-            echo "rewrite snapshot.ubuntu.com/ubuntu/[^/]*/(.*) ${mirror}/ports.ubuntu.com/\$1"
-            echo "rewrite snapshot.ubuntu.com/ubuntu/(.*) snapshot.ubuntu.com/ubuntu/\$1"
-          } > "${cfg}"
-          echo "common --downloader_config=${cfg}" >> "${HOME}/.bazelrc"
-      - name: Lint (--config=lint of the module, SARIF)
-        run: python3 scripts/module_tests.py lint ${{ matrix.module }}
-      - name: Upload lint results
-        if: always()
-        uses: actions/upload-artifact@604373da6381bf24206979c74d06a550515601b9 # v4.4.1
-        with:
-          name: module-lint-${{ matrix.module }}
-          path: _module_lint/reports/
+          # module-tests-*, module-codeql-*, module-lint-*. The reports/ root keeps the <module>/
+          # folder, so a merged download has one per module.
+          name: module-${{ matrix.kind }}-${{ matrix.module }}
+          path: _module_${{ matrix.kind }}/reports/
           if-no-files-found: warn

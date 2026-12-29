@@ -107,16 +107,12 @@ Further checks
   (``codeql-sarif-results``) and HTML report (``codeql-html-report``) are
   artifacts of the workflow run; the SARIF is also uploaded to GitHub code
   scanning.
-* **Formatting checks** (all languages) —
-  `format.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/format.yml>`_ runs the shared S-CORE
-  formatter (a reusable workflow from
-  `cicd-workflows <https://github.com/eclipse-score/cicd-workflows>`_) on the
-  files of this repository, e.g. your showcase and tests, and fails if any file
-  is not formatted.
-* **Copyright check** —
-  `copyright.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/copyright.yml>`_
-  runs ``cr_checker`` from ``score_tooling`` and fails on files of this
-  repository without a copyright header.
+* **Formatting and copyright checks** — the ``Common checks`` job of the unified CI
+  pipeline (`unified_workflow.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/unified_workflow.yml>`_,
+  a reusable workflow from `cicd-workflows <https://github.com/eclipse-score/cicd-workflows>`_)
+  runs the shared S-CORE formatter (``//:format.check``) on the files of this repository,
+  e.g. your showcase and tests, and the pre-commit hooks, among them ``cr_checker`` from
+  ``score_tooling``. It fails if a file is not formatted or has no copyright header.
 
-The formatting and copyright checks pass or fail directly on the workflow run,
-with the offending files shown in the job log.
+These checks pass or fail directly on the pipeline run, with the offending files shown
+in the job log.

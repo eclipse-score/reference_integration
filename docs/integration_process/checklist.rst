@@ -27,7 +27,7 @@ Use this as a final review before opening your pull request:
      - module entry added under ``modules.target_sw`` with ``repo`` +
        ``version`` (a release or a commit hash); ``update_module_from_known_good.py`` ran,
        ``MODULE.bazel.lock`` refreshed and both committed; patches referenced if
-       needed; ``known_good_correct`` and ``bzlmod-lock`` checks green.
+       needed; ``known_good.json matches Bazel`` and ``Common checks`` jobs green.
    * - 2 · Documentation
      - mounted automatically from ``known_good.json`` (no ``"docs": {"enabled": false}``);
        ``bazel run //:docs`` shows the module in its section.

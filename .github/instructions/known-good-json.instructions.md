@@ -61,11 +61,11 @@ lockfile update re-resolves against the newly generated `bazel_dep`/override ent
 
 ## CI checks that catch a forgotten regeneration
 
-- **Known Good Matches Bazel** (`known_good_correct.yml`) — re-runs
+- **known_good.json matches Bazel** (`known-good` job of `unified_workflow.yml`) — re-runs
   `update_module_from_known_good.py` and fails if the generated Bazel fragments
   differ from what was committed.
-- **Bzlmod Lockfile Check** (`bzlmod-lock.yml`) — fails if `MODULE.bazel.lock` is out
-  of sync with the module graph (see the lockfile instructions).
+- **Common checks** (`common-checks` job of `unified_workflow.yml`) — among others fails if
+  `MODULE.bazel.lock` is out of sync with the module graph (see the lockfile instructions).
 
 ## Known pitfalls
 
