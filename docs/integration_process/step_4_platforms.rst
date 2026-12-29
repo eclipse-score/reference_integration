@@ -233,8 +233,7 @@ default; set ``"sbom": false`` on a module entry to leave it out. The generator
 of Step 1 writes the tracked modules to
 `bazel_common/score_sbom.MODULE.bazel <https://github.com/eclipse-score/reference_integration/blob/main/bazel_common/score_sbom.MODULE.bazel>`_.
 ``//:sbom`` is built by the integration-test job of the unified CI pipeline and
-attached to each release (by ``build_and_test_linux.yml`` until the pipeline publishes
-releases).
+attached to each release by its ``release-publish`` job.
 
 .. _add_showcase:
 

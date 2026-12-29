@@ -363,10 +363,8 @@ def run_integration_tests(known, modules_to_test: list[str], trust_cache: bool =
     every module that declares them in known_good.json. Returns True when at least
     one suite failed, matching ``main``'s convention so the process exits non-zero.
 
-    Driven from known_good.json (checked out from the PR head) rather than the
-    workflow YAML on purpose: the Code Quality & Documentation job runs via
-    ``pull_request_target``, which reads the YAML from the base branch, so a module
-    upgrade PR could not adjust the targets or flags in lockstep. This can.
+    Driven from known_good.json rather than the workflow YAML, so a module upgrade
+    PR adjusts the targets and flags in the same file as the version it bumps.
     """
     summary = {}
     for module in known.target_sw.values():

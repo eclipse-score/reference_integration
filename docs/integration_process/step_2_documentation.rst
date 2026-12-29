@@ -155,8 +155,8 @@ live-preview server which rebuilds on every change:
    # live preview in the browser (auto-rebuild)
    bazel run //:live_preview
 
-The docs are built and published by the ``test_and_docs`` workflow (see
-:ref:`ci_checks`). On pull requests the ``docs_check`` workflow additionally
+The docs are built by the ``docs`` job of the unified CI pipeline and published by
+``docs_publish.yml`` (see :ref:`ci_checks`). On pull requests the ``docs_check`` workflow additionally
 builds them with the shared ``docs.yml`` workflow of
 `cicd-workflows <https://github.com/eclipse-score/cicd-workflows>`_, so warnings
 and errors show up without waiting for the tests.
@@ -164,7 +164,7 @@ and errors show up without waiting for the tests.
 .. note::
 
    **Planned refactoring.** The published documentation is still built in the
-   ``test_and_docs`` workflow
-   (`test_and_docs.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/test_and_docs.yml>`_),
+   unified CI pipeline
+   (`unified_workflow.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/unified_workflow.yml>`_),
    after the tests whose results it renders. Only the fast check uses the shared
    workflow. Building and publishing should move to the shared workflow as well.

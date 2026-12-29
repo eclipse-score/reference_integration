@@ -41,7 +41,7 @@ jobs:
         uses: bazel-contrib/setup-bazel@0.19.2
         with:
           bazelisk-cache: true
-          # Reuse (read only) the disk cache of "Code Quality & Documentation" on main.
+          # Reuse (read only) the disk cache saved on main by the CI pipeline's integration tests.
           disk-cache: Code Quality & Documentation
           repository-cache: |
             - MODULE.bazel

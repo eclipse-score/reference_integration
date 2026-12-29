@@ -53,11 +53,10 @@ permissions:
   contents: read
 env:
   UPSTREAM_REPOSITORY: eclipse-score/reference_integration
-  # Rollout switch: while the previous workflows still publish, this pipeline must not (two
-  # deployers would race on the release assets). Set to 'true' together with removing their event
-  # triggers (rollout stage D), and together with the same switch in docs_publish.yml, which
-  # deploys the documentation this pipeline builds.
-  PUBLISHING_ENABLED: 'false'
+  # Publishing switch: 'false' stops release-publish from attaching release assets. Keep it equal to
+  # the same switch in docs_publish.yml, which deploys the documentation this pipeline builds
+  # (scripts/tests/test_prepare_pipeline.py checks that they match).
+  PUBLISHING_ENABLED: 'true'
 jobs:
   # ---------------------------------------------------------------------------------------------
   # Phase 1: prepare, fast checks, gate, known_good resolution
@@ -212,10 +211,8 @@ jobs:
   linux-target:
     name: Linux release archives
     needs: [prepare, resolve]
-    # Ceiling only: the leaf's own release job (skipped when called) requests contents: write
-    # until rollout stage D; its build and run jobs declare contents: read.
     permissions:
-      contents: write
+      contents: read
     uses: ./.github/workflows/build_and_test_linux_target.yml
     with:
       fresh: ${{ needs.prepare.outputs.fresh == 'true' }}
@@ -223,9 +220,8 @@ jobs:
   ebclfsa:
     name: EB corbos Linux for Safety Applications
     needs: [prepare, resolve]
-    # Ceiling only, see linux-target.
     permissions:
-      contents: write
+      contents: read
     uses: ./.github/workflows/build_and_test_ebclfsa.yml
     with:
       fresh: ${{ needs.prepare.outputs.fresh == 'true' }}
@@ -233,9 +229,8 @@ jobs:
   autosd:
     name: AutoSD
     needs: [prepare, resolve]
-    # Ceiling only, see linux-target.
     permissions:
-      contents: write
+      contents: read
     uses: ./.github/workflows/build_and_test_autosd.yml
     with:
       fresh: ${{ needs.prepare.outputs.fresh == 'true' }}
@@ -282,10 +277,11 @@ jobs:
         uses: bazel-contrib/setup-bazel@f34d6a05eae3c24acab7fa54587492daeaeffdab # 0.19.2
         with:
           bazelisk-cache: true
-          # Same cache as the former test_and_docs.yml job.
+          # Cache name of the former "Code Quality & Documentation" workflow, kept so the entries
+          # saved on main stay usable.
           disk-cache: ${{ needs.prepare.outputs.fresh == 'true' && 'false' || 'Code Quality & Documentation' }}
           # Feeds the key hash of both the repository cache and the disk cache; the default
-          # (MODULE.bazel + WORKSPACE*) never rotates on a module bump. See test_and_docs.yml.
+          # (MODULE.bazel + WORKSPACE*) never rotates on a module bump.
           repository-cache: |
             - MODULE.bazel
             - known_good.json

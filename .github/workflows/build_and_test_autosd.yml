@@ -12,11 +12,8 @@
 # *******************************************************************************
 name: AutoSD - Build & Integration Test
 on:
-  release:
-    types: [created]
-  # Called by unified_workflow.yml, which covers pull requests and pushes to main. The release
-  # trigger above stays until the pipeline publishes the release assets (rollout stage D); inputs
-  # are empty for those standalone runs, and a non-empty resolved_inputs is what marks a called run.
+  # Called by unified_workflow.yml, which covers pull requests, pushes to main and releases; its
+  # release-publish job attaches the release assets. A non-empty resolved_inputs marks a called run.
   workflow_call:
     inputs:
       fresh:
@@ -167,8 +164,8 @@ jobs:
         working-directory: ./images/autosd
         env:
           SSH_PASSWORD: password
-      # Only releases publish the tested image (standalone release job and the unified pipeline's
-      # release-publish), and compressing it takes about 15 minutes per architecture.
+      # Only releases publish the tested image (the unified pipeline's release-publish), and
+      # compressing it takes about 15 minutes per architecture.
       - name: Archive Modified Image
         if: github.event_name == 'release'
         run: |
@@ -195,39 +192,3 @@ jobs:
           path: |
             score-platform-autosd-${{ matrix.target }}.tar.gz
             score-showcases-autosd-${{ matrix.target }}.tar.gz
-  release:
-    name: Publish image to release
-    needs: build
-    # Standalone runs only; the unified pipeline publishes from its release-publish job.
-    if: github.event_name == 'release' && inputs.resolved_inputs == ''
-    strategy:
-      matrix:
-        target:
-          - x86_64
-          - aarch64
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    env:
-      RELEASE_NAME: ${{ github.event.release.tag_name }}
-    steps:
-      - name: Download archived image artifact
-        uses: actions/download-artifact@v8
-        with:
-          name: eclipse-autosd-bootc-qemu-${{ matrix.target}}.qcow2.xz
-          path: ./release-assets
-      - name: Download platform and showcases packages
-        uses: actions/download-artifact@v8
-        with:
-          name: score-release-autosd-${{ matrix.target }}
-          path: ./release-assets
-      - name: Upload image to release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          gh release upload "$RELEASE_NAME" \
-            ./release-assets/eclipse-autosd-bootc-qemu-${{ matrix.target }}.qcow2.xz \
-            ./release-assets/score-platform-autosd-${{ matrix.target }}.tar.gz \
-            ./release-assets/score-showcases-autosd-${{ matrix.target }}.tar.gz \
-            --clobber

@@ -12,11 +12,8 @@
 # *******************************************************************************
 name: EB corbos Linux for Safety Applications - Build & Integration Test
 on:
-  release:
-    types: [created]
-  # Called by unified_workflow.yml, which covers pull requests and pushes to main. The release
-  # trigger above stays until the pipeline publishes the release assets (rollout stage D); inputs
-  # are empty for those standalone runs, and a non-empty resolved_inputs is what marks a called run.
+  # Called by unified_workflow.yml, which covers pull requests, pushes to main and releases; its
+  # release-publish job attaches the release assets. A non-empty resolved_inputs marks a called run.
   workflow_call:
     inputs:
       fresh:
@@ -91,23 +88,3 @@ jobs:
           path: |
             score-platform-eb-aarch64.tar.gz
             score-showcases-eb-aarch64.tar.gz
-  release:
-    name: Publish platform and showcases to release
-    needs: build
-    # Standalone runs only; the unified pipeline publishes from its release-publish job.
-    if: github.event_name == 'release' && inputs.resolved_inputs == ''
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - name: Download platform and showcases packages
-        uses: actions/download-artifact@v8
-        with:
-          name: score-release-eb-aarch64
-          path: ./release-assets
-      - name: Upload platform and showcases to release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$RELEASE_TAG" ./release-assets/*.tar.gz --clobber
