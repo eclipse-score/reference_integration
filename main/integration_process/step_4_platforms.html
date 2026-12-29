@@ -532,7 +532,7 @@ per-platform CI check.</p>
 <td><p>x86_64</p></td>
 <td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/tree/main/images/linux_x86_64">images/linux_x86_64</a></p></td>
 <td><p>Docker (<a class="reference external" href="https://github.com/eclipse-score/reference_integration/tree/main/runners/docker_x86_64">runners/docker_x86_64</a>)</p></td>
-<td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_linux.yml">build_and_test_linux.yml</a></p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/unified_workflow.yml">unified_workflow.yml</a> (integration-test job)</p></td>
 </tr>
 <tr class="row-odd"><td><p>QNX 8</p></td>
 <td><p>x86_64</p></td>
@@ -710,8 +710,9 @@ Every <code class="docutils literal notranslate"><span class="pre">target_sw</sp
 default; set <code class="docutils literal notranslate"><span class="pre">&quot;sbom&quot;:</span> <span class="pre">false</span></code> on a module entry to leave it out. The generator
 of Step 1 writes the tracked modules to
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration/blob/main/bazel_common/score_sbom.MODULE.bazel">bazel_common/score_sbom.MODULE.bazel</a>.
-<code class="docutils literal notranslate"><span class="pre">//:sbom</span></code> is built by <code class="docutils literal notranslate"><span class="pre">build_and_test_linux.yml</span></code> and attached to each
-release.</p>
+<code class="docutils literal notranslate"><span class="pre">//:sbom</span></code> is built by the integration-test job of the unified CI pipeline and
+attached to each release (by <code class="docutils literal notranslate"><span class="pre">build_and_test_linux.yml</span></code> until the pipeline publishes
+releases).</p>
 </section>
 <section id="add-a-showcase-application">
 <span id="add-showcase"></span><h2><span class="section-number">4.4. </span>Add a showcase application<a class="headerlink" href="#add-a-showcase-application" title="Link to this heading">#</a></h2>
