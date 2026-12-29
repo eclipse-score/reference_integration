@@ -107,20 +107,23 @@ One row per target platform from `PLATFORMS`; a platform is listed only if its
 | Artifacts | Release assets: `.../releases/download/<release>/<asset>`, one per line. Platforms without assets (QNX, built with the licensed QNX SDP): link to the build how-to. |
 | Comment | What the artifacts contain and how to use them, with how-to links |
 
-| Platform | Artifacts | Uploaded by |
+| Platform | Artifacts | Built by |
 |---|---|---|
 | Linux x86_64, Linux aarch64 | `score-platform-linux-<arch>.tar.gz`, `score-showcases-linux-<arch>.tar.gz` | "Linux - Release Archives on Stock Distributions" (`build_and_test_linux_target.yml`) |
 | QNX 8.0 x86_64, QNX 8.0 aarch64 | Build how-to (the x86_64 steps follow the aarch64 ones) | --- |
 | Red Hat AutoSD x86_64, Red Hat AutoSD aarch64 (Experimental) | qcow2 image, platform and showcases archives | `build_and_test_autosd.yml` |
 | EB corbos Linux aarch64 (Experimental) | Platform and showcases archives | `build_and_test_ebclfsa.yml` |
 
-- The workflows upload the assets when the release is created, so the links
-  point to the release tag. The generator checks that the workflow at the
-  release ref still uploads each asset, else warning and no link.
+- Creating the release starts the `CI` workflow (`on_repo_change.yml`). Its
+  unified pipeline (`unified_workflow.yml`) calls the workflows above, and its
+  `release-publish` job uploads all assets once every job has passed, so the
+  links point to the release tag. The generator checks at the release ref that
+  the workflow still builds each asset and that it is uploaded, else warning
+  and no link.
 - Final note (`--final`): the generator also checks that the published
   release has each asset; a missing asset gives a warning and no link. If the
   release is not published yet, it warns that the links are not verified;
-  regenerate the final note once the release workflows are done.
+  regenerate the final note once the `CI` run of the release has passed.
 - Platform, asset or how-to added, dropped or renamed → update `PLATFORMS`.
 - Images of upstream projects are not S-CORE images; do not list them.
 
@@ -180,9 +183,10 @@ derived:
   per module.
 - The local `needs.json` has no test results, so Release cannot be derived
   locally. Before a final note, check the module verification reports in the
-  CI docs build of the release branch (`github-pages-<sha>` artifact of "Code
-  Quality & Documentation") and report modules that would reach Release and
-  borderline Preview ones (e.g. report without FMEA/DFA).
+  docs that CI built for the release candidate pull request (preview under
+  `pr-<number>/`, or the `github-pages-<sha>` artifact of its `CI` run, kept
+  for 3 days) and report modules that would reach Release and borderline
+  Preview ones (e.g. report without FMEA/DFA).
 
 ## 4. Evidence (`collect_changes.py`)
 

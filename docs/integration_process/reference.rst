@@ -269,6 +269,8 @@ Pipeline stages
 #. ``docs`` builds the documentation from the uploaded test reports.
 #. ``release-publish`` runs for ``release`` only, only in
    ``eclipse-score/reference_integration`` and only from artifacts of the same run. It
+   adds the Linux and QNX PIT reports to the test-report ZIP
+   (``artifacts/platform-integration-tests/<platform>/``) and
    checks the downloaded assets against an explicit list (Linux, EB corbos Linux and
    AutoSD packages, the AutoSD images, the test-report ZIP, the build tools SBOM and the
    product SBOM): a missing or unexpected asset fails the job. The product SBOM

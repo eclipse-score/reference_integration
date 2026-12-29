@@ -54,6 +54,10 @@ setup_starpls(
 use_format_targets()
 
 exports_files([
+    # Read by //scripts:release_note_tests (release assets), together with unified_workflow.yml.
+    ".github/workflows/build_and_test_autosd.yml",
+    ".github/workflows/build_and_test_ebclfsa.yml",
+    ".github/workflows/build_and_test_linux_target.yml",
     # Read by //scripts:prepare_pipeline_tests (job lists in sync with the status job, and the
     # publishing switches of both workflows).
     ".github/workflows/docs_publish.yml",
@@ -73,6 +77,7 @@ test_suite(
         "//scripts:architecture_diagram_tests",
         "//scripts:module_tests_tests",
         "//scripts:prepare_pipeline_tests",
+        "//scripts:release_note_tests",
         "//scripts/known_good:known_good_tests",
         "//scripts/tooling:tooling_tests",
         "//showcases/diagnostics:diagnostics_check_test",
