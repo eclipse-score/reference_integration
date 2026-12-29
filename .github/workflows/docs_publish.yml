@@ -272,14 +272,14 @@ jobs:
       - name: Find preview comment
         if: env.PR_NUMBER != ''
         id: comment
-        uses: peter-evans/find-comment@b30e6a3c0ed37e7c023ccd3f1db5c6c0b0c23aad # v4.0.0
+        uses: peter-evans/find-comment@7bb51b3866e660a7eb06e08a0cf7d91463c82b67 # v4.0.1
         with:
           issue-number: ${{ env.PR_NUMBER }}
           comment-author: 'github-actions[bot]'
           body-includes: The created documentation from the pull request
       - name: Comment on the pull request with the preview URL
         if: env.PR_NUMBER != '' && steps.comment.outputs.comment-id == ''
-        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
+        uses: peter-evans/create-or-update-comment@ee1792e7f5fa94c6de14b15cce9615664734c35d # v5.0.1
         with:
           issue-number: ${{ env.PR_NUMBER }}
           body: |
