@@ -419,10 +419,7 @@ def parse_arguments() -> argparse.Namespace:
         "--integration-tests",
         action="store_true",
         help="Run each module's integration test suite (its known_good.json "
-        "integration_test_targets) instead of the unit tests and coverage. Kept "
-        "here rather than in the workflow YAML because that YAML is read from the "
-        "base branch under pull_request_target and could not be changed by a "
-        "module upgrade PR.",
+        "integration_test_targets) instead of the unit tests and coverage.",
     )
     parser.add_argument(
         "--trust-cache",
