@@ -29,10 +29,9 @@ on:
 permissions: {}
 env:
   UPSTREAM_REPOSITORY: eclipse-score/reference_integration
-  # Rollout switch, same value as in unified_workflow.yml (scripts/tests/test_prepare_pipeline.py
-  # checks that they match): while test_and_docs.yml still deploys the documentation, this
-  # workflow must not, or both would race on gh-pages. Set to 'true' in rollout stage D.
-  PUBLISHING_ENABLED: 'false'
+  # Publishing switch, same value as in unified_workflow.yml (scripts/tests/test_prepare_pipeline.py
+  # checks that they match). 'false' deploys nothing.
+  PUBLISHING_ENABLED: 'true'
 jobs:
   target:
     name: Determine target folder
@@ -96,8 +95,7 @@ jobs:
     needs: target
     if: needs.target.outputs.folder != ''
     runs-on: ubuntu-24.04
-    # Same group as daily.yml and the docs-deploy job in test_and_docs.yml: all of them push to
-    # gh-pages, so they must not run concurrently. queue: max keeps every waiting deploy pending
+    # Same group as daily.yml: both push to gh-pages, so they must not run concurrently. queue: max keeps every waiting deploy pending
     # instead of cancelling it.
     concurrency:
       group: docs-publish

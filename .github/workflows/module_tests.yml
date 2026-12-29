@@ -13,7 +13,7 @@
 # Runs every target_sw module's own unit tests against the dependency versions ref_int resolves
 # (known_good.json pins + Bazel MVS for everything else), with ref_int's unified bazelrc config, and
 # the CodeQL and lint analyses of the modules whose known_good.json metadata lists them in static_analysis.
-# See scripts/module_tests.py. Called by test_and_docs.yml, which feeds the reports into the docs.
+# See scripts/module_tests.py. Called by unified_workflow.yml, which feeds the reports into the docs.
 name: Module Tests
 on:
   workflow_call:
@@ -43,20 +43,11 @@ jobs:
     outputs:
       matrix: ${{ steps.modules.outputs.matrix }}
     steps:
-      # Called by unified_workflow.yml: the run's commit (github.sha), never the PR head.
+      # The run's commit (github.sha), never the PR head.
       - name: Checkout repository
-        if: inputs.resolved_inputs != ''
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # Legacy call from test_and_docs.yml (pull_request_target); removed in rollout stage D.
-      - name: Checkout repository (legacy)
-        if: inputs.resolved_inputs == ''
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.head_ref || github.event.pull_request.head.ref || github.ref }}
-          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
-          allow-unsafe-pr-checkout: true
       - name: Restore resolved inputs
         if: inputs.resolved_inputs != ''
         uses: ./.github/actions/restore-resolved-inputs
@@ -93,20 +84,11 @@ jobs:
         uses: eclipse-score/more-disk-space@beee38c3b4426a7c43fdfeb2495d1af812179c3e # v1.3.0
         with:
           level: 4
-      # Called by unified_workflow.yml: the run's commit (github.sha), never the PR head.
+      # The run's commit (github.sha), never the PR head.
       - name: Checkout repository
-        if: inputs.resolved_inputs != ''
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # Legacy call from test_and_docs.yml (pull_request_target); removed in rollout stage D.
-      - name: Checkout repository (legacy)
-        if: inputs.resolved_inputs == ''
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.head_ref || github.event.pull_request.head.ref || github.ref }}
-          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
-          allow-unsafe-pr-checkout: true
       - name: Restore resolved inputs
         if: inputs.resolved_inputs != ''
         uses: ./.github/actions/restore-resolved-inputs
@@ -116,8 +98,9 @@ jobs:
         uses: bazel-contrib/setup-bazel@0.19.2
         with:
           bazelisk-cache: true
-          # Literal cache names (the former value of github.workflow when called from
-          # test_and_docs.yml; inside a called workflow github.workflow is the caller's name):
+          # Literal cache names (the former value of github.workflow when called from the retired
+          # "Code Quality & Documentation" workflow; inside a called workflow github.workflow is the
+          # caller's name):
           # "...-<module>" for the tests, "...-codeql-<module>" and "...-lint-<module>" otherwise.
           disk-cache: ${{ inputs.fresh && 'false' || format('Code Quality & Documentation-{0}{1}', matrix.kind != 'tests' && format('{0}-', matrix.kind) || '', matrix.module) }}
           repository-cache: true

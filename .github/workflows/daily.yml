@@ -29,7 +29,7 @@ permissions:
 jobs:
   daily:
     uses: eclipse-score/cicd-workflows/.github/workflows/daily.yml@200f97be787848974e55d1f4ef5615efbaa97ff8 # daily/v0.0.0
-    # Same group as the docs-deploy job in test_and_docs.yml: both push to
+    # Same group as the deploy job in docs_publish.yml: both push to
     # gh-pages, so they must not run concurrently.
     concurrency:
       group: docs-publish
