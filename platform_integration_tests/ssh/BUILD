@@ -17,21 +17,21 @@ py_itf_test(
     name = "ssh",
     srcs = ["test_ssh.py"],
     args = select({
-        "//platform_integration_tests:config_qnx_x86_64": [
-            "--qemu-config=$(location //feature_integration_tests/configs:qemu_bridge_config.json)",
-            "--qemu-image=$(location //images/qnx_x86_64:image)",
+        "//platform_integration_tests:config_qnx_qemu": [
+            "--qemu-config=$(location //platform_integration_tests:qemu_config)",
+            "--qemu-image=$(location //platform_integration_tests:qnx_image)",
         ],
         "//conditions:default": [],
     }),
     data = select({
-        "//platform_integration_tests:config_qnx_x86_64": [
-            "//feature_integration_tests/configs:qemu_bridge_config.json",
-            "//images/qnx_x86_64:image",
+        "//platform_integration_tests:config_qnx_qemu": [
+            "//platform_integration_tests:qemu_config",
+            "//platform_integration_tests:qnx_image",
         ],
         "//conditions:default": [],
     }),
     plugins = select({
-        "//platform_integration_tests:config_qnx_x86_64": [
+        "//platform_integration_tests:config_qnx_qemu": [
             "@score_itf//score/itf/plugins:qemu_plugin",
         ],
         "//conditions:default": [],
@@ -40,7 +40,7 @@ py_itf_test(
         "manual",
     ],
     target_compatible_with = select({
-        "//platform_integration_tests:config_qnx_x86_64": [],
+        "//platform_integration_tests:config_qnx_qemu": [],
         "//conditions:default": ["@platforms//:incompatible"],
     }),
 )

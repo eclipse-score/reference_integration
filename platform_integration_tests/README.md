@@ -1,6 +1,7 @@
 # Platform integration tests on a QNX aarch64 board
 
-A platform integration test built for `qnx-aarch64` runs on a QNX 8.0 aarch64 board that boots its own image, reached over SSH.
+With `--config=itf-qnx-aarch64-board` the platform integration tests run on a QNX 8.0 aarch64 board that boots its own image, reached over SSH.
+With `--config=itf-qnx-aarch64` they run in QEMU on the image of this repository instead.
 The board needs no image from this repository: each test session brings the platform and the showcases itself.
 
 ## Running

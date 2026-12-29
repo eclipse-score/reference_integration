@@ -50,7 +50,7 @@ integration, see :ref:`module_integration_tests`.
      - Scenario binaries written in Rust/C++ against the module's public API,
        driven by pytest
    * - Where
-     - Linux x86_64 image (Docker) and QNX x86_64 image (QEMU), via ITF
+     - Linux x86_64 image (Docker) and QNX x86_64 and aarch64 images (QEMU), via ITF
      - Linux host
    * - Verifies
      - Stakeholder requirements (``stkh_req__…``)
@@ -93,15 +93,16 @@ console output (``platform_integration_tests/platform_info``), files on the targ
 
 The PITs run for the Linux image in the integration-test job of
 `unified_workflow.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/unified_workflow.yml>`_
-and for the QNX image in
+and for the QNX images in
 `build_and_test_qnx.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/build_and_test_qnx.yml>`_:
 
 .. code-block:: bash
 
    # Linux x86_64 image (Docker)
    bazel test --config=linux-x86_64 //platform_integration_tests:pit
-   # QNX image, booted under QEMU
+   # QNX images, booted under QEMU
    bazel test --config=itf-qnx-x86_64 //platform_integration_tests:pit
+   bazel test --config=itf-qnx-aarch64 //platform_integration_tests:pit
    # QNX aarch64 board over SSH, see platform_integration_tests/README.md
    BOARD_HOST=<board> bazel test --config=itf-qnx-aarch64-board //platform_integration_tests:pit
 
@@ -151,5 +152,5 @@ step runs before the docs build.
 .. note::
 
    **Planned consolidation.** The FITs and the module integration tests run only
-   on the Linux host and the PITs only on the Linux x86_64 and QNX x86_64 images.
+   on the Linux host and the PITs only on the Linux x86_64 and QNX images.
    They should run against **all target images**.

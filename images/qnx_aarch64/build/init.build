@@ -24,9 +24,6 @@
 # first byte, so the image must be linked to run at that address.
 [image=0x40080000]                         # Physical address the image is linked to run at
 [virtual=aarch64le,raw -compress] boot = { # Configure for aarch64le architecture with raw compressed boot
-    # TODO: replace startup-qemu-virt with the actual aarch64 startup binary for the target BSP.
-    # startup-qemu-virt only boots QEMU virt; a real board also needs its own load address,
-    # console UART and network driver.
     startup-qemu-virt -v                   # QEMU virt startup from the SDP, reads RAM, UART and GIC from the FDT
     PATH=/proc/boot                      # Set executable search path to boot directory
     LD_LIBRARY_PATH=/proc/boot           # Set library search path to boot directory

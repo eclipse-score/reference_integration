@@ -24,7 +24,7 @@
 #               upstream repository
 #   full_clean  releases: merge, built and tested from scratch (no disk cache, no cached test results)
 #
-# QNX (x86_64 image and PIT, aarch64 image) runs whenever the QNX secrets are available to the run: PRs from
+# QNX (x86_64 and aarch64 images and PIT) runs whenever the QNX secrets are available to the run: PRs from
 # branches of this repository yes, fork and Dependabot PRs no (GitHub gives them no secrets).
 #
 # No concurrency is defined here: inside a call github.workflow is the caller's name, so groups
@@ -532,7 +532,8 @@ jobs:
       - name: Download platform integration test reports
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          pattern: test-reports-*-x86_64
+          # The second dash keeps test-reports-zip out.
+          pattern: test-reports-*-*
           path: _pit_reports
       - name: Add platform integration test reports to the archive
         env:
@@ -543,6 +544,7 @@ jobs:
           mkdir -p artifacts/platform-integration-tests
           mv _pit_reports/test-reports-integration-linux-x86_64/platform_integration_tests artifacts/platform-integration-tests/linux-x86_64
           mv _pit_reports/test-reports-pit-qnx-x86_64/platform_integration_tests artifacts/platform-integration-tests/qnx-x86_64
+          mv _pit_reports/test-reports-pit-qnx-aarch64/platform_integration_tests artifacts/platform-integration-tests/qnx-aarch64
           zip -qr "release-assets/${ZIP_NAME}" artifacts/
       - name: Download build tools SBOM
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2

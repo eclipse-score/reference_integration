@@ -14,9 +14,10 @@
 # belongs to //deploy, not here.
 exports_files(
     [
-        "dlt_config_qnx_aarch64.json",
-        "dlt_config_qnx_x86_64.json",
+        "dlt_config_qnx_board.json",
+        "dlt_config_qnx_qemu.json",
         "dlt_config_x86_64.json",
         "qemu_bridge_config.json",
+        "qemu_bridge_config_aarch64.json",
     ],
 )
