@@ -116,6 +116,8 @@ jobs:
     uses: eclipse-score/cicd-workflows/.github/workflows/bazel.yml@200f97be787848974e55d1f4ef5615efbaa97ff8 # bazel/v0.0.0
     with:
       test-targets: //:internal_tests
+      bazel-configs: linux-x86_64
+      test-args: ${{ needs.prepare.outputs.fresh == 'true' && '--nocache_test_results' || '' }}
       cache-key: internal-tests
   known-good:
     name: known_good.json matches Bazel
@@ -326,9 +328,6 @@ jobs:
           trust=--trust-cache
           [[ "${FRESH}" == true ]] && trust=""
           python ./scripts/quality_runners.py --integration-tests ${trust}
-      - name: Unit tests of deploy/
-        if: ${{ !cancelled() }}
-        run: bazel test --lockfile_mode=error --config=linux-x86_64 ${NOCACHE} //deploy/platform_info:platform_info_test
       # score_sbom's license scan runs uvx inside Bazel actions. With the fixed action PATH of
       # --config=linux-x86_64 it looks in ~/.local/bin, so link it there.
       - name: Install uv (required for SBOM license scanning)
