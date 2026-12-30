@@ -10,10 +10,10 @@ index 18c96ba..1294041 100644
 +bazel_dep(name = "score_tools", version = "0.0.5", dev_dependency = True)
 diff --git a/quality/static_analysis/BUILD b/quality/static_analysis/BUILD
 new file mode 100644
-index 0000000..1ecdd77
+index 0000000..f9f8e8b
 --- /dev/null
 +++ b/quality/static_analysis/BUILD
-@@ -0,0 +1,20 @@
+@@ -0,0 +1,21 @@
 +# *******************************************************************************
 +# Copyright (c) 2026 Contributors to the Eclipse Foundation
 +#
@@ -32,5 +32,32 @@ index 0000000..1ecdd77
 +codeql_analysis(
 +    name = "codeql",
 +    targets = ["//score/..."],
++    codescanning_config = "codeql-config.yaml",
 +    keep_going = True,
 +)
+diff --git a/quality/static_analysis/codeql-config.yaml b/quality/static_analysis/codeql-config.yaml
+new file mode 100644
+index 0000000..6076104
+--- /dev/null
++++ b/quality/static_analysis/codeql-config.yaml
+@@ -0,0 +1,20 @@
++# *******************************************************************************
++# Copyright (c) 2026 Contributors to the Eclipse Foundation
++#
++# See the NOTICE file(s) distributed with this work for additional
++# information regarding copyright ownership.
++#
++# This program and the accompanying materials are made available under the
++# terms of the Apache License Version 2.0 which is available at
++# https://www.apache.org/licenses/LICENSE-2.0
++#
++# SPDX-License-Identifier: Apache-2.0
++# *******************************************************************************
++query-filters:
++  # Default of @score_tools//codeql:config.yaml, which this file replaces.
++  - exclude:
++      tags: exclude-from-incremental
++  # RULE-8-7-1 never finishes on OpenSSL's sources, remove once this is fixed:
++  # https://github.com/github/codeql-coding-standards/issues/1217
++  - exclude:
++      id: cpp/misra/pointer-arithmetic-forms-an-invalid-pointer
