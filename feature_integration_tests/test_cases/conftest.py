@@ -13,7 +13,8 @@
 from pathlib import Path
 
 import pytest
-from testing_utils import BazelTools
+from fit_scenario import execute_checked
+from score.itf.plugins.core import Target
 
 
 # Cmdline options
@@ -29,37 +30,14 @@ def pytest_addoption(parser):
     )
 
     parser.addoption(
-        "--rust-target-name",
-        type=str,
-        default="//feature_integration_tests/test_scenarios/rust:rust_test_scenarios",
-        help="Rust test scenario executable target.",
-    )
-    parser.addoption(
         "--rust-target-path",
         type=Path,
-        help="Rust test scenario executable target.",
-    )
-    parser.addoption(
-        "--cpp-target-name",
-        type=str,
-        default="//feature_integration_tests/test_scenarios/cpp:cpp_test_scenarios",
-        help="C++ test scenario executable target.",
+        help="Path to the Rust test scenario executable on the host.",
     )
     parser.addoption(
         "--cpp-target-path",
         type=Path,
-        help="C++ test scenario executable target.",
-    )
-    parser.addoption(
-        "--build-scenarios",
-        action="store_true",
-        help="Build test scenarios executables.",
-    )
-    parser.addoption(
-        "--build-scenarios-timeout",
-        type=float,
-        default=180.0,
-        help="Build command timeout in seconds. Default: %(default)s",
+        help="Path to the C++ test scenario executable on the host.",
     )
     parser.addoption(
         "--default-execution-timeout",
@@ -82,24 +60,21 @@ def pytest_collection_modifyitems(items: list[pytest.Function]):
                 item.add_marker(pytest.mark.rust)
 
 
-@pytest.hookimpl(tryfirst=True)
-def pytest_sessionstart(session):
-    try:
-        # Build scenarios.
-        if session.config.getoption("--build-scenarios"):
-            build_timeout = session.config.getoption("--build-scenarios-timeout")
-
-            # Build Rust test scenarios.
-            print("Building Rust test scenarios executable...")
-            rust_tools = BazelTools(option_prefix="rust", build_timeout=build_timeout)
-            rust_target_name = session.config.getoption("--rust-target-name")
-            rust_tools.build(rust_target_name)
-
-            # Build C++ test scenarios.
-            print("Building C++ test scenarios executable...")
-            cpp_tools = BazelTools(option_prefix="cpp", build_timeout=build_timeout)
-            cpp_target_name = session.config.getoption("--cpp-target-name")
-            cpp_tools.build(cpp_target_name)
-
-    except Exception as e:
-        pytest.exit(str(e), returncode=1)
+# Fixtures
+@pytest.fixture(scope="session")
+def scenario_executables(target: Target, request: pytest.FixtureRequest) -> dict[str, Path]:
+    """
+    Upload the given test scenario executables to the target.
+    Returns their paths on the target by scenario version ("rust" or "cpp").
+    """
+    executables = {}
+    for version in ("rust", "cpp"):
+        host_path = request.config.getoption(f"--{version}-target-path")
+        if host_path is None:
+            continue
+        # Not in TARGET_DATA_DIR: the executables do not fit on the RAM disk behind it on the QNX image.
+        target_path = Path("/tmp") / host_path.name
+        target.upload(str(host_path), str(target_path))
+        execute_checked(target, f"chmod +x {target_path}")
+        executables[version] = target_path
+    return executables

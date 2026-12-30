@@ -14,7 +14,7 @@
 Helpers and base scenario class for persistency feature integration tests.
 
 ``create_kvs_defaults_file`` and ``read_kvs_snapshot`` provide the file-system
-operations that test methods use to set up and inspect KVS state.
+operations that test methods use to set up and inspect KVS state on the ITF target.
 ``PersistencyScenario`` is a :class:`FitScenario` subclass that supplies the
 shared ``temp_dir`` fixture so individual test classes do not have to duplicate it.
 """
@@ -25,10 +25,22 @@ from pathlib import Path
 from zlib import adler32
 
 import pytest
-from fit_scenario import FitScenario, temp_dir_common
+from fit_scenario import FitScenario, read_file_on_target, temp_dir_common, write_file_on_target
+from score.itf.plugins.core import Target
 
 
-def create_kvs_defaults_file(dir_path: Path, instance_id: int, values: dict) -> Path:
+def write_kvs_file(target: Target, path: Path, content: str) -> None:
+    """
+    Write a KVS file and its matching hash file "<name>.hash" in the same directory on the target.
+
+    The hash is adler32 of the content, written as 4 big-endian bytes.
+    """
+    data = content.encode()
+    write_file_on_target(target, path, data)
+    write_file_on_target(target, path.with_suffix(".hash"), adler32(data).to_bytes(length=4, byteorder="big"))
+
+
+def create_kvs_defaults_file(target: Target, dir_path: Path, instance_id: int, values: dict) -> Path:
     """
     Create a KVS defaults JSON file and matching hash file at conventional paths.
 
@@ -40,6 +52,8 @@ def create_kvs_defaults_file(dir_path: Path, instance_id: int, values: dict) -> 
 
     Parameters
     ----------
+    target : Target
+        Target the KVS instance runs on.
     dir_path : Path
         Working directory for the KVS instance.
     instance_id : int
@@ -53,18 +67,14 @@ def create_kvs_defaults_file(dir_path: Path, instance_id: int, values: dict) -> 
         Path to the created JSON defaults file.
     """
     json_path = dir_path / f"kvs_{instance_id}_default.json"
-    hash_path = dir_path / f"kvs_{instance_id}_default.hash"
 
     data = {key: {"t": type_tag, "v": val} for key, (type_tag, val) in values.items()}
     # KVS only accepts the type-tagged top-level object since persistency#490.
-    json_str = json.dumps({"t": "obj", "v": data})
-
-    json_path.write_text(json_str)
-    hash_path.write_bytes(adler32(json_str.encode()).to_bytes(length=4, byteorder="big"))
+    write_kvs_file(target, json_path, json.dumps({"t": "obj", "v": data}))
     return json_path
 
 
-def read_kvs_snapshot(dir_path: Path, instance_id: int, snapshot_id: int = 0) -> dict:
+def read_kvs_snapshot(target: Target, dir_path: Path, instance_id: int, snapshot_id: int = 0) -> dict:
     """
     Read and parse the KVS snapshot JSON for a given instance.
 
@@ -73,6 +83,8 @@ def read_kvs_snapshot(dir_path: Path, instance_id: int, snapshot_id: int = 0) ->
 
     Parameters
     ----------
+    target : Target
+        Target the KVS instance runs on.
     dir_path : Path
         Working directory containing the KVS snapshot files.
     instance_id : int
@@ -86,13 +98,13 @@ def read_kvs_snapshot(dir_path: Path, instance_id: int, snapshot_id: int = 0) ->
         Mapping of key -> tagged-value dict, e.g. {"mykey": {"t": "f64", "v": 1.0}}.
     """
     path = dir_path / f"kvs_{instance_id}_{snapshot_id}.json"
-    data = json.loads(path.read_text())
+    data = json.loads(read_file_on_target(target, path))
     if isinstance(data, dict) and data.get("t") == "obj" and "v" in data:
         return data["v"]
     return data
 
 
-def verify_kvs_snapshot_hash(dir_path: Path, instance_id: int, snapshot_id: int = 0) -> None:
+def verify_kvs_snapshot_hash(target: Target, dir_path: Path, instance_id: int, snapshot_id: int = 0) -> None:
     """
     Assert that the snapshot hash file content matches the Adler-32 of the JSON file.
 
@@ -103,6 +115,8 @@ def verify_kvs_snapshot_hash(dir_path: Path, instance_id: int, snapshot_id: int 
 
     Parameters
     ----------
+    target : Target
+        Target the KVS instance runs on.
     dir_path : Path
         Working directory containing the KVS snapshot files.
     instance_id : int
@@ -112,9 +126,9 @@ def verify_kvs_snapshot_hash(dir_path: Path, instance_id: int, snapshot_id: int 
     """
     json_path = dir_path / f"kvs_{instance_id}_{snapshot_id}.json"
     hash_path = dir_path / f"kvs_{instance_id}_{snapshot_id}.hash"
-    json_bytes = json_path.read_bytes()
+    json_bytes = read_file_on_target(target, json_path)
     expected = adler32(json_bytes).to_bytes(4, byteorder="big")
-    actual = hash_path.read_bytes()
+    actual = read_file_on_target(target, hash_path)
     assert actual == expected, (
         f"Hash mismatch for kvs_{instance_id}_{snapshot_id}: "
         f"hash file contains {actual.hex()} but Adler-32 of the JSON is {expected.hex()}"
@@ -132,20 +146,20 @@ class PersistencyScenario(FitScenario):
     @pytest.fixture(scope="class")
     def temp_dir(
         self,
-        tmp_path_factory: pytest.TempPathFactory,
+        target: Target,
         version: str,
     ) -> Generator[Path, None, None]:
         """
-        Provide a temporary working directory for the KVS instance.
+        Provide a temporary working directory on the target for the KVS instance.
 
         The directory is named after the test class and parametrized version,
         and is automatically removed after the test class completes.
 
         Parameters
         ----------
-        tmp_path_factory : pytest.TempPathFactory
-            Built-in pytest factory for temporary directories.
+        target : Target
+            Target to create the directory on.
         version : str
             Parametrized scenario version (``"rust"`` or ``"cpp"``).
         """
-        yield from temp_dir_common(tmp_path_factory, self.__class__.__name__, version)
+        yield from temp_dir_common(target, self.__class__.__name__, version)

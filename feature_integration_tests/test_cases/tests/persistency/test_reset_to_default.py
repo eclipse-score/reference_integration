@@ -23,6 +23,7 @@ from persistency_scenario import (
     read_kvs_snapshot,
     verify_kvs_snapshot_hash,
 )
+from score.itf.plugins.core import Target
 from test_properties import add_test_properties
 from testing_utils import ScenarioResult
 
@@ -50,12 +51,13 @@ class TestResetToDefault(PersistencyScenario):
         return "persistency.reset_to_default"
 
     @pytest.fixture(scope="class")
-    def defaults_file(self, temp_dir: Path) -> Path:
+    def defaults_file(self, target: Target, temp_dir: Path) -> Path:
         """
         Create KVS defaults JSON and hash files at the conventional paths.
         KVS finds defaults automatically by convention: kvs_{instance_id}_default.json
         """
         return create_kvs_defaults_file(
+            target,
             temp_dir,
             1,
             {key: ("f64", val) for key, val in zip(self._KEYS, self._DEFAULT_VALUES)},
@@ -79,14 +81,14 @@ class TestResetToDefault(PersistencyScenario):
             },
         }
 
-    def test_storage_state(self, results: ScenarioResult, temp_dir: Path) -> None:
+    def test_storage_state(self, results: ScenarioResult, target: Target, temp_dir: Path) -> None:
         """
         Verify the KVS snapshot reflects the expected state after remove_key:
         - key2 (index 1) was removed and must be absent from the snapshot
         - key1 and key3 remain with their override values
         """
         assert results.return_code == ResultCode.SUCCESS
-        snapshot = read_kvs_snapshot(temp_dir, 1)
+        snapshot = read_kvs_snapshot(target, temp_dir, 1)
 
         # key2 was removed — must be absent from snapshot
         assert self._KEYS[1] not in snapshot, (
@@ -117,7 +119,7 @@ class TestResetToDefault(PersistencyScenario):
             f"Expected key2 default ≈ {expected_default}, got {log.value}"
         )
 
-    def test_snapshot_hash_matches_content(self, results: ScenarioResult, temp_dir: Path) -> None:
+    def test_snapshot_hash_matches_content(self, results: ScenarioResult, target: Target, temp_dir: Path) -> None:
         """Verify the hash file matches the Adler-32 of the snapshot JSON after normalization."""
         assert results.return_code == ResultCode.SUCCESS
-        verify_kvs_snapshot_hash(temp_dir, instance_id=1, snapshot_id=0)
+        verify_kvs_snapshot_hash(target, temp_dir, instance_id=1, snapshot_id=0)

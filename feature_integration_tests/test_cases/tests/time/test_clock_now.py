@@ -25,10 +25,7 @@ pytestmark = pytest.mark.parametrize("version", ["cpp"], scope="class")
 class ClockScenario(FitScenario):
     """Common base for score_time clock scenarios.
 
-    ``build_tools`` is inherited from ``FitScenario``. The ``version`` parameter
-    is declared on ``test_config`` so it appears in the fixture dependency chain;
-    ``FitScenario.build_tools`` then resolves it dynamically via
-    ``request.getfixturevalue("version")`` and selects the C++ target.
+    ``FitScenario.target_path`` selects the C++ executable from the ``version`` parameter.
     """
 
     @pytest.fixture(scope="class")

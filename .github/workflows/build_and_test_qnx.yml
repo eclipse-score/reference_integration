@@ -213,7 +213,7 @@ jobs:
       - name: Run feature integration tests
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
-          bazel test --lockfile_mode=error --config=itf-qnx-aarch64 ${NOCACHE} //feature_integration_tests/test_cases:fit_qnx
+          bazel test --lockfile_mode=error --config=itf-qnx-aarch64 ${NOCACHE} //feature_integration_tests/test_cases:fit
       - name: Upload test reports
         # Not for pull_request_target: those runs check out the PR head, which may predate this
         # local action.

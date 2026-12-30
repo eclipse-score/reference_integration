@@ -17,7 +17,6 @@ from collections.abc import Generator
 from math import isclose
 from pathlib import Path
 from typing import Any
-from zlib import adler32
 
 import pytest
 from fit_scenario import FitScenario, ResultCode, temp_dir_common
@@ -26,7 +25,9 @@ from persistency_scenario import (
     create_kvs_defaults_file,
     read_kvs_snapshot,
     verify_kvs_snapshot_hash,
+    write_kvs_file,
 )
+from score.itf.plugins.core import Target
 from test_properties import add_test_properties
 from testing_utils import ScenarioResult
 
@@ -61,7 +62,7 @@ class TestDefaultValuesIgnored(PersistencyScenario):
         return "persistency.default_values_ignored"
 
     @pytest.fixture(scope="class")
-    def defaults_file(self, temp_dir: Path) -> Path:
+    def defaults_file(self, target: Target, temp_dir: Path) -> Path:
         """
         Create a defaults file on disk so the scenario can confirm KVS ignores it.
 
@@ -70,6 +71,7 @@ class TestDefaultValuesIgnored(PersistencyScenario):
         nothing to ignore.
         """
         return create_kvs_defaults_file(
+            target,
             temp_dir,
             1,
             {self._DEFAULT_KEY: ("f64", 999.0)},
@@ -92,17 +94,17 @@ class TestDefaultValuesIgnored(PersistencyScenario):
             },
         }
 
-    def test_explicit_set_persisted(self, results: ScenarioResult, temp_dir: Path) -> None:
+    def test_explicit_set_persisted(self, results: ScenarioResult, target: Target, temp_dir: Path) -> None:
         """Verify that the explicitly set value is written to the KVS snapshot."""
         assert results.return_code == ResultCode.SUCCESS
-        snapshot = read_kvs_snapshot(temp_dir, 1)
+        snapshot = read_kvs_snapshot(target, temp_dir, 1)
         assert self._DEFAULT_KEY in snapshot, f"Expected key '{self._DEFAULT_KEY}' in snapshot"
         assert isclose(snapshot[self._DEFAULT_KEY]["v"], self._OVERRIDE_VALUE, abs_tol=1e-5)
 
-    def test_snapshot_hash_matches_content(self, results: ScenarioResult, temp_dir: Path) -> None:
+    def test_snapshot_hash_matches_content(self, results: ScenarioResult, target: Target, temp_dir: Path) -> None:
         """Verify the hash file matches the Adler-32 of the snapshot JSON after normalization."""
         assert results.return_code == ResultCode.SUCCESS
-        verify_kvs_snapshot_hash(temp_dir, instance_id=1, snapshot_id=0)
+        verify_kvs_snapshot_hash(target, temp_dir, instance_id=1, snapshot_id=0)
 
 
 class DefaultValuesParityScenario(FitScenario):
@@ -123,11 +125,11 @@ class DefaultValuesParityScenario(FitScenario):
     @pytest.fixture(scope="class")
     def temp_dir(
         self,
-        tmp_path_factory: pytest.TempPathFactory,
+        target: Target,
         version: str,
         defaults: str,
     ) -> Generator[Path, None, None]:
-        yield from temp_dir_common(tmp_path_factory, self.__class__.__name__, version, defaults)
+        yield from temp_dir_common(target, self.__class__.__name__, version, defaults)
 
     @pytest.fixture(scope="class")
     def defaults(self, request: pytest.FixtureRequest) -> str:
@@ -151,6 +153,7 @@ class DefaultValuesParityScenario(FitScenario):
     @pytest.fixture(scope="class")
     def defaults_file(
         self,
+        target: Target,
         temp_dir: Path,
         defaults_values: dict[str, tuple[str, float]],
         defaults: str,
@@ -160,7 +163,7 @@ class DefaultValuesParityScenario(FitScenario):
         """
         if defaults == "without":
             return None
-        return create_kvs_defaults_file(temp_dir, 1, defaults_values)
+        return create_kvs_defaults_file(target, temp_dir, 1, defaults_values)
 
     @pytest.fixture(scope="class")
     def test_config(self, temp_dir: Path, defaults: str, defaults_file: Path | None) -> dict[str, Any]:
@@ -195,13 +198,13 @@ class TestDefaultValuesChecksum(DefaultValuesParityScenario):
     def scenario_name(self) -> str:
         return "persistency.default_values.checksum"
 
-    def test_checksum(self, results: ScenarioResult, temp_dir: Path) -> None:
+    def test_checksum(self, results: ScenarioResult, target: Target, temp_dir: Path) -> None:
         """
         Compare the snapshot bytes with the adler32 hash written by KVS.
         Both files are at the conventional paths derived from instance_id.
         """
         assert results.return_code == ResultCode.SUCCESS
-        verify_kvs_snapshot_hash(temp_dir, instance_id=1, snapshot_id=0)
+        verify_kvs_snapshot_hash(target, temp_dir, instance_id=1, snapshot_id=0)
 
 
 @add_test_properties(
@@ -256,15 +259,13 @@ class TestDefaultValuesMalformedDefaultsFile(DefaultValuesParityScenario):
     """
 
     @pytest.fixture(scope="class")
-    def defaults_file(self, temp_dir: Path) -> Path | None:
+    def defaults_file(self, target: Target, temp_dir: Path) -> Path | None:
         """
         Create a malformed defaults file (truncated JSON) to trigger parsing errors.
         """
         json_path = temp_dir / "kvs_1_default.json"
-        hash_path = temp_dir / "kvs_1_default.hash"
         json_str = json.dumps({"test_number": {"t": "f64", "v": 123.4}})[:-2]
-        json_path.write_text(json_str)
-        hash_path.write_bytes(adler32(json_str.encode()).to_bytes(length=4, byteorder="big"))
+        write_kvs_file(target, json_path, json_str)
         return json_path
 
     @pytest.fixture(scope="class")
@@ -272,9 +273,6 @@ class TestDefaultValuesMalformedDefaultsFile(DefaultValuesParityScenario):
         return "persistency.default_values.checksum"
 
     def expect_command_failure(self) -> bool:
-        return True
-
-    def capture_stderr(self) -> bool:
         return True
 
     def test_malformed_defaults_file(self, results: ScenarioResult) -> None:
@@ -312,9 +310,10 @@ class TestGetDefaultValue(PersistencyScenario):
         return "persistency.default_values.get_default_value"
 
     @pytest.fixture(scope="class")
-    def defaults_file(self, temp_dir: Path) -> Path:
+    def defaults_file(self, target: Target, temp_dir: Path) -> Path:
         """Provision a default value for the probe key."""
         return create_kvs_defaults_file(
+            target,
             temp_dir,
             1,
             {"default_probe_key": ("f64", self._GET_DEFAULT_EXPECTED)},
@@ -332,23 +331,23 @@ class TestGetDefaultValue(PersistencyScenario):
             },
         }
 
-    def test_default_value_readable(self, results: ScenarioResult, temp_dir: Path) -> None:
+    def test_default_value_readable(self, results: ScenarioResult, target: Target, temp_dir: Path) -> None:
         """
         The probe key written by the scenario must equal the expected default.
         This confirms the KVS returned the correct default via get_value without
         any prior set_value call.
         """
         assert results.return_code == ResultCode.SUCCESS
-        snapshot = read_kvs_snapshot(temp_dir, 1)
+        snapshot = read_kvs_snapshot(target, temp_dir, 1)
         assert "result_key" in snapshot, "Probe key 'result_key' must be present in snapshot"
         assert isclose(snapshot["result_key"]["v"], self._GET_DEFAULT_EXPECTED, abs_tol=1e-4), (
             f"Expected probe key value ≈ {self._GET_DEFAULT_EXPECTED}, got {snapshot['result_key']['v']}"
         )
 
-    def test_snapshot_hash_matches_content(self, results: ScenarioResult, temp_dir: Path) -> None:
+    def test_snapshot_hash_matches_content(self, results: ScenarioResult, target: Target, temp_dir: Path) -> None:
         """Verify the hash file matches the Adler-32 of the snapshot JSON after normalization."""
         assert results.return_code == ResultCode.SUCCESS
-        verify_kvs_snapshot_hash(temp_dir, instance_id=1, snapshot_id=0)
+        verify_kvs_snapshot_hash(target, temp_dir, instance_id=1, snapshot_id=0)
 
 
 @add_test_properties(
@@ -388,9 +387,10 @@ class TestSelectiveReset(PersistencyScenario):
         return "persistency.default_values.selective_reset"
 
     @pytest.fixture(scope="class")
-    def defaults_file(self, temp_dir: Path) -> Path:
+    def defaults_file(self, target: Target, temp_dir: Path) -> Path:
         """Provision optional defaults for all six sel_key_i keys."""
         return create_kvs_defaults_file(
+            target,
             temp_dir,
             1,
             {f"sel_key_{i}": ("f64", self._DEFAULT_VALUE) for i in range(self._KEY_COUNT)},
@@ -408,14 +408,14 @@ class TestSelectiveReset(PersistencyScenario):
             },
         }
 
-    def test_selective_reset_state(self, results: ScenarioResult, temp_dir: Path) -> None:
+    def test_selective_reset_state(self, results: ScenarioResult, target: Target, temp_dir: Path) -> None:
         """
         Even-indexed keys must be back at their default after reset (absent, or stored
         with the default value since set_value_to_default); odd-indexed must retain
         their override values in the final flushed snapshot.
         """
         assert results.return_code == ResultCode.SUCCESS
-        snapshot = read_kvs_snapshot(temp_dir, 1)
+        snapshot = read_kvs_snapshot(target, temp_dir, 1)
         for i in range(self._KEY_COUNT):
             key = f"sel_key_{i}"
             if i % 2 == 0:
@@ -430,10 +430,10 @@ class TestSelectiveReset(PersistencyScenario):
                     f"Expected {key} ≈ {self._override_value(i)}, got {snapshot[key]['v']}"
                 )
 
-    def test_snapshot_hash_matches_content(self, results: ScenarioResult, temp_dir: Path) -> None:
+    def test_snapshot_hash_matches_content(self, results: ScenarioResult, target: Target, temp_dir: Path) -> None:
         """Verify the hash file matches the Adler-32 of the snapshot JSON after normalization."""
         assert results.return_code == ResultCode.SUCCESS
-        verify_kvs_snapshot_hash(temp_dir, instance_id=1, snapshot_id=0)
+        verify_kvs_snapshot_hash(target, temp_dir, instance_id=1, snapshot_id=0)
 
     def test_reset_key_returns_default(self, results: ScenarioResult, logs_info_level: Any) -> None:
         """
@@ -489,9 +489,10 @@ class TestFullReset(PersistencyScenario):
         return "persistency.default_values.full_reset"
 
     @pytest.fixture(scope="class")
-    def defaults_file(self, temp_dir: Path) -> Path:
+    def defaults_file(self, target: Target, temp_dir: Path) -> Path:
         """Provision optional defaults for all four initial keys."""
         return create_kvs_defaults_file(
+            target,
             temp_dir,
             1,
             {f"fr_key_{i}": ("f64", 50.0) for i in range(self._KEY_COUNT)},
@@ -509,34 +510,34 @@ class TestFullReset(PersistencyScenario):
             },
         }
 
-    def test_full_reset_clears_initial_keys(self, results: ScenarioResult, temp_dir: Path) -> None:
+    def test_full_reset_clears_initial_keys(self, results: ScenarioResult, target: Target, temp_dir: Path) -> None:
         """
         All four initial fr_key_i keys must be absent after reset() — they were
         removed by the all-keys reset, not individually.
         """
         assert results.return_code == ResultCode.SUCCESS
-        snapshot = read_kvs_snapshot(temp_dir, 1)
+        snapshot = read_kvs_snapshot(target, temp_dir, 1)
         for i in range(self._KEY_COUNT):
             key = f"fr_key_{i}"
             assert key not in snapshot, f"Initial key '{key}' must be absent after reset()"
 
-    def test_full_reset_new_keys_present(self, results: ScenarioResult, temp_dir: Path) -> None:
+    def test_full_reset_new_keys_present(self, results: ScenarioResult, target: Target, temp_dir: Path) -> None:
         """
         Both keys written after reset() must be present in the snapshot with the
         correct values, proving that subsequent writes are unaffected by reset().
         """
         assert results.return_code == ResultCode.SUCCESS
-        snapshot = read_kvs_snapshot(temp_dir, 1)
+        snapshot = read_kvs_snapshot(target, temp_dir, 1)
         for key, expected in zip(self._NEW_KEYS, self._NEW_VALUES):
             assert key in snapshot, f"Post-reset key '{key}' must be present in snapshot"
             assert isclose(snapshot[key]["v"], expected, abs_tol=1e-4), (
                 f"Expected {key} ≈ {expected}, got {snapshot[key]['v']}"
             )
 
-    def test_snapshot_hash_matches_content(self, results: ScenarioResult, temp_dir: Path) -> None:
+    def test_snapshot_hash_matches_content(self, results: ScenarioResult, target: Target, temp_dir: Path) -> None:
         """Verify the hash file matches the Adler-32 of the snapshot JSON after normalization."""
         assert results.return_code == ResultCode.SUCCESS
-        verify_kvs_snapshot_hash(temp_dir, instance_id=1, snapshot_id=0)
+        verify_kvs_snapshot_hash(target, temp_dir, instance_id=1, snapshot_id=0)
 
     def test_full_reset_key_returns_default(self, results: ScenarioResult, logs_info_level: Any) -> None:
         """
@@ -621,16 +622,16 @@ class TestMultiInstanceDefaultIsolation(FitScenario):
     @pytest.fixture(scope="class")
     def temp_dir(
         self,
-        tmp_path_factory: pytest.TempPathFactory,
+        target: Target,
         version: str,
     ) -> Generator[Path, None, None]:
-        yield from temp_dir_common(tmp_path_factory, self.__class__.__name__, version)
+        yield from temp_dir_common(target, self.__class__.__name__, version)
 
     @pytest.fixture(scope="class")
-    def defaults_files(self, temp_dir: Path) -> tuple[Path, Path]:
+    def defaults_files(self, target: Target, temp_dir: Path) -> tuple[Path, Path]:
         """Create separate defaults files for each instance before the scenario runs."""
-        file1 = create_kvs_defaults_file(temp_dir, 1, {"key_a": ("f64", 1.0)})
-        file2 = create_kvs_defaults_file(temp_dir, 2, {"key_b": ("f64", 2.0)})
+        file1 = create_kvs_defaults_file(target, temp_dir, 1, {"key_a": ("f64", 1.0)})
+        file2 = create_kvs_defaults_file(target, temp_dir, 2, {"key_b": ("f64", 2.0)})
         return file1, file2
 
     @pytest.fixture(scope="class")
@@ -652,25 +653,25 @@ class TestMultiInstanceDefaultIsolation(FitScenario):
             },
         }
 
-    def test_instance_1_snapshot_isolation(self, results: ScenarioResult, temp_dir: Path) -> None:
+    def test_instance_1_snapshot_isolation(self, results: ScenarioResult, target: Target, temp_dir: Path) -> None:
         """Instance 1 snapshot must contain key_a and must NOT contain key_b."""
         assert results.return_code == ResultCode.SUCCESS
-        snapshot1 = read_kvs_snapshot(temp_dir, 1)
+        snapshot1 = read_kvs_snapshot(target, temp_dir, 1)
         assert "key_a" in snapshot1, "key_a must be present in instance 1 snapshot"
         assert "key_b" not in snapshot1, "key_b must not leak from instance 2 defaults into instance 1 snapshot"
 
-    def test_instance_2_snapshot_isolation(self, results: ScenarioResult, temp_dir: Path) -> None:
+    def test_instance_2_snapshot_isolation(self, results: ScenarioResult, target: Target, temp_dir: Path) -> None:
         """Instance 2 snapshot must contain key_b and must NOT contain key_a."""
         assert results.return_code == ResultCode.SUCCESS
-        snapshot2 = read_kvs_snapshot(temp_dir, 2)
+        snapshot2 = read_kvs_snapshot(target, temp_dir, 2)
         assert "key_b" in snapshot2, "key_b must be present in instance 2 snapshot"
         assert "key_a" not in snapshot2, "key_a must not leak from instance 1 defaults into instance 2 snapshot"
 
-    def test_snapshot_hash_matches_content(self, results: ScenarioResult, temp_dir: Path) -> None:
+    def test_snapshot_hash_matches_content(self, results: ScenarioResult, target: Target, temp_dir: Path) -> None:
         """Verify hash files match the Adler-32 of each instance snapshot after normalization."""
         assert results.return_code == ResultCode.SUCCESS
-        verify_kvs_snapshot_hash(temp_dir, instance_id=1, snapshot_id=0)
-        verify_kvs_snapshot_hash(temp_dir, instance_id=2, snapshot_id=0)
+        verify_kvs_snapshot_hash(target, temp_dir, instance_id=1, snapshot_id=0)
+        verify_kvs_snapshot_hash(target, temp_dir, instance_id=2, snapshot_id=0)
 
     def test_default_isolation_via_logs(self, results: ScenarioResult, logs_info_level: Any) -> None:
         """

@@ -18,6 +18,7 @@ from typing import Any
 import pytest
 from fit_scenario import ResultCode
 from persistency_scenario import PersistencyScenario, read_kvs_snapshot, verify_kvs_snapshot_hash
+from score.itf.plugins.core import Target
 from test_properties import add_test_properties
 from testing_utils import ScenarioResult
 
@@ -113,19 +114,19 @@ class TestAllValueTypes(SupportedDatatypesScenario):
     def scenario_name(self) -> str:
         return "persistency.supported_datatypes.all_value_types"
 
-    def test_all_types_in_snapshot(self, results: ScenarioResult, temp_dir: Path) -> None:
+    def test_all_types_in_snapshot(self, results: ScenarioResult, target: Target, temp_dir: Path) -> None:
         """
         All nine type-tagged key-value pairs must be present in the snapshot
         with the correct type tags and values written by the scenario.
         """
         assert results.return_code == ResultCode.SUCCESS
-        snapshot = read_kvs_snapshot(temp_dir, 1)
+        snapshot = read_kvs_snapshot(target, temp_dir, 1)
 
         for key, expected_tagged in self._EXPECTED_ALL_TYPES.items():
             assert key in snapshot, f"Expected key '{key}' in snapshot"
             self._assert_tagged_value(snapshot[key], expected_tagged)
 
-    def test_snapshot_hash_matches_content(self, results: ScenarioResult, temp_dir: Path) -> None:
+    def test_snapshot_hash_matches_content(self, results: ScenarioResult, target: Target, temp_dir: Path) -> None:
         """Verify the hash file matches the Adler-32 of the snapshot JSON after normalization."""
         assert results.return_code == ResultCode.SUCCESS
-        verify_kvs_snapshot_hash(temp_dir, instance_id=1, snapshot_id=0)
+        verify_kvs_snapshot_hash(target, temp_dir, instance_id=1, snapshot_id=0)
