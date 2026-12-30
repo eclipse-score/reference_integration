@@ -106,7 +106,7 @@ declared in the workflows.
      - Unified pipeline for pull requests, the merge queue, ``main`` and releases (check
        ``Pipeline / CI status``). It alone runs the formatting, copyright and Bzlmod lockfile
        checks (``Common checks``), the ``known_good.json`` consistency check and the
-       integration tooling tests (``//:internal_tests``), and calls the build workflows above.
+       unit tests of this repository (``//:internal_tests``), and calls the build workflows above.
      - not yet
      - fix the format, copyright header, lockfile or generated files if they fail
    * - `on_schedule.yml <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/on_schedule.yml>`_
@@ -185,7 +185,7 @@ The levels are cumulative: ``pr`` < ``merge`` < ``full_clean``.
   cache.
 - **full_clean**: ``merge`` built and tested from scratch, for releases. Disk caches are neither
   restored nor saved in any job. Every ``bazel test`` call additionally gets
-  ``--nocache_test_results`` on its command line (the Linux, QNX and integration-test
+  ``--nocache_test_results`` on its command line (the internal, Linux, QNX and integration-test
   jobs, ``scripts/module_tests.py run --nocache-test-results`` and
   ``scripts/quality_runners.py`` without ``--trust-cache``). The AutoSD, EB corbos Linux
   and Linux release-archive jobs only build with Bazel and test outside of it, so for
@@ -230,7 +230,7 @@ Pipeline stages
        subgraph Intensive["Builds and tests (parallel)"]
            direction LR
            Modules["Module tests"]
-           Integration["Linux image, FIT, PIT,<br/>module integration tests,<br/>unit tests and SBOM"]
+           Integration["Linux image, FIT, PIT,<br/>module integration tests<br/>and SBOM"]
            Target["Linux release<br/>archives"]
            Ebclfsa["EB corbos Linux"]
            AutoSD["AutoSD"]

@@ -68,12 +68,13 @@ exports_files([
     "known_good.json",
 ])
 
-# Unit tests of the integration tooling. CI runs this suite (internal-tests job of
-# unified_workflow.yml); add new tooling tests here, not in the workflows.
+# All unit tests of the code in this repository. CI runs this suite once (internal-tests job of
+# unified_workflow.yml); add new unit tests here, not in the workflows.
 test_suite(
     name = "internal_tests",
     tests = [
         "//deploy/platform_info:gen_platform_info_test",
+        "//deploy/platform_info:platform_info_test",
         "//scripts:architecture_diagram_tests",
         "//scripts:module_tests_tests",
         "//scripts:prepare_pipeline_tests",
