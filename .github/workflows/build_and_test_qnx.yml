@@ -75,14 +75,14 @@ jobs:
       # unified_workflow.yml): the run's commit (github.sha), never the PR head.
       - name: Checkout repository
         if: github.event_name != 'pull_request_target'
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       # Legacy standalone pull_request_target run: github.sha is the base branch there, so the
       # PR head is checked out explicitly. Removed in rollout stage D.
       - name: Checkout repository (pull_request_target)
         if: github.event_name == 'pull_request_target'
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.head_ref || github.event.pull_request.head.ref || github.ref }}
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
@@ -162,12 +162,12 @@ jobs:
       # Same checkout rules as the x86_64 job.
       - name: Checkout repository
         if: github.event_name != 'pull_request_target'
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Checkout repository (pull_request_target)
         if: github.event_name == 'pull_request_target'
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.head_ref || github.event.pull_request.head.ref || github.ref }}
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
