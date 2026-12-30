@@ -163,7 +163,7 @@ int main()
     auto key_guard = std::move(key_guard_result).value();
 
     bool all_ok = true;
-    all_ok &= EncryptDecryptRoundTrip(*ctx, key_guard, "Empty", nullptr, 0U);
+    all_ok &= EncryptDecryptRoundTrip(*ctx, key_guard, "Empty", kPlain16.data(), 0U);
     all_ok &= EncryptDecryptRoundTrip(*ctx, key_guard, "Block", kPlain16.data(), kPlain16.size());
     all_ok &= EncryptDecryptRoundTrip(*ctx, key_guard, "Block+1", kPlain17.data(), kPlain17.size());
 

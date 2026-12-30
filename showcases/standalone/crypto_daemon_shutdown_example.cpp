@@ -88,7 +88,12 @@ int main()
 
     // Kill the daemon.
     // NOLINTNEXTLINE(cert-env33-c) — showcase deliberately kills the daemon to test the error path.
-    std::system("/showcases/bin/lifecycle_signal.sh crypto_daemon SIGTERM");
+    const int signal_rc = std::system("/showcases/bin/lifecycle_signal.sh crypto_daemon SIGTERM");
+    if (signal_rc != 0)
+    {
+        Logger().LogWarn() << "lifecycle_signal.sh returned " + std::to_string(signal_rc) +
+                                  "; daemon may still be alive — post-shutdown hash may succeed";
+    }
     std::this_thread::sleep_for(std::chrono::seconds(2));
 
     // Post-shutdown: creating or using a hash context should fail.

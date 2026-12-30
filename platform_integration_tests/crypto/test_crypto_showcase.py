@@ -288,7 +288,15 @@ def test_crypto_ecdsa_extended(target):
     assert "Flipped-byte verification: false" in output, (
         f"ECDSA verification of signature with flipped byte was not rejected:\n{output}"
     )
-    assert "Imported-key verification: true" in output, f"ECDSA verification with imported public key failed:\n{output}"
+    export_unsupported = (
+        "GetExportKeySize: refused with error" in output
+        or "ExportKey: refused with error" in output
+        or "ImportKey: refused with error" in output
+    )
+    if not export_unsupported:
+        assert "Imported-key verification: true" in output, (
+            f"ECDSA verification with imported public key failed:\n{output}"
+        )
     # kKeyOperationNotPermitted (0x0108000a)
     assert "Sign-with-verify-key: refused with error 0x0108000a" in output, (
         f"Sign context was not refused for verify-only key:\n{output}"

@@ -150,25 +150,24 @@ int main()
         return Fail(Logger(), "Failed to resolve slot 'persist_test'");
     }
 
-    // persist_test starts with zero-filled key material (kOccupied); clear it to reach kEmpty.
+    // Clear the slot to reach kEmpty; it may already be empty from a prior run, which is acceptable.
     auto clear_result = key_mgmt->ClearKey(persist_slot.value());
     if (!clear_result.has_value())
     {
         Logger().LogInfo() << "Clear for empty query: refused with error " +
                                   FormatHex32(static_cast<unsigned int>(*clear_result.error()));
     }
+
+    // Query state unconditionally — the slot must be empty whether or not ClearKey succeeded.
+    auto empty_info = key_mgmt->GetKeySlotInfo(persist_slot.value());
+    if (!empty_info.has_value())
+    {
+        Logger().LogInfo() << "Empty slot info: refused with error " +
+                                  FormatHex32(static_cast<unsigned int>(*empty_info.error()));
+    }
     else
     {
-        auto empty_info = key_mgmt->GetKeySlotInfo(persist_slot.value());
-        if (!empty_info.has_value())
-        {
-            Logger().LogInfo() << "Empty slot info: refused with error " +
-                                      FormatHex32(static_cast<unsigned int>(*empty_info.error()));
-        }
-        else
-        {
-            Logger().LogInfo() << std::string("Empty slot state: ") + SlotStateStr(empty_info.value().state);
-        }
+        Logger().LogInfo() << std::string("Empty slot state: ") + SlotStateStr(empty_info.value().state);
     }
 
     return 0;

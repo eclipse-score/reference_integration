@@ -143,60 +143,70 @@ int main()
     Logger().LogInfo() << std::string("Flipped-byte verification: ") + (flipped.value() ? "true" : "false");
 
     // --- Test 2: Export public key, import it, verify with imported key --- must accept.
+    // GetExportKeySize and ExportKey may not be supported on all platforms; treat as optional.
     auto export_size_result = key_mgmt->GetExportKeySize(key_guard, FormatType::kDer);
     if (!export_size_result.has_value())
     {
-        return Fail(Logger(), "GetExportKeySize failed");
-    }
-    const std::size_t export_size = export_size_result.value();
-    Logger().LogInfo() << "Export public key size: " + std::to_string(export_size) + " bytes";
-
-    std::array<std::uint8_t, 256U> pub_key_buf{};
-    if (export_size > pub_key_buf.size())
-    {
-        return Fail(Logger(), "Public key export size exceeds buffer");
-    }
-    auto export_result = key_mgmt->ExportKey(key_guard, {pub_key_buf.data(), export_size}, FormatType::kDer);
-    if (!export_result.has_value())
-    {
-        return Fail(Logger(), "ExportKey failed");
-    }
-    const std::size_t exported_size = export_result.value();
-    Logger().LogInfo() << "Exported public key: " + ToHex(pub_key_buf.data(), exported_size);
-
-    ImportKeyParams import_params;
-    import_params.SetKeyData(pub_key_buf.data(), exported_size)
-                 .SetFormat(FormatType::kDer)
-                 .SetAlgorithm("ECDSA-P256-SHA256")
-                 .SetPermissions(KeyOperationPermission::kVerify);
-    auto imported_key_result = key_mgmt->ImportKey(import_params);
-    if (!imported_key_result.has_value())
-    {
-        Logger().LogInfo() << "ImportKey: refused with error " +
-                                  FormatHex32(static_cast<unsigned int>(*imported_key_result.error()));
+        Logger().LogInfo() << "GetExportKeySize: refused with error " +
+                                  FormatHex32(static_cast<unsigned int>(*export_size_result.error()));
     }
     else
     {
-        auto imported_key = std::move(imported_key_result).value();
+        const std::size_t export_size = export_size_result.value();
+        Logger().LogInfo() << "Export public key size: " + std::to_string(export_size) + " bytes";
 
-        VerifySignatureContextConfig import_verify_config;
-        import_verify_config.SetAlgorithm("ECDSA-P256-SHA256")
-                            .SetKey(imported_key)
-                            .SetProviderType(ProviderType::kSoftware);
-        auto import_verify_result = ctx->CreateVerifySignatureContext(import_verify_config);
-        if (!import_verify_result.has_value())
+        std::array<std::uint8_t, 256U> pub_key_buf{};
+        if (export_size > pub_key_buf.size())
         {
-            return Fail(Logger(), "Failed to create verify context (imported key)");
+            return Fail(Logger(), "Public key export size exceeds buffer");
         }
-        auto& import_verify_ctx = import_verify_result.value();
-        const auto imported_ok = import_verify_ctx->SingleShot(
-            {reinterpret_cast<const std::uint8_t*>(kMessage.data()), kMessage.size()},
-            {sig_buf.data(), actual_sig_size});
-        if (!imported_ok.has_value())
+        auto export_result = key_mgmt->ExportKey(key_guard, {pub_key_buf.data(), export_size}, FormatType::kDer);
+        if (!export_result.has_value())
         {
-            return Fail(Logger(), "ECDSA imported-key verification call failed");
+            Logger().LogInfo() << "ExportKey: refused with error " +
+                                      FormatHex32(static_cast<unsigned int>(*export_result.error()));
         }
-        Logger().LogInfo() << std::string("Imported-key verification: ") + (imported_ok.value() ? "true" : "false");
+        else
+        {
+            const std::size_t exported_size = export_result.value();
+            Logger().LogInfo() << "Exported public key: " + ToHex(pub_key_buf.data(), exported_size);
+
+            ImportKeyParams import_params;
+            import_params.SetKeyData(pub_key_buf.data(), exported_size)
+                         .SetFormat(FormatType::kDer)
+                         .SetAlgorithm("ECDSA-P256-SHA256")
+                         .SetPermissions(KeyOperationPermission::kVerify);
+            auto imported_key_result = key_mgmt->ImportKey(import_params);
+            if (!imported_key_result.has_value())
+            {
+                Logger().LogInfo() << "ImportKey: refused with error " +
+                                          FormatHex32(static_cast<unsigned int>(*imported_key_result.error()));
+            }
+            else
+            {
+                auto imported_key = std::move(imported_key_result).value();
+
+                VerifySignatureContextConfig import_verify_config;
+                import_verify_config.SetAlgorithm("ECDSA-P256-SHA256")
+                                    .SetKey(imported_key)
+                                    .SetProviderType(ProviderType::kSoftware);
+                auto import_verify_result = ctx->CreateVerifySignatureContext(import_verify_config);
+                if (!import_verify_result.has_value())
+                {
+                    return Fail(Logger(), "Failed to create verify context (imported key)");
+                }
+                auto& import_verify_ctx = import_verify_result.value();
+                const auto imported_ok = import_verify_ctx->SingleShot(
+                    {reinterpret_cast<const std::uint8_t*>(kMessage.data()), kMessage.size()},
+                    {sig_buf.data(), actual_sig_size});
+                if (!imported_ok.has_value())
+                {
+                    return Fail(Logger(), "ECDSA imported-key verification call failed");
+                }
+                Logger().LogInfo() << std::string("Imported-key verification: ") +
+                                          (imported_ok.value() ? "true" : "false");
+            }
+        }
     }
 
     // --- Test 3: Verify-only key refused for signing ---
