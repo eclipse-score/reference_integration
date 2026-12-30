@@ -42,7 +42,8 @@ class KnownDefect(AssertionError):
 def test_persistency_store_creates_no_implicit_snapshot(target):
     """Shows: every store creates a snapshot; there is no API to create one explicitly.
 
-    Snapshots are only created on explicit request, so a second store leaves the snapshot count unchanged.
+    Covers only the part of snapshot_create that implicit snapshots, e.g. during a store, shall be prevented: a second
+    store leaves the snapshot count unchanged.
     """
     kvs_dir = f"{_KVS_DIR}/implicit_snapshot"
     tool = f"{_KVS_TOOL} -d {kvs_dir}"

@@ -51,9 +51,16 @@ fail() {
   exit 1
 }
 
+# Fails at once if launch_manager ends while waiting; returns 1 if the file does not appear in time.
 wait_for_file() {
   n=0
   while [ ! -f "$1" ]; do
+    if ! kill -0 "$manager_pid" 2>/dev/null; then
+      pid=$manager_pid
+      manager_pid=
+      wait "$pid"
+      fail "launch_manager ended early with status $?"
+    fi
     n=$((n + 1))
     [ "$n" -le "$TIMEOUT_S" ] || return 1
     sleep 1

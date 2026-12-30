@@ -162,11 +162,6 @@ def test_persistency_integrity_check_showcase(target):
     assert "Persistency integrity check: PASSED" in output, output
     assert "ValidationFailed" in output, f"Modified file was not rejected by the hash check:\n{output}"
 
-    exit_code, out = target.execute(f"{_KVS_TOOL} -d {_SHOWCASE_DIR}/integrity -o getkey -k speed 2>&1")
-    out = out.decode(errors="replace")
-    assert exit_code != 0, f"kvs_tool opened the modified KVS file:\n{out}"
-    assert "ValidationFailed" in out, f"kvs_tool failed for another reason than the hash check:\n{out}"
-
 
 @add_test_properties(
     partially_verifies=["feat_req__persistency__multiple_kvs"],

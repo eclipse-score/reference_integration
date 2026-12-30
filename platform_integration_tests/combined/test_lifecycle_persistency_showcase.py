@@ -18,8 +18,6 @@ import re
 from attribute_plugin import add_test_properties
 from showcase_runner import run_showcases
 
-_KVS_FILE = "/data/kvs_showcase/lifecycle/kvs_0_0.json"
-
 
 @add_test_properties(
     partially_verifies=[
@@ -61,8 +59,9 @@ def test_lifecycle_persistency_recovery_showcase(target):
     loaded = [int(count) for count in re.findall(r"loaded counter=(\d+)", output)]
     assert loaded == [0, 3], f"Relaunch did not reload the flushed checkpoint:\n{output}"
     assert "Key Value: I32(6)" in output, f"Rust did not decode the C++-written counter:\n{output}"
-    exit_code, out = target.execute(f"cat {_KVS_FILE}")
-    assert exit_code == 0, f"KVS file not found at {_KVS_FILE}"
+    kvs_file = "/data/kvs_showcase/lifecycle/kvs_0_0.json"
+    exit_code, out = target.execute(f"cat {kvs_file}")
+    assert exit_code == 0, f"KVS file not found at {kvs_file}"
     stored = json.loads(out.decode(errors="replace"))["v"]["counter"]
     assert stored == {"t": "i32", "v": 6}, stored
 

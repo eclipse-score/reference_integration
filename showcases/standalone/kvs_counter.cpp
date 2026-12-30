@@ -134,6 +134,10 @@ int main(int argc, char** argv)
         }
         instances.push_back(Instance{id, tag, std::move(*built), 0});
     }
+    if (instances.empty())
+    {
+        return Usage();
+    }
 
     for (auto& instance : instances)
     {
