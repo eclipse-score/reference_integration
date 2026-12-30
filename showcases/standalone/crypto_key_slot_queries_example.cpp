@@ -143,5 +143,33 @@ int main()
                                   FormatHex32(static_cast<unsigned int>(*persist_occupied.error()));
     }
 
+    // --- Negative: GetKeySlotInfo on a slot cleared to kEmpty ---
+    auto persist_slot = ctx->ResolveResource("persist_test", ResourceType::kKeySlot);
+    if (!persist_slot.has_value())
+    {
+        return Fail(Logger(), "Failed to resolve slot 'persist_test'");
+    }
+
+    // persist_test starts with zero-filled key material (kOccupied); clear it to reach kEmpty.
+    auto clear_result = key_mgmt->ClearKey(persist_slot.value());
+    if (!clear_result.has_value())
+    {
+        Logger().LogInfo() << "Clear for empty query: refused with error " +
+                                  FormatHex32(static_cast<unsigned int>(*clear_result.error()));
+    }
+    else
+    {
+        auto empty_info = key_mgmt->GetKeySlotInfo(persist_slot.value());
+        if (!empty_info.has_value())
+        {
+            Logger().LogInfo() << "Empty slot info: refused with error " +
+                                      FormatHex32(static_cast<unsigned int>(*empty_info.error()));
+        }
+        else
+        {
+            Logger().LogInfo() << std::string("Empty slot state: ") + SlotStateStr(empty_info.value().state);
+        }
+    }
+
     return 0;
 }

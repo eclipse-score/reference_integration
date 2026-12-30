@@ -11,8 +11,8 @@
  * SPDX-License-Identifier: Apache-2.0
  ********************************************************************************/
 
-// AES-256-CBC with varying plaintext lengths (0, 16, 17 bytes) to exercise
-// PKCS#7 padding edge cases. Prints raw hex values; the PIT judges them.
+// AES-256-CBC with varying plaintext lengths (0, 16, 17 bytes) and a corrupted-
+// ciphertext negative test. Prints raw values; the PIT judges them.
 
 #include "score/crypto/config/cipher_context_config.hpp"
 #include "score/crypto/config/key_management_context_config.hpp"
@@ -35,6 +35,7 @@
 
 using namespace score::crypto;
 using crypto_showcase::Fail;
+using crypto_showcase::FormatHex32;
 using crypto_showcase::ToHex;
 
 namespace
@@ -165,6 +166,65 @@ int main()
     all_ok &= EncryptDecryptRoundTrip(*ctx, key_guard, "Empty", nullptr, 0U);
     all_ok &= EncryptDecryptRoundTrip(*ctx, key_guard, "Block", kPlain16.data(), kPlain16.size());
     all_ok &= EncryptDecryptRoundTrip(*ctx, key_guard, "Block+1", kPlain17.data(), kPlain17.size());
+
+    // --- Negative: decrypting a bit-flipped ciphertext should produce wrong output ---
+    {
+        CipherContextConfig enc_neg_config;
+        enc_neg_config.SetAlgorithm("AES-256-CBC")
+                      .SetKey(key_guard)
+                      .SetDirection(CipherDirection::kEncrypt)
+                      .SetProviderType(ProviderType::kSoftware);
+        auto enc_neg_result = ctx->CreateCipherContext(enc_neg_config);
+        if (!enc_neg_result.has_value())
+        {
+            return Fail(Logger(), "Failed to create cipher context for corruption test");
+        }
+        auto& enc_neg = enc_neg_result.value();
+
+        std::array<std::uint8_t, 64U> ct_neg{};
+        const auto enc_neg_out = enc_neg->SingleShot(
+            score::cpp::span<const std::uint8_t>{kIv.data(), kIv.size()},
+            {kPlain16.data(), kPlain16.size()},
+            {ct_neg.data(), ct_neg.size()});
+        if (!enc_neg_out.has_value())
+        {
+            return Fail(Logger(), "Encryption failed in corruption test");
+        }
+        const std::size_t ct_neg_size = enc_neg_out.value();
+
+        ct_neg[0] ^= 0xFFU;  // flip first byte of ciphertext
+
+        CipherContextConfig dec_neg_config;
+        dec_neg_config.SetAlgorithm("AES-256-CBC")
+                      .SetKey(key_guard)
+                      .SetDirection(CipherDirection::kDecrypt)
+                      .SetProviderType(ProviderType::kSoftware);
+        auto dec_neg_result = ctx->CreateCipherContext(dec_neg_config);
+        if (!dec_neg_result.has_value())
+        {
+            return Fail(Logger(), "Failed to create cipher context for corruption test (decrypt)");
+        }
+        auto& dec_neg = dec_neg_result.value();
+
+        std::array<std::uint8_t, 64U> pt_neg{};
+        const auto dec_neg_out = dec_neg->SingleShot(
+            score::cpp::span<const std::uint8_t>{kIv.data(), kIv.size()},
+            {ct_neg.data(), ct_neg_size},
+            {pt_neg.data(), pt_neg.size()});
+        if (!dec_neg_out.has_value())
+        {
+            // Padding validation failure is a valid negative outcome
+            Logger().LogInfo() << "Corrupted ciphertext: decryption refused with error " +
+                                      FormatHex32(static_cast<unsigned int>(*dec_neg_out.error()));
+        }
+        else
+        {
+            const bool match =
+                (dec_neg_out.value() == kPlain16.size()) &&
+                (std::memcmp(pt_neg.data(), kPlain16.data(), kPlain16.size()) == 0);
+            Logger().LogInfo() << "Corrupted ciphertext match: " + std::string(match ? "true" : "false");
+        }
+    }
 
     return all_ok ? 0 : 1;
 }

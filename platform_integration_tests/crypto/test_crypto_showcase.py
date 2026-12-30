@@ -303,9 +303,9 @@ def test_crypto_ecdsa_extended(target):
     derivation_technique="requirements-analysis",
 )
 def test_crypto_aes_cbc_lengths(target):
-    """AES-256-CBC PKCS#7 padding edge cases: 0-byte plaintext produces 16-byte
-    ciphertext, 16-byte plaintext produces 32-byte ciphertext, 17-byte plaintext
-    produces 32-byte ciphertext.  All three round-trip correctly."""
+    """AES-256-CBC PKCS#7 padding: 0, 16, 17-byte plaintexts produce 16, 32, 32-byte
+    ciphertexts and all round-trip correctly.  A bit-flipped ciphertext decrypts to
+    wrong output or is refused (padding validation failure)."""
 
     output = run_showcases(target, "Crypto AES-CBC Lengths")
 
@@ -324,6 +324,11 @@ def test_crypto_aes_cbc_lengths(target):
     )
     assert "Block+1 round-trip: true" in output, f"17-byte plaintext round-trip failed:\n{output}"
 
+    assert "Corrupted ciphertext match: false" in output or "Corrupted ciphertext: decryption refused" in output, (
+        f"Bit-flipped ciphertext neither produced wrong output nor was refused — "
+        f"corruption was silently accepted as correct:\n{output}"
+    )
+
 
 @add_test_properties(
     partially_verifies=["stkh_req__security__key_management"],
@@ -331,8 +336,9 @@ def test_crypto_aes_cbc_lengths(target):
     derivation_technique="requirements-analysis",
 )
 def test_crypto_key_slot_queries(target):
-    """GetKeySlotInfo reports an occupied slot's state and algorithm.  Persisting
-    an ephemeral key to an already-occupied slot is refused with an error."""
+    """GetKeySlotInfo reports an occupied slot's state and algorithm.  PersistKey to
+    an already-occupied slot is refused.  After ClearKey, GetKeySlotInfo reports the
+    slot as empty."""
 
     output = run_showcases(target, "Crypto Key Slot Queries")
 
@@ -348,6 +354,10 @@ def test_crypto_key_slot_queries(target):
     )
     assert "Persist to occupied slot: unexpectedly succeeded" not in output, (
         f"PersistKey to an occupied slot succeeded — slot overwrite protection failed:\n{output}"
+    )
+
+    assert "Empty slot state: empty" in output, (
+        f"GetKeySlotInfo on a cleared slot did not report state as empty:\n{output}"
     )
 
 
