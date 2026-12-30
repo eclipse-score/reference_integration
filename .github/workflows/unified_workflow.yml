@@ -185,7 +185,7 @@ jobs:
           bazel mod deps --lockfile_mode=update
           git status --short
       - name: Upload resolved inputs
-        uses: actions/upload-artifact@604373da6381bf24206979c74d06a550515601b9 # v4.4.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: resolved-inputs
           # Workspace-relative layout; downstream jobs copy it over their checkout.
@@ -305,7 +305,7 @@ jobs:
         run: bazel test --lockfile_mode=error --config=linux-x86_64 ${NOCACHE} //platform_integration_tests:pit
       - name: Upload platform run DLT trace
         if: always()
-        uses: actions/upload-artifact@604373da6381bf24206979c74d06a550515601b9 # v4.4.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: platform-run-dlt-${{ github.sha }}
           path: bazel-testlogs/platform_integration_tests/platform_run/platform_run/test.outputs/platform_run.dlt
@@ -313,7 +313,7 @@ jobs:
           if-no-files-found: warn
       - name: Upload drive replay DLT trace
         if: always()
-        uses: actions/upload-artifact@604373da6381bf24206979c74d06a550515601b9 # v4.4.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: drive-replay-dlt-${{ github.sha }}
           path: bazel-testlogs/platform_integration_tests/drive_replay/drive_replay/test.outputs/drive_replay.dlt
@@ -345,7 +345,7 @@ jobs:
         run: bazel build --lockfile_mode=error --config=linux-x86_64 //:sbom
       - name: Upload product SBOM
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@604373da6381bf24206979c74d06a550515601b9 # v4.4.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sbom-spdx
           path: bazel-bin/sbom.spdx.json
@@ -355,7 +355,7 @@ jobs:
         run: bazel build --lockfile_mode=error //:build_tools_sbom
       - name: Upload build tools SBOM
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@604373da6381bf24206979c74d06a550515601b9 # v4.4.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: build-tools-sbom-${{ github.sha }}
           path: bazel-bin/build_tools_sbom.spdx.json
@@ -472,7 +472,7 @@ jobs:
           cp -r _module_reports artifacts/module-tests
           zip -qr "${ZIP_NAME}" artifacts/
       - name: Upload test report archive
-        uses: actions/upload-artifact@604373da6381bf24206979c74d06a550515601b9 # v4.4.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: test-reports-zip
           path: ${{ github.event.repository.name }}_test_reports.zip
@@ -499,7 +499,7 @@ jobs:
       # docs_publish.yml deploys this artifact after the run (github-pages-* of the run; name and
       # archive layout are its contract). Fork PRs can download it from the run's summary page.
       - name: Upload documentation artifact
-        uses: actions/upload-artifact@604373da6381bf24206979c74d06a550515601b9 # v4.4.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: github-pages-${{ github.sha }}
           path: github-pages.tar
