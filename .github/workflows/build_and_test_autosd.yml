@@ -147,9 +147,9 @@ jobs:
           sshcmd 'bootc switch --apply --transport oci-archive /tmp/autosd-bootc-qemu-${{matrix.oci_target}}.oci' || true
           wait_for_ssh
           sshcmd 'bootc status'
-          # Workaround: config_daemon runs forever, so run all showcases except it
-          # (CLI reads *.score.json from SCORE_CLI_INIT_DIR). Drop once the daemon exits on its own.
-          sshcmd 'cp -a /showcases /tmp/showcases && grep -rl --include="*.score.json" config_daemon /tmp/showcases | xargs rm -f'
+          # /showcases is read-only in the bootc image; run from a copy, so that showcases can be removed below
+          # (CLI reads *.score.json from SCORE_CLI_INIT_DIR).
+          sshcmd 'cp -a /showcases /tmp/showcases'
           # Cross-arch guests run under TCG emulation, too slow for the 50 ms health-monitoring deadlines of simple_lifecycle.
           # In the drive replay, warn_app misses its alive supervision there and is restarted while the showcase signals it.
           # The drive replay runs natively in the Linux PIT and the aarch64 release archives.

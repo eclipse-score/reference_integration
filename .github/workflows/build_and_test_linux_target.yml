@@ -117,15 +117,13 @@ jobs:
           docker run --rm -e ARCH -v "$PWD/release-assets:/assets:ro" "$DISTRO" sh -c '
             tar -xzf /assets/score-platform-linux-$ARCH.tar.gz -C / &&
             tar -xzf /assets/score-showcases-linux-$ARCH.tar.gz -C / &&
-            # Workaround as on AutoSD: config_daemon runs forever. Drop once it exits on its own.
-            grep -rl --include="*.score.json" config_daemon /showcases | xargs rm -f &&
             timeout 600 /showcases/bin/cli --examples all' > cli.log 2>&1 || rc=$?
           cat cli.log
           if [ "$rc" -ne 0 ]; then
             echo "::error::Showcases failed on $DISTRO ($ARCH) with exit code $rc"
             exit "$rc"
           fi
-          # The CLI does not yet fail on a showcase's exit code; require at least that it completed.
+          # The CLI exits non-zero if a showcase fails (caught above); also require that it completed.
           grep -q "All done!" cli.log || { echo "::error::Showcase CLI did not complete on $DISTRO ($ARCH)"; exit 1; }
           # The launch manager checks the exit code of every application in the platform run.
           # Anchored: the CLI also echoes the wrapper command, which contains the FAILED text.
