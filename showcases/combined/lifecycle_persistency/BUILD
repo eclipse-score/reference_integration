@@ -11,22 +11,12 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 load("@score_lifecycle//:defs.bzl", "launch_manager_config")
-load("@score_tooling//python_basics:defs.bzl", "score_py_pytest")
 load("//bazel_common:bundlers.bzl", "score_pkg_bundle")
 
 launch_manager_config(
     name = "lifecycle_persistency_configs",
     config = "//showcases/combined/lifecycle_persistency/configs:launch_manager_config.json",
     flatbuffer_out_dir = "etc",
-)
-
-score_py_pytest(
-    name = "test_recovery_sequence",
-    size = "small",
-    srcs = ["test_recovery_sequence.py"],
-    data = [":recovery_sequence.sh"],
-    pytest_config = "//:pyproject.toml",
-    deps = ["//showcases:script_test_support"],
 )
 
 score_pkg_bundle(

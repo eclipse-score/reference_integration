@@ -88,7 +88,8 @@ def test_persistency_missing_hash_file_is_rejected(target):
     if "Read Key speed" in output and "Key 'speed' exists!" not in output:
         raise KnownDefect(f"KVS without hash file was opened as an empty store:\n{output}")
     assert exit_code != 0, f"KVS without hash file was opened:\n{output}"
-    assert "Key 'speed' exists!" not in output, output
+    # The error persistency#770 expects, the same one the C++ KVS reports.
+    assert "KvsHashFileReadError" in output, f"KVS was rejected for another reason than the missing hash:\n{output}"
 
 
 @pytest.mark.xfail(
@@ -111,13 +112,16 @@ def test_persistency_second_process_cannot_open_instance(target):
         f"{_KVS_COUNTER_ENV} rm -rf {kvs_dir}; mkdir -p {kvs_dir};"
         f" {_KVS_COUNTER} {kvs_dir} 0 1 0 --wait-after-flush </dev/null >{kvs_dir}/holder.log 2>&1 & holder=$!;"
         f" n=0; while [ ! -f {kvs_dir}/kvs_counter_0.ready ] && [ $n -lt 10 ]; do n=$((n + 1)); sleep 1; done;"
-        f" {_KVS_COUNTER} {kvs_dir} 0 1 0 2>&1; second=$?;"
-        # Exit 0 only if the first process held the instance during the whole attempt.
-        f" [ -f {kvs_dir}/kvs_counter_0.ready ]; held=$?; kill -KILL $holder;"
-        f" echo second_exit=$second; exit $held"
+        f" [ -f {kvs_dir}/kvs_counter_0.ready ]; echo holder_ready=$?;"
+        f" {_KVS_COUNTER} {kvs_dir} 0 1 0 2>&1; echo second_exit=$?;"
+        f" kill -KILL $holder; wait $holder; echo holder_exit=$?; cat {kvs_dir}/holder.log"
     )
     output = out.decode(errors="replace")
-    assert exit_code == 0, f"The first process did not hold the instance open:\n{output}"
+    assert exit_code == 0, output
+    assert "holder_ready=0" in output, f"The first process did not open the instance:\n{output}"
+    # 137 = ended by our SIGKILL, so the first process still held the instance during the attempt; a process that
+    # crashed or exited before has another status.
+    assert "holder_exit=137" in output, f"The first process ended before the second attempt was over:\n{output}"
     if "second_exit=0" in output:
         raise KnownDefect(f"A second process opened and wrote the held instance:\n{output}")
     assert "[kvs_counter instance=0] FAILED: open KVS" in output, output

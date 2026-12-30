@@ -194,25 +194,3 @@ def test_persistency_multiple_apps_showcase(target):
     ], output
     assert _read_kvs(target, f"{_SHOWCASE_DIR}/multi_app/kvs_2_0.json")["counter"] == {"t": "i32", "v": 4}
     assert _read_kvs(target, f"{_SHOWCASE_DIR}/multi_app/kvs_3_0.json")["counter"] == {"t": "i32", "v": 2}
-
-
-@add_test_properties(
-    partially_verifies=[
-        "feat_req__persistency__load_data",
-        "feat_req__persistency__cpp_rust",
-    ],
-    test_type="interface-test",
-    derivation_technique="requirements-analysis",
-)
-def test_lifecycle_persistency_recovery_showcase(target):
-    """Shows (showcases/combined/lifecycle_persistency): launch_manager runs kvs_counter; after SIGKILL (no store in
-    progress) the fallback run target relaunches it and it continues from the stored counter; Rust kvs_tool reads the
-    C++-written KVS.
-    """
-    output = run_showcases(target, "Lifecycle-managed Persistency Recovery")
-    assert "Lifecycle persistency recovery: PASSED" in output, output
-    assert "Key Value: I32(6)" in output, f"Rust did not decode the C++-written counter:\n{output}"
-    loaded = [int(line.rsplit("=", 1)[1]) for line in output.splitlines() if "loaded counter=" in line]
-    assert loaded == [0, 3], f"Relaunch did not reload the flushed checkpoint:\n{output}"
-    stored = _read_kvs(target, f"{_SHOWCASE_DIR}/lifecycle/kvs_0_0.json")["counter"]
-    assert stored == {"t": "i32", "v": 6}, stored

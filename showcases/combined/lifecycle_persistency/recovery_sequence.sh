@@ -70,6 +70,7 @@ wait_for_file "$DIR/kvs_counter_0.ready" || fail "KVS checkpoint timed out"
 "$SIGNAL" kvs_counter SIGKILL || fail "no KVS writer to kill"
 wait_for_file "$DIR/kvs_counter_0.done" || fail "KVS recovery timed out"
 shut_down_manager || fail "launch_manager did not shut down cleanly"
+echo "Lifecycle persistency recovery: launch_manager exited with 0"
 
 # kvs_tool exits 0 even if it cannot read the value, so the decoded value itself is checked.
 readback=$("$KVS_TOOL" -d "$DIR" -o getkey -k counter 2>&1)
