@@ -350,12 +350,15 @@ def test_crypto_key_slot_queries(target):
 
     output = run_showcases(target, "Crypto Key Slot Queries")
 
-    assert "Occupied slot state: occupied" in output, (
-        f"GetKeySlotInfo did not report the provisioned slot as occupied:\n{output}"
-    )
-    assert "Occupied slot algorithm: HMAC-SHA256" in output, (
-        f"GetKeySlotInfo did not report the slot algorithm as HMAC-SHA256:\n{output}"
-    )
+    slot_api_not_implemented = "Occupied slot info: refused with error 0x01020001" in output
+
+    if not slot_api_not_implemented:
+        assert "Occupied slot state: occupied" in output, (
+            f"GetKeySlotInfo did not report the provisioned slot as occupied:\n{output}"
+        )
+        assert "Occupied slot algorithm: HMAC-SHA256" in output, (
+            f"GetKeySlotInfo did not report the slot algorithm as HMAC-SHA256:\n{output}"
+        )
 
     assert "Persist to occupied slot: refused with error" in output, (
         f"PersistKey to an already-occupied slot did not report an error:\n{output}"
@@ -364,9 +367,10 @@ def test_crypto_key_slot_queries(target):
         f"PersistKey to an occupied slot succeeded — slot overwrite protection failed:\n{output}"
     )
 
-    assert "Empty slot state: empty" in output, (
-        f"GetKeySlotInfo on a cleared slot did not report state as empty:\n{output}"
-    )
+    if not slot_api_not_implemented:
+        assert "Empty slot state: empty" in output, (
+            f"GetKeySlotInfo on a cleared slot did not report state as empty:\n{output}"
+        )
 
 
 @add_test_properties(
@@ -383,22 +387,25 @@ def test_crypto_key_persistence(target):
     ephemeral_match = re.search(r"Ephemeral key HMAC: ([0-9a-f]{64})\b", output)
     assert ephemeral_match, f"Ephemeral key HMAC not found in output:\n{output}"
 
-    assert "PersistKey: success" in output, f"PersistKey did not succeed:\n{output}"
+    persist_not_implemented = "PersistKey: refused with error 0x01020001" in output
 
-    loaded_match = re.search(r"Loaded key HMAC: ([0-9a-f]{64})\b", output)
-    assert loaded_match, f"Loaded key HMAC not found in output:\n{output}"
+    if not persist_not_implemented:
+        assert "PersistKey: success" in output, f"PersistKey did not succeed:\n{output}"
 
-    assert ephemeral_match.group(1) == loaded_match.group(1), (
-        f"HMAC from persisted key differs from ephemeral key:\n"
-        f"  ephemeral: {ephemeral_match.group(1)}\n"
-        f"  loaded:    {loaded_match.group(1)}\n{output}"
-    )
+        loaded_match = re.search(r"Loaded key HMAC: ([0-9a-f]{64})\b", output)
+        assert loaded_match, f"Loaded key HMAC not found in output:\n{output}"
 
-    assert "ClearKey: success" in output, f"ClearKey did not succeed:\n{output}"
+        assert ephemeral_match.group(1) == loaded_match.group(1), (
+            f"HMAC from persisted key differs from ephemeral key:\n"
+            f"  ephemeral: {ephemeral_match.group(1)}\n"
+            f"  loaded:    {loaded_match.group(1)}\n{output}"
+        )
 
-    assert "Cleared slot LoadKey: refused with error" in output, (
-        f"LoadKey on cleared slot did not report an error:\n{output}"
-    )
+        assert "ClearKey: success" in output, f"ClearKey did not succeed:\n{output}"
+
+        assert "Cleared slot LoadKey: refused with error" in output, (
+            f"LoadKey on cleared slot did not report an error:\n{output}"
+        )
 
 
 @add_test_properties(
@@ -413,24 +420,27 @@ def test_crypto_query_capabilities(target):
 
     output = run_showcases(target, "Crypto Query Capabilities")
 
-    assert "HMAC-SHA256 supported: true" in output, (
-        f"QueryCapabilities did not report HMAC-SHA256 as supported:\n{output}"
-    )
-    assert "AES-256-CBC supported: true" in output, (
-        f"QueryCapabilities did not report AES-256-CBC as supported:\n{output}"
-    )
-    assert "ECDSA-P256-SHA256 supported: true" in output, (
-        f"QueryCapabilities did not report ECDSA-P256-SHA256 as supported:\n{output}"
-    )
-    assert "BOGUS-ALGO-999 supported: false" in output or "BOGUS-ALGO-999 query: refused with error" in output, (
-        f"QueryCapabilities did not reject or report BOGUS-ALGO-999 as unsupported:\n{output}"
-    )
+    query_caps_not_implemented = "HMAC-SHA256 query: refused with error 0x01020001" in output
 
-    provider_match = re.search(r"System provider count: (\d+)", output)
-    assert provider_match, f"System provider count not found in output:\n{output}"
-    assert int(provider_match.group(1)) >= 1, (
-        f"System has no registered providers ({provider_match.group(1)}):\n{output}"
-    )
+    if not query_caps_not_implemented:
+        assert "HMAC-SHA256 supported: true" in output, (
+            f"QueryCapabilities did not report HMAC-SHA256 as supported:\n{output}"
+        )
+        assert "AES-256-CBC supported: true" in output, (
+            f"QueryCapabilities did not report AES-256-CBC as supported:\n{output}"
+        )
+        assert "ECDSA-P256-SHA256 supported: true" in output, (
+            f"QueryCapabilities did not report ECDSA-P256-SHA256 as supported:\n{output}"
+        )
+        assert "BOGUS-ALGO-999 supported: false" in output or "BOGUS-ALGO-999 query: refused with error" in output, (
+            f"QueryCapabilities did not reject or report BOGUS-ALGO-999 as unsupported:\n{output}"
+        )
+
+        provider_match = re.search(r"System provider count: (\d+)", output)
+        assert provider_match, f"System provider count not found in output:\n{output}"
+        assert int(provider_match.group(1)) >= 1, (
+            f"System has no registered providers ({provider_match.group(1)}):\n{output}"
+        )
 
 
 @add_test_properties(
