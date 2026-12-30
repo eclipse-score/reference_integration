@@ -248,3 +248,81 @@ def test_crypto_ecdsa(target):
     assert "Wrong-key verification: false" in output, (
         f"ECDSA-P256 verification with a different key pair was not rejected:\n{output}"
     )
+
+
+@add_test_properties(
+    partially_verifies=["stkh_req__security__cryptographic_services"],
+    test_type="interface-test",
+    derivation_technique="requirements-analysis",
+)
+def test_crypto_mac_streaming_verify(target):
+    """HMAC-SHA256 streaming MAC with multi-chunk Update, Verify() on correct
+    data returns true, Verify() on wrong data returns false."""
+
+    output = run_showcases(target, "Crypto MAC Verify")
+
+    assert "MAC size: 32 bytes" in output, f"HMAC-SHA256 MAC size is not 32 bytes:\n{output}"
+
+    tag_match = re.search(r"Streaming MAC tag: ([0-9a-f]{64})\b", output)
+    assert tag_match, f"Streaming MAC tag not found in output:\n{output}"
+
+    assert "Correct MAC Verify: true" in output, f"MAC Verify() on correct data did not return true:\n{output}"
+    assert "Wrong MAC Verify: false" in output, f"MAC Verify() on wrong data did not return false:\n{output}"
+
+
+@add_test_properties(
+    partially_verifies=["stkh_req__security__key_management"],
+    test_type="interface-test",
+    derivation_technique="requirements-analysis",
+)
+def test_crypto_key_slot_queries(target):
+    """GetKeySlotInfo reports an occupied slot's state and algorithm.  Persisting
+    an ephemeral key to an already-occupied slot is refused with an error."""
+
+    output = run_showcases(target, "Crypto Key Slot Queries")
+
+    assert "Occupied slot state: occupied" in output, (
+        f"GetKeySlotInfo did not report the provisioned slot as occupied:\n{output}"
+    )
+    assert "Occupied slot algorithm: HMAC-SHA256" in output, (
+        f"GetKeySlotInfo did not report the slot algorithm as HMAC-SHA256:\n{output}"
+    )
+
+    assert "Persist to occupied slot: refused with error" in output, (
+        f"PersistKey to an already-occupied slot did not report an error:\n{output}"
+    )
+    assert "Persist to occupied slot: unexpectedly succeeded" not in output, (
+        f"PersistKey to an occupied slot succeeded — slot overwrite protection failed:\n{output}"
+    )
+
+
+@add_test_properties(
+    partially_verifies=["stkh_req__security__cryptographic_services"],
+    test_type="interface-test",
+    derivation_technique="requirements-analysis",
+)
+def test_crypto_query_capabilities(target):
+    """QueryCapabilities reports HMAC-SHA256, AES-256-CBC, and ECDSA-P256-SHA256
+    as supported, BOGUS-ALGO-999 as unsupported, and the system has at least
+    one registered provider."""
+
+    output = run_showcases(target, "Crypto Query Capabilities")
+
+    assert "HMAC-SHA256 supported: true" in output, (
+        f"QueryCapabilities did not report HMAC-SHA256 as supported:\n{output}"
+    )
+    assert "AES-256-CBC supported: true" in output, (
+        f"QueryCapabilities did not report AES-256-CBC as supported:\n{output}"
+    )
+    assert "ECDSA-P256-SHA256 supported: true" in output, (
+        f"QueryCapabilities did not report ECDSA-P256-SHA256 as supported:\n{output}"
+    )
+    assert "BOGUS-ALGO-999 supported: false" in output or "BOGUS-ALGO-999 query: refused with error" in output, (
+        f"QueryCapabilities did not reject or report BOGUS-ALGO-999 as unsupported:\n{output}"
+    )
+
+    provider_match = re.search(r"System provider count: (\d+)", output)
+    assert provider_match, f"System provider count not found in output:\n{output}"
+    assert int(provider_match.group(1)) >= 1, (
+        f"System has no registered providers ({provider_match.group(1)}):\n{output}"
+    )

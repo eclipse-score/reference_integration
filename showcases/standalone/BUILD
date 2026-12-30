@@ -209,6 +209,42 @@ cc_binary(
     ],
 )
 
+cc_binary(
+    name = "crypto_mac_verify_example",
+    srcs = ["crypto_mac_verify_example.cpp"],
+    deps = [
+        ":crypto_showcase_helpers",
+        "@score_crypto//score/crypto:crypto_stack",
+        "@score_crypto//score/crypto/config:context_configs",
+        "@score_crypto//score/crypto/contexts:crypto_contexts",
+        "@score_logging//score/mw/log",
+    ],
+)
+
+cc_binary(
+    name = "crypto_key_slot_queries_example",
+    srcs = ["crypto_key_slot_queries_example.cpp"],
+    deps = [
+        ":crypto_showcase_helpers",
+        "@score_crypto//score/crypto:crypto_stack",
+        "@score_crypto//score/crypto/config:context_configs",
+        "@score_crypto//score/crypto/contexts:crypto_contexts",
+        "@score_logging//score/mw/log",
+    ],
+)
+
+cc_binary(
+    name = "crypto_query_capabilities_example",
+    srcs = ["crypto_query_capabilities_example.cpp"],
+    deps = [
+        ":crypto_showcase_helpers",
+        "@score_crypto//score/crypto:crypto_stack",
+        "@score_crypto//score/crypto/config:context_configs",
+        "@score_crypto//score/crypto/contexts:crypto_contexts",
+        "@score_logging//score/mw/log",
+    ],
+)
+
 score_pkg_bundle(
     name = "crypto",
     bins = [
@@ -218,6 +254,9 @@ score_pkg_bundle(
         "//showcases/standalone:crypto_aes_cbc_example",
         "//showcases/standalone:crypto_ecdsa_example",
         "//showcases/standalone:crypto_key_management_example",
+        "//showcases/standalone:crypto_key_slot_queries_example",
+        "//showcases/standalone:crypto_mac_verify_example",
+        "//showcases/standalone:crypto_query_capabilities_example",
         "//showcases/standalone:crypto_rng_example",
         "//showcases/standalone:run_crypto_check.sh",
         "//showcases/standalone:run_crypto_clients.sh",
@@ -227,7 +266,10 @@ score_pkg_bundle(
         "//showcases/standalone:crypto_aes_cbc.score.json",
         "//showcases/standalone:crypto_ecdsa.score.json",
         "//showcases/standalone:crypto_key_management.score.json",
+        "//showcases/standalone:crypto_key_slot_queries.score.json",
+        "//showcases/standalone:crypto_mac_verify.score.json",
         "//showcases/standalone:crypto_no_daemon.score.json",
+        "//showcases/standalone:crypto_query_capabilities.score.json",
         "//showcases/standalone:crypto_rng.score.json",
         "//showcases/standalone:crypto_sequential.score.json",
     ],
