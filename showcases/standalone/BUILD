@@ -19,9 +19,11 @@ score_pkg_bundle(
     bins = [
         "@score_communication//score/mw/com/doc/tutorial/rust/chapter_3:producer_app",
         "@score_communication//score/mw/com/doc/tutorial/rust/chapter_4:consumer_app",
+        "@score_communication//score/mw/com/doc/tutorial/rust/chapter_5:async_consumer_app",
     ],
     config_data = [
         "//showcases/standalone:com.score.json",
+        "//showcases/standalone:com_late_producer.score.json",
     ],
     custom_layout = {
         "@score_communication//score/mw/com/doc/tutorial/rust/common:etc/mw_com_config.json": "etc/mw_com_config.json",

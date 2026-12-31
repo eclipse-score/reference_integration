@@ -58,5 +58,5 @@ A test host that reaches the board through a jump host must relay the group from
 - An SSH server that allows the login of `BOARD_USER`, and SFTP.
 - A writable deploy directory with room for the unpacked deploy, a second copy while it unpacks and the tar.
 - A writable `/data`: the showcases write `/data/kvs_0_0.json` and `/data/diagnostics` outside the deploy directory.
-- `tar` with gzip support, `slay`, `readlink`, `date`, `ifconfig`, `route`, `netstat`, `pidin`, `grep` and an `ln` that supports `-P`.
+- `tar` with gzip support, `slay`, `readlink`, `date`, `ifconfig`, `route`, `netstat`, `pidin`, `grep`, `timeout` and an `ln` that supports `-P`.
 - The shared libraries the QNX images of this repository carry, such as `libc++.so.2` and `libssl.so.3`.

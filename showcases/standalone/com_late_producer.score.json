@@ -1,0 +1,25 @@
+{
+    "name": "Communication Late Producer Example",
+    "description": "Starts the consumer before the producer to demonstrate that asynchronous service discovery waits for the service",
+    "apps":[
+        {
+            "path": "timeout",
+            "args": [
+                "30", "/showcases/bin/async_consumer_app",
+                "-e", "streaming",
+                "-s", "/showcases/data/comm/etc/mw_com_config.json"
+            ],
+            "env": {},
+            "dir": "/showcases/data/comm"
+        },
+        {
+            "path": "/showcases/bin/producer_app",
+            "args": [
+                "-s", "/showcases/data/comm/etc/mw_com_config.json"
+            ],
+            "env": {},
+            "dir": "/showcases/data/comm",
+            "delay": 2
+        }
+    ]
+}

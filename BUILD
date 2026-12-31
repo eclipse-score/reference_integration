@@ -102,6 +102,7 @@ sbom(
         "//showcases/cli:cli",
         "@score_communication//score/mw/com/doc/tutorial/rust/chapter_3:producer_app",
         "@score_communication//score/mw/com/doc/tutorial/rust/chapter_4:consumer_app",
+        "@score_communication//score/mw/com/doc/tutorial/rust/chapter_5:async_consumer_app",
         "@score_config_management//score/config_management/config_daemon/code:config_daemon",
         "@score_crypto//score/crypto/src/daemon:crypto_daemon",
         "@score_crypto//score/cryptoki:cryptoki_cdylib",
