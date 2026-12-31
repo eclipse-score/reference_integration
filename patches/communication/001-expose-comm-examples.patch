@@ -1,4 +1,4 @@
-Expose the Rust tutorial producer and consumer apps (chapters 3 and 4) and their
+Expose the Rust tutorial producer and consumer apps (chapters 3 to 5) and their
 mw_com config to the reference integration showcase bundle; they replace the
 removed com-api-example. The visibility guard golden lists the now-public binaries.
 
@@ -6,12 +6,13 @@ diff --git a/quality/visibility_guard/public_targets.golden b/quality/visibility
 index 6fd7e1707..0d930c62f 100644
 --- a/quality/visibility_guard/public_targets.golden
 +++ b/quality/visibility_guard/public_targets.golden
-@@ -53,6 +53,8 @@
+@@ -53,6 +53,9 @@
  //score/mw/com/dependability:mw_com_doc_needs
  //score/mw/com/dependability:mw_com_index
  //score/mw/com/dependability:mw_com_rst
 +//score/mw/com/doc/tutorial/rust/chapter_3:producer_app
 +//score/mw/com/doc/tutorial/rust/chapter_4:consumer_app
++//score/mw/com/doc/tutorial/rust/chapter_5:async_consumer_app
  //score/mw/com/impl/configuration/converter:json_to_flatbuffer_rule.bzl
  //score/mw/com/performance_benchmarks/macro_benchmark/config_generator:config_generator_rule.bzl
  //score/mw/com/performance_benchmarks/macro_benchmark:logging.json
@@ -31,6 +32,17 @@ diff --git a/score/mw/com/doc/tutorial/rust/chapter_4/BUILD b/score/mw/com/doc/t
 index cc4b171f7..838f165b6 100644
 --- a/score/mw/com/doc/tutorial/rust/chapter_4/BUILD
 +++ b/score/mw/com/doc/tutorial/rust/chapter_4/BUILD
+@@ -25,6 +25,7 @@ rust_binary(
+         "MW_LOG_CONFIG_FILE": "score/mw/com/doc/tutorial/rust/common/etc/logging.json",
+     },
+     features = ["link_std_cpp_lib"],
++    visibility = ["//visibility:public"],
+     deps = [
+         "//score/mw/com/doc/tutorial/rust/common",
+         "//score/mw/com/doc/tutorial/rust/common/com-api-gen",
+diff --git a/score/mw/com/doc/tutorial/rust/chapter_5/BUILD b/score/mw/com/doc/tutorial/rust/chapter_5/BUILD
+--- a/score/mw/com/doc/tutorial/rust/chapter_5/BUILD
++++ b/score/mw/com/doc/tutorial/rust/chapter_5/BUILD
 @@ -25,6 +25,7 @@ rust_binary(
          "MW_LOG_CONFIG_FILE": "score/mw/com/doc/tutorial/rust/common/etc/logging.json",
      },
