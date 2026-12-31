@@ -1,0 +1,23 @@
+{
+    "name": "Crypto AES-CBC Lengths",
+    "description": "AES-256-CBC encrypt-decrypt round-trips with 0-byte, 16-byte, and 17-byte plaintexts to exercise PKCS#7 padding edge cases.",
+    "apps": [
+        {
+            "path": "/usr/bin/crypto/crypto_daemon",
+            "args": [],
+            "env": {
+                "CRYPTO_CONFIG_FILE": "/showcases/data/crypto/crypto_daemon_minimal.bin"
+            }
+        },
+        {
+            "path": "/showcases/bin/run_crypto_clients.sh",
+            "args": [
+                "/showcases/bin/crypto_aes_cbc_lengths_example"
+            ],
+            "env": {
+                "MW_LOG_CONFIG_FILE": "/showcases/data/crypto/etc/logging.json"
+            },
+            "delay": 3
+        }
+    ]
+}

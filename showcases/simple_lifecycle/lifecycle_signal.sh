@@ -32,13 +32,16 @@ then
     exit
 fi
 
-# Not pkill -f: it would also match and kill this script, whose command line contains the name.
+# Match by basename of the executable (cmdline[0]) to avoid substring collisions where a caller's
+# own binary name contains process_name as a prefix (e.g. crypto_daemon_shutdown_example matching
+# crypto_daemon), while also supporting names longer than 15 characters (the /proc/comm limit).
 signalled=1
 for proc in /proc/[0-9]*
 do
     pid=${proc#/proc/}
     [ "$pid" = "$$" ] && continue
-    if tr '\0' ' ' 2>/dev/null < "$proc/cmdline" | grep -q -- "$process_name"
+    cmd=$(tr '\0' '\n' 2>/dev/null < "$proc/cmdline" | head -1)
+    if [ "${cmd##*/}" = "$process_name" ]
     then
         kill -s "${signal#SIG}" "$pid" 2>/dev/null && signalled=0
     fi

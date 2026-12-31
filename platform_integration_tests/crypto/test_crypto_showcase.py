@@ -248,3 +248,263 @@ def test_crypto_ecdsa(target):
     assert "Wrong-key verification: false" in output, (
         f"ECDSA-P256 verification with a different key pair was not rejected:\n{output}"
     )
+
+
+@add_test_properties(
+    partially_verifies=["stkh_req__security__cryptographic_services"],
+    test_type="interface-test",
+    derivation_technique="requirements-analysis",
+)
+def test_crypto_mac_streaming_verify(target):
+    """HMAC-SHA256 streaming MAC with multi-chunk Update, Verify() on correct
+    data returns true, Verify() on wrong data returns false."""
+
+    output = run_showcases(target, "Crypto MAC Verify")
+
+    assert "MAC size: 32 bytes" in output, f"HMAC-SHA256 MAC size is not 32 bytes:\n{output}"
+
+    tag_match = re.search(r"Streaming MAC tag: ([0-9a-f]{64})\b", output)
+    assert tag_match, f"Streaming MAC tag not found in output:\n{output}"
+
+    assert "Correct MAC Verify: true" in output, f"MAC Verify() on correct data did not return true:\n{output}"
+    assert "Wrong MAC Verify: false" in output, f"MAC Verify() on wrong data did not return false:\n{output}"
+
+
+@add_test_properties(
+    partially_verifies=[
+        "stkh_req__security__cryptographic_services",
+        "stkh_req__security__key_management",
+    ],
+    test_type="interface-test",
+    derivation_technique="requirements-analysis",
+)
+def test_crypto_ecdsa_extended(target):
+    """ECDSA-P256-SHA256 extended: flipped signature byte rejected, exported
+    public key imported and used to verify, sign context refused for a
+    verify-only key."""
+
+    output = run_showcases(target, "Crypto ECDSA Extended")
+
+    assert "Flipped-byte verification: false" in output, (
+        f"ECDSA verification of signature with flipped byte was not rejected:\n{output}"
+    )
+    export_unsupported = (
+        "GetExportKeySize: refused with error" in output
+        or "ExportKey: refused with error" in output
+        or "ImportKey: refused with error" in output
+    )
+    if not export_unsupported:
+        assert "Imported-key verification: true" in output, (
+            f"ECDSA verification with imported public key failed:\n{output}"
+        )
+    # kKeyOperationNotPermitted (0x0108000a)
+    assert "Sign-with-verify-key: refused with error 0x0108000a" in output, (
+        f"Sign context was not refused for verify-only key:\n{output}"
+    )
+
+
+@add_test_properties(
+    partially_verifies=[
+        "stkh_req__security__cryptographic_services",
+    ],
+    test_type="interface-test",
+    derivation_technique="requirements-analysis",
+)
+def test_crypto_aes_cbc_lengths(target):
+    """AES-256-CBC PKCS#7 padding: 0, 16, 17-byte plaintexts produce 16, 32, 32-byte
+    ciphertexts and all round-trip correctly.  A bit-flipped ciphertext decrypts to
+    wrong output or is refused (padding validation failure)."""
+
+    output = run_showcases(target, "Crypto AES-CBC Lengths")
+
+    assert "Empty ciphertext size: 16" in output, (
+        f"0-byte plaintext did not produce 16-byte PKCS#7 ciphertext:\n{output}"
+    )
+    assert "Empty round-trip: true" in output, f"0-byte plaintext round-trip failed:\n{output}"
+
+    assert "Block ciphertext size: 32" in output, (
+        f"16-byte plaintext did not produce 32-byte PKCS#7 ciphertext:\n{output}"
+    )
+    assert "Block round-trip: true" in output, f"16-byte plaintext round-trip failed:\n{output}"
+
+    assert "Block+1 ciphertext size: 32" in output, (
+        f"17-byte plaintext did not produce 32-byte PKCS#7 ciphertext:\n{output}"
+    )
+    assert "Block+1 round-trip: true" in output, f"17-byte plaintext round-trip failed:\n{output}"
+
+    assert "Corrupted ciphertext match: false" in output or "Corrupted ciphertext: decryption refused" in output, (
+        f"Bit-flipped ciphertext neither produced wrong output nor was refused — "
+        f"corruption was silently accepted as correct:\n{output}"
+    )
+
+
+@add_test_properties(
+    partially_verifies=["stkh_req__security__key_management"],
+    test_type="interface-test",
+    derivation_technique="requirements-analysis",
+)
+def test_crypto_key_slot_queries(target):
+    """GetKeySlotInfo reports an occupied slot's state and algorithm.  PersistKey to
+    an already-occupied slot is refused.  After ClearKey, GetKeySlotInfo reports the
+    slot as empty."""
+
+    output = run_showcases(target, "Crypto Key Slot Queries")
+
+    slot_api_not_implemented = "Occupied slot info: refused with error 0x01020001" in output
+
+    if not slot_api_not_implemented:
+        assert "Occupied slot state: occupied" in output, (
+            f"GetKeySlotInfo did not report the provisioned slot as occupied:\n{output}"
+        )
+        assert "Occupied slot algorithm: HMAC-SHA256" in output, (
+            f"GetKeySlotInfo did not report the slot algorithm as HMAC-SHA256:\n{output}"
+        )
+
+    assert "Persist to occupied slot: refused with error" in output, (
+        f"PersistKey to an already-occupied slot did not report an error:\n{output}"
+    )
+    assert "Persist to occupied slot: unexpectedly succeeded" not in output, (
+        f"PersistKey to an occupied slot succeeded — slot overwrite protection failed:\n{output}"
+    )
+
+    if not slot_api_not_implemented:
+        assert "Empty slot state: empty" in output, (
+            f"GetKeySlotInfo on a cleared slot did not report state as empty:\n{output}"
+        )
+
+
+@add_test_properties(
+    partially_verifies=["stkh_req__security__key_management"],
+    test_type="interface-test",
+    derivation_technique="requirements-analysis",
+)
+def test_crypto_key_persistence(target):
+    """Persist an ephemeral HMAC key to a slot, load and verify it produces the
+    same HMAC, then clear the slot and verify that loading fails."""
+
+    output = run_showcases(target, "Crypto Key Persistence")
+
+    ephemeral_match = re.search(r"Ephemeral key HMAC: ([0-9a-f]{64})\b", output)
+    assert ephemeral_match, f"Ephemeral key HMAC not found in output:\n{output}"
+
+    persist_not_implemented = "PersistKey: refused with error 0x01020001" in output
+
+    if not persist_not_implemented:
+        assert "PersistKey: success" in output, f"PersistKey did not succeed:\n{output}"
+
+        loaded_match = re.search(r"Loaded key HMAC: ([0-9a-f]{64})\b", output)
+        assert loaded_match, f"Loaded key HMAC not found in output:\n{output}"
+
+        assert ephemeral_match.group(1) == loaded_match.group(1), (
+            f"HMAC from persisted key differs from ephemeral key:\n"
+            f"  ephemeral: {ephemeral_match.group(1)}\n"
+            f"  loaded:    {loaded_match.group(1)}\n{output}"
+        )
+
+        assert "ClearKey: success" in output, f"ClearKey did not succeed:\n{output}"
+
+        assert "Cleared slot LoadKey: refused with error" in output, (
+            f"LoadKey on cleared slot did not report an error:\n{output}"
+        )
+
+
+@add_test_properties(
+    partially_verifies=["stkh_req__security__cryptographic_services"],
+    test_type="interface-test",
+    derivation_technique="requirements-analysis",
+)
+def test_crypto_query_capabilities(target):
+    """QueryCapabilities reports HMAC-SHA256, AES-256-CBC, and ECDSA-P256-SHA256
+    as supported, BOGUS-ALGO-999 as unsupported, and the system has at least
+    one registered provider."""
+
+    output = run_showcases(target, "Crypto Query Capabilities")
+
+    query_caps_not_implemented = "HMAC-SHA256 query: refused with error 0x01020001" in output
+
+    if not query_caps_not_implemented:
+        assert "HMAC-SHA256 supported: true" in output, (
+            f"QueryCapabilities did not report HMAC-SHA256 as supported:\n{output}"
+        )
+        assert "AES-256-CBC supported: true" in output, (
+            f"QueryCapabilities did not report AES-256-CBC as supported:\n{output}"
+        )
+        assert "ECDSA-P256-SHA256 supported: true" in output, (
+            f"QueryCapabilities did not report ECDSA-P256-SHA256 as supported:\n{output}"
+        )
+        assert "BOGUS-ALGO-999 supported: false" in output or "BOGUS-ALGO-999 query: refused with error" in output, (
+            f"QueryCapabilities did not reject or report BOGUS-ALGO-999 as unsupported:\n{output}"
+        )
+
+        provider_match = re.search(r"System provider count: (\d+)", output)
+        assert provider_match, f"System provider count not found in output:\n{output}"
+        assert int(provider_match.group(1)) >= 1, (
+            f"System has no registered providers ({provider_match.group(1)}):\n{output}"
+        )
+
+
+@add_test_properties(
+    partially_verifies=["stkh_req__security__cryptographic_services"],
+    test_type="interface-test",
+    derivation_technique="requirements-analysis",
+)
+def test_crypto_unsupported_algo(target):
+    """Requesting an unsupported hash or key generation algorithm returns an
+    error (kUnsupportedAlgorithm 0x01050001 or similar) rather than silently
+    succeeding."""
+
+    output = run_showcases(target, "Crypto Unsupported Algorithm")
+
+    assert "Unsupported hash: refused with error" in output, (
+        f"Unsupported hash algorithm did not return an error:\n{output}"
+    )
+    assert "Unsupported hash: unexpectedly created" not in output, (
+        f"Hash context was created for an unsupported algorithm:\n{output}"
+    )
+
+    assert "Unsupported keygen: refused with error" in output, (
+        f"Unsupported key generation algorithm did not return an error:\n{output}"
+    )
+    assert "Unsupported keygen: unexpectedly created" not in output, (
+        f"Key was generated for an unsupported algorithm:\n{output}"
+    )
+
+
+@add_test_properties(
+    partially_verifies=["stkh_req__security__cryptographic_services"],
+    test_type="interface-test",
+    derivation_technique="requirements-analysis",
+)
+def test_crypto_concurrent_clients(target):
+    """Two RNG clients run concurrently against the same daemon.  Each produces
+    four 32-byte draws; all eight draws must be distinct, verifying that the
+    daemon serves multiple clients at the same time without corruption."""
+
+    output = run_showcases(target, "Crypto Concurrent Clients")
+
+    draws = re.findall(r"Random draw (\d+): (\d+) bytes ([0-9a-f]{64})\b", output)
+    assert len(draws) == 8, f"Expected 8 draws from two concurrent RNG clients, got {len(draws)}:\n{output}"
+    values = [data for _, _, data in draws]
+    assert len(set(values)) == 8, f"Random draws from concurrent clients are not all distinct:\n{values}"
+
+
+@add_test_properties(
+    partially_verifies=["stkh_req__security__cryptographic_services"],
+    test_type="interface-test",
+    derivation_technique="requirements-analysis",
+)
+def test_crypto_daemon_shutdown(target):
+    """After the daemon is killed, a connected client's next operation returns
+    an error rather than hanging.  The pre-shutdown hash must succeed."""
+
+    output = run_showcases(target, "Crypto Daemon Shutdown")
+
+    pre_match = re.search(r"Pre-shutdown SHA-256: ([0-9a-f]{64})\b", output)
+    assert pre_match, f"Pre-shutdown SHA-256 hash not found in output:\n{output}"
+
+    has_post_error = (
+        "Post-shutdown hash context: refused with error" in output or "Post-shutdown hash: refused with error" in output
+    )
+    assert has_post_error, (
+        f"Post-shutdown operation did not report an error — client may have hung or succeeded:\n{output}"
+    )

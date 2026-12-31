@@ -22,6 +22,7 @@ exports_files([
     "lifecycle_run_target_recovery_lm_config.json",
     "hmac_rfc4231.kv",
     "aes_cbc_nist.kv",
+    "persist_test.kv",
 ])
 
 serialize_buffer(
@@ -45,6 +46,14 @@ genrule(
     name = "hmac_rfc4231_key",
     outs = ["hmac_rfc4231.key"],
     cmd = "printf '\\013%.0s' $$(seq 20) > $@",
+    visibility = ["//showcases/standalone:__pkg__"],
+)
+
+# Persist test: 32-byte zero placeholder; the PIT overwrites it via PersistKey.
+genrule(
+    name = "persist_test_key",
+    outs = ["persist_test.key"],
+    cmd = "printf '\\000%.0s' $$(seq 32) > $@",
     visibility = ["//showcases/standalone:__pkg__"],
 )
 

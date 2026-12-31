@@ -143,6 +143,7 @@ score_pkg_bundle(
 exports_files([
     "run_crypto_check.sh",
     "run_crypto_clients.sh",
+    "run_crypto_clients_concurrent.sh",
 ])
 
 cc_library(
@@ -209,6 +210,102 @@ cc_binary(
     ],
 )
 
+cc_binary(
+    name = "crypto_mac_verify_example",
+    srcs = ["crypto_mac_verify_example.cpp"],
+    deps = [
+        ":crypto_showcase_helpers",
+        "@score_crypto//score/crypto:crypto_stack",
+        "@score_crypto//score/crypto/config:context_configs",
+        "@score_crypto//score/crypto/contexts:crypto_contexts",
+        "@score_logging//score/mw/log",
+    ],
+)
+
+cc_binary(
+    name = "crypto_ecdsa_extended_example",
+    srcs = ["crypto_ecdsa_extended_example.cpp"],
+    deps = [
+        ":crypto_showcase_helpers",
+        "@score_crypto//score/crypto:crypto_stack",
+        "@score_crypto//score/crypto/config:context_configs",
+        "@score_crypto//score/crypto/contexts:crypto_contexts",
+        "@score_logging//score/mw/log",
+    ],
+)
+
+cc_binary(
+    name = "crypto_key_slot_queries_example",
+    srcs = ["crypto_key_slot_queries_example.cpp"],
+    deps = [
+        ":crypto_showcase_helpers",
+        "@score_crypto//score/crypto:crypto_stack",
+        "@score_crypto//score/crypto/config:context_configs",
+        "@score_crypto//score/crypto/contexts:crypto_contexts",
+        "@score_logging//score/mw/log",
+    ],
+)
+
+cc_binary(
+    name = "crypto_aes_cbc_lengths_example",
+    srcs = ["crypto_aes_cbc_lengths_example.cpp"],
+    deps = [
+        ":crypto_showcase_helpers",
+        "@score_crypto//score/crypto:crypto_stack",
+        "@score_crypto//score/crypto/config:context_configs",
+        "@score_crypto//score/crypto/contexts:crypto_contexts",
+        "@score_logging//score/mw/log",
+    ],
+)
+
+cc_binary(
+    name = "crypto_query_capabilities_example",
+    srcs = ["crypto_query_capabilities_example.cpp"],
+    deps = [
+        ":crypto_showcase_helpers",
+        "@score_crypto//score/crypto:crypto_stack",
+        "@score_crypto//score/crypto/config:context_configs",
+        "@score_crypto//score/crypto/contexts:crypto_contexts",
+        "@score_logging//score/mw/log",
+    ],
+)
+
+cc_binary(
+    name = "crypto_key_persistence_example",
+    srcs = ["crypto_key_persistence_example.cpp"],
+    deps = [
+        ":crypto_showcase_helpers",
+        "@score_crypto//score/crypto:crypto_stack",
+        "@score_crypto//score/crypto/config:context_configs",
+        "@score_crypto//score/crypto/contexts:crypto_contexts",
+        "@score_logging//score/mw/log",
+    ],
+)
+
+cc_binary(
+    name = "crypto_unsupported_algo_example",
+    srcs = ["crypto_unsupported_algo_example.cpp"],
+    deps = [
+        ":crypto_showcase_helpers",
+        "@score_crypto//score/crypto:crypto_stack",
+        "@score_crypto//score/crypto/config:context_configs",
+        "@score_crypto//score/crypto/contexts:crypto_contexts",
+        "@score_logging//score/mw/log",
+    ],
+)
+
+cc_binary(
+    name = "crypto_daemon_shutdown_example",
+    srcs = ["crypto_daemon_shutdown_example.cpp"],
+    deps = [
+        ":crypto_showcase_helpers",
+        "@score_crypto//score/crypto:crypto_stack",
+        "@score_crypto//score/crypto/config:context_configs",
+        "@score_crypto//score/crypto/contexts:crypto_contexts",
+        "@score_logging//score/mw/log",
+    ],
+)
+
 score_pkg_bundle(
     name = "crypto",
     bins = [
@@ -216,18 +313,36 @@ score_pkg_bundle(
         "@score_crypto//examples:hashing_example",
         "//showcases/standalone:crypto_no_daemon_client",
         "//showcases/standalone:crypto_aes_cbc_example",
+        "//showcases/standalone:crypto_aes_cbc_lengths_example",
         "//showcases/standalone:crypto_ecdsa_example",
+        "//showcases/standalone:crypto_ecdsa_extended_example",
         "//showcases/standalone:crypto_key_management_example",
+        "//showcases/standalone:crypto_key_persistence_example",
+        "//showcases/standalone:crypto_key_slot_queries_example",
+        "//showcases/standalone:crypto_mac_verify_example",
+        "//showcases/standalone:crypto_query_capabilities_example",
+        "//showcases/standalone:crypto_unsupported_algo_example",
+        "//showcases/standalone:crypto_daemon_shutdown_example",
         "//showcases/standalone:crypto_rng_example",
         "//showcases/standalone:run_crypto_check.sh",
         "//showcases/standalone:run_crypto_clients.sh",
+        "//showcases/standalone:run_crypto_clients_concurrent.sh",
     ],
     config_data = [
         "//showcases/standalone:crypto.score.json",
         "//showcases/standalone:crypto_aes_cbc.score.json",
+        "//showcases/standalone:crypto_aes_cbc_lengths.score.json",
         "//showcases/standalone:crypto_ecdsa.score.json",
+        "//showcases/standalone:crypto_ecdsa_extended.score.json",
         "//showcases/standalone:crypto_key_management.score.json",
+        "//showcases/standalone:crypto_key_persistence.score.json",
+        "//showcases/standalone:crypto_key_slot_queries.score.json",
+        "//showcases/standalone:crypto_mac_verify.score.json",
+        "//showcases/standalone:crypto_unsupported_algo.score.json",
+        "//showcases/standalone:crypto_concurrent.score.json",
+        "//showcases/standalone:crypto_daemon_shutdown.score.json",
         "//showcases/standalone:crypto_no_daemon.score.json",
+        "//showcases/standalone:crypto_query_capabilities.score.json",
         "//showcases/standalone:crypto_rng.score.json",
         "//showcases/standalone:crypto_sequential.score.json",
     ],
@@ -239,6 +354,8 @@ score_pkg_bundle(
         "//showcases/standalone/configs:hmac_rfc4231_key": "hmac_rfc4231.key",
         "//showcases/standalone/configs:aes_cbc_nist.kv": "aes_cbc_nist.kv",
         "//showcases/standalone/configs:aes_cbc_nist_key": "aes_cbc_nist.key",
+        "//showcases/standalone/configs:persist_test.kv": "persist_test.kv",
+        "//showcases/standalone/configs:persist_test_key": "persist_test.key",
     },
     package_dir = "standalone",
 )

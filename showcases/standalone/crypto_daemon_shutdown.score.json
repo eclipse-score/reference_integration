@@ -1,0 +1,23 @@
+{
+    "name": "Crypto Daemon Shutdown",
+    "description": "Connects a client to the daemon, hashes successfully, kills the daemon, then tries another hash to verify that the error is reported and the client does not hang.",
+    "apps": [
+        {
+            "path": "/usr/bin/crypto/crypto_daemon",
+            "args": [],
+            "env": {
+                "CRYPTO_CONFIG_FILE": "/showcases/data/crypto/crypto_daemon_minimal.bin"
+            }
+        },
+        {
+            "path": "/showcases/bin/run_crypto_clients.sh",
+            "args": [
+                "/showcases/bin/crypto_daemon_shutdown_example"
+            ],
+            "env": {
+                "MW_LOG_CONFIG_FILE": "/showcases/data/crypto/etc/logging.json"
+            },
+            "delay": 3
+        }
+    ]
+}
