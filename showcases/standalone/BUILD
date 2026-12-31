@@ -110,12 +110,28 @@ score_pkg_bundle(
     package_dir = "standalone",
 )
 
+cc_binary(
+    name = "kvs_counter",
+    srcs = ["kvs_counter.cpp"],
+    deps = [
+        "@score_baselibs//score/mw/log",
+        "@score_persistency//score/kvs",
+    ],
+)
+
 score_pkg_bundle(
     name = "persistency",
     bins = [
+        "//showcases/standalone:kvs_counter",
+        "//showcases/standalone:run_persistency_showcase.sh",
         "@score_persistency//score/kvs/rust_kvs_tool:kvs_tool",
     ],
     config_data = ["//showcases/standalone:persistency.score.json"],
+    custom_layout = {
+        "//showcases/standalone/configs:kvs_0_default.json": "etc/kvs_0_default.json",
+        "//showcases/standalone/configs:kvs_0_default_hash": "etc/kvs_0_default.hash",
+        "//showcases/standalone/configs:kvs_counter_logging.json": "etc/logging.json",
+    },
     package_dir = "standalone",
 )
 

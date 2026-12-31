@@ -10,6 +10,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
+load("@rules_python//python:defs.bzl", "py_binary")
 load("@score_baselibs//score/flatbuffers/bazel:tools.bzl", "serialize_buffer")
 
 exports_files([
@@ -22,6 +23,8 @@ exports_files([
     "lifecycle_run_target_recovery_lm_config.json",
     "hmac_rfc4231.kv",
     "aes_cbc_nist.kv",
+    "kvs_0_default.json",
+    "kvs_counter_logging.json",
 ])
 
 serialize_buffer(
@@ -53,5 +56,20 @@ genrule(
     name = "aes_cbc_nist_key",
     outs = ["aes_cbc_nist.key"],
     cmd = "printf '\\x60\\x3d\\xeb\\x10\\x15\\xca\\x71\\xbe\\x2b\\x73\\xae\\xf0\\x85\\x7d\\x77\\x81\\x1f\\x35\\x2c\\x07\\x3b\\x61\\x08\\xd7\\x2d\\x98\\x10\\xa3\\x09\\x14\\xdf\\xf4' > $@",
+    visibility = ["//showcases/standalone:__pkg__"],
+)
+
+py_binary(
+    name = "gen_kvs_hash",
+    srcs = ["gen_kvs_hash.py"],
+)
+
+# KVS loads defaults only together with a matching hash file; generate it so it cannot drift.
+genrule(
+    name = "kvs_0_default_hash",
+    srcs = ["kvs_0_default.json"],
+    outs = ["kvs_0_default.hash"],
+    cmd = "$(execpath :gen_kvs_hash) $< $@",
+    tools = [":gen_kvs_hash"],
     visibility = ["//showcases/standalone:__pkg__"],
 )

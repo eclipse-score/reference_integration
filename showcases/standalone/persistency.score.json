@@ -10,5 +10,62 @@
                 "dir": "/data"
             }
         ]
+    },
+    {
+        "name": "Persistency KVS Store and Load",
+        "description": "Stores primitive, array and object values, reloads them from disk in new KVS processes, lists them and removes one",
+        "apps": [
+            {
+                "path": "/showcases/bin/run_persistency_showcase.sh",
+                "args": ["store_load"],
+                "env": {}
+            }
+        ]
+    },
+    {
+        "name": "Persistency KVS Snapshots",
+        "description": "Every store keeps the previous state as a snapshot (at most 3); restores an older snapshot and reads the restored value",
+        "apps": [
+            {
+                "path": "/showcases/bin/run_persistency_showcase.sh",
+                "args": ["snapshots"],
+                "env": {}
+            }
+        ]
+    },
+    {
+        "name": "Persistency KVS Default Values",
+        "description": "Loads default values from a provisioned defaults file, overrides one, then resets the KVS so the default applies again",
+        "apps": [
+            {
+                "path": "/showcases/bin/run_persistency_showcase.sh",
+                "args": ["defaults"],
+                "env": {}
+            }
+        ]
+    },
+    {
+        "name": "Persistency KVS Integrity Check",
+        "description": "Modifies a stored KVS file behind the KVS's back; the hash check rejects it when the KVS is opened again",
+        "apps": [
+            {
+                "path": "/showcases/bin/run_persistency_showcase.sh",
+                "args": ["integrity"],
+                "env": {}
+            }
+        ]
+    },
+    {
+        "name": "Persistency KVS Multiple Apps",
+        "description": "Two processes write separate KVS instances (0 and 1) in the same directory at the same time, then one process opens instances 2 and 3 together; each instance reloads only its own value",
+        "apps": [
+            {
+                "path": "/showcases/bin/run_persistency_showcase.sh",
+                "args": ["multi_app"],
+                "env": {
+                    "MW_LOG_CONFIG_FILE": "/showcases/data/persistency/etc/logging.json"
+                }
+            }
+        ]
     }
 ]

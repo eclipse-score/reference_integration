@@ -1,0 +1,14 @@
+{
+    "name": "Lifecycle-managed Persistency Recovery",
+    "description": "launch_manager runs a C++ KVS writer; after three flushed writes it is killed (SIGKILL), the recovery run target relaunches it and continues from the stored counter; the Rust kvs_tool then reads the C++-written KVS.",
+    "apps": [
+        {
+            "path": "/bin/sh",
+            "dir": "/showcases/data/lifecycle_persistency",
+            "args": [
+                "/showcases/data/lifecycle_persistency/recovery_sequence.sh"
+            ],
+            "env": {}
+        }
+    ]
+}
