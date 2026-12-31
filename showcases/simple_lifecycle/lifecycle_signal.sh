@@ -32,15 +32,16 @@ then
     exit
 fi
 
-# Match by /proc/comm (exact process name, ≤15 chars) to avoid substring collisions where a
-# caller's own binary name contains process_name as a prefix (e.g. crypto_daemon_shutdown_example
-# matching crypto_daemon).
+# Match by basename of the executable (cmdline[0]) to avoid substring collisions where a caller's
+# own binary name contains process_name as a prefix (e.g. crypto_daemon_shutdown_example matching
+# crypto_daemon), while also supporting names longer than 15 characters (the /proc/comm limit).
 signalled=1
 for proc in /proc/[0-9]*
 do
     pid=${proc#/proc/}
     [ "$pid" = "$$" ] && continue
-    if [ "$(cat "$proc/comm" 2>/dev/null)" = "$process_name" ]
+    cmd=$(tr '\0' '\n' 2>/dev/null < "$proc/cmdline" | head -1)
+    if [ "${cmd##*/}" = "$process_name" ]
     then
         kill -s "${signal#SIG}" "$pid" 2>/dev/null && signalled=0
     fi
